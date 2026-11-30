@@ -1517,7 +1517,7 @@ function build(){
       else{cyl(.62,.62,.05,M.wood,cx+.3,.75,cz);cyl(.05,.22,.72,M.frame,cx+.3,.36,cz);}obstacle(cx+.3-.68,cz-.68,cx+.3+.68,cz+.68);blob(cx+.3,cz,1.9,1.9,.6);
       chair(cx-.25,cz-.85,0,AIRY?'#c49f77':undefined);chair(cx+.85,cz-.85,0,AIRY?'#c49f77':undefined);
       box(.32,.02,.22,std('#ffffff'),cx+.15,.785,cz+.05,scene,false);cyl(.04,.035,.1,std('#E8920A',{roughness:.4}),cx+.65,.83,cz-.15,scene,12);
-      plant(x1-.55,12.45,'snake',.8);if(i!==1)deskKit(new V3(cx+.3,0,cz+.1),new V3(0,0,1),new V3(-1,0,0),.775,{noMug:true,noPlant:true});
+      plant(x1-.55,12.45,'snake',.8);if(i===0)deskKit(new V3(cx+.3,0,cz+.1),new V3(0,0,1),new V3(-1,0,0),.775,{noMug:true,noPlant:true});
       // tranh trên vách ngăn + đèn thả
       const art=AIRY?ctex(512,360,(x,w,h2)=>{const bg=['#f3e8cd','#234d40','#dfbf90'][i],fg=['#c2703d','#e3b765','#24584a'][i],f2=['#7d9a78','#b4d69d','#f3e8cd'][i];x.fillStyle='#f6f1e6';x.fillRect(0,0,w,h2);x.fillStyle=bg;x.fillRect(22,22,w-44,h2-44);
         x.fillStyle=fg;x.beginPath();x.arc(w*.62,h2*.42,62,0,7);x.fill();x.strokeStyle=f2;x.lineWidth=14;for(let k=0;k<4;k++){x.beginPath();x.arc(w*.36,h2+20,70+k*34,Math.PI*1.08,Math.PI*1.92);x.stroke();}}):ctex(512,360,(x,w,h2)=>{const g=x.createLinearGradient(0,0,w,h2);g.addColorStop(0,['#0E3B2C','#B8925A','#2E6B52'][i]);g.addColorStop(1,['#2E6B52','#E8DCC6','#084C38'][i]);x.fillStyle=g;x.fillRect(0,0,w,h2);
@@ -1525,11 +1525,12 @@ function build(){
       const ap=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.85),std('#ffffff',{map:art,roughness:.8}));ap.position.set(x0+.13,1.7,11.5);ap.rotation.y=Math.PI/2;scene.add(ap);if(AIRY)box(.04,.91,1.26,airyMats().oak,x0+.1,1.7,11.5,scene,false);
       if(AIRY)ringPendant(cx+.3,cz,.38,RH-1.05,RH);else{cyl(.006,.006,1.4,MB.brass||M.chrome,cx+.3,RH-.7,cz,scene,6);}const sh=new THREE.Mesh(new THREE.CylinderGeometry(.14,.24,.22,20,1,true),std('#0E3B2C',{roughness:.4,side:THREE.DoubleSide}));sh.position.set(cx+.3,RH-1.45,cz);if(!AIRY)scene.add(sh);
       // biển số phòng phía hành lang
-      const st=signTex('Phòng tư vấn riêng '+(i+1),'SẴN SÀNG ĐÓN KHÁCH','#0FA968','users',1100,220);
+      const st=i===2?signTex('Phòng Trải nghiệm DBV','CỜ CARO · LẬT THẺ BẢO HIỂM','#E8920A','users',1100,220):signTex('Phòng tư vấn riêng '+(i+1),'SẴN SÀNG ĐÓN KHÁCH','#0FA968','users',1100,220);
       const s=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.38),basic(st,{transparent:true}));s.position.set(cx-1.2,2.75,ZF-.08);s.rotation.y=Math.PI;scene.add(s);
-      clickable(s,{type:'st',id:'rieng',label:'Phòng tư vấn riêng — đặt lịch trao đổi riêng'});
+      clickable(s,i===2?{type:'st',id:'trainghiem',label:'Phòng Trải nghiệm DBV — cờ caro, lật thẻ bảo hiểm'}:{type:'st',id:'rieng',label:'Phòng tư vấn riêng — đặt lịch trao đổi riêng'});
+      if(i===2)buildPTN(x0,x1,cx,cz);
 });
-    [-15.6,-10.8,-6].forEach(c=>hitBox(1.1,2.3,.3,c-1.2,1.15,10.05,{type:'st',id:'rieng',label:'Phòng tư vấn riêng — đặt lịch trao đổi riêng'}));
+    [-15.6,-10.8].forEach(c=>hitBox(1.1,2.3,.3,c-1.2,1.15,10.05,{type:'st',id:'rieng',label:'Phòng tư vấn riêng — đặt lịch trao đổi riêng'}));hitBox(1.1,2.3,.3,-7.2,1.15,10.05,{type:'st',id:'trainghiem',label:'Vào Phòng Trải nghiệm DBV'});
     STATIONS.rieng={name:'Phòng tư vấn riêng',walk:new V3(-10.2,EYE,9.4),stand:new V3(-10.2,EYE,9.45),look:new V3(-10.5,1.1,12.2),kind:'info',back:new V3(-7.2,EYE,7.6)};
     const shs=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.64),basic(signTex('Phòng tư vấn riêng','KHU','#B8925A','users'),{transparent:true}));shs.position.set(-7.2,3.35,8.58);shs.rotation.y=Math.PI;scene.add(shs);
     const shs2=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.64),basic(signTex('Phòng tư vấn riêng','KHU','#B8925A','users'),{transparent:true}));shs2.position.set(-7.2,3.35,8.82);scene.add(shs2);
@@ -1833,7 +1834,7 @@ function buildLiftCore(){const A=airyMats();
    Tầng 1 giữ nguyên. Chọn tầng ở thang máy (mã 2025) thì tải tang-tren.js một lần, dựng tầng
    được chọn (khối tháp phía trên), rồi đưa khách ra sảnh thang máy của tầng đó. */
 const UP={floor:1,pickOk:null,where:null,tick:null,loaded:null};
-function upLoad(){if(UP.loaded)return UP.loaded;UP.loaded=new Promise((ok,no)=>{const s=document.createElement('script');s.src='tang-tren.js?v=5';
+function upLoad(){if(UP.loaded)return UP.loaded;UP.loaded=new Promise((ok,no)=>{const s=document.createElement('script');s.src='tang-tren.js?v=6';
   s.onload=()=>{if(!window.TANG3D)return no(new Error('thiếu TANG3D'));try{window.TANG3D.init(upApi());ok();}catch(e){no(e);}};s.onerror=()=>{UP.loaded=null;no(new Error('không tải được tang-tren.js'));};document.head.appendChild(s);});return UP.loaded;}
 function upApi(){return {THREE,V3,RH,H,scene,camera,cam,M,MB,md,MD:md(),AM:airyMats(),AIRY,std,box,cyl,ctex,basic,rr,signTex,drawIcon,ic,ICONS,plant,chair,sofa,blob,plane,floorRect,ceilRect,wallRun,obstacle,
   OBS,DYN,WALK,rebuildGrid,clickable,hitBox,clickables,STATIONS,goStation,backFromStation,leaveCurrent,closePanel,openInfo,toast,flyTo,walkPath,findPath,tween,ease,person,customer,PEOPLE,
@@ -2051,6 +2052,46 @@ function buildKorean(){const A=airyMats();const cx=-14.4;
   hitBox(1,1.6,1,cx,.8,dz-.95,{type:'st',id:'han',label:'Tư vấn viên Thu Trang — 한국어 상담'});
   STATIONS.han={name:'한국 고객 상담실',walk:new V3(cx,EYE,-7.6),stand:new V3(cx-.55,1.2,dz+1.0),look:new V3(cx,1.15,dz-.95),kind:'info',back:new V3(cx,EYE,-5.3),staff:P};
 }
+function buildPTN(x0,x1,cx,cz){const tx=cx+.3,ty=.785;
+  // bàn cờ caro gỗ trên bàn tròn
+  const cb=ctex(512,512,(x,w)=>{x.fillStyle='#F3E1BC';x.fillRect(0,0,w,w);x.strokeStyle='rgba(140,100,55,.7)';x.lineWidth=2;const n=15,S=w/n;for(let k=0;k<=n;k++){x.beginPath();x.moveTo(0,k*S);x.lineTo(w,k*S);x.stroke();x.beginPath();x.moveTo(k*S,0);x.lineTo(k*S,w);x.stroke();}
+    x.lineCap='round';x.lineWidth=7;const X=(r,c)=>{const a=(c+.5)*S,b=(r+.5)*S,d=S*.3;x.strokeStyle='#0B6E48';x.beginPath();x.moveTo(a-d,b-d);x.lineTo(a+d,b+d);x.moveTo(a+d,b-d);x.lineTo(a-d,b+d);x.stroke();},
+      Oo=(r,c)=>{x.strokeStyle='#E8740A';x.beginPath();x.arc((c+.5)*S,(r+.5)*S,S*.32,0,7);x.stroke();};
+    [[6,6],[7,7],[8,8],[6,8],[5,7]].forEach(p=>X(...p));[[7,6],[6,7],[8,7],[9,9]].forEach(p=>Oo(...p));});
+  box(.46,.03,.46,AIRY?airyMats().oak:std('#c49f77'),tx-.12,ty+.015,cz-.05,scene,false);
+  {const p=new THREE.Mesh(new THREE.PlaneGeometry(.43,.43),std('#ffffff',{map:cb,roughness:.7}));p.rotation.x=-Math.PI/2;p.rotation.z=.12;p.position.set(tx-.12,ty+.032,cz-.05);scene.add(p);}
+  // xấp thẻ bảo hiểm úp + vài thẻ lật ngửa
+  const back=ctex(160,220,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#18915F');g.addColorStop(1,'#063A2A');x.fillStyle=g;rr(x,0,0,w,h,16);x.fill();x.strokeStyle='#E7B24A';x.lineWidth=6;rr(x,8,8,w-16,h-16,10);x.stroke();
+    const L=IMG.full;x.fillStyle='#fff';rr(x,24,82,w-48,56,8);x.fill();if(L){const lw=w-60,lh=lw*L.height/L.width;x.drawImage(L,30,110-lh/2,lw,lh);}});
+  const face=(col,txt)=>ctex(160,220,(x,w,h)=>{x.fillStyle='#FFFDF7';rr(x,0,0,w,h,16);x.fill();x.strokeStyle='#F2D9A6';x.lineWidth=6;rr(x,4,4,w-8,h-8,12);x.stroke();x.fillStyle=col;x.beginPath();x.arc(w/2,88,46,0,7);x.fill();
+    x.fillStyle='#063A2A';x.font='800 22px "Be Vietnam Pro",sans-serif';x.textAlign='center';x.fillText(txt,w/2,178);});
+  const card=(tex,x,z,r,y)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.064,.088),std('#ffffff',{map:tex,roughness:.6}));m.rotation.set(-Math.PI/2,0,r);m.position.set(x,ty+(y||.004),z);scene.add(m);};
+  for(let k=0;k<5;k++)card(back,tx+.24,cz+.12,.3+k*.02,.004+k*.0015);
+  card(face('#0B6E48','Ô tô'),tx+.18,cz-.2,-.25);card(face('#E9536F','Sức khỏe'),tx+.29,cz-.16,.15);card(back,tx+.36,cz-.02,.5);
+  // màn hình trên vách trái thay tranh
+  const sc=ctex(1280,760,(x,w,h)=>{const g=x.createRadialGradient(w*.5,h*.2,20,w*.5,h*.5,w*.75);g.addColorStop(0,'#13824F');g.addColorStop(1,'#042A1F');x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.fillStyle='rgba(246,196,83,.12)';for(let i=0;i<60;i++){x.beginPath();x.arc((i*197)%w,(i*313)%h,2+(i%3),0,7);x.fill();}
+    const L=IMG.full;x.fillStyle='#fff';rr(x,w/2-150,46,300,104,18);x.fill();if(L){const lw=250,lh=lw*L.height/L.width;x.drawImage(L,w/2-lw/2,98-lh/2,lw,lh);}
+    x.textAlign='center';const tg=x.createLinearGradient(0,190,0,290);tg.addColorStop(0,'#FFF3C4');tg.addColorStop(1,'#E39A1E');x.fillStyle=tg;x.font='900 92px "Be Vietnam Pro",sans-serif';x.fillText('PHÒNG TRẢI NGHIỆM',w/2,276);
+    x.fillStyle='#CDEBDB';x.font='600 40px "Be Vietnam Pro",sans-serif';x.fillText('Thử tài cùng chuyên viên Bảo hiểm DBV',w/2,340);
+    // hai ô trò chơi
+    [[w*.27,'Cờ caro','Rủ bạn hoặc đấu chuyên viên'],[w*.73,'Lật thẻ bảo hiểm','3 cấp độ · 15 sản phẩm']].forEach(([cx2,t,sub],k)=>{x.fillStyle='rgba(255,255,255,.1)';rr(x,cx2-260,392,520,300,30);x.fill();x.strokeStyle='rgba(246,196,83,.6)';x.lineWidth=4;rr(x,cx2-260,392,520,300,30);x.stroke();
+      if(k===0){x.fillStyle='#F3E3C3';rr(x,cx2-70,420,140,140,14);x.fill();x.strokeStyle='#b8956a';x.lineWidth=3;for(let q=1;q<4;q++){x.beginPath();x.moveTo(cx2-70+q*35,420);x.lineTo(cx2-70+q*35,560);x.stroke();x.beginPath();x.moveTo(cx2-70,420+q*35);x.lineTo(cx2+70,420+q*35);x.stroke();}
+        x.lineWidth=8;x.lineCap='round';x.strokeStyle='#0B6E48';x.beginPath();x.moveTo(cx2-60,430);x.lineTo(cx2-40,450);x.moveTo(cx2-40,430);x.lineTo(cx2-60,450);x.moveTo(cx2-25,465);x.lineTo(cx2-5,485);x.moveTo(cx2-5,465);x.lineTo(cx2-25,485);x.stroke();x.strokeStyle='#E8740A';x.beginPath();x.arc(cx2+32,442,12,0,7);x.stroke();x.beginPath();x.arc(cx2+32,512,12,0,7);x.stroke();}
+      else{['#0B6E48','#FFFDF7','#E9536F'].forEach((c,j)=>{x.save();x.translate(cx2-58+j*58,492);x.rotate((j-1)*.18);x.fillStyle=j===1?'#0A5A3D':'#FFFDF7';rr(x,-44,-62,88,124,12);x.fill();x.strokeStyle='#E7B24A';x.lineWidth=4;rr(x,-44,-62,88,124,12);x.stroke();if(j!==1){x.fillStyle=c;x.beginPath();x.arc(0,-8,26,0,7);x.fill();}else{x.fillStyle='#F6C453';x.font='900 26px "Be Vietnam Pro",sans-serif';x.fillText('DBV',0,8);}x.restore();});}
+      x.fillStyle='#FFE7A3';x.font='800 44px "Be Vietnam Pro",sans-serif';x.fillText(t,cx2,620);x.fillStyle='#9fcdb6';x.font='500 30px "Be Vietnam Pro",sans-serif';x.fillText(sub,cx2,666);});});
+  box(.06,1.0,1.66,std('#1b1f1d',{roughness:.4}),x0+.12,1.7,11.5,scene,false);
+  const tv=new THREE.Mesh(new THREE.PlaneGeometry(1.58,.93),basic(sc));tv.position.set(x0+.156,1.7,11.5);tv.rotation.y=Math.PI/2;scene.add(tv);
+  clickable(tv,{type:'st',id:'trainghiem',label:'Phòng Trải nghiệm DBV — chơi cờ caro, lật thẻ'});
+  hitBox(1.4,1.0,1.4,tx,.5,cz,{type:'st',id:'trainghiem',label:'Phòng Trải nghiệm DBV — cờ caro, lật thẻ bảo hiểm'});
+  STATIONS.trainghiem={name:'Phòng Trải nghiệm DBV',walk:new V3(-7.2,EYE,10.75),stand:new V3(x1-.95,EYE,10.5),look:new V3(x0+.2,1.25,11.55),kind:'info',noShift:true,back:new V3(-7.2,EYE,9.3),open:()=>openPTN('menu')};}
+/* ---- tải mô-đun Phòng Trải nghiệm (phong-trai-nghiem.js) khi khách bấm vào phòng hoặc mở link mời đấu ---- */
+let PTN_P=null;
+function loadPTN(){if(window.PTN)return Promise.resolve(window.PTN);if(PTN_P)return PTN_P;PTN_P=new Promise((r,j)=>{const s=document.createElement('script');s.src='phong-trai-nghiem.js?v=1';s.onload=()=>window.PTN?r(window.PTN):j();s.onerror=()=>{PTN_P=null;j();};document.head.appendChild(s);});return PTN_P;}
+function openPTN(man,extra){loadPTN().then(P=>P.mo(man||'menu',Object.assign({logo:LOGO_FULL,api:'/.netlify/functions/co-caro',av:{de:GLB_AV.taisan,tb:GLB_AV.hanghoa,ct:GLB_AV.boithuong},
+    go:(id)=>{if(mode!=='intro'&&STATIONS[id])goStation(id);else toast('Bước vào văn phòng rồi tới '+(STATIONS[id]?STATIONS[id].name:'phòng nghiệp vụ')+' nhé');},
+    onClose:()=>{if(mode==='station'&&curSt==='trainghiem')toast(HIDE_TIP.trainghiem);}},extra||{}))).catch(()=>toast('Chưa tải được trò chơi, anh/chị thử lại nhé.'));}
+{const ma=new URLSearchParams(location.search).get('caro');if(ma&&/^[A-Za-z2-9]{6}$/.test(ma))setTimeout(()=>openPTN('moi',{id:ma}),300);}
 function buildDirectory(){
   const rows=[['Lễ tân – Tư vấn','up','#084C38','recep'],['Xe cơ giới','upl',DEPTS.xe.color,'xe'],['Sức khỏe','left',DEPTS.suckhoe.color,'suckhoe'],['Tài sản – Xây dựng','right',DEPTS.taisan.color,'taisan'],
     ['Hàng hóa','right',DEPTS.hanghoa.color,'hanghoa'],['Trách nhiệm','left',DEPTS.congtrinh.color,'congtrinh'],['Bồi thường','upr',DEPTS.boithuong.color,'boithuong'],['CTV – Đại lý','upr','#084C38','ctv'],['한국 고객 상담실','upl','#CD2E3A','han'],['Thang máy · Thang bộ','up','#475467','thang'],
@@ -2106,7 +2147,7 @@ function lookShift(stand,look,wide){if(innerWidth<=720){const dist=look.clone().
 let mode='intro',curSt=null,voice=false,busy=false,lookAtTarget=null;
 const RECEP_POS=new V3(0,EYE,-.8),RECEP_LOOK=new V3(.2,1.5,-4.1);
 async function walkTo(target,finalLook){const path=findPath(cam.pos,target);if(path)await walkPath(path);else await flyTo(target.clone().setY(EYE),null);if(finalLook)await flyTo(cam.pos.clone(),finalLook,.5);}
-const HIDE_TIP={zalo:'Bấm lại vào bảng Zalo trên quầy lễ tân để mở mã QR',quatang:'Bấm lại vào máy gắp để chơi tiếp',standee:'Bấm lại vào standee để xem quyền lợi',thang:'Bấm lại vào thang máy để chọn tầng',thangbo:'Bấm lại vào thang bộ để lên Tầng 2',han:'Bấm lại vào tư vấn viên để mở lại',kiosk:'Bấm lại vào kiosk để tra cứu',rieng:'Bấm lại vào biển phòng để đặt lịch tư vấn riêng',giamdinh:'Bấm lại vào chuyên viên Hùng hoặc biển giám định',thungan:'Bấm lại vào quầy thu ngân',sofa:'Bấm lại vào sofa để gọi đồ uống'};
+const HIDE_TIP={zalo:'Bấm lại vào bảng Zalo trên quầy lễ tân để mở mã QR',quatang:'Bấm lại vào máy gắp để chơi tiếp',standee:'Bấm lại vào standee để xem quyền lợi',thang:'Bấm lại vào thang máy để chọn tầng',thangbo:'Bấm lại vào thang bộ để lên Tầng 2',han:'Bấm lại vào tư vấn viên để mở lại',kiosk:'Bấm lại vào kiosk để tra cứu',rieng:'Bấm lại vào biển phòng để đặt lịch tư vấn riêng',trainghiem:'Bấm lại vào màn hình hoặc bàn cờ để chơi',giamdinh:'Bấm lại vào chuyên viên Hùng hoặc biển giám định',thungan:'Bấm lại vào quầy thu ngân',sofa:'Bấm lại vào sofa để gọi đồ uống'};
 function hidePanel(){closePanel();toast(HIDE_TIP[curSt]||(STATIONS[curSt]&&STATIONS[curSt].kind==='info'?'Bấm lại vào đây để mở bảng thông tin':'Bấm vào chuyên viên để mở lại · phím mũi tên để rời phòng'));}
 async function leaveCurrent(){if(CLAW.on)clawExit(true);if(mode==='station'&&curSt){const st=STATIONS[curSt];closePanel();if(st.back)await flyTo(st.back,null,.6);mode='lobby';curSt=null;setNav(null);}}
 async function goReception(open=true){
@@ -2206,7 +2247,7 @@ const LINH_RULES=[ // [mẫu, nơi đến, true = so trên chữ có dấu]
   [/mang luoi|\bgara|garage|bao lanh|co so y te|benh vien|chi nhanh|diem giao dich/,'tuvan'],
   [/tin tuc|kinh nghiem|bai viet/,'tuvan'],
   [/giam doc|ke toan|nhan su|marketing|tang [2-7]\b|thang may|len tang/,'thang'],
-  [/trao doi rieng|phong rieng|rieng tu|dat lich/,'rieng'],[/boc qua|voucher|qua tang/,'quatang'],[/thanh toan|thu ngan|dong phi|nop tien/,'thungan'],
+  [/trao doi rieng|phong rieng|rieng tu|dat lich/,'rieng'],[/co caro|\bcaro\b|lat the|tro choi|choi game|trai nghiem/,'trainghiem'],[/boc qua|voucher|qua tang/,'quatang'],[/thanh toan|thu ngan|dong phi|nop tien/,'thungan'],
   [/tnds|trach nhiem dan su|than vo|vat chat xe|o to|\boto\b|xe may|xe dien|xe hoi|dang kiem|\bxe\b/,'xe'],
   [/trach nhiem|nghe nghiep|phong kham|bac si|luat su|cong chung|thiet ke|giam sat|ben thu ba|khieu kien/,'congtrinh'],
   [/hang hoa|lo hang|container|van chuyen|xuat khau|nhap khau|\bxnk\b|buu gui|than tau|duong bien|logistics/,'hanghoa'],
@@ -2390,14 +2431,14 @@ function fallback(id,q){const ql=q.toLowerCase();
 
 /* ================= NAV + SƠ ĐỒ ================= */
 function buildNav(){const N=$('nav');const mk=(id,label,icon,fn)=>{const b=document.createElement('button');b.dataset.id=id;b.innerHTML=ic(icon,17)+`<span>${label}</span>`;b.onclick=fn;N.appendChild(b);};
-  mk('recep','Lễ tân','user',()=>goReception(true));mk('quatang','Gắp quà','gift',()=>goStation('quatang'));mk('map','Sơ đồ','map',openMap);const s=document.createElement('div');s.className='sep';N.appendChild(s);
+  mk('recep','Lễ tân','user',()=>goReception(true));mk('quatang','Gắp quà','gift',()=>goStation('quatang'));mk('trainghiem','Trải nghiệm','users',()=>goStation('trainghiem'));mk('map','Sơ đồ','map',openMap);const s=document.createElement('div');s.className='sep';N.appendChild(s);
   ORDER.forEach(id=>mk(id,DEPTS[id].name.split(' ')[0]==='Sức'?'Sức khỏe':DEPTS[id].name.split(' –')[0],DEPTS[id].icon,()=>goStation(id)));mk('ctv','CTV','users',()=>goStation('ctv'));}
 function setNav(id){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.id===id));}
 const ZONES=[
   ['han','한국 고객 상담실',-18,-12.9,-10.8,-6.3,'t'],['xe','Xe cơ giới',-10.8,-12.9,-3.6,-6.3,'t'],['thang','Thang máy · Thang bộ',-3.6,-12.9,3.6,-6.3,'c'],['boithuong','Bồi thường',3.6,-12.9,10.8,-6.3,'t'],['wc','Toilet',10.8,-12.9,18,-6.3,'c'],
   ['congtrinh','Trách nhiệm',-18,-4.3,-10.8,2.2,'t'],['suckhoe','Sức khỏe',-18,2.2,-10.8,8.7,'t'],['taisan','Tài sản – Xây dựng',10.8,-4.3,18,2.2,'t'],['hanghoa','Hàng hóa',10.8,2.2,18,8.7,'t'],
   ['recep','Lễ tân',-3,-3.9,3,-2.4,'c'],['sofa','Khu chờ',-9.4,.8,-5.8,5.4,'c'],['ctv','CTV – Đại lý',6.4,.9,8.9,6.6,'t'],
-  ['quatang','Máy gắp quà',3.9,6.5,6.1,8.7,'c'],['dir','Chỉ dẫn',2.2,9.5,3.8,10.5,'c'],['rieng','Phòng tư vấn riêng',-18,8.7,-3.6,12.9,'c'],['viahe','Vỉa hè',-18,20.9,18,24.6,'o'],['sanh','Sảnh đón',-3.6,8.7,3.6,12.9,'g'],['thungan','Thu ngân',3.6,8.7,18,12.9,'c'],
+  ['quatang','Máy gắp quà',3.9,6.5,6.1,8.7,'c'],['dir','Chỉ dẫn',2.2,9.5,3.8,10.5,'c'],['rieng','Phòng tư vấn riêng',-18,8.7,-8.4,12.9,'c'],['trainghiem','P. Trải nghiệm',-8.4,10.1,-3.6,12.9,'c'],['viahe','Vỉa hè',-18,20.9,18,24.6,'o'],['sanh','Sảnh đón',-3.6,8.7,3.6,12.9,'g'],['thungan','Thu ngân',3.6,8.7,18,12.9,'c'],
   ['park','Bãi đỗ xe',-17.5,13.4,6,19.5,'o'],['gd','Giám định bồi thường',6.4,13.4,17.5,19.5,'o']];
 const MZ0=-12.9,MZH=32.6;
 function buildMap(){const B=$('mapbox');ZONES.forEach(z=>{const d=document.createElement(z[6]==='g'?'div':'button');d.className='mz '+z[6];d.textContent=z[1];
@@ -2558,7 +2599,7 @@ function updateMarkers(t){if(!MK.people.length&&!MK.rings.length)return;const cp
     if(m.ring){m.ring.visible=on;if(on){m.ring.position.set(m.P.g.position.x,.03,m.P.g.position.z);m.ring.scale.setScalar(1+Math.sin(t*5)*.06);}}});}
 /* ================= BỐC QUÀ MỖI NGÀY (thay chỗ kiosk tra cứu, gần lối vào) ================= */
 // CẤU HÌNH: p = tỷ lệ % mỗi lượt (KHÔNG hiển thị cho khách); cap = [số giải, 'm' mỗi tháng | 'q' mỗi quý]
-const QG_CFG={turns:5,days:30,from:'01/12/2026',to:'28/02/2027',hotline:'0869 65 65 61',feed:null,
+const QG_CFG={turns:5,grab:40,days:30,from:'01/12/2026',to:'28/02/2027',hotline:'0869 65 65 61',feed:null,
   prizes:[
     {id:'oto',name:'1 năm bảo hiểm ô tô',kind:'oto',p:0,ap:'Chuyên viên DBV liên hệ để cấp đơn bảo hiểm cho xe của anh/chị.'},
     {id:'sk',name:'Thẻ bảo hiểm sức khỏe',kind:'sk',p:0,ap:'Chuyên viên DBV liên hệ để kích hoạt thẻ bảo hiểm sức khỏe.'},
@@ -2580,11 +2621,11 @@ const qgPrize=id=>QG_CFG.prizes.find(p=>p.id===id);
 function qgPeriod(t){const d=qgDay();return t==='m'?d.slice(0,7):d.slice(0,4)+'Q'+(Math.floor((+d.slice(5,7)-1)/3)+1);}
 function qgCode(p){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];return 'DBV'+({v20:'20K',v200:'200K',v500:'500K',v5:'5P',v10:'10P',o:'O',sk:'SK',oto:'OTO'}[p.id])+'-'+c;}
 // Bản xem thử bốc ngay trên trình duyệt. Bản chạy thật: chuyển hàm này sang Netlify Function (đếm lượt theo thiết bị + IP, giới hạn giải trên máy chủ).
-function qgDraw(){qgRoll();const P=QG_CFG.prizes;let r=Math.random()*100,pick=null;
-  for(const p of P){if(!(p.p>0))continue;if(r<p.p){pick=p;break;}r-=p.p;}
+// grab = % lượt gắp thành công; viên gắp lên được chắc chắn có quà, quà chia theo tỉ lệ p tương đối giữa các giải
+function qgDraw(){qgRoll();const P=QG_CFG.prizes.filter(p=>p.p>0);let pick=null;
+  if(Math.random()*100<QG_CFG.grab){const T=P.reduce((a,p)=>a+p.p,0);let r=Math.random()*T;for(const p of P){if(r<p.p){pick=p;break;}r-=p.p;}if(!pick)pick=P[P.length-1];}
   if(pick&&pick.cap){const k=pick.id+':'+qgPeriod(pick.cap[1]);if((QG.caps[k]||0)>=pick.cap[0])pick=qgPrize('v20');else QG.caps[k]=(QG.caps[k]||0)+1;}
   QG.used=(QG.used||0)+1;
-  if(!pick&&QG.used>=QG_CFG.turns&&!QG.won)pick=qgPrize('v20'); // trong các lượt của một ngày chắc chắn có ít nhất voucher 20.000đ
   if(!pick){qgSave();return {p:null};}
   QG.won=(QG.won||0)+1;const it={id:pick.id,code:qgCode(pick),t:Date.now(),phone:'',sent:false};QG.wallet.unshift(it);qgSave();return {p:pick,it};}
 
@@ -2605,7 +2646,7 @@ function qgRender(){if(QGV==='grid'&&qgLeft()){$('qg').classList.remove('open');
   const pips=Array.from({length:QG_CFG.turns},(_,i)=>`<i class="${i<QG_CFG.turns-left?'u':''}">${QG_PIP}</i>`).join('');
   const n=QG.wallet.length;
   W.innerHTML=`<canvas id="qgcf"></canvas><button class="qgx" id="qgX" aria-label="Đóng">${ic('x',18)}</button>
-  <div class="qgh"><span class="qglg"><img src="${LOGO_FULL}" alt="Bảo hiểm DBV"></span><h2>Gắp quà mỗi ngày</h2><p>Miễn phí ${QG_CFG.turns} lượt mỗi ngày · chắc chắn có quà trong ${QG_CFG.turns} lượt</p>
+  <div class="qgh"><span class="qglg"><img src="${LOGO_FULL}" alt="Bảo hiểm DBV"></span><h2>Gắp quà mỗi ngày</h2><p>Miễn phí ${QG_CFG.turns} lượt mỗi ngày · viên nào gắp lên cũng có quà</p>
   <div class="qgpips">${pips}<span>Còn ${left}/${QG_CFG.turns} lượt hôm nay</span></div></div>
   <div class="qgbody" id="qgB"></div><div class="qgfeed" id="qgFeed"></div>
   <div class="qgtabs"><button data-v="grid" class="${QGV==='grid'||QGV==='done'||QGV==='reveal'?'act':''}">Gắp quà</button><button data-v="wallet" class="${QGV==='wallet'?'act':''}">Ví quà${n?' ('+n+')':''}</button><button data-v="prizes" class="${QGV==='prizes'?'act':''}">Cơ cấu quà</button><button data-v="rules" class="${QGV==='rules'?'act':''}">Thể lệ</button></div>`;
@@ -2627,7 +2668,7 @@ function qgRender(){if(QGV==='grid'&&qgLeft()){$('qg').classList.remove('open');
   else if(QGV==='rules'){B.innerHTML=`<div class="qgrule">
     <h4>1. Thời gian</h4><p>Từ ngày ${QG_CFG.from} đến hết ngày ${QG_CFG.to}.</p>
     <h4>2. Ai được tham gia</h4><p>Mọi khách truy cập Văn phòng 3D tại dbv247.com.vn. Hoàn toàn miễn phí, không cần mua bảo hiểm để được gắp quà.</p>
-    <h4>3. Cách chơi</h4><ul><li>Mỗi ngày có ${QG_CFG.turns} lượt gắp, lượt mới mở lúc 0 giờ (giờ Việt Nam).</li><li>Mỗi lượt có ${CLAW_SEC} giây di chuyển càng gắp, sau đó bấm GẮP. Hết giờ, càng tự gắp.</li><li>Viên quà gắp lên thành công sẽ rơi xuống cửa lấy quà và mở ra. Quà bên trong mỗi viên được xác định ngẫu nhiên theo cơ cấu quà đã công bố, không phụ thuộc vị trí gắp.</li><li>Trong ${QG_CFG.turns} lượt của một ngày, anh/chị chắc chắn nhận ít nhất 1 voucher 20.000đ.</li></ul>
+    <h4>3. Cách chơi</h4><ul><li>Mỗi ngày có ${QG_CFG.turns} lượt gắp, lượt mới mở lúc 0 giờ (giờ Việt Nam).</li><li>Mỗi lượt có ${CLAW_SEC} giây di chuyển càng gắp, sau đó bấm GẮP. Hết giờ, càng tự gắp.</li><li>Viên quà gắp lên thành công sẽ rơi xuống cửa lấy quà và mở ra; viên nào gắp lên cũng có quà.</li><li>Lượt gắp thành công hay tuột, và quà bên trong mỗi viên, đều được xác định ngẫu nhiên theo tỉ lệ cố định của chương trình, không phụ thuộc vị trí gắp.</li></ul>
     <h4>4. Cơ cấu quà</h4><ul>${QG_CFG.prizes.map(p=>`<li>${p.name} — ${QG_QTY[p.id]||''}</li>`).join('')}</ul><p>Số lượng quà có hạn theo từng kỳ. Quà nào hết trong kỳ sẽ tạm dừng đến kỳ sau.</p>
     <h4>5. Nhận và sử dụng quà</h4><ul><li>Điền số điện thoại để nhận quà. Chuyên viên Bảo hiểm DBV Chi nhánh Thành Đô sẽ gọi lại hướng dẫn sử dụng.</li><li>Voucher có hạn dùng ${QG_CFG.days} ngày kể từ ngày gắp được, áp dụng đúng sản phẩm ghi trên voucher.</li><li>Mỗi hợp đồng bảo hiểm áp dụng 1 voucher. Voucher không quy đổi thành tiền mặt.</li><li>Quà có giá trị trên 10 triệu đồng: người nhận chịu thuế thu nhập cá nhân theo quy định, DBV khấu trừ khi trao quà.</li></ul>
     <h4>6. Quy định khác</h4><p>DBV có quyền hủy kết quả của các trường hợp gian lận như dùng công cụ tự động hoặc nhiều thiết bị để tăng lượt. Mọi thắc mắc xin gọi ${QG_CFG.hotline}.</p></div>`;}
@@ -2642,7 +2683,7 @@ function qgPick(c){if(qgBusy||c.classList.contains('off'))return;if(!qgLeft()){Q
   setTimeout(()=>{c.classList.remove('pick');c.classList.add('open');if(res.p)qgConfetti();},560);
   setTimeout(()=>{qgBusy=false;if(res.p)qgResult(res.p,res.it);else qgLose();},1700);}
 function qgLose(){const B=$('qgB'),left=qgLeft();const d=document.createElement('div');d.className='qgr';
-  d.innerHTML=`<div class="art">${qgArt(null)}</div><small>Lượt này chưa trúng</small><h3>Chúc may mắn lần sau</h3><p>${left?`Anh/chị còn ${left} lượt hôm nay.${left===1&&!QG.won?' Lượt cuối chắc chắn có quà!':''}`:'Hôm nay anh/chị đã dùng hết lượt, ngày mai quay lại nhé.'}</p>
+  d.innerHTML=`<div class="art">${qgArt(null)}</div><small>Lượt này chưa trúng</small><h3>Chúc may mắn lần sau</h3><p>${left?`Anh/chị còn ${left} lượt hôm nay.`:'Hôm nay anh/chị đã dùng hết lượt, ngày mai quay lại nhé.'}</p>
   <div class="qgrow">${left?`<button class="qgbtn" id="qgN">${ic('gift',16)} Gắp tiếp</button>`:`<button class="qgbtn" id="qgN">Xem giờ mở lượt mới</button>`}</div>`;B.appendChild(d);
   $('qgN').onclick=()=>{QGV=left?'grid':'done';qgRender();};}
 function qgResult(p,it){const B=$('qgB'),left=qgLeft();B.querySelectorAll('.qgr').forEach(x=>x.remove());const d=document.createElement('div');d.className='qgr';
@@ -2900,10 +2941,10 @@ async function clawDrop(){if(!CLAW.on||CLAW.busy||CLAW.fly||$('qg').classList.co
   const ti=pickCap(),c=CLAW.caps[ti],x0=CLAW.x,z0=CLAW.z,hyG=CW.Y0+c.p.y+CW.GRAB,h0=CLAW.hy;
   await tween(.35,k=>{CLAW.open=k;});cwMotor(.035);
   await tween(1.25,k=>{const e=ease(k),a=Math.min(1,k*1.5);CLAW.hy=h0+(hyG-h0)*e;CLAW.x=x0+(c.p.x-x0)*ease(a);CLAW.z=z0+(c.p.z-z0)*ease(a);});
-  cwMotor(0);await tween(.4,k=>{CLAW.open=1-k;});cwTone([[180,.05]],'square',.06);CLAW.held=ti;
-  const lose=!res.p,slipUp=lose&&Math.random()<.45,slipK=.55+Math.random()*.35;
+  cwMotor(0);await tween(.4,k=>{CLAW.open=1-k;});cwTone([[180,.05]],'square',.06);const lose=!res.p,lm=lose?(Math.random()<.3?'air':Math.random()<.5?'up':'late'):'',slipUp=lm==='up',slipK=.45+Math.random()*.45;
+  if(lm==='air'){c.fall=true;c.vy=.55;c.ty=capSupport(c.p.x,c.p.z,ti);CLAW.jit=.18;cwTone([[330,.25,180]],'triangle',.05);}else CLAW.held=ti;
   cwMotor(.03);await tween(1.1,k=>{CLAW.hy=hyG+(CW.HY-hyG)*ease(k);if(slipUp&&k>=slipK&&CLAW.held>=0)clawSlip();});
-  const x1=CLAW.x,z1=CLAW.z,H=CW.HOME,slipT=.25+Math.random()*.45;
+  const x1=CLAW.x,z1=CLAW.z,H=CW.HOME,slipT=lm==='late'?.72+Math.random()*.2:.25+Math.random()*.4;
   await tween(Math.max(.5,Math.hypot(H.x-x1,H.z-z1)*2.6),k=>{const e=ease(k);CLAW.x=x1+(H.x-x1)*e;CLAW.z=z1+(H.z-z1)*e;if(lose&&CLAW.held>=0&&k>=slipT)clawSlip();});cwMotor(0);
   if(CLAW.held>=0&&!lose){// thả vào ống trả quà
     await tween(.3,k=>{CLAW.open=k*.85;});const y0=c.p.y;CLAW.held=-1;cwTone([[300,.12,160]],'triangle',.06);
@@ -2916,7 +2957,7 @@ async function clawDrop(){if(!CLAW.on||CLAW.busy||CLAW.fly||$('qg').classList.co
     await new Promise(r=>setTimeout(r,650));QGR={res,col:c.c};QGV='reveal';$('qg').classList.add('open');qgRender();}
   else{if(CLAW.held>=0)clawSlip();await new Promise(r=>setTimeout(r,500));
     const left=qgLeft();CLAW.busy=false;CLAW.left=CLAW_SEC;
-    clawHud(`<b>Ôi, viên quà tuột mất rồi!</b> Chúc may mắn lần sau. ${left?`Còn ${left} lượt hôm nay.${left===1&&!QG.won?' Lượt cuối chắc chắn có quà!':''}`:'Hôm nay đã hết lượt.'}`);}}
+    clawHud(`<b>${lm==='air'?'Càng gắp hụt rồi!':lm==='late'?'Tiếc quá, suýt tới cửa quà!':'Ôi, viên quà tuột mất rồi!'}</b> Chúc may mắn lần sau. ${left?`Còn ${left} lượt hôm nay.`:'Hôm nay đã hết lượt.'}`);}}
 function clawSlip(){const i=CLAW.held;if(i<0)return;const c=CLAW.caps[i];CLAW.held=-1;c.fall=true;c.vy=0;c.ty=capSupport(c.p.x,c.p.z,i);CLAW.jit=.25;cwTone([[440,.35,200]],'triangle',.06);}
 function clawRespawn(i){const c=CLAW.caps[i],C=CW.CH,R=CW.R,bx=CW.W/2-.04-R,bz=CW.D/2-.04-R;let x,z;do{x=(Math.random()-.5)*2*bx;z=(Math.random()-.5)*2*bz;}while(x<C.x1+R&&z>C.z0-R);
   c.alive=true;c.p.set(x,.85,z);c.fall=true;c.vy=0;c.ty=capSupport(x,z,i);setCap(i);}

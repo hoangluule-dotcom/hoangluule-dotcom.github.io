@@ -16,7 +16,7 @@
   function beep(f, d, type, vol) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = vol || .05; g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + (d || .08)); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + (d || .08)); } catch (e) { /* không có âm thanh */ } }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   /* ---------- bảng thi đua chung (máy chủ giai-tri-3d) ---------- */
-  const TD = { bongro: ['Bóng rổ', 'điểm'], duaxe: ['Đua xe', 'điểm'], ran: ['Rắn săn mồi', 'điểm'], latthe: ['Lật thẻ', 'lượt'], bongban: ['Bóng bàn', 'trận thắng'], bilac: ['Bi lắc', 'trận thắng'], caro: ['Cờ caro', 'ván thắng'], nem: ['Ném giấy', 'điểm'], phitieu: ['Phi tiêu', 'điểm'] };
+  const TD = { dk_caro: ['Caro 1 vs 1', 'trận thắng'], dk_ott: ['Oẳn tù tì 1 vs 1', 'trận thắng'], dk_pong: ['Bóng bàn 1 vs 1', 'trận thắng'], bongro: ['Bóng rổ', 'điểm'], duaxe: ['Đua xe', 'điểm'], ran: ['Rắn săn mồi', 'điểm'], latthe: ['Lật thẻ', 'lượt'], bongban: ['Bóng bàn', 'trận thắng'], bilac: ['Bi lắc', 'trận thắng'], caro: ['Cờ caro', 'ván thắng'], nem: ['Ném giấy', 'điểm'], phitieu: ['Phi tiêu', 'điểm'] };
   const online = () => !!(opts.tok && opts.tok !== 'demo' && opts.url);
   async function api(body) { if (!online()) return null; try { const r = await fetch(opts.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ tok: opts.tok }, body)) }); const j = await r.json().catch(() => ({})); return r.ok && j.ok ? j : null; } catch (e) { return null; } }
   let BXH = null, BXH_T = 0;
@@ -62,6 +62,19 @@
 .tc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tc-tab{border:1px solid #D0D5DD;background:#fff;border-radius:999px;padding:6px 12px;font:700 13px ${FONT};cursor:pointer;color:${G.green}}
 .tc-tab.on{background:${G.green};border-color:${G.green};color:#fff}.tc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.tc-cols h4{margin:4px 0 0;font-size:15px;color:${G.green}}
 .tc-note{font-size:12px;color:#667085;margin-top:10px}
+.dk-wrap{background:#fff;width:100%;max-width:820px;border-radius:14px;padding:16px 18px;max-height:calc(100vh - 190px);overflow:auto;color:#1C1C1C}
+.dk-wrap h4{margin:6px 0 8px;font-size:15px;color:${G.green}}.dk-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#F6F8F7;margin-bottom:8px;font-size:14px}
+.dk-row b{flex:1}.dk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.dk-card{border:0;text-align:left;border-radius:14px;padding:14px;background:#FFF8E7;box-shadow:0 0 0 2px #F2D9A6 inset;cursor:pointer;font-family:${FONT};color:${G.green}}
+.dk-card b{display:block;font-size:17px;margin:4px 0}.dk-card span{font-size:13px;color:#4A5568}.dk-card i{font-style:normal;font-size:28px}
+.dk-wait{text-align:center;color:#fff;padding:30px}.dk-wait b{display:block;font-size:22px;margin:10px 0}.dk-wait p{color:#A8D5BD;margin:6px 0}
+.dk-spin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:${G.amber};margin:0 auto;animation:dkr 1s linear infinite}@keyframes dkr{to{transform:rotate(360deg)}}
+.dk-bar{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:center;pointer-events:none}.dk-bar div{pointer-events:auto;background:${G.amber};color:${G.green};border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center}
+.dk-bar button{border:0;border-radius:999px;padding:6px 12px;font:800 13px ${FONT};background:${G.green};color:#fff;cursor:pointer}
+.ott{color:#fff;text-align:center;width:100%;max-width:640px}.ott .sc{display:flex;justify-content:space-around;font-size:18px;margin:6px 0 14px}.ott .sc b{display:block;font-size:46px;color:${G.amber}}
+.ott .bt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.ott .bt button{font-size:56px;width:120px;height:120px;border-radius:24px;border:0;background:#fff;cursor:pointer;box-shadow:0 6px 0 #c9d2ce}
+.ott .bt button:disabled{opacity:.35;cursor:default}.ott .bt button.on{background:${G.amber}}.ott .st{margin:14px 0;font-size:17px;font-weight:700;min-height:24px}.ott .ls{font-size:15px;color:#C9F5DD;line-height:26px}
+.dk-quit{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px;font:700 13px ${FONT};cursor:pointer;margin-top:12px}
 `; document.head.appendChild(s); }
 
   /* ---------- khung cửa sổ trò chơi ---------- */
@@ -98,7 +111,7 @@
   function loop(fn) { let last = performance.now(), id = 0, on = true; const step = (t) => { if (!on) return; const dt = Math.min(.05, (t - last) / 1000); last = t; fn(dt, t / 1000); id = requestAnimationFrame(step); }; id = requestAnimationFrame(step); return () => { on = false; cancelAnimationFrame(id); }; }
   // bảng kết quả
   function result(title, lines, again, back, srv, tro) { const d = document.createElement('div'); d.className = 'tc-end';
-    d.innerHTML = `<div class="tc-card"><h3></h3>${lines.map((l) => `<p class="tc-l ${l[1] || ''}"></p>`).join('')}<div class="tc-srv">${online() ? '<p class="tc-empty">Đang lưu thành tích lên bảng thi đua…</p>' : '<p class="tc-empty">Đang chạy thử nên chưa lưu lên bảng thi đua chung.</p>'}</div><div class="tc-btns"><button class="tc-btn">Chơi lại</button>${back ? '<button class="tc-btn sec b2">Chọn trò khác</button>' : ''}<button class="tc-btn sec b3">Đóng</button></div></div>`;
+    d.innerHTML = `<div class="tc-card"><h3></h3>${lines.map((l) => `<p class="tc-l ${l[1] || ''}"></p>`).join('')}${srv === undefined ? '' : `<div class="tc-srv">${online() ? '<p class="tc-empty">Đang lưu thành tích lên bảng thi đua…</p>' : '<p class="tc-empty">Đang chạy thử nên chưa lưu lên bảng thi đua chung.</p>'}</div>`}<div class="tc-btns"><button class="tc-btn">Chơi lại</button>${back ? '<button class="tc-btn sec b2">Chọn trò khác</button>' : ''}<button class="tc-btn sec b3">Đóng</button></div></div>`;
     d.querySelector('h3').textContent = title; d.querySelectorAll('p.tc-l').forEach((p, i) => { p.textContent = lines[i][0]; });
     d.querySelector('.tc-btn').onclick = () => { d.remove(); again(); }; if (back) d.querySelector('.b2').onclick = () => { d.remove(); back(); }; d.querySelector('.b3').onclick = () => close();
     body().appendChild(d);
@@ -305,6 +318,130 @@
     start();
   }
 
+
+  /* ======================= ĐẤU ĐỐI KHÁNG 1 vs 1 (mỗi người một máy) ======================= */
+  async function dkApi(body) { if (!online()) return { s: 0, j: { loi: 'Đang chạy thử nên không đấu được.' } }; try { const r = await fetch(opts.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ tok: opts.tok }, body)) }); const j = await r.json().catch(() => ({})); return { s: r.status, j }; } catch (e) { return { s: 0, j: { loi: 'Mất kết nối mạng, thử lại nhé.' } }; } }
+  const DKG = { caro: ['⭕', 'Cờ caro 1 vs 1', 'Theo lượt, 5 quân liền hàng. Máy chủ giữ bàn cờ nên mạng nào cũng chơi được.'], ott: ['✊', 'Oẳn tù tì', 'Kéo – búa – bao, ai thắng 3 ván trước là thắng trận.'], pong: ['🏓', 'Bóng bàn 1 vs 1', 'Thời gian thực, hai máy nối thẳng với nhau. Ai tới 7 điểm trước thắng.'] };
+  const dkName = (p, ben) => (ben === 'tao' ? p.tao : p.khach) || 'Đối thủ';
+  function dkTimer(fn, ms) { let on = true, t = 0; const tick = async () => { if (!on) return; try { await fn(); } catch (e) { /* bỏ qua */ } if (on) t = setTimeout(tick, ms()); }; t = setTimeout(tick, 10); return () => { on = false; clearTimeout(t); }; }
+  function dkLobby() {
+    shell('Đấu đối kháng 1 vs 1', 'Hai người thật, mỗi người một máy · trận thắng được cộng vào Bảng thi đua', 'Tạo trận rồi nhắn đồng nghiệp lên Phòng Relax tầng 7 → Bàn đấu đối kháng → bấm "Vào đấu". Hoặc vào ngay trận đang có người chờ ở dưới.');
+    setScore(who()); cur = 'dk_caro';
+    const w = document.createElement('div'); w.className = 'dk-wrap'; body().innerHTML = ''; body().appendChild(w);
+    if (!online()) { w.innerHTML = '<p class="tc-empty">Đấu 2 người cần máy chủ của dbv247.com.vn. Bản chạy thử ở máy này chưa đấu được — mở trang thật để chơi nhé.</p>'; return; }
+    w.innerHTML = '<h4>Tạo trận mới</h4><div class="dk-cards"></div><h4>Đang chờ đối thủ</h4><div class="dk-list"><p class="tc-empty">Đang tải…</p></div>';
+    Object.keys(DKG).forEach((k) => { const b = document.createElement('button'); b.className = 'dk-card'; b.innerHTML = '<i></i><b></b><span></span>'; b.querySelector('i').textContent = DKG[k][0]; b.querySelector('b').textContent = DKG[k][1]; b.querySelector('span').textContent = DKG[k][2];
+      b.onclick = async () => { b.disabled = true; const { j } = await dkApi({ hanh_dong: 'dk_tao', tro: k }); b.disabled = false; if (j.ok) dkRoom(j.phong); else if (opts.toast) opts.toast(j.loi || 'Chưa tạo được trận'); }; w.querySelector('.dk-cards').appendChild(b); });
+    const list = w.querySelector('.dk-list');
+    const stop = dkTimer(async () => { const { j } = await dkApi({ hanh_dong: 'dk_sanh' }); if (!list.isConnected) return; if (!j.ok) { list.innerHTML = `<p class="tc-empty">${esc(j.loi || 'Chưa tải được danh sách')}</p>`; return; }
+      if (!j.cho.length) { list.innerHTML = '<p class="tc-empty">Chưa có ai đang chờ. Tạo một trận và rủ đồng nghiệp vào nhé!</p>'; return; }
+      list.innerHTML = ''; j.cho.forEach((x) => { const r = document.createElement('div'); r.className = 'dk-row'; const ago = Math.max(0, Math.round((Date.now() - x.luc) / 60000));
+        r.innerHTML = `<span style="font-size:22px">${DKG[x.tro] ? DKG[x.tro][0] : '🎮'}</span><b>${esc(x.ten)} <span style="font-weight:500;color:#4A5568">chờ đấu ${esc(x.ten_tro)} · ${ago ? ago + ' phút trước' : 'vừa xong'}</span></b><button class="tc-btn">Vào đấu</button>`;
+        r.querySelector('button').onclick = async () => { const { j: k } = await dkApi({ hanh_dong: 'dk_vao', id: x.id }); if (k.phong) dkRoom(k.phong); else if (opts.toast) opts.toast(k.loi || 'Chưa vào được trận'); }; list.appendChild(r); }); }, () => 3000);
+    game = { stop }; }
+  // phòng: chờ đối thủ rồi chuyển sang đúng trò
+  function dkRoom(p) {
+    if (p.trang === 'choi' || p.trang === 'xong') return ({ caro: dkCaro, ott: dkOtt, pong: dkPong })[p.tro](p);
+    shell(DKG[p.tro][1], 'Đang chờ đối thủ vào trận', 'Nhắn đồng nghiệp: lên Phòng Relax tầng 7 → Bàn đấu đối kháng → thấy tên anh/chị trong "Đang chờ đối thủ" thì bấm "Vào đấu". Trận chờ tối đa 10 phút.');
+    setScore(who()); body().innerHTML = `<div class="dk-wait"><div class="dk-spin"></div><b>Đang chờ đối thủ…</b><p>Trận ${esc(DKG[p.tro][1])} của ${esc(p.tao)}</p><button class="dk-quit">Huỷ trận</button></div>`;
+    body().querySelector('.dk-quit').onclick = async () => { await dkApi({ hanh_dong: 'dk_huy', id: p.id }); dkLobby(); };
+    const t0 = Date.now(); const stop = dkTimer(async () => { const { j } = await dkApi({ hanh_dong: 'dk_xem', id: p.id }); if (!j.ok || !ov) return; const q = j.phong;
+      if (q.trang === 'choi') { stop(); beep(880, .12, 'sine'); dkRoom(q); } else if (q.trang === 'huy' || Date.now() - t0 > 10 * 60000) { stop(); if (opts.toast) opts.toast('Trận đã huỷ'); dkLobby(); } }, () => 2000);
+    game = { stop }; }
+  function dkEnd(p, extra) { const me = p.ben, win = p.thang === me, hoa = !p.thang;
+    const lyDo = p.ly_do === 'bo_cuoc' ? (win ? 'Đối thủ đã bỏ cuộc.' : 'Anh/chị đã bỏ cuộc.') : p.ly_do === 'roi_tran' ? (win ? 'Đối thủ đã rời trận.' : 'Anh/chị rời trận quá lâu.') : '';
+    const tro = 'dk_' + p.tro; const srv = bxh(true).then((j) => { const B = j && j.bang && j.bang[tro]; if (!B) return null; const i = B.tuan.findIndex((x) => x.ten === opts.ten); return { tuan: { bang: B.tuan, hang: i + 1, so_nguoi: B.tuan.length, ky_luc: win } }; });
+    result(hoa ? 'Hòa!' : win ? 'Bạn thắng!' : 'Bạn thua rồi', [[`${p.tao} vs ${p.khach || '—'}${p.ti_so ? ' · ' + p.ti_so : ''}`], [lyDo || (extra || '')], [win ? 'Trận thắng đã cộng vào Bảng thi đua.' : 'Hẹn phục thù trận sau nhé!', 'rec']], dkLobby, null, srv, tro);
+    const again = body().querySelector('.tc-end .tc-btn'); if (again) again.textContent = 'Về sảnh đấu'; }
+  // thanh báo đối thủ vắng mặt
+  function dkAbsent(p, el) { let bar = body().querySelector('.dk-bar'); if (!p.doi_thu_vang) { if (bar) bar.remove(); return; } if (bar) return;
+    bar = document.createElement('div'); bar.className = 'dk-bar'; bar.innerHTML = '<div>Đối thủ đã rời trận hơn 1 phút <button>Nhận thắng</button></div>'; body().appendChild(bar);
+    bar.querySelector('button').onclick = async () => { const { j } = await dkApi({ hanh_dong: 'dk_nhan_thang', id: p.id }); if (j.ok) { if (game && game.stop) game.stop(); dkEnd(j.phong); } else if (opts.toast) opts.toast(j.loi); }; void el; }
+
+  function dkCaro(p0) {
+    shell('Cờ caro 1 vs 1', `${p0.tao} (X xanh) vs ${p0.khach} (O cam)`, 'Bấm vào ô để đánh khi tới lượt. Màn hình tự cập nhật nước đi của đối thủ. <kbd>Esc</kbd> để rời (đối thủ được nhận thắng sau 1 phút).');
+    const N = 13, S = 44, PAD = 14, C = canvas(N * S + PAD * 2, N * S + PAD * 2), x = C.x; let p = p0, busy = false, over = false;
+    const quit = document.createElement('button'); quit.className = 'dk-quit'; quit.textContent = 'Bỏ cuộc'; quit.style.position = 'absolute'; quit.style.right = '14px'; quit.style.bottom = '12px';
+    quit.onclick = async () => { if (!confirmQuit()) return; const { j } = await dkApi({ hanh_dong: 'dk_huy', id: p.id }); if (j.ok) { over = true; stop(); dkEnd(j.phong); } }; body().appendChild(quit);
+    const mk = p.ben === 'tao' ? 'x' : 'o';
+    const draw = () => { const st = p.st || { bd: '.'.repeat(N * N), cuoi: -1 }; x.fillStyle = '#F3E3C3'; x.fillRect(0, 0, C.W, C.H); x.strokeStyle = '#b8956a'; x.lineWidth = 1.2; for (let i = 0; i <= N; i++) { x.beginPath(); x.moveTo(PAD, PAD + i * S); x.lineTo(PAD + N * S, PAD + i * S); x.stroke(); x.beginPath(); x.moveTo(PAD + i * S, PAD); x.lineTo(PAD + i * S, PAD + N * S); x.stroke(); }
+      if (st.cuoi >= 0) { x.fillStyle = 'rgba(232,146,10,.22)'; x.fillRect(PAD + Math.floor(st.cuoi / N) * S, PAD + (st.cuoi % N) * S, S, S); }
+      x.lineCap = 'round'; for (let o = 0; o < N * N; o++) { const v = st.bd[o]; if (v === '.') continue; const cx = PAD + Math.floor(o / N) * S + S / 2, cy = PAD + (o % N) * S + S / 2; x.lineWidth = 5;
+        if (v === 'x') { x.strokeStyle = G.green2; x.beginPath(); x.moveTo(cx - 12, cy - 12); x.lineTo(cx + 12, cy + 12); x.moveTo(cx + 12, cy - 12); x.lineTo(cx - 12, cy + 12); x.stroke(); } else { x.strokeStyle = G.orange; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.stroke(); } }
+      const mine = p.st && p.st.luot === p.ben; setScore(p.trang !== 'choi' ? 'Kết thúc' : mine ? `Lượt của bạn (${mk.toUpperCase()})` : `Đợi ${dkName(p, p.ben === 'tao' ? 'khach' : 'tao')}…`); };
+    const apply = (q) => { if (!q) return; const was = p.st && p.st.luot; p = q; if (was && q.st && was !== q.st.luot && q.st.luot === p.ben) beep(660, .06, 'sine'); draw(); dkAbsent(q); if (q.trang === 'xong' && !over) { over = true; stop(); setTimeout(() => dkEnd(q), 600); } };
+    const stop = dkTimer(async () => { if (busy || over) return; const { j } = await dkApi({ hanh_dong: 'dk_xem', id: p.id }); if (j.ok && !over) apply(j.phong); }, () => (p.st && p.st.luot === p.ben ? 3000 : 1200));
+    game = { stop, down: async (P) => { if (over || busy || p.trang !== 'choi' || !p.st || p.st.luot !== p.ben) return; const i = Math.floor((P.x - PAD) / S), j2 = Math.floor((P.y - PAD) / S); if (i < 0 || j2 < 0 || i >= N || j2 >= N || p.st.bd[i * N + j2] !== '.') return;
+      busy = true; const o = i * N + j2; p.st.bd = p.st.bd.slice(0, o) + mk + p.st.bd.slice(o + 1); p.st.cuoi = o; p.st.luot = '?'; draw(); beep(500, .04);
+      const { j } = await dkApi({ hanh_dong: 'dk_di', id: p.id, i, j: j2 }); busy = false; if (j.phong) apply(j.phong); if (!j.ok && opts.toast) opts.toast(j.loi || 'Chưa gửi được nước đi'); } };
+    draw(); }
+  const confirmQuit = () => window.confirm('Bỏ cuộc trận này? Đối thủ sẽ được tính thắng.');
+
+  function dkOtt(p0) {
+    shell('Oẳn tù tì 1 vs 1', `${p0.tao} vs ${p0.khach} · ai thắng 3 ván trước là thắng trận`, 'Chọn kéo, búa hoặc bao. Lựa chọn của hai người được mở cùng lúc khi cả hai đã chọn.');
+    const E = { keo: '✌️', bua: '✊', bao: '✋' }, NM = { keo: 'Kéo', bua: 'Búa', bao: 'Bao' }; let p = p0, over = false, shown = 0;
+    body().innerHTML = '<div class="ott"><div class="sc"><div><span class="n1"></span><b class="d1">0</b></div><div><span class="n2"></span><b class="d2">0</b></div></div><div class="bt"></div><div class="st"></div><div class="ls"></div><button class="dk-quit">Bỏ cuộc</button></div>';
+    const R2 = body().querySelector('.ott'), me = p.ben, ot = me === 'tao' ? 'khach' : 'tao';
+    R2.querySelector('.n1').textContent = 'Bạn'; R2.querySelector('.n2').textContent = dkName(p, ot);
+    ['keo', 'bua', 'bao'].forEach((k) => { const b = document.createElement('button'); b.textContent = E[k]; b.title = NM[k]; b.dataset.k = k; b.onclick = async () => { if (over) return; R2.querySelectorAll('.bt button').forEach((z) => { z.disabled = true; z.classList.toggle('on', z === b); }); beep(500, .04);
+      const { j } = await dkApi({ hanh_dong: 'dk_di', id: p.id, chon: k }); if (j.phong) apply(j.phong); if (!j.ok && opts.toast) opts.toast(j.loi); }; R2.querySelector('.bt').appendChild(b); });
+    R2.querySelector('.dk-quit').onclick = async () => { if (!confirmQuit()) return; const { j } = await dkApi({ hanh_dong: 'dk_huy', id: p.id }); if (j.ok) { over = true; stop(); dkEnd(j.phong); } };
+    const apply = (q) => { p = q; const o = q.ott || { diem: { tao: 0, khach: 0 }, van: [], cho: false }; R2.querySelector('.d1').textContent = o.diem[me]; R2.querySelector('.d2').textContent = o.diem[ot];
+      if (o.van.length > shown) { shown = o.van.length; const v = o.van[o.van.length - 1]; R2.querySelector('.st').textContent = `Bạn ${E[v[me]]}  vs  ${E[v[ot]]} ${dkName(q, ot)} → ${v.thang ? (v.thang === me ? 'Bạn thắng ván này!' : 'Đối thủ thắng ván này') : 'Hòa ván, chơi lại'}`; beep(v.thang === me ? 880 : v.thang ? 220 : 440, .1, 'sine');
+        R2.querySelector('.ls').innerHTML = o.van.map((z, i) => `Ván ${i + 1}: ${E[z[me]]} – ${E[z[ot]]}`).reverse().join('<br>'); }
+      else if (!o.cho && !R2.querySelector('.st').textContent) R2.querySelector('.st').textContent = 'Chọn nước đi của bạn';
+      if (o.cho) R2.querySelector('.st').textContent = (R2.querySelector('.st').textContent.split(' · ')[0] || '') + ' · Đợi đối thủ chọn…';
+      R2.querySelectorAll('.bt button').forEach((z) => { z.disabled = o.cho || q.trang !== 'choi'; if (!o.cho) z.classList.remove('on'); });
+      setScore(`${o.diem[me]} – ${o.diem[ot]}`); dkAbsent(q); if (q.trang === 'xong' && !over) { over = true; stop(); setTimeout(() => dkEnd(q), 1400); } };
+    const stop = dkTimer(async () => { if (over) return; const { j } = await dkApi({ hanh_dong: 'dk_xem', id: p.id }); if (j.ok && !over) apply(j.phong); }, () => 1200);
+    game = { stop }; apply(p); }
+
+  function dkPong(p0) {
+    const host = p0.ben === 'tao', meN = 'Bạn', otN = dkName(p0, host ? 'khach' : 'tao');
+    shell('Bóng bàn 1 vs 1', `${p0.tao} (vợt đỏ, trái) vs ${p0.khach} (vợt đen, phải) · tới 7 điểm`, 'Di chuột / kéo ngón tay lên xuống để điều khiển vợt của bạn, hoặc <kbd>↑</kbd> <kbd>↓</kbd>. Hai máy nối thẳng với nhau nên chơi mượt như ngồi cạnh nhau.');
+    const C = canvas(900, 520), x = C.x, W = 900, H = 520, PH = 92, PW = 14; let pc = null, dc = null, over = false, stopLoop = null, ready = false, tinTu = 0, sentSdp = false;
+    let st = { bx: W / 2, by: H / 2, vx: 0, vy: 0, l: H / 2, r: H / 2, s: [0, 0], sv: 1.2 }; let remoteY = H / 2, lastSend = 0;
+    const msg = (t, sub) => { x.fillStyle = '#1f4f8f'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `800 30px ${FONT}`; x.fillText(t, W / 2, H / 2 - 10); x.font = `500 18px ${FONT}`; x.fillStyle = '#C9F5DD'; x.fillText(sub || '', W / 2, H / 2 + 26); };
+    msg('Đang nối hai máy với nhau…', 'Thường mất vài giây');
+    const draw = () => { x.fillStyle = '#1f4f8f'; x.fillRect(0, 0, W, H); x.strokeStyle = '#fff'; x.lineWidth = 4; x.strokeRect(6, 6, W - 12, H - 12); x.setLineDash([10, 10]); x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, H); x.stroke(); x.setLineDash([]);
+      x.fillStyle = 'rgba(255,255,255,.16)'; x.font = `900 120px ${FONT}`; x.textAlign = 'center'; x.fillText(st.s[0], W / 4, 150); x.fillText(st.s[1], W * 3 / 4, 150);
+      x.font = `700 18px ${FONT}`; x.fillStyle = '#fff'; x.fillText(host ? meN : otN, W / 4, H - 24); x.fillText(host ? otN : meN, W * 3 / 4, H - 24);
+      x.fillStyle = G.red; rr(x, 30 - PW / 2, st.l - PH / 2, PW, PH, 6); x.fill(); x.fillStyle = '#111'; rr(x, W - 30 - PW / 2, st.r - PH / 2, PW, PH, 6); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(st.bx, st.by, 9, 0, 7); x.fill(); if (st.sv > 0) { x.font = `700 24px ${FONT}`; x.fillText('Sẵn sàng…', W / 2, H / 2 + 60); }
+      setScore(host ? `${meN} ${st.s[0]} – ${st.s[1]} ${otN}` : `${otN} ${st.s[0]} – ${st.s[1]} ${meN}`); };
+    const send = (o) => { if (dc && dc.readyState === 'open') try { dc.send(JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
+    const myY = (dt, cur2) => { let y = C.P.active ? C.P.y : cur2; if (keys.ArrowUp || keys.w) y -= 560 * dt; if (keys.ArrowDown || keys.s) y += 560 * dt; return clamp(y, PH / 2, H - PH / 2); };
+    const finish = async (wSide) => { if (over) return; over = true; if (stopLoop) stopLoop(); const ti = `${st.s[0]} – ${st.s[1]}`; let ph = null;
+      if (host) { send({ t: 'end', w: wSide, ti }); const { j } = await dkApi({ hanh_dong: 'dk_ket_qua', id: p0.id, thang: wSide, ti_so: ti }); ph = j.phong; }
+      else { for (let i = 0; i < 6 && !(ph && ph.trang === 'xong'); i++) { await new Promise((r) => setTimeout(r, 800)); const { j } = await dkApi({ hanh_dong: 'dk_xem', id: p0.id }); ph = j.phong; } }
+      try { dc && dc.close(); pc && pc.close(); } catch (e) { /* bỏ qua */ } dkEnd(ph && ph.trang === 'xong' ? ph : Object.assign({}, p0, { trang: 'xong', thang: wSide, ti_so: ti })); };
+    const startGame = () => { ready = true; beep(880, .1, 'sine');
+      stopLoop = loop((dt) => { if (over) return;
+        if (host) { st.l = myY(dt, st.l); st.r = remoteY;
+          if (st.sv > 0) { st.sv -= dt; if (st.sv <= 0) { const a = (Math.random() - .5) * .8, dir = (st.s[0] + st.s[1]) % 2 ? -1 : 1; st.vx = dir * Math.cos(a) * 440; st.vy = Math.sin(a) * 440; } }
+          st.bx += st.vx * dt; st.by += st.vy * dt; if (st.by < 15 || st.by > H - 15) { st.vy *= -1; st.by = clamp(st.by, 15, H - 15); }
+          const hit = (py, px, side) => { if (Math.abs(st.by - py) < PH / 2 + 9 && Math.abs(st.bx - px) < PW / 2 + 9 && Math.sign(st.vx) === side) { const off = (st.by - py) / (PH / 2), sp = Math.min(950, Math.hypot(st.vx, st.vy) * 1.06 + 10); st.vx = -side * Math.cos(off * .95) * sp; st.vy = Math.sin(off * .95) * sp; st.bx = px - side * (PW / 2 + 9); send({ t: 'hit' }); beep(560, .04); } };
+          hit(st.l, 30, -1); hit(st.r, W - 30, 1);
+          if (st.bx < -20 || st.bx > W + 20) { st.s[st.bx > W ? 0 : 1]++; Object.assign(st, { bx: W / 2, by: H / 2, vx: 0, vy: 0, sv: 1 }); beep(300, .12); if (st.s[0] >= 7 || st.s[1] >= 7) { draw(); return finish(st.s[0] >= 7 ? 'tao' : 'khach'); } }
+          const now = performance.now(); if (now - lastSend > 33) { lastSend = now; send({ t: 's', st }); } }
+        else { const y = myY(dt, st.r); st.r = y; const now = performance.now(); if (now - lastSend > 33) { lastSend = now; send({ t: 'p', y }); } }
+        draw(); }); };
+    const onMsg = (e) => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } if (m.t === 'p') remoteY = m.y; else if (m.t === 's' && !host) { const myR = st.r; st = m.st; st.r = myR; } else if (m.t === 'hit') beep(560, .04); else if (m.t === 'end' && !host) { st.s = m.ti.split(' – ').map(Number); finish(m.w); } };
+    const wireDc = (ch) => { dc = ch; dc.onmessage = onMsg; dc.onopen = () => { if (!ready) startGame(); }; dc.onclose = () => { if (!over && ready) { if (stopLoop) stopLoop(); msg('Mất kết nối với đối thủ', 'Đợi chút hoặc bấm "Nhận thắng" nếu đối thủ không quay lại'); } }; };
+    const waitIce = () => new Promise((r) => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 3500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+    try { pc = new RTCPeerConnection({ iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] }); } catch (e) { pc = null; }
+    if (!pc) { msg('Trình duyệt này không hỗ trợ đấu thời gian thực', 'Thử Chrome/Edge/Safari bản mới, hoặc chơi Cờ caro, Oẳn tù tì'); }
+    else { pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' && !ready) msg('Không nối thẳng được hai máy', 'Mạng đang chặn kết nối ngang hàng — chơi Cờ caro hoặc Oẳn tù tì thay nhé'); };
+      if (host) { wireDc(pc.createDataChannel('pong', { ordered: false, maxRetransmits: 0 })); (async () => { await pc.setLocalDescription(await pc.createOffer()); await waitIce(); await dkApi({ hanh_dong: 'dk_tin', id: p0.id, loai: 'offer', data: JSON.stringify(pc.localDescription) }); sentSdp = true; })(); }
+      else pc.ondatachannel = (e) => wireDc(e.channel); }
+    const t0 = Date.now();
+    const stopPoll = dkTimer(async () => { if (over) return; const { j } = await dkApi({ hanh_dong: 'dk_xem', id: p0.id, tin_tu: tinTu }); if (!j.ok) return; const q = j.phong;
+      if (q.trang === 'xong') { if (!over) { over = true; if (stopLoop) stopLoop(); dkEnd(q); } return; } dkAbsent(q);
+      (q.tin || []).forEach(async (m) => { tinTu++; try { const sd = JSON.parse(m.data); if (!host && m.loai === 'offer' && !sentSdp) { sentSdp = true; await pc.setRemoteDescription(sd); await pc.setLocalDescription(await pc.createAnswer()); await waitIce(); await dkApi({ hanh_dong: 'dk_tin', id: p0.id, loai: 'answer', data: JSON.stringify(pc.localDescription) }); }
+        else if (host && m.loai === 'answer' && pc.signalingState === 'have-local-offer') await pc.setRemoteDescription(sd); } catch (e) { console.error('dk pong', e); } });
+      if (!ready && Date.now() - t0 > 30000) msg('Chưa nối được hai máy sau 30 giây', 'Mạng có thể đang chặn kết nối ngang hàng — thử Cờ caro hoặc Oẳn tù tì nhé'); }, () => (ready ? 5000 : 1200));
+    game = { stop: () => { stopPoll(); if (stopLoop) stopLoop(); try { dc && dc.close(); pc && pc.close(); } catch (e) { /* bỏ qua */ } } }; }
+
   /* ======================= MENU: BOARD GAME, CONSOLE ======================= */
   function menu(title, sub, list, dark) { shell(title, sub, online() ? 'Chọn một trò để bắt đầu. Thành tích của anh/chị được ghi lên Bảng thi đua chung của cả phòng.' : 'Chọn một trò để bắt đầu. Đang chạy thử nên kỷ lục chỉ lưu trên máy này.'); setScore(who());
     const m = document.createElement('div'); m.className = 'tc-menu'; list.forEach(([ic, name, desc, rec, fn]) => { const b = document.createElement('button'); b.className = 'tc-pick' + (dark ? '' : ' lt'); b.innerHTML = '<i></i><b></b><span></span><em></em>';
@@ -318,7 +455,7 @@
     ['🐍', 'Rắn săn mồi', 'Ăn hồ sơ để dài ra, càng dài càng nhanh.', recTxt('ran', 'điểm'), () => snake(consoleMenu), 'ran']], true); }
 
   function mo(id, o) { opts = Object.assign({}, opts, o || {}); cur = { boardgame: 'caro', console: 'duaxe', thidua: (o && o.tro) || 'bongro' }[id] || id;
-    const f = { bongban: pingpong, bilac: foosball, bongro: basketball, boardgame: boardMenu, console: consoleMenu, caro: () => caro(boardMenu), latthe: () => memory(boardMenu), duaxe: () => racer(consoleMenu), ran: () => snake(consoleMenu), thidua: () => board(o && o.tro) }[id];
+    const f = { bongban: pingpong, bilac: foosball, bongro: basketball, boardgame: boardMenu, console: consoleMenu, caro: () => caro(boardMenu), latthe: () => memory(boardMenu), duaxe: () => racer(consoleMenu), ran: () => snake(consoleMenu), thidua: () => board(o && o.tro), doikhang: dkLobby }[id];
     if (f) f(); else if (opts.toast) opts.toast('Trò này đang được dựng'); }
   window.TROCHOI = { mo, dong: () => close(), bxh: (o) => { opts = Object.assign({}, opts, o || {}); return bxh(true); } };
 })();

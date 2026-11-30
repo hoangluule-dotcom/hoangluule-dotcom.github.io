@@ -137,7 +137,44 @@ const TRO_TD = {
   caro: { ten: 'Cờ caro', kieu: 'thang', tran: 50, dv: 'ván thắng' },
   nem: { ten: 'Ném giấy', kieu: 'cao', tran: 16, dv: 'điểm', chiTuan: true },
   phitieu: { ten: 'Phi tiêu', kieu: 'cao', tran: 500, dv: 'điểm', chiTuan: true },
+  dk_caro: { ten: 'Caro 1 vs 1', kieu: 'thang', tran: 200, dv: 'trận thắng' },
+  dk_ott: { ten: 'Oẳn tù tì 1 vs 1', kieu: 'thang', tran: 200, dv: 'trận thắng' },
+  dk_pong: { ten: 'Bóng bàn 1 vs 1', kieu: 'thang', tran: 200, dv: 'trận thắng' },
 };
+
+/* ── ĐẤU ĐỐI KHÁNG 2 NGƯỜI (mỗi người một máy) ──
+   Trận lưu ở 'dk/p/<id>'. Mỗi trường chỉ có MỘT người ghi để hai máy không ghi đè nhau:
+   - cờ caro: chỉ người đến lượt mới ghi nước đi vào trận;
+   - oẳn tù tì: mỗi bên ghi lựa chọn vào khoá riêng 'dk/o/<id>/<bên>', kết quả tính ra khi đọc;
+   - bóng bàn: hai máy nối thẳng với nhau (WebRTC), máy chủ chỉ chuyển lời mời kết nối ('dk/tin/<id>/<bên>')
+     và nhận tỉ số cuối từ chủ phòng;
+   - 'có mặt': mỗi bên tự ghi 'dk/s/<id>/<bên>' — đối thủ im quá 60 giây thì bên kia được nhận thắng. */
+const DK_TRO = { caro: 'Cờ caro', ott: 'Oẳn tù tì', pong: 'Bóng bàn' };
+const DK_N = 13, OTT_THANG = 3, DK_CHO = 10 * 60 * 1000, DK_VANG = 60 * 1000;
+const dkKhac = (b) => (b === 'tao' ? 'khach' : 'tao');
+function dkBen(r, me) { return r.tao.id === me.id ? 'tao' : r.khach && r.khach.id === me.id ? 'khach' : null; }
+function dkNamLien(bd, i, j, k) { for (const [a, b] of [[1, 0], [0, 1], [1, 1], [1, -1]]) { let c = 1; for (const s of [1, -1]) { let t = 1; while (true) { const x = i + a * t * s, y = j + b * t * s; if (x < 0 || y < 0 || x >= DK_N || y >= DK_N || bd[x * DK_N + y] !== k) break; c++; t++; } } if (c >= 5) return true; } return false; }
+function ottKq(A, B) { const n = Math.min(A.length, B.length), thang = { keo: 'bao', bao: 'bua', bua: 'keo' }; const d = { tao: 0, khach: 0 }, van = [];
+  for (let i = 0; i < n; i++) { const w = A[i] === B[i] ? null : thang[A[i]] === B[i] ? 'tao' : 'khach'; if (w) d[w]++; van.push({ tao: A[i], khach: B[i], thang: w }); if (d.tao >= OTT_THANG || d.khach >= OTT_THANG) break; }
+  return { d, van, xong: d.tao >= OTT_THANG ? 'tao' : d.khach >= OTT_THANG ? 'khach' : null }; }
+async function dkSanh() { const now = Date.now(); return (await doc('dk/sanh', [])).filter((x) => now - x.luc < DK_CHO); }
+async function dkBoSanh(id) { const ds = (await dkSanh()).filter((x) => x.id !== id); await ghi('dk/sanh', ds); }
+async function dkKetThuc(r, ben, ly_do, ti_so) { // ghi trận xong + cộng 1 trận thắng cho người thắng (một lần)
+  if (r.trang === 'xong') return r; r.trang = 'xong'; r.thang = ben; r.ly_do = ly_do || ''; if (ti_so) r.ti_so = ti_so; r.rev++; r.luc = Date.now(); await ghi('dk/p/' + r.id, r);
+  if (ben) { const p = r[ben]; try { await ghiThiDua('dk_' + r.tro, { id: p.id, ten: p.ten }, { thang: true }, bayGio().tuan); } catch (e) { console.error('dk thi dua', e.message); } }
+  return r; }
+async function dkXem(r, ben, d) {
+  const now = Date.now(), khac = dkKhac(ben);
+  const [toiS, hoS] = await Promise.all([doc('dk/s/' + r.id + '/' + ben, 0), r.khach ? doc('dk/s/' + r.id + '/' + khac, 0) : 0]);
+  if (now - toiS > 10000) await ghi('dk/s/' + r.id + '/' + ben, now).catch(() => {});
+  const out = { id: r.id, tro: r.tro, ten_tro: DK_TRO[r.tro], trang: r.trang, ben, tao: r.tao.ten, khach: r.khach ? r.khach.ten : null, rev: r.rev, thang: r.thang || null, ly_do: r.ly_do || '', ti_so: r.ti_so || '',
+    doi_thu_vang: r.trang === 'choi' && !!hoS && now - hoS > DK_VANG };
+  if (r.tro === 'caro' && r.st) out.st = r.st;
+  if (r.tro === 'ott' && r.trang !== 'cho') { const [A, B] = await Promise.all([doc('dk/o/' + r.id + '/tao', []), doc('dk/o/' + r.id + '/khach', [])]); const k = ottKq(A, B), mine = ben === 'tao' ? A : B;
+    out.ott = { diem: k.d, van: k.van, cho: mine.length > k.van.length, can: OTT_THANG };
+    if (k.xong && r.trang === 'choi') { await dkKetThuc(r, k.xong, '', k.d.tao + ' – ' + k.d.khach); Object.assign(out, { trang: 'xong', thang: k.xong, ti_so: r.ti_so, rev: r.rev }); } }
+  if (d && d.tin_tu != null) { const t = await doc('dk/tin/' + r.id + '/' + khac, []); out.tin = t.slice(+d.tin_tu || 0); out.tin_het = t.length; }
+  return out; }
 function xepBang(tro, b) {
   const thap = TRO_TD[tro] && TRO_TD[tro].kieu === 'thap';
   return Object.entries(b).map(([id, x]) => Object.assign({ id }, x)).sort((a, c) => (thap ? a.diem - c.diem : c.diem - a.diem) || a.luc - c.luc);
@@ -271,6 +308,69 @@ exports.handler = async function (event) {
       const ds = d.tro && TRO_TD[d.tro] ? [d.tro] : Object.keys(TRO_TD);
       const bang = {}; await Promise.all(ds.map(async (k) => { bang[k] = Object.assign({ ten: TRO_TD[k].ten, kieu: TRO_TD[k].kieu, dv: TRO_TD[k].dv }, await bangThiDua(k, t.tuan, Math.min(20, +d.n || 10))); }));
       return tra(200, { ok: true, tuan_bat_dau: t.tuan, toi: me.ten, bang });
+    }
+
+    /* 4d) Đấu đối kháng 2 người */
+    if (hd.startsWith('dk_')) {
+      if (hd === 'dk_sanh') { const ds = await dkSanh(); return tra(200, { ok: true, cho: ds.filter((x) => x.uid !== me.id).map((x) => ({ id: x.id, tro: x.tro, ten_tro: DK_TRO[x.tro], ten: x.ten, luc: x.luc })), cua_toi: ds.filter((x) => x.uid === me.id).map((x) => ({ id: x.id, tro: x.tro })) }); }
+      if (hd === 'dk_tao') {
+        const tro = String(d.tro || ''); if (!DK_TRO[tro]) return tra(400, { loi: 'Trò không hợp lệ' });
+        const id = crypto.randomBytes(4).toString('hex'), now = Date.now();
+        const r = { id, tro, tao: { id: me.id, ten: me.ten }, khach: null, trang: 'cho', luc: now, rev: 1 };
+        await ghi('dk/p/' + id, r); await ghi('dk/s/' + id + '/tao', now);
+        const ds = (await dkSanh()).filter((x) => x.uid !== me.id); for (const x of (await dkSanh()).filter((y) => y.uid === me.id)) { const o = await doc('dk/p/' + x.id, null); if (o && o.trang === 'cho') { o.trang = 'huy'; o.rev++; await ghi('dk/p/' + x.id, o); } }
+        ds.push({ id, tro, ten: me.ten, uid: me.id, luc: now }); await ghi('dk/sanh', ds.slice(-30));
+        return tra(200, { ok: true, phong: await dkXem(r, 'tao') });
+      }
+      const r = await doc('dk/p/' + String(d.id || '').replace(/[^a-f0-9]/g, ''), null);
+      if (!r) return tra(404, { loi: 'Không tìm thấy trận này (có thể đã huỷ).' });
+      if (hd === 'dk_vao') {
+        if (r.tao.id === me.id) return tra(200, { ok: true, phong: await dkXem(r, 'tao', d) });
+        if (r.trang !== 'cho') return tra(409, { loi: r.khach && r.khach.id === me.id ? '' : 'Trận này đã có người vào hoặc đã huỷ.', phong: r.khach && r.khach.id === me.id ? await dkXem(r, 'khach', d) : undefined });
+        r.khach = { id: me.id, ten: me.ten }; r.trang = 'choi'; r.rev++; r.luc = Date.now();
+        if (r.tro === 'caro') r.st = { bd: '.'.repeat(DK_N * DK_N), luot: 'tao', cuoi: -1, so: 0 };
+        await ghi('dk/p/' + r.id, r); await ghi('dk/s/' + r.id + '/khach', Date.now());
+        const lai = await doc('dk/p/' + r.id, r); if (!lai.khach || lai.khach.id !== me.id) return tra(409, { loi: 'Có người vừa vào trước anh/chị một chút.' });
+        await dkBoSanh(r.id).catch(() => {});
+        return tra(200, { ok: true, phong: await dkXem(lai, 'khach', d) });
+      }
+      const ben = dkBen(r, me); if (!ben) return tra(403, { loi: 'Anh/chị không ở trong trận này.' });
+      if (hd === 'dk_xem') return tra(200, { ok: true, phong: await dkXem(r, ben, d) });
+      if (hd === 'dk_tin') { const k = 'dk/tin/' + r.id + '/' + ben, ds = await doc(k, []); ds.push({ loai: sach(d.loai, 12), data: String(d.data || '').slice(0, 12000) }); await ghi(k, ds.slice(-20)); return tra(200, { ok: true, so: ds.length }); }
+      if (hd === 'dk_huy') {
+        if (r.trang === 'cho') { r.trang = 'huy'; r.rev++; await ghi('dk/p/' + r.id, r); await dkBoSanh(r.id).catch(() => {}); return tra(200, { ok: true, phong: await dkXem(r, ben) }); }
+        if (r.trang === 'choi') { await dkKetThuc(r, dkKhac(ben), 'bo_cuoc'); return tra(200, { ok: true, phong: await dkXem(r, ben) }); }
+        return tra(200, { ok: true, phong: await dkXem(r, ben) });
+      }
+      if (hd === 'dk_nhan_thang') { // đối thủ rời trận quá 60 giây
+        const hoS = await doc('dk/s/' + r.id + '/' + dkKhac(ben), 0);
+        if (r.trang !== 'choi' || Date.now() - hoS < DK_VANG) return tra(400, { loi: 'Đối thủ vẫn đang trong trận.' });
+        await dkKetThuc(r, ben, 'roi_tran'); return tra(200, { ok: true, phong: await dkXem(r, ben) });
+      }
+      if (r.trang !== 'choi') return tra(200, { ok: true, phong: await dkXem(r, ben) });
+      if (hd === 'dk_di' && r.tro === 'caro') {
+        const st = r.st; if (st.luot !== ben) return tra(400, { loi: 'Chưa tới lượt anh/chị.', phong: await dkXem(r, ben) });
+        const i = Math.floor(+d.i), j = Math.floor(+d.j), o = i * DK_N + j;
+        if (!(i >= 0 && j >= 0 && i < DK_N && j < DK_N) || st.bd[o] !== '.') return tra(400, { loi: 'Ô này không đánh được.', phong: await dkXem(r, ben) });
+        const k = ben === 'tao' ? 'x' : 'o'; st.bd = st.bd.slice(0, o) + k + st.bd.slice(o + 1); st.cuoi = o; st.so++; st.luot = dkKhac(ben); r.rev++; r.luc = Date.now();
+        if (dkNamLien(st.bd, i, j, k)) await dkKetThuc(r, ben, '');
+        else if (st.so >= DK_N * DK_N) await dkKetThuc(r, null, 'hoa');
+        else await ghi('dk/p/' + r.id, r);
+        return tra(200, { ok: true, phong: await dkXem(r, ben) });
+      }
+      if (hd === 'dk_di' && r.tro === 'ott') {
+        const chon = ['keo', 'bua', 'bao'].includes(d.chon) ? d.chon : null; if (!chon) return tra(400, { loi: 'Chọn kéo, búa hoặc bao.' });
+        const [A, B] = await Promise.all([doc('dk/o/' + r.id + '/tao', []), doc('dk/o/' + r.id + '/khach', [])]); const mine = ben === 'tao' ? A : B, other = ben === 'tao' ? B : A;
+        if (mine.length > other.length || ottKq(A, B).xong) return tra(400, { loi: 'Đợi đối thủ chọn đã nhé.', phong: await dkXem(r, ben) });
+        mine.push(chon); await ghi('dk/o/' + r.id + '/' + ben, mine);
+        return tra(200, { ok: true, phong: await dkXem(r, ben) });
+      }
+      if (hd === 'dk_ket_qua' && r.tro === 'pong') { // chủ phòng chạy luật chơi nên chỉ nhận tỉ số từ chủ phòng
+        if (ben !== 'tao') return tra(403, { loi: 'Chỉ chủ phòng gửi tỉ số.' });
+        const w = ['tao', 'khach'].includes(d.thang) ? d.thang : null; if (!w) return tra(400, { loi: 'Thiếu người thắng.' });
+        await dkKetThuc(r, w, '', sach(d.ti_so, 12)); return tra(200, { ok: true, phong: await dkXem(r, ben) });
+      }
+      return tra(400, { loi: 'Hành động đấu không hợp lệ' });
     }
 
     /* 5) Máy gắp thú */
