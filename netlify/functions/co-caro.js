@@ -1,8 +1,8 @@
 /* DBV247 — Máy chủ CỜ CARO ĐẤU VỚI BẠN (Phòng Trải nghiệm DBV, sảnh tầng 1 văn phòng 3D)
    ===========================================================================
    Người chơi 1 tạo ván → nhận mã ván + link /van-phong-3d/?caro=MÃ gửi cho bạn.
-   Người chơi 2 mở link → vào ván. Hai bên lần lượt đánh; trình duyệt hỏi lại
-   trạng thái mỗi 1–2 giây (không cần máy chủ thời gian thực).
+   Người chơi 2 mở link → vào ván. Hai bên lần lượt đánh; trình duyệt đang chờ đối thủ hỏi lại
+   gần như liên tục (một yêu cầu nối tiếp một yêu cầu), lúc tới lượt mình thì 4 giây một lần.
    Dữ liệu: kho Netlify Blobs "co-caro" — "van/<MÃ>" (bàn cờ), "co-mat/<MÃ>/<x|o>" (lần
    cuối mỗi bên còn mở ván, để báo "bạn đã rời"). Ván bỏ quá 2 ngày coi như hết hạn.
 
@@ -51,11 +51,13 @@ function thang(b, i, p) {
   return null;
 }
 function benCua(v, tok) { if (!tok) return null; if (v.p.x && v.p.x.tok === tok) return 'x'; if (v.p.o && v.p.o.tok === tok) return 'o'; return null; }
-async function coMat(id) {
+async function coMat(id, ben) {
   const [x, o] = await Promise.all([doc('co-mat/' + id + '/x'), doc('co-mat/' + id + '/o')]);
-  const now = Date.now();
-  return { x: !!(x && now - x < MAT_KET_NOI), o: !!(o && now - o < MAT_KET_NOI) };
+  const now = Date.now(), cm = { x: !!(x && now - x < MAT_KET_NOI), o: !!(o && now - o < MAT_KET_NOI), _x: x, _o: o };
+  if (ben) cm[ben] = true;
+  return cm;
 }
+const gonCm = (cm) => ({ x: cm.x, o: cm.o });
 async function danhDau(id, ben) { if (ben) { try { await ghi('co-mat/' + id + '/' + ben, Date.now()); } catch (e) { /* bỏ qua */ } } }
 // phần trạng thái gửi cho trình duyệt (không lộ mã của bên kia)
 function congKhai(v, ben, cm) {
@@ -88,20 +90,19 @@ exports.handler = async function (event) {
       if (!ben) {
         if (v.p.o) return tra(409, { loi: 'Ván này đã đủ 2 người chơi.' });
         const tok = maTok(); v.p.o = { tok, ten: sach(d.ten, 24) || 'Người chơi 2' }; v.ver++; v.t = Date.now(); ben = 'o';
-        await ghi('van/' + id, v); await danhDau(id, 'o');
-        return tra(200, { ok: true, tok, ben, van: congKhai(v, ben, await coMat(id)) });
+        const [, , cm] = await Promise.all([ghi('van/' + id, v), danhDau(id, 'o'), coMat(id, 'o')]);
+        return tra(200, { ok: true, tok, ben, van: congKhai(v, ben, gonCm(cm)) });
       }
-      await danhDau(id, ben);
-      return tra(200, { ok: true, tok: v.p[ben].tok, ben, van: congKhai(v, ben, await coMat(id)) });
+      const [, cm] = await Promise.all([danhDau(id, ben), coMat(id, ben)]);
+      return tra(200, { ok: true, tok: v.p[ben].tok, ben, van: congKhai(v, ben, gonCm(cm)) });
     }
     if (!ben) return tra(403, { loi: 'Bạn không ở trong ván này.' });
 
     if (hd === 'xem') {
-      const cu = await doc('co-mat/' + id + '/' + ben);
+      const cm = await coMat(id, ben), cu = cm['_' + ben];
       if (!cu || Date.now() - cu > 8000) await danhDau(id, ben);
-      const cm = await coMat(id); cm[ben] = true;
-      if (Number(d.ver) === v.ver) return tra(200, { ok: true, giong: true, co_mat: cm });
-      return tra(200, { ok: true, van: congKhai(v, ben, cm) });
+      if (Number(d.ver) === v.ver) return tra(200, { ok: true, giong: true, co_mat: gonCm(cm) });
+      return tra(200, { ok: true, van: congKhai(v, ben, gonCm(cm)) });
     }
 
     if (hd === 'di') {
@@ -116,16 +117,16 @@ exports.handler = async function (event) {
       else if (v.b.indexOf('.') < 0) v.kq = 'hoa';
       else v.luot = ben === 'x' ? 'o' : 'x';
       v.ver++; v.t = Date.now();
-      await ghi('van/' + id, v); await danhDau(id, ben);
-      return tra(200, { ok: true, van: congKhai(v, ben, await coMat(id)) });
+      const [, , cm] = await Promise.all([ghi('van/' + id, v), danhDau(id, ben), coMat(id, ben)]);
+      return tra(200, { ok: true, van: congKhai(v, ben, gonCm(cm)) });
     }
 
     if (hd === 'moi') {
-      if (!v.kq) return tra(200, { ok: true, van: congKhai(v, ben, await coMat(id)) });
+      if (!v.kq) return tra(200, { ok: true, van: congKhai(v, ben, gonCm(await coMat(id, ben))) });
       const dau = v.kq === 'hoa' ? (v.dau === 'x' ? 'o' : 'x') : (v.kq === 'x' ? 'o' : 'x'); // bên thua đi trước
       Object.assign(v, { b: '.'.repeat(N * N), luot: dau, dau, kq: null, thang: null, cuoi: -1, so: v.so + 1, ver: v.ver + 1, t: Date.now() });
-      await ghi('van/' + id, v); await danhDau(id, ben);
-      return tra(200, { ok: true, van: congKhai(v, ben, await coMat(id)) });
+      const [, , cm] = await Promise.all([ghi('van/' + id, v), danhDau(id, ben), coMat(id, ben)]);
+      return tra(200, { ok: true, van: congKhai(v, ben, gonCm(cm)) });
     }
 
     return tra(400, { loi: 'Hành động không hợp lệ' });

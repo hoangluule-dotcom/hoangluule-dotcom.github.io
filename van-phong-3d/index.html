@@ -2087,11 +2087,11 @@ function buildPTN(x0,x1,cx,cz){const tx=cx+.3,ty=.785;
   STATIONS.trainghiem={name:'Phòng Trải nghiệm DBV',walk:new V3(-7.2,EYE,10.75),stand:new V3(x1-.95,EYE,10.5),look:new V3(x0+.2,1.25,11.55),kind:'info',noShift:true,back:new V3(-7.2,EYE,9.3),open:()=>openPTN('menu')};}
 /* ---- tải mô-đun Phòng Trải nghiệm (phong-trai-nghiem.js) khi khách bấm vào phòng hoặc mở link mời đấu ---- */
 let PTN_P=null;
-function loadPTN(){if(window.PTN)return Promise.resolve(window.PTN);if(PTN_P)return PTN_P;PTN_P=new Promise((r,j)=>{const s=document.createElement('script');s.src='phong-trai-nghiem.js?v=1';s.onload=()=>window.PTN?r(window.PTN):j();s.onerror=()=>{PTN_P=null;j();};document.head.appendChild(s);});return PTN_P;}
+function loadPTN(){if(window.PTN)return Promise.resolve(window.PTN);if(PTN_P)return PTN_P;PTN_P=new Promise((r,j)=>{const s=document.createElement('script');s.src='phong-trai-nghiem.js?v=2';s.onload=()=>window.PTN?r(window.PTN):j();s.onerror=()=>{PTN_P=null;j();};document.head.appendChild(s);});return PTN_P;}
 function openPTN(man,extra){loadPTN().then(P=>P.mo(man||'menu',Object.assign({logo:LOGO_FULL,api:'/.netlify/functions/co-caro',av:{de:GLB_AV.taisan,tb:GLB_AV.hanghoa,ct:GLB_AV.boithuong},
     go:(id)=>{if(mode!=='intro'&&STATIONS[id])goStation(id);else toast('Bước vào văn phòng rồi tới '+(STATIONS[id]?STATIONS[id].name:'phòng nghiệp vụ')+' nhé');},
-    onClose:()=>{if(mode==='station'&&curSt==='trainghiem')toast(HIDE_TIP.trainghiem);}},extra||{}))).catch(()=>toast('Chưa tải được trò chơi, anh/chị thử lại nhé.'));}
-{const ma=new URLSearchParams(location.search).get('caro');if(ma&&/^[A-Za-z2-9]{6}$/.test(ma))setTimeout(()=>openPTN('moi',{id:ma}),300);}
+    onClose:()=>{if(window.__startOffice)window.__startOffice();if(mode==='station'&&curSt==='trainghiem')toast(HIDE_TIP.trainghiem);}},extra||{}))).catch(()=>toast('Chưa tải được trò chơi, anh/chị thử lại nhé.'));}
+const CARO_INV=(()=>{const ma=new URLSearchParams(location.search).get('caro');return ma&&/^[A-Za-z2-9]{6}$/.test(ma)?ma:null;})();if(CARO_INV)setTimeout(()=>openPTN('moi',{id:CARO_INV}),30);
 function buildDirectory(){
   const rows=[['Lễ tân – Tư vấn','up','#084C38','recep'],['Xe cơ giới','upl',DEPTS.xe.color,'xe'],['Sức khỏe','left',DEPTS.suckhoe.color,'suckhoe'],['Tài sản – Xây dựng','right',DEPTS.taisan.color,'taisan'],
     ['Hàng hóa','right',DEPTS.hanghoa.color,'hanghoa'],['Trách nhiệm','left',DEPTS.congtrinh.color,'congtrinh'],['Bồi thường','upr',DEPTS.boithuong.color,'boithuong'],['CTV – Đại lý','upr','#084C38','ctv'],['한국 고객 상담실','upl','#CD2E3A','han'],['Thang máy · Thang bộ','up','#475467','thang'],
@@ -2556,7 +2556,7 @@ let _tl=performance.now(),_ledT=0;function loop(now){if(now-_ledT>60){_ledT=now;
   const wn=mode==='station'&&curSt?STATIONS[curSt].name:whereName(cam.pos);if(wn!==lastWhere){lastWhere=wn;$('where').textContent=wn;}
   if($('map').classList.contains('open'))updateMapDot();
   if(UP.tick)UP.tick(dt,t);
-  renderer.render(scene,camera);tvVideoFrame();requestAnimationFrame(loop);}
+  if(!window.__ptnOpen){renderer.render(scene,camera);tvVideoFrame();}requestAnimationFrame(loop);}
 
 /* ================= DẤU HIỆU "BẤM ĐƯỢC": mũi tên trên đầu người, vòng sáng dưới đồ vật, sáng viền khi rê chuột ================= */
 const MK={people:[],rings:[],hover:null};const RIENG_STAFF=[];
@@ -3040,7 +3040,7 @@ async function enter(){audioInit();greetPrep();startWalkers();playMusic('classic
   FLYING=true;await flyTo(new V3(0,EYE,18.6),new V3(0,2.4,0),4.2);
   await flyTo(new V3(0,EYE,6.3),new V3(0,1.25,-3.5),2.4);FLYING=false;
   mode='lobby';busy=false;setTimeout(()=>{$('hint').style.opacity='0';},20000);}
-start();
+if(CARO_INV){window.__startOffice=()=>{if(window.__ofs)return;window.__ofs=1;start();};}else start();
 })();
 </script>
 </body>

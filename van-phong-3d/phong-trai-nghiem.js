@@ -21,6 +21,7 @@
   const CSS = `
 #ptn{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:10px;background:rgba(3,20,14,.6);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);font-family:${F}}
 #ptn.open{display:flex}#ptn *{box-sizing:border-box}
+@media (pointer:coarse){#ptn{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,20,14,.86)}}
 #ptn .pw{position:relative;width:min(760px,100%);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;border-radius:26px;color:#fff;padding:18px 18px 16px;animation:ptnIn .4s cubic-bezier(.2,.9,.3,1.1);
   background:radial-gradient(90% 50% at 50% -6%,rgba(255,196,90,.26),transparent 60%),radial-gradient(130% 90% at 50% 0%,#127A50 0%,#084C38 50%,#042A1F 100%);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 0 0 1px rgba(246,196,83,.38)}
 @keyframes ptnIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
@@ -114,7 +115,7 @@
     W.scrollTop = 0; body = $('ptnBd'); return body;
   }
   function toast(t) { const W = $('ptnW'); if (!W) return; const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; W.appendChild(d); setTimeout(() => d.remove(), 2600); }
-  function dong() { reset(); if (ov) ov.classList.remove('open'); if (O.onClose) O.onClose(); }
+  function dong() { reset(); if (ov) ov.classList.remove('open'); window.__ptnOpen = false; if (O.onClose) O.onClose(); }
 
   function menu() {
     const B = khung('Phòng Trải nghiệm DBV', 'Thử tài cùng chuyên viên Bảo hiểm DBV · Chi nhánh Thành Đô');
@@ -297,7 +298,7 @@
       if (sending || !V.du || V.kq || V.luot !== toi) { if (!V.du) toast('Chờ bạn của bạn vào ván đã nhé'); else if (V.luot !== toi && !V.kq) toast('Chưa tới lượt của bạn'); return; }
       sending = true; const b = bd.b.slice(); b[i] = toi; bd.set({ b, last: i }); beep(520, .05); $('st').textContent = 'Đang gửi nước đi…';
       const j = await api({ hanh_dong: 'di', id, tok, o: i }); sending = false;
-      if (j.loi) { toast(j.loi); if (j.van) apply(j.van); else apply(V, true); return; } apply(j.van);
+      if (j.loi) { toast(j.loi); if (j.van) apply(j.van); else apply(V, true); return; } apply(j.van); soon();
     });
     cleanup = () => bd.stop();
     function shareBox() {
@@ -323,20 +324,24 @@
         if (winMe) [660, 880, 1100].forEach((f, n) => later(() => beep(f, .12), n * 120)); else if (v.kq !== 'hoa') beep(220, .3, 'triangle');
         later(() => { if (!V.kq || $('bw').querySelector('.over')) return; const d = document.createElement('div'); d.className = 'over';
           d.innerHTML = `<h3>${winMe ? 'Bạn thắng!' : v.kq === 'hoa' ? 'Hòa' : `${esc(v.ten[ban] || 'Bạn của bạn')} thắng`}</h3><p>Tỉ số ${v.diem[toi]} : ${v.diem[ban]} · ${winMe ? 'ván sau bạn của bạn đi trước' : 'ván sau bạn đi trước'}</p><div class="row"><button class="btn" id="bN">Ván mới</button><button class="btn gh" id="bR">Thoát</button></div>`;
-          $('bw').appendChild(d); $('bN').onclick = async () => { $('bN').disabled = true; const j = await api({ hanh_dong: 'moi', id, tok }); if (j.loi) { toast(j.loi); if ($('bN')) $('bN').disabled = false; } else apply(j.van); }; $('bR').onclick = caroMenu; }, 700); }
+          $('bw').appendChild(d); $('bN').onclick = async () => { $('bN').disabled = true; const j = await api({ hanh_dong: 'moi', id, tok }); if (j.loi) { toast(j.loi); if ($('bN')) $('bN').disabled = false; } else { apply(j.van); soon(); } }; $('bR').onclick = caroMenu; }, 700); }
       if (moiVan && !v.kq) toast(`Ván ${v.van} bắt đầu · ${v.luot === toi ? 'bạn đi trước' : 'bạn của bạn đi trước'}`);
       if (!force && v.du && !v.kq && v.luot === toi && v.cuoi >= 0 && Array.from(v.b).filter((c) => c !== '.').length > 0) beep(400, .05);
     }
-    // hỏi lại máy chủ: nhanh khi đang chờ đối thủ, chậm khi tới lượt mình
-    let fails = 0, idle = 0;
+    // hỏi lại máy chủ: đang chờ đối thủ thì hỏi nối tiếp (mỗi lần mất ~0,5 giây), tới lượt mình thì 4 giây một lần.
+    // Chỉ một yêu cầu chạy tại một thời điểm; bỏ những trả lời cũ hơn bàn cờ đang có.
+    let fails = 0, lastAct = Date.now(), busyP = false;
     const tick = async () => {
-      if (!pollT) return; if (document.hidden) { pollT.t = setTimeout(tick, 3000); return; }
-      const j = await api({ hanh_dong: 'xem', id, tok, ver: V.ver }); if (!pollT) return;
-      if (j.loi) { fails++; if (j.mat) { $('st').textContent = j.loi; return; } } else { fails = 0; if (j.giong) { idle++; if (j.co_mat && V.co_mat && j.co_mat[ban] !== V.co_mat[ban]) { V.co_mat = j.co_mat; apply(V, true); } } else { idle = 0; apply(j.van); } }
-      const myTurn = V.du && !V.kq && V.luot === toi; const ms = fails ? Math.min(10000, 2000 * fails) : myTurn ? 4000 : idle > 400 ? 5000 : 1500;
+      if (!pollT || busyP) return; if (document.hidden) { pollT.t = setTimeout(tick, 3000); return; }
+      busyP = true; const j = await api({ hanh_dong: 'xem', id, tok, ver: V.ver }); busyP = false; if (!pollT) return;
+      if (j.loi) { fails++; if (j.mat) { $('st').textContent = j.loi; return; } }
+      else { fails = 0; if (j.giong) { if (j.co_mat && V.co_mat && j.co_mat[ban] !== V.co_mat[ban]) { V.co_mat = j.co_mat; apply(V, true); } } else if (!sending && j.van.ver > V.ver) { lastAct = Date.now(); apply(j.van); } }
+      const myTurn = V.du && !V.kq && V.luot === toi, quiet = Date.now() - lastAct;
+      const ms = fails ? Math.min(10000, 1500 * fails) : myTurn ? 4000 : !V.du ? 1000 : quiet < 90000 ? 150 : quiet < 600000 ? 1500 : 5000;
       pollT.t = setTimeout(tick, ms);
     };
-    apply(V, true); pollT = { t: setTimeout(tick, 1200), kick() { clearTimeout(this.t); this.t = setTimeout(tick, 100); } };
+    apply(V, true); pollT = { t: setTimeout(tick, 600), kick() { clearTimeout(this.t); if (!busyP) this.t = setTimeout(tick, 50); } };
+    const soon = () => { lastAct = Date.now(); if (pollT) pollT.kick(); };
   }
 
   /* ======================= LẬT THẺ BẢO HIỂM ======================= */
@@ -409,7 +414,7 @@
   /* ======================= MỞ ======================= */
   function mo(man, o) {
     O = Object.assign({}, O, o || {}); O.av = Object.assign({}, O.av, (o && o.av) || {});
-    ensure(); ov.classList.add('open');
+    ensure(); ov.classList.add('open'); window.__ptnOpen = true;
     if (man === 'caro') caroMenu(); else if (man === 'latthe') memMenu(); else if (man === 'moi' && o && o.id) banMoi(String(o.id).toUpperCase()); else menu();
   }
   window.PTN = { mo, dong, _ai: { aiMove, line5, N } };
