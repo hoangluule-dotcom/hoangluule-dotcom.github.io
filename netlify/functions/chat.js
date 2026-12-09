@@ -225,6 +225,9 @@ async function goiApi(systemPrompt, contents, coCongCu, o) {
   let url = "https://generativelanguage.googleapis.com/v1beta/models/" +
     encodeURIComponent(cacModel[0]) + ":generateContent";
   const headers = { "Content-Type": "application/json", "x-goog-api-key": o.key || process.env.GEMINI_API_KEY };
+  /* Netlify cắt hàm đồng bộ sau ~30 giây và trả trang lỗi 504 (không phải JSON) → trình duyệt báo "Mất kết nối".
+     Mỗi lần gọi Gemini chỉ được dùng phần thời gian còn lại tới hạn o.hetHan. */
+  const fetch = (u, opt) => globalThis.fetch(u, o.hetHan ? Object.assign({}, opt, { signal: AbortSignal.timeout(Math.max(1500, o.hetHan - Date.now())) }) : opt);
   function body(withThinking) {
     /* Gemini 3 mặc định BẬT suy nghĩ, token suy nghĩ tính chung vào
        maxOutputTokens → hạ mức "low" và nới ngân sách, kẻo câu trả lời bị cắt. */
@@ -280,7 +283,8 @@ async function hoiGemini(systemPrompt, history, question, o) {
   const congCu = [];
   let cand = null;
   for (let vong = 0; vong < 4; vong++) {
-    const choGoi = o.congCu !== false && vong < 3;
+    // sắp hết giờ thì bắt model trả lời luôn, không gọi thêm công cụ
+    const choGoi = o.congCu !== false && vong < 3 && (!o.hetHan || o.hetHan - Date.now() > 12000);
     const data = await goiApi(systemPrompt, contents, choGoi, o);
     cand = data.candidates && data.candidates[0];
     const parts = (cand && cand.content && cand.content.parts) || [];
@@ -321,6 +325,7 @@ async function askGemini(systemPrompt, history, question) {
 /* ── Handler ──────────────────────────────────────────────────────────────── */
 
 exports.handler = async function (event) {
+  const batDau = Date.now();
   if (event.httpMethod !== "POST") {
     return json(405, { error: "Chỉ nhận POST." });
   }
@@ -380,7 +385,7 @@ exports.handler = async function (event) {
     let daDay = '';
     try { daDay = DAY.khoiPrompt(await DAY.timDaDay('nghiep-vu', question, 6)); } catch (e) { /* bỏ qua */ }
     const systemPrompt = buildSystemPrompt(doan, nhom, daCoSo) + daDay;
-    const kq = await hoiGemini(systemPrompt, history, question);
+    const kq = await hoiGemini(systemPrompt, history, question, { hetHan: batDau + 23000 });
     const luot = await ghiLuot({ sid: sid, page: page, q: question, a: kq.text, nhom: nhom.ma, congCu: kq.congCu });
 
     return json(200, {
@@ -404,6 +409,7 @@ exports.handler = async function (event) {
       });
     }
 
+    if (err && (err.name === "TimeoutError" || err.name === "AbortError")) console.warn("chat.js: het gio cho Gemini (" + (Date.now() - batDau) + "ms)");
     return json(502, {
       error:
         "Trợ lý đang bận. Anh/chị gọi 0869 656 561 hoặc nhắn Zalo để được tư vấn viên hỗ trợ ngay nhé.",
