@@ -413,6 +413,7 @@
         typing(false);
         if (!res.ok || res.j.error) {
           add("err", res.j.error || "Có lỗi xảy ra, anh/chị thử lại giúp em.");
+          moOSo();
           return;
         }
         add("bot", res.j.reply);
@@ -433,12 +434,20 @@
       .catch(function () {
         typing(false);
         add("err", "Mất kết nối. Anh/chị kiểm tra mạng rồi thử lại, hoặc gọi 0869 656 561 nhé.");
+        moOSo();
       })
       .finally(function () {
         busy = false;
         send.disabled = false;
         input.focus();
       });
+  }
+
+  // Bot lỗi/quá giờ → mở sẵn ô nhập số, khách không gặp ngõ cụt (không mất lead)
+  function moOSo() {
+    if (leadSent) return;
+    leadAn = false;
+    leadBox.classList.add("show", "mo");
   }
 
   /* ── Đánh giá 👍/👎 ─────────────────────────────────────────────────────

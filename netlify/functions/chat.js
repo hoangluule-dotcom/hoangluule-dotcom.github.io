@@ -239,12 +239,13 @@ async function goiApi(systemPrompt, contents, coCongCu, o) {
   const headers = { "Content-Type": "application/json", "x-goog-api-key": o.key || process.env.GEMINI_API_KEY };
   /* Netlify cắt hàm đồng bộ sau ~30 giây và trả trang lỗi 504 (không phải JSON) → trình duyệt báo "Mất kết nối".
      Mỗi lần gọi Gemini chỉ được dùng phần thời gian còn lại tới hạn o.hetHan. */
-  const fetch = (u, opt) => globalThis.fetch(u, o.hetHan ? Object.assign({}, opt, { signal: AbortSignal.timeout(Math.max(1500, o.hetHan - Date.now())) }) : opt);
+  /* toiDa: trần riêng cho model chính (o.choChinh) — Google chậm mà không báo lỗi thì bỏ sớm, sang model dự phòng. */
+  const fetch = (u, opt, toiDa) => globalThis.fetch(u, o.hetHan ? Object.assign({}, opt, { signal: AbortSignal.timeout(Math.min(toiDa || Infinity, Math.max(1500, o.hetHan - Date.now()))) }) : opt);
   function body(withThinking) {
     /* Gemini 3 mặc định BẬT suy nghĩ, token suy nghĩ tính chung vào
        maxOutputTokens → hạ mức "low" và nới ngân sách, kẻo câu trả lời bị cắt. */
     const gen = { temperature: o.temperature != null ? o.temperature : 0.3, maxOutputTokens: 2400, topP: 0.9 };
-    if (withThinking) gen.thinkingConfig = { thinkingLevel: "low" };
+    if (withThinking) gen.thinkingConfig = { thinkingLevel: o.nghi || "low" };
     const b = {
       system_instruction: { parts: [{ text: systemPrompt }] },
       contents: contents, generationConfig: gen, safetySettings: SAFETY,
@@ -252,15 +253,23 @@ async function goiApi(systemPrompt, contents, coCongCu, o) {
     if (coCongCu) b.tools = [{ functionDeclarations: KHAI_BAO }];
     return JSON.stringify(b);
   }
-  let res = await fetch(url, { method: "POST", headers: headers, body: body(true) });
-  if (res.status === 400) {
-    const first = await res.text();
-    if (/thinking/i.test(first)) {
-      console.warn("chat.js: model khong ho tro thinkingLevel, goi lai khong kem.");
-      res = await fetch(url, { method: "POST", headers: headers, body: body(false) });
-    } else {
-      throw new Error("Gemini 400: " + first.slice(0, 300));
+  let res;
+  try {
+    res = await fetch(url, { method: "POST", headers: headers, body: body(true) }, o.choChinh);
+    if (res.status === 400) {
+      const first = await res.text();
+      if (/thinking/i.test(first)) {
+        console.warn("chat.js: model khong ho tro thinkingLevel, goi lai khong kem.");
+        res = await fetch(url, { method: "POST", headers: headers, body: body(false) }, o.choChinh);
+      } else {
+        throw new Error("Gemini 400: " + first.slice(0, 300));
+      }
     }
+  } catch (e) {
+    // chỉ chuyển model khi chậm VÀ còn đủ thời gian cho model dự phòng
+    if (e.name !== "TimeoutError" || !o.choChinh || !cacModel[1] || o.hetHan - Date.now() < 4000) throw e;
+    console.warn("chat.js: " + cacModel[0] + " cham qua " + o.choChinh + "ms -> thu model du phong");
+    res = { ok: false, status: 504 };
   }
   if (!res.ok && [429, 500, 502, 503, 504].includes(res.status) && cacModel[1]) {
     console.warn("chat.js: Gemini " + res.status + " (" + cacModel[0] + ") -> thu model du phong " + cacModel[1]);
@@ -398,8 +407,18 @@ exports.handler = async function (event) {
     try { daDay = DAY.khoiPrompt(await DAY.timDaDay('nghiep-vu', question, 6)); } catch (e) { /* bỏ qua */ }
     // bot đã mời để số trong cuộc này chưa → không nhắc lại (anh Hoàng 09/12/2026: bot nhắc số quá nhiều)
     const daMoi = history.some((m) => m.role === "bot" && /số điện thoại|để lại số|để số|nhắn số/i.test(String(m.text || "")));
-    const systemPrompt = buildSystemPrompt(doan, nhom, daCoSo, daMoi) + daDay;
-    const kq = await hoiGemini(systemPrompt, history, question, { hetHan: batDau + 23000 });
+    let systemPrompt = buildSystemPrompt(doan, nhom, daCoSo, daMoi) + daDay;
+    /* TNDS: biểu phí cố định → nạp sẵn, Gemini trả lời trong MỘT lượt gọi (không vòng gọi công cụ — 09/12/2026 bị quá giờ). */
+    let congCuWeb = true;
+    if (nhom.ma === "tnds") {
+      const bp = await goiHam("bieu_phi_tnds", {});
+      if (bp && bp.bieu_phi) {
+        systemPrompt += "\n\n== KẾT QUẢ CÔNG CỤ bieu_phi_tnds (đã tra sẵn, dùng trực tiếp) ==\n" + JSON.stringify(bp);
+        congCuWeb = false;
+      }
+    }
+    const kq = await hoiGemini(systemPrompt, history, question,
+      { hetHan: batDau + 23000, choChinh: 9000, nghi: "minimal", congCu: congCuWeb });
     const luot = await ghiLuot({ sid: sid, page: page, q: question, a: kq.text, nhom: nhom.ma, congCu: kq.congCu });
 
     return json(200, {
@@ -426,7 +445,7 @@ exports.handler = async function (event) {
     if (err && (err.name === "TimeoutError" || err.name === "AbortError")) console.warn("chat.js: het gio cho Gemini (" + (Date.now() - batDau) + "ms)");
     return json(502, {
       error:
-        "Trợ lý đang bận. Anh/chị gọi 0869 656 561 hoặc nhắn Zalo để được tư vấn viên hỗ trợ ngay nhé.",
+        "Em xin lỗi, đường truyền đang chậm. Anh/chị để số điện thoại ở ô bên dưới, tư vấn viên gọi lại báo phí ngay ạ — hoặc gọi 0869 656 561.",
     });
   }
 };
