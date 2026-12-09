@@ -1,66 +1,116 @@
 /* DBV247 — Công cụ tính phí bảo hiểm hàng hóa XNK (#tinh-phi).
-   Nguồn tỷ lệ: Biểu phí PL4/2026, mục II.B (tỷ lệ % chưa VAT, điều kiện A theo nhóm hàng; B 0,10%; C 0,07%).
-   Phí hiển thị = STBH × tỷ lệ × HE_SO × (1 + VAT); không thấp hơn phí tối thiểu 260.000đ / 10 USD (đã gồm VAT).
+   Nguồn tỷ lệ: Biểu phí PL4 (2025), mục II.B — tỷ lệ phí GỐC, chưa gồm thuế. ICC A theo mặt hàng (mục 3, trang PL4-4 đến 9/13);
+   B 0,10%, C 0,07% (trang PL4-4/13). Mỗi mặt hàng ghi số thứ tự trong biểu phí (// #STT).
+   Phí hiển thị = STBH × tỷ lệ gốc (tham khảo). KHÔNG nhân hệ số giảm: mức giảm tối đa 40% (mục I.3) là quyền nội bộ, không chào khách.
+   Thuế VAT (nếu có) để bản chào phí thể hiện — công cụ không cộng thuế.
+   Phí tối thiểu: 10 USD/đơn đã gồm VAT (mục II.C). Biểu phí ghi tiền đồng lệch nhau ("hai trăm ba mươi nghìn" / 250.000) nên
+   không hiện số tiền đồng: lô tính bằng VNĐ dưới MIN_VND_NGUONG (lấy mức cao hơn trong hai cách đọc) thì hiện chữ "Phí tối thiểu 10 USD".
    STBH = 110% giá trị hóa đơn khi ô "Cộng 10% lãi dự tính" bật (mặc định bật).
-   Hàng chở xá, xăng dầu, than quặng, vỏ container, hàng hạn chế: không tính — chuyển sang chào phí riêng.
+   Hàng chở xá/hầm hàng, xăng dầu, than quặng, xi măng, vỏ container, hàng hạn chế, siêu trường siêu trọng: không tính — chào phí riêng.
+   netlify/functions/lib/tinh-phi.js (chatbot) đọc NHOM, MIN, MIN_VND_NGUONG, RATE_B, RATE_C từ tệp này — đổi tên biến thì sửa cả bên đó.
    Lead gửi Netlify form dbv-tuvan bằng fetch('/'); assets/dbv-tracking.js tự gắn nguồn khách, mã CTV
    và tự báo generate_lead — KHÔNG gọi lại generate_lead ở đây kẻo đếm trùng. */
 (function(){
 'use strict';
 var root=document.getElementById('tinh-phi'); if(!root) return;
-var HE_SO=0.6, VAT=0.10, MIN={VND:260000, USD:10};
+var MIN={USD:10}, MIN_VND_NGUONG=250000;
 var RATE_B=0.10, RATE_C=0.07;
 
 var NHOM=[
- {id:'nong-san', ten:'Nông sản, thực phẩm', vd:'cà phê, gạo, hạt điều, bánh kẹo, đồ uống', a:0.15,
-  luu:'Loại trừ thối mốc do hấp hơi, đổ mồ hôi nếu không do tai nạn trong hành trình.',
-  kw:'nong san thuc pham ca phe tieu ho tieu dieu ca cao gao lua mi ngo bap ngu coc duong sua bot banh keo socola ruou bia nuoc giai khat nuoc ngot mi an lien che tra gia vi muoi hai san kho ca kho muc kho nuoc mam do hop thuc an chan nuoi cam ba dau nanh tinh bot san khoai mi hanh toi ot rau qua kho long nhan mat ong dau an'},
- {id:'dong-lanh', ten:'Hàng đông lạnh, tươi sống', vd:'thủy sản, thịt, trái cây và rau củ tươi', a:0.15, chiA:true,
-  luu:'Áp dụng điều khoản riêng cho hàng đông lạnh; chuyên viên sẽ tư vấn yêu cầu nhiệt độ container lạnh.',
-  kw:'dong lanh tuoi song thuy san tom ca muc thit trai cay tuoi rau cu tuoi hoa qua tuoi cu giong container lanh'},
- {id:'may-moc', ten:'Máy móc, điện tử, xe', vd:'thiết bị, linh kiện, máy tính, ô tô mới', a:[0.15,0.20],
-  luu:'Thiết bị chính xác, bóng đèn: loại trừ bể vỡ không do tai nạn. Xe mới: loại trừ trầy xước sơn, mất phụ tùng không khai báo trên vận đơn.',
+ {id:'nong-san', ten:'Nông sản, thực phẩm', vd:'cà phê, gạo, hạt điều, bánh kẹo, đồ uống', a:[0.12,0.18],
+  luu:'Nông sản, thực phẩm khô: loại trừ thối mốc do hấp hơi, đổ mồ hôi nếu không do tai nạn trong hành trình.',
   items:[
-   {n:'Máy móc thiết bị thông thường', r:0.15, kw:'may moc thiet bi may cnc day chuyen may khau'},
-   {n:'Hàng điện tử, máy tính, linh kiện', r:0.15, kw:'dien tu may tinh linh kien ban dan may in dien thoai'},
-   {n:'Dây, cáp điện, cáp quang', r:0.15, kw:'day dien cap dien cap quang'},
-   {n:'Thiết bị chính xác, y tế, quang học', r:0.20, kw:'thiet bi chinh xac y te quang hoc may do kiem tra'},
-   {n:'Bóng đèn, cáp cao thế', r:0.20, kw:'bong den den led cap cao the'},
-   {n:'Ô tô, xe máy nguyên chiếc mới', r:0.18, kw:'o to xe hoi xe may xe co gioi xe moi'},
-   {n:'Săm lốp, xe đạp, dụng cụ cầm tay', r:0.15, kw:'sam lop xe dap dung cu cam tay'}]},
- {id:'tieu-dung', ten:'Dệt may, giày dép, tiêu dùng', vd:'vải, quần áo, mỹ phẩm, đồ nhựa', a:0.15,
-  kw:'det may vai quan ao soi chi bong len giay dep my pham nuoc hoa dau goi kem duong xa phong bot giat do nhua do choi van phong pham but tui xach hang da gia da gang tay do gia dung van hoa pham tranh anh sach'},
- {id:'hoa-chat', ten:'Hóa chất, dược phẩm, phân bón', vd:'tân dược, hạt nhựa, sơn, thuốc nhuộm', a:0.15,
+   {n:'Gạo, cà phê, tiêu, điều, ngũ cốc, đường, chè, thuốc lá đóng bao', r:0.15, kw:'gao ca phe tieu ho tieu hat dieu dieu ca cao hat dau dau kho dau nanh hat lua mi dong bao ngo bap ngu coc yen mach lua mach duong che tra thuoc la tinh bot san khoai mi bot mi mach nha'}, // #1,2,6,7,8,10,13,14,16
+   {n:'Mì ăn liền, bánh tráng, sữa bột, bột ngọt, muối', r:0.15, kw:'mi an lien banh trang banh phong tom sua bot bot ngot mi chinh muoi'}, // #9,11,12,15
+   {n:'Rượu bia, nước giải khát, nước mắm', r:0.15, kw:'ruou bia nuoc giai khat nuoc ngot do uong nuoc mam'}, // #17,25
+   {n:'Hải sản khô, rau quả khô, gia vị khô, mật ong', r:0.15, kw:'hai san kho ca kho muc kho tom kho rau qua kho long nhan vai kho ot kho toi hanh kho gia vi gung nghe moc nhi nam huong mat ong rau cu qua dong hop'}, // #19,32,33,34,98,99,115,116
+   {n:'Nguyên liệu thức ăn chăn nuôi (bã đậu nành, cám)', r:0.18, kw:'thuc an chan nuoi thuc an gia suc ba dau nanh cam gao cam co ba cai'}, // #4
+   {n:'Bánh kẹo, sô cô la, mứt, nước ép đóng hộp, giấm', r:0.18, kw:'banh keo socola so co la ca cao che pham mut o mai nuoc ep nuoc hoa qua dong hop nuoc sot giam'}, // #117-120
+   {n:'Thịt cá hộp, sữa hộp, dầu ăn đóng thùng', r:0.12, kw:'do hop thit hop ca hop sua hop dau an dau thuc vat dau mo'} // #24,26
+  ]},
+ {id:'dong-lanh', ten:'Hàng đông lạnh, hàng mát', vd:'thủy sản, thịt đông lạnh, trái cây container mát', a:[0.17,0.22], chiA:true,
+  luu:'Áp dụng điều khoản riêng cho hàng đông lạnh (Institute Frozen Meat/Food Clauses); chuyên viên sẽ tư vấn yêu cầu nhiệt độ container lạnh.',
+  items:[
+   {n:'Tôm, cá, thịt, thực phẩm chế biến đông lạnh (container lạnh)', r:0.17, kw:'dong lanh thuy san tom ca muc thit thuc pham che bien container lanh'}, // #27,28,30
+   {n:'Trái cây trong container mát', r:0.17, kw:'trai cay tuoi hoa qua tuoi container mat'}, // #29
+   {n:'Củ giống trong container mát', r:0.22, kw:'cu giong'} // #31
+  ]},
+ {id:'may-moc', ten:'Máy móc, điện tử, xe', vd:'thiết bị, linh kiện, máy tính, ô tô mới', a:[0.12,0.20],
+  luu:'Thiết bị thí nghiệm có thủy tinh, bóng đèn: loại trừ bể vỡ không do tai nạn. Xe mới: loại trừ trầy xước sơn, mất phụ tùng không khai báo trên vận đơn.',
+  items:[
+   {n:'Máy móc thiết bị đóng thùng carton, kiện gỗ, pallet', r:0.12, kw:'may moc thiet bi may cnc day chuyen kien go pallet'}, // #48
+   {n:'Máy móc thiết bị giá trị cao, đóng gói đặc biệt trong container', r:0.18, kw:'may moc gia tri cao dong goi dac biet'}, // #45
+   {n:'Hàng điện tử, máy tính, linh kiện', r:0.15, kw:'dien tu may tinh linh kien ban dan may in may fax photocopy dien thoai'}, // #35,36
+   {n:'Dây điện, cáp điện, cáp quang và phụ kiện', r:0.12, kw:'day dien cap dien cap quang', note:'Dây, cáp điện: loại trừ container trần (flat-rack, open top).'}, // #43
+   {n:'Thiết bị thí nghiệm có ống nghiệm thủy tinh', r:0.20, kw:'thiet bi thi nghiem ong nghiem'}, // #46
+   {n:'Bóng đèn, cáp điện cao thế (container kín)', r:0.20, kw:'bong den bong dien den led cap cao the'}, // #44,47
+   {n:'Ô tô, xe máy nguyên chiếc mới', r:0.18, kw:'o to xe hoi xe may xe co gioi xe moi'}, // #37,38
+   {n:'Xe đạp, phụ tùng xe đạp', r:0.15, kw:'xe dap phu tung xe dap'}, // #39
+   {n:'Săm lốp, sản phẩm cao su, dụng cụ cầm tay, máy khâu', r:0.12, kw:'sam lop cao su dung cu cam tay dung cu co khi may khau'} // #40,41,42,94
+  ]},
+ {id:'tieu-dung', ten:'Dệt may, giày dép, tiêu dùng', vd:'vải, quần áo, mỹ phẩm, đồ nhựa', a:[0.12,0.20],
+  items:[
+   {n:'Quần áo, vải, sợi, len, khăn', r:0.15, kw:'det may vai quan ao soi chi bong len khan toc gia'}, // #60,72
+   {n:'Giày dép, túi xách, hàng da, găng tay, vợt thể thao', r:0.15, kw:'giay dep tui xach hang da gia da gang tay vot the thao'}, // #56,61,62,63
+   {n:'Mỹ phẩm, nước hoa, dầu gội, sản phẩm dưỡng da', r:0.15, kw:'my pham nuoc hoa dau goi kem duong duong da kem danh rang'}, // #64,71
+   {n:'Đồ nhựa gia dụng, đồ chơi nhựa', r:0.15, kw:'do nhua do choi nhua gia dung'}, // #56
+   {n:'Xà phòng, bột giặt, đồ dùng gia đình, bút, văn phòng phẩm', r:0.12, kw:'xa phong bot giat do dung gia dinh noi tro but van phong pham bong ban cau long'}, // #67,68,69,70,121
+   {n:'Tranh ảnh, phim ảnh, tranh sơn dầu', r:0.20, kw:'tranh anh phim anh tranh son dau', note:'Tranh ảnh: phải có tài liệu chứng minh giá trị hàng hóa.'} // #50
+  ]},
+ {id:'hoa-chat', ten:'Hóa chất, dược phẩm, phân bón', vd:'tân dược, hạt nhựa, sơn, thuốc nhuộm', a:[0.14,0.18],
   luu:'Hóa chất lỏng, sơn, tinh dầu, keo, mực in: loại trừ cháy nổ tự nhiên.',
-  kw:'hoa chat duoc pham tan duoc nguyen lieu thuoc phan bon hat nhua nhua poly son vecni thuoc nhuom thuoc tru sau bao ve thuc vat soda keo dan muc in tinh dau huong lieu'},
- {id:'sat-thep', ten:'Sắt thép, vật liệu xây dựng', vd:'thép cuộn, gạch ốp lát, xi măng, gỗ nguyên liệu', a:0.15,
-  luu:'Sắt thép: loại trừ ô-xy hóa, gỉ sét, biến màu tự nhiên nếu không do tai nạn.',
-  kw:'sat thep ton thep cuon phoi thep kim loai nhom dong que han gach da op lat xi mang clinker thach cao da voi cat dat set nhua duong go tron go dam go nguyen lieu vat lieu xay dung'},
- {id:'do-go', ten:'Đồ gỗ, mây tre, thủ công', vd:'nội thất, ván sàn, mây tre đan, thảm', a:[0.12,0.22],
-  luu:'Đồ gỗ nội thất: loại trừ nứt, cong vênh, trầy xước không do tai nạn. Mây tre: loại trừ nấm mốc do hấp hơi.',
   items:[
-   {n:'Đồ gỗ nội thất', r:0.22, kw:'do go noi that ban ghe tu giuong sofa'},
-   {n:'Gỗ ván sàn', r:0.15, kw:'van san san go'},
-   {n:'Mây tre đan, đũa, tăm, nhang', r:0.12, kw:'may tre dan dua tam nhang huong guoc coi'},
-   {n:'Thảm, chiếu, hàng thêu, đồ bạc', r:0.15, kw:'tham chieu coi theu ren to tam do bac thu cong my nghe hoa gia'}]},
- {id:'de-vo', ten:'Hàng dễ vỡ', vd:'gốm sứ, thủy tinh, sơn mài, kính tấm', a:[0.15,0.70],
+   {n:'Tân dược, nguyên liệu sản xuất tân dược', r:0.15, kw:'duoc pham tan duoc nguyen lieu thuoc'}, // #59
+   {n:'Nhựa poly, hạt nhựa đóng bao', r:0.15, kw:'hat nhua nhua poly'}, // #55
+   {n:'Phân bón đóng bao', r:0.15, kw:'phan bon'}, // #18
+   {n:'Tinh dầu, hương liệu, keo dán, mực in', r:0.15, kw:'tinh dau huong lieu keo dan muc in'}, // #54
+   {n:'Hóa chất lỏng đóng thùng, vécni', r:0.14, kw:'hoa chat long vecni'}, // #52
+   {n:'Sơn các loại đóng thùng', r:0.15, kw:'son'}, // #76
+   {n:'Thuốc trừ sâu, thuốc nhuộm', r:0.16, kw:'thuoc tru sau bao ve thuc vat thuoc nhuom'}, // #53,58
+   {n:'Sô đa hóa chất đóng bao', r:0.18, kw:'soda so da hoa chat'} // #57
+  ]},
+ {id:'sat-thep', ten:'Sắt thép, vật liệu xây dựng', vd:'thép cuộn, tôn, gạch ốp lát, gỗ nguyên liệu', a:[0.12,0.18],
+  luu:'Sắt thép, tôn: loại trừ ô-xy hóa, gỉ sét, biến màu tự nhiên nếu không do tai nạn.',
+  items:[
+   {n:'Sắt thép dạng kiện, cuộn, thanh; tôn; kim loại màu', r:0.12, kw:'sat thep ton thep cuon kim loai mau nhom dong'}, // #80,81,82
+   {n:'Que hàn', r:0.15, kw:'que han'}, // #77
+   {n:'Gạch, đá ốp lát đóng thùng carton', r:0.18, kw:'gach da op lat'}, // #78
+   {n:'Nhựa đường đóng phuy', r:0.12, kw:'nhua duong'}, // #79
+   {n:'Gỗ nguyên liệu dạng thanh, tấm, miếng', r:0.15, kw:'go nguyen lieu go thanh go tam go xe', note:'Gỗ nguyên liệu: loại trừ gãy, nứt, cong vênh, trầy xước nếu không do tai nạn.'} // #89
+  ]},
+ {id:'do-go', ten:'Đồ gỗ, mây tre, thủ công', vd:'nội thất, ván sàn, mây tre đan, thảm', a:[0.12,0.25],
+  luu:'Đồ gỗ, ván sàn: loại trừ gãy, nứt, cong vênh, trầy xước không do tai nạn. Mây tre, nhang: loại trừ nấm mốc do hấp hơi.',
+  items:[
+   {n:'Đồ gỗ nội thất tháo rời, đóng gói trong bao kiện', r:0.22, kw:'do go noi that ban ghe tu giuong sofa thao roi'}, // #92
+   {n:'Đồ gỗ chạm trổ đã lắp thành bàn, ghế, tủ (chèn lót kỹ)', r:0.25, kw:'do go cham tro tram tro da lap'}, // #91
+   {n:'Gỗ ván sàn', r:0.16, kw:'van san san go'}, // #90
+   {n:'Mây tre đan, đũa, tăm, guốc', r:0.12, kw:'may tre dan tre nua song may dua tam guoc'}, // #83,84,85,87,88
+   {n:'Hương (nhang)', r:0.15, kw:'huong nhang'}, // #86
+   {n:'Thảm, chiếu cói, hàng thêu ren, đồ bạc', r:0.15, kw:'tham chieu coi theu ren to tam do bac thu cong my nghe hoa gia'} // #107,109,110,111,113
+  ]},
+ {id:'de-vo', ten:'Hàng dễ vỡ', vd:'gốm sứ, thủy tinh, sơn mài, kính tấm', a:[0.30,2.00],
   luu:'Hàng dễ vỡ: loại trừ bể vỡ không do tai nạn; một số mặt hàng có mức khấu trừ riêng.',
   items:[
-   {n:'Ly, tách, chén thủy tinh, sành sứ', r:0.15, kw:'ly tach chen thuy tinh sanh su bat dia', note:'Mức khấu trừ tối thiểu 1% số tiền bảo hiểm.'},
-   {n:'Gốm sứ mỹ nghệ', r:0.40, kw:'gom su my nghe binh lo'},
-   {n:'Sừng, ngà, sơn mài', r:0.70, kw:'sung nga son mai doi moi'},
-   {n:'Kính tấm', r:2.00, kw:'kinh tam kinh xay dung guong', note:'Mức khấu trừ tối thiểu 2% số tiền bảo hiểm.'}]},
- {id:'giay', ten:'Giấy, bao bì', vd:'giấy cuộn, carton, bao tải', a:0.12,
-  luu:'Loại trừ ướt mốc do hấp hơi, nhiễm bẩn nếu không do tai nạn.',
-  kw:'giay giay cuon carton bao bi thung hop bao tai bot giay'},
+   {n:'Ly, tách, chén thủy tinh, sành sứ – đóng thùng carton', r:1.00, kw:'ly tach chen thuy tinh sanh su bat dia carton', note:'Mức khấu trừ tối thiểu 1%.'}, // #74
+   {n:'Ly, tách, chén thủy tinh, sành sứ – carton chèn lót kỹ, đóng kiện gỗ', r:0.30, kw:'ly tach chen thuy tinh sanh su bat dia kien go', note:'Mức khấu trừ tối thiểu 0,5%.'}, // #75
+   {n:'Đồ sành sứ thủ công mỹ nghệ', r:0.40, kw:'gom su my nghe binh lo sanh su thu cong'}, // #112
+   {n:'Sừng, ngà, sơn mài, đồi mồi', r:0.70, kw:'sung nga son mai doi moi'}, // #108
+   {n:'Kính tấm đóng kiện', r:2.00, kw:'kinh tam kinh xay dung guong', note:'Mức khấu trừ tối thiểu 2%.'} // #73
+  ]},
+ {id:'giay', ten:'Giấy, bao bì', vd:'giấy cuộn, carton, bao tải', a:[0.12,0.15],
+  luu:'Giấy, bao bì: loại trừ ướt mốc do hấp hơi, nhiễm bẩn nếu không do tai nạn.',
+  items:[
+   {n:'Giấy cuộn, giấy các loại, bao bì carton, nguyên liệu giấy', r:0.12, kw:'giay giay cuon carton bao bi thung hop vo hop bot giay nguyen lieu giay'}, // #102,103,105,106
+   {n:'Bao tải đay, gai', r:0.15, kw:'bao tai day gai'} // #104
+  ]},
  {id:'da-dung', ten:'Hàng cũ, phế liệu, tạm nhập', vd:'máy cũ, sắt phế liệu, tạm nhập tái xuất', chiC:true, c:0.07,
-  luu:'Hàng đã qua sử dụng, phế liệu, tạm nhập tái xuất và đồ dùng cá nhân chỉ nhận bảo hiểm điều kiện C; có thể mua thêm rủi ro phụ.',
-  kw:'hang cu qua su dung second hand may cu phe lieu sat phe lieu tam nhap tai xuat tam xuat tai nhap do dung ca nhan chuyen nha'},
- {id:'sieu-truong', ten:'Hàng siêu trường, siêu trọng', vd:'cẩu, cánh quạt điện gió, thiết bị dự án', chiC:true, c:0.10, thamDinh:true,
-  luu:'Hàng siêu trường, siêu trọng chỉ nhận điều kiện C và cần thẩm định phương án xếp dỡ, chằng buộc trước khi cấp đơn.',
+  luu:'Hàng đã qua sử dụng, phế liệu, tạm nhập tái xuất chỉ nhận bảo hiểm điều kiện C; có thể mua thêm rủi ro phụ.',
+  kw:'hang cu qua su dung second hand may cu phe lieu sat phe lieu tam nhap tai xuat tam xuat tai nhap'},
+ {id:'sieu-truong', ten:'Hàng siêu trường, siêu trọng', vd:'cẩu, cánh quạt điện gió, thiết bị dự án', lienHe:true,
+  lh:'Hàng siêu trường, siêu trọng cần chuyên viên thẩm định phương án xếp dỡ, chằng buộc và hành trình trước khi báo phí.',
   kw:'sieu truong sieu trong cau gian cau truc canh quat dien gio thiet bi du an hang qua kho'},
  {id:'dac-biet', ten:'Hàng rời & hàng đặc biệt', vd:'chở xá, xăng dầu, than quặng, vỏ container, đồ cổ, đá quý', lienHe:true,
-  kw:'hang roi cho xa ham tau xang dau gas khi hoa long than quang khoang san do co tac pham nghe thuat dong vat song da quy vang ngoc trai trien lam hang ca nhan vo container container rong'}
+  kw:'hang roi cho xa ham tau ham hang xang dau gas khi hoa long than quang khoang san xi mang clinker thach cao da voi cat dat set phoi thep go tron go long do co tac pham nghe thuat dong vat song da quy vang ngoc trai trien lam hang ca nhan do dung ca nhan chuyen nha vo container container rong'}
 ];
 
 var $=function(id){return document.getElementById(id)};
@@ -163,16 +213,19 @@ var curBtns=root.querySelectorAll('.cargo-calc-cur button');
 $('cargo-calc-110').addEventListener('change',function(){ st.k110=this.checked; tinh(); });
 
 /* tính phí */
+/* p = STBH × tỷ lệ gốc. Dưới phí tối thiểu: USD → 10; VNĐ → p=null (hiện "10 USD", không quy đổi tiền đồng). */
 function phi(rate,stbh){
-  var p=stbh*rate/100*HE_SO*(1+VAT);
+  var p=stbh*rate/100;
   p = st.cur==='VND' ? Math.round(p/1000)*1000 : Math.round(p*100)/100;
-  var min=MIN[st.cur];
-  return {p:Math.max(p,min), min:p<min};
+  if(st.cur==='USD') return p<MIN.USD ? {p:MIN.USD, min:true} : {p:p, min:false};
+  return p<MIN_VND_NGUONG ? {p:null, min:true} : {p:p, min:false};
 }
 function tien(n){
   return st.cur==='VND' ? Math.round(n).toLocaleString('vi-VN')+'đ'
     : n.toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2})+' USD';
 }
+function soPhi(x){ return x.p==null ? MIN.USD+' USD' : tien(x.p); }
+function pct(r){ return r.toLocaleString('vi-VN',{maximumFractionDigits:2})+'%'; }
 
 var DK={
   A:{ten:'Điều kiện A – Toàn diện', mo:'Mọi rủi ro gây mất mát, hư hỏng hàng hóa, trừ các loại trừ ghi trong điều khoản.'},
@@ -189,11 +242,11 @@ function khongApDung(t){ return '<div class="cargo-calc-price"><small>'+t+'</sma
 function giaHtml(r1,r2,stbh){
   var a=phi(r1,stbh);
   if(r2==null||r2===r1){
-    return '<div class="cargo-calc-price">'+tien(a.p)+(a.min?'<span class="cargo-calc-min">Phí tối thiểu</span>':'')+'</div>';
+    return '<div class="cargo-calc-price">'+soPhi(a)+(a.min?'<span class="cargo-calc-min">Phí tối thiểu (đã gồm VAT)</span>':'')+'<small>Tỷ lệ phí tham khảo '+pct(r1)+'</small></div>';
   }
   var b=phi(r2,stbh);
   if(a.p===b.p) return giaHtml(r1,null,stbh);
-  return '<div class="cargo-calc-price">'+tien(a.p)+' – '+tien(b.p)+'<small>tùy mặt hàng cụ thể</small></div>';
+  return '<div class="cargo-calc-price">'+soPhi(a)+' – '+soPhi(b)+'<small>Tỷ lệ phí tham khảo '+pct(r1)+' – '+pct(r2)+', tùy mặt hàng</small></div>';
 }
 
 var tomTat='', quanTam='';
@@ -236,26 +289,26 @@ function tinhPhi(){
   }
   var chinh=phi(rChinh,stbh), anyMin=chinh.min;
   var stbhHien = st.cur==='VND' ? Math.round(stbh) : Math.round(stbh*100)/100;
-  html+='<p class="cargo-calc-protect">Bảo vệ <b>'+tien(stbhHien)+'</b> giá trị hàng hóa'+(anyMin?'':' với chi phí chỉ từ <b>'+tien(chinh.p)+'</b>')+'.</p>';
+  html+='<p class="cargo-calc-protect">Số tiền bảo hiểm <b>'+tien(stbhHien)+'</b>. Phí tham khảo theo tỷ lệ phí gốc của biểu phí. Phí chính thức theo bản chào phí.</p>';
   out.innerHTML=html;
 
   var n=[];
   if(anyMin) n.push(['warn','Lô hàng nhỏ đang tính ở mức phí tối thiểu cho một giấy chứng nhận. Nếu doanh nghiệp có nhiều lô trong năm, hãy hỏi chuyên viên phương án bảo hiểm cả năm thay vì cấp lẻ từng lô.']);
-  if(g.thamDinh) n.push(['warn','Nhóm hàng này cần chuyên viên thẩm định phương án xếp dỡ, chằng buộc trước khi chốt phí. Gửi số điện thoại để được hỗ trợ sớm.']);
-  n.push(['ok','Nhập khẩu theo giá CIF? Người bán chỉ bắt buộc mua điều kiện C, mức thấp nhất. Mua điều kiện A ở trong nước giúp bạn tự chủ phạm vi bảo vệ và được bồi thường ngay tại Việt Nam.']);
+  n.push(['ok','Nhập khẩu theo giá CIF? Người bán chỉ bắt buộc mua điều kiện C, mức bảo hiểm tối thiểu. Mua điều kiện A trong nước giúp bạn tự chủ phạm vi bảo hiểm và làm hồ sơ bồi thường ngay tại Việt Nam.']);
   n.push(['ok','Bảo hiểm phải có hiệu lực trước khi hàng bắt đầu được vận chuyển. Gửi yêu cầu sớm để kịp ngày tàu chạy hoặc chuyến bay cất cánh.']);
   var ln=(it&&it.note)?it.note+' ':'';
   if(g.luu||ln) n.push(['info','Lưu ý nhóm hàng: '+ln+(g.luu||'')+' Chuyên viên sẽ giải thích rõ phạm vi trước khi cấp đơn.']);
   notes.innerHTML=n.map(function(x){ return '<li'+(x[0]==='warn'?' class="is-warn"':'')+'>'+(x[0]==='ok'?ICON_OK:ICON_I)+'<span>'+x[1]+'</span></li>'; }).join('');
 
-  var phiA = g.chiC ? '—' : tien(phi(rA1,stbh).p)+(rA2!==rA1?' – '+tien(phi(rA2,stbh).p):'');
-  var phiB = (g.chiC||g.chiA) ? '—' : tien(phi(RATE_B,stbh).p);
-  var phiC = g.chiA ? '—' : tien(phi(g.chiC?g.c:RATE_C,stbh).p);
-  tomTat='Nhóm hàng: '+g.ten+(it?' / '+it.n:'')+' | Giá trị hóa đơn: '+dinhDang(st.v)+' '+st.cur+' | STBH: '+tien(stbhHien)+(st.k110?' (110%)':' (100%)')+' | Phí ước tính (gồm VAT) A: '+phiA+' · B: '+phiB+' · C: '+phiC;
+  var phiA = g.chiC ? '—' : soPhi(phi(rA1,stbh))+' ('+pct(rA1)+')'+(rA2!==rA1?' – '+soPhi(phi(rA2,stbh))+' ('+pct(rA2)+')':'');
+  var phiB = (g.chiC||g.chiA) ? '—' : soPhi(phi(RATE_B,stbh))+' ('+pct(RATE_B)+')';
+  var phiC = g.chiA ? '—' : soPhi(phi(g.chiC?g.c:RATE_C,stbh))+' ('+pct(g.chiC?g.c:RATE_C)+')';
+  tomTat='Nhóm hàng: '+g.ten+(it?' / '+it.n:'')+' | Giá trị hóa đơn: '+dinhDang(st.v)+' '+st.cur+' | STBH: '+tien(stbhHien)+(st.k110?' (110%)':' (100%)')+' | Phí tham khảo theo tỷ lệ gốc biểu phí, chưa gồm thuế (tối thiểu 10 USD đã gồm VAT) A: '+phiA+' · B: '+phiB+' · C: '+phiC;
   ga('hh_xnk_xem_phi',{nhom:g.id, tien_te:st.cur});
 }
 function veLienHe(g){
-  $('cargo-calc-out').innerHTML='<div class="cargo-calc-contact"><b>Nhóm hàng này cần chào phí riêng</b>Hàng chở xá trong hầm tàu, xăng dầu, than quặng, vỏ container và hàng hạn chế (đồ cổ, đá quý, động vật sống…) được chào phí theo điều khoản và hành trình cụ thể. Chuyên viên sẽ báo phí sau khi trao đổi ngắn với bạn.</div>';
+  var mo=g.lh||'Hàng chở xá trong hầm tàu, xăng dầu, than quặng, xi măng, vỏ container và hàng hạn chế (đồ cổ, đá quý, động vật sống…) được chào phí theo điều khoản và hành trình cụ thể.';
+  $('cargo-calc-out').innerHTML='<div class="cargo-calc-contact"><b>Nhóm hàng này cần chào phí riêng</b>'+esc(mo)+' Chuyên viên sẽ báo phí sau khi trao đổi ngắn với bạn.</div>';
   $('cargo-calc-lead-h').textContent='Để lại số điện thoại để nhận báo phí';
   tomTat='Nhóm hàng: '+g.ten+' (cần chào phí riêng)'+(st.v?' | Giá trị hóa đơn: '+dinhDang(st.v)+' '+st.cur:'')+(q.value?' | Mô tả: '+q.value:'');
 }

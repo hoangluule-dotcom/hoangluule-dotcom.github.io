@@ -1,0 +1,667 @@
+{
+ "built": "2026-12-09 05:18",
+ "san_pham": [
+  {
+   "ten": "TNDS ô tô",
+   "trang": [
+    "^bao-hiem-tnds-oto\\.html$",
+    "^tnds-xe-.*\\.html$",
+    "^cap-don-tnds\\.html$",
+    "^tin-tuc/.*tnds.*\\.html$"
+   ],
+   "hoi_dap": "TNDS.*ô tô|ô tô.*TNDS",
+   "trang_chinh": "/bao-hiem-tnds-oto",
+   "khong_ap_dung": [
+    "xe may",
+    "mo to",
+    "moto",
+    "xe gan may",
+    "xe dap dien"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt 3 dòng",
+     "x": "Bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe ô tô theo NĐ 67/2023. Bồi thường thay chủ xe cho thiệt hại về sức khỏe, tính mạng và tài sản của bên thứ ba, và về sức khỏe, tính mạng của hành khách trên xe, do xe gây ra; giới hạn tối đa 150 triệu/người/vụ về người và 100 triệu/vụ về tài sản. Phí do Nhà nước quy định theo loại xe, xe 5 chỗ gia đình 480.700đ/năm gồm VAT."
+    },
+    {
+     "h": "Ai nên mua",
+     "x": "Mọi chủ xe ô tô, máy kéo, rơ moóc, sơ mi rơ moóc tham gia giao thông (bắt buộc)."
+    },
+    {
+     "h": "Bảo vệ gì",
+     "x": "Bên thứ ba: thiệt hại ngoài hợp đồng về sức khỏe, tính mạng và tài sản. Hành khách trên xe: chỉ sức khỏe, tính mạng (không gồm hành lý, tài sản). Thiệt hại phải do xe tham gia giao thông, hoạt động gây ra (Điều 7.1)."
+    },
+    {
+     "h": "Số tiền bảo hiểm",
+     "x": "| Gói | Giới hạn | Căn cứ | |---|---|---| | Bắt buộc | Về người tối đa 150 triệu/người/vụ; tài sản tối đa 100 triệu/vụ | Điều 6 | | TNDS tự nguyện DBV (mua thêm) | Tổng mức (đã gồm phần bắt buộc): về người tới 500 triệu/người/vụ; tài sản tới 500 triệu/vụ; hành khách tới 100 triệu/người/vụ (xe kinh doanh chở người, không gồm lái, phụ xe); tổng tới 5 tỷ/vụ. Xe đầu kéo: 100 triệu/người, 100 triệu tài sản | QĐ 598 PL03 mục A| Đây là giới hạn tối đa, không phải số tiền cố định; số tiền thực tế theo thiệt hại, mức độ lỗi và Phụ lục VI (Điều 12.6)."
+    },
+    {
+     "h": "Sản phẩm bổ sung mua kèm (DBV)",
+     "x": "- TNDS tự nguyện: nâng tổng mức trách nhiệm như bảng trên. Phí = tổng mức trách nhiệm đã chọn × tỷ lệ theo loại xe (xe dưới 6 chỗ gia đình 0,25% về người, 0,25% về tài sản; gồm VAT). Phần bắt buộc tách riêng trong hợp đồng (NĐ 67 Điều 4.3). - Tai nạn lái xe và người được chở trên xe: tới 500 triệu/người/vụ (không áp dụng trên 500 triệu), tổng tới 5 tỷ/vụ. Phí = số tiền bảo hiểm × 0,10% (đến 100 triệu/người) hoặc 0,15% (trên 100 đến 500 triệu/người) × số người; không chịu thuế GTGT . - TNDS của chủ xe với hàng hóa trên xe (xe tải): tới 20 triệu × số tấn trọng tải/vụ; phí 0,6% × mức trách nhiệm (gồm VAT). - Thời hạn khác 1 năm: dưới 30 ngày = phí năm/12; 2 năm 190%, 3 năm 280%, 4 năm 370%, 5 năm 460% phí năm; còn lại phí năm/365 × số ngày (QĐ 598 PL04). - Bảng đầy đủ: 11.01@DBV, 11.02@DBV."
+    },
+    {
+     "h": "Phí tham khảo",
+     "x": "- Không kinh doanh: dưới 6 chỗ 480.700đ · 6–11 chỗ 873.400đ · 12–24 chỗ 1.397.000đ · trên 24 chỗ 2.007.500đ · pickup 480.700đ (gồm VAT) - Kinh doanh: từ 831.600đ (dưới 6 chỗ) tới 5.294.300đ (25 chỗ); xe tải từ 938.300đ - Yếu tố thay đổi phí: mục đích sử dụng, số chỗ theo đăng ký / trọng tải, loại đặc biệt (taxi, đầu kéo…), thời hạn; DBV chủ động điều chỉnh tối đa ±15% theo lịch sử bồi thường của xe hoặc lịch sử gây tai nạn của chủ xe (Điều 8.2). - Bảng đầy đủ: file \"02 Biểu phí\"."
+    },
+    {
+     "h": "Không bảo vệ gì",
+     "x": "- Không thuộc phạm vi: xe của chính chủ xe; tài sản, hành lý của hành khách (Điều 5, 7.1). - Loại trừ (Điều 7.2): cố ý gây thiệt hại; lái xe cố ý bỏ chạy và không thực hiện trách nhiệm dân sự; lái xe không đủ tuổi, không có giấy phép lái xe hoặc giấy phép không hợp lệ; thiệt hại gián tiếp; thiệt hại tài sản khi lái xe có nồng độ cồn vượt mức trị số bình thường theo hướng dẫn Bộ Y tế hoặc dùng ma túy, chất kích thích bị cấm; tài sản bị mất cắp hoặc bị cướp trong tai nạn; tài sản đặc biệt (vàng bạc, đá quý, giấy tờ có giá trị như tiền, đồ cổ, tranh ảnh quý hiếm, thi hài, hài cốt); chiến tranh, khủng bố, động đất."
+    },
+    {
+     "h": "Điều kiện tham gia",
+     "x": "- Xe còn niên hạn sử dụng (DBV được từ chối bán cho xe hết niên hạn — Điều 4.5a). - Mỗi xe được cấp 1 Giấy chứng nhận; nhiều hợp đồng TNDS cho cùng xe thì bồi thường theo hợp đồng đầu tiên, hoàn 100% phí các hợp đồng còn lại (Điều 10.1, 12.9). - Thời hạn 1–3 năm; dưới 1 năm chỉ cho các trường hợp Điều 9 (xe nước ngoài tạm nhập, xe niên hạn dưới 1 năm, xe đăng ký tạm thời, đưa nhiều xe về cùng ngày)."
+    },
+    {
+     "h": "Thủ tục mua",
+     "x": "Online trên dbv247.com.vn, nhận giấy chứng nhận điện tử; hoặc để lại số điện thoại để được gọi lại."
+    },
+    {
+     "h": "Khi cần bồi thường",
+     "x": "Gọi ngay tổng đài DBV 1900 96 96 90 (hoạt động 24/7); gửi thông báo trong 5 ngày làm việc kể từ ngày tai nạn. DBV tạm ứng về người trong 3 ngày làm việc kể từ khi nhận thông báo; bồi thường trong 15 ngày từ khi nhận đủ hồ sơ hợp lệ. Chi tiết: file \"04 Bồi thường\"."
+    }
+   ]
+  }
+ ],
+ "hoi_dap": [
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-001",
+   "q": "Bảo hiểm TNDS bắt buộc xe ô tô là gì? Tại sao nhà nước lại bắt buộc phải mua?",
+   "a": "Là bảo hiểm trách nhiệm dân sự của chủ xe theo quy định pháp luật: khi xe gây tai nạn, DBV bồi thường thay chủ xe cho bên thứ ba (về sức khỏe, tính mạng và tài sản) và cho hành khách trên xe (chỉ về sức khỏe, tính mạng), trong giới hạn 150 triệu đồng/người/vụ về người và 100 triệu đồng/vụ về tài sản. Mục đích là để người bị thiệt hại được bồi thường, tạm ứng kịp thời."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-002",
+   "q": "Đã mua bảo hiểm thân vỏ (bảo hiểm hai chiều) rồi thì có cần mua TNDS bắt buộc nữa không?",
+   "a": "Vẫn phải có. Bảo hiểm thân vỏ (vật chất xe) là bảo hiểm tự nguyện, bồi thường xe của chính bạn; TNDS bắt buộc bồi thường cho bên thứ ba và hành khách. Hai loại không thay thế nhau. Khi một hợp đồng gồm cả phần bắt buộc và phần mở rộng, doanh nghiệp bảo hiểm phải tách riêng phần bảo hiểm bắt buộc trong hợp đồng."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-003",
+   "q": "Mua TNDS thì quyền lợi thuộc về ai? Xe tôi bị hỏng khi va chạm có được đền không?",
+   "a": "Quyền lợi là DBV bồi thường thay bạn cho thiệt hại bạn gây ra cho bên thứ ba (người, tài sản) và hành khách (người). Xe của chính bạn bị hỏng thì không thuộc phạm vi TNDS — cần bảo hiểm vật chất xe."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-004",
+   "q": "Ai là \"bên thứ ba\"? Người ngồi trên xe tôi có được tính là bên thứ ba không?",
+   "a": "Bên thứ ba là người bị thiệt hại về sức khỏe, tính mạng, tài sản do xe gây ra, trừ: người lái xe, người trên xe, hành khách trên chính xe đó, và chủ sở hữu xe — trừ trường hợp chủ sở hữu đã giao xe cho tổ chức, cá nhân khác chiếm hữu, sử dụng. Người ngồi trên xe bạn không phải bên thứ ba. Hành khách trên xe được bảo hiểm riêng về sức khỏe, tính mạng theo quy định."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-005",
+   "q": "Nghị định mới nhất về bảo hiểm TNDS bắt buộc là nghị định nào? Có thay đổi gì không?",
+   "a": "Hiện áp dụng Nghị định 67/2023/NĐ-CP, được sửa đổi bởi Nghị định 220/2026/NĐ-CP có hiệu lực từ 01/07/2026. Với TNDS ô tô, nghị định sửa đổi chỉ thay cụm từ \"người thứ ba\" bằng \"bên thứ ba\"; mức phí và giới hạn bồi thường không đổi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-006",
+   "q": "Mức phạt của CSGT nếu không có hoặc quên mang bảo hiểm TNDS ô tô là bao nhiêu?",
+   "a": "Mức phạt do nghị định xử phạt vi phạm hành chính giao thông quy định. Tư vấn viên sẽ gửi anh/chị mức phạt chính xác theo văn bản hiện hành."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-007",
+   "q": "Bảo hiểm hết hạn hôm qua, hôm nay mua lại thì có bị phạt nguội hay truy thu không?",
+   "a": "Bảo hiểm mới có hiệu lực từ thời điểm ghi trên giấy chứng nhận, không có hiệu lực ngược; tai nạn xảy ra trong khoảng thời gian không có bảo hiểm sẽ không được bảo hiểm bồi thường. Về việc xử phạt, tư vấn viên sẽ trả lời theo văn bản xử phạt hiện hành."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-008",
+   "q": "Xe ít đi, chủ yếu để trong hầm, thỉnh thoảng mới chạy thì có bắt buộc phải mua không?",
+   "a": "Có. Chủ xe cơ giới tham gia giao thông phải mua bảo hiểm TNDS bắt buộc, không phân biệt xe đi nhiều hay ít. Thời hạn thông thường từ 1 đến 3 năm (dưới 1 năm chỉ cho các trường hợp tại Điều 9)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-009",
+   "q": "Xe mới mua đang chờ cấp biển số (biển tạm) thì có mua được bảo hiểm TNDS không?",
+   "a": "Mua được. Xe đăng ký tạm thời được mua bảo hiểm với thời hạn dưới 1 năm. Giấy chứng nhận ghi biển số (tạm) và số khung, số máy của xe."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-010",
+   "q": "Xe biển vàng (kinh doanh vận tải) và biển trắng (không kinh doanh) khác nhau thế nào về bảo hiểm này?",
+   "a": "Quyền lợi và giới hạn bồi thường như nhau. Khác ở mức phí: xe kinh doanh vận tải tính theo số chỗ theo đăng ký ở bảng riêng và cao hơn. Ví dụ xe dưới 6 chỗ: không kinh doanh 480.700đ, kinh doanh 831.600đ/năm (đã gồm VAT 10%)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-011",
+   "q": "Xe bán tải (Pickup) tính phí theo xe chở người hay xe chở hàng?",
+   "a": "Bán tải, minivan có dòng phí riêng \"xe vừa chở người vừa chở hàng\", không tính theo xe tải. Không kinh doanh: 480.700đ/năm; kinh doanh vận tải: 1.026.300đ/năm (đã gồm VAT 10%)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-012",
+   "q": "Mua xe cũ, chủ cũ vẫn còn hạn bảo hiểm TNDS thì tôi dùng tiếp được hay phải mua mới?",
+   "a": "Bảo hiểm không mặc nhiên chuyển sang chủ mới. Khi chuyển quyền sở hữu trong thời hạn bảo hiểm, chủ xe cũ có quyền chấm dứt hợp đồng theo Điều 11. Anh/chị nên liên hệ DBV để xác nhận tình trạng hợp đồng và cập nhật thông tin, hoặc mua bảo hiểm mới đứng tên mình."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-013",
+   "q": "Xe vay trả góp, có bắt buộc mua TNDS đúng hãng ngân hàng chỉ định không?",
+   "a": "Bảo hiểm TNDS bắt buộc được mua tại bất kỳ doanh nghiệp bảo hiểm nào được phép triển khai nghiệp vụ này. Về yêu cầu riêng của ngân hàng trong hợp đồng vay, tư vấn viên sẽ trao đổi cụ thể."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-014",
+   "q": "Thời hạn bảo hiểm TNDS tối thiểu và tối đa là bao lâu? Có mua theo tháng được không?",
+   "a": "Tối thiểu 1 năm, tối đa 3 năm. Chỉ một số trường hợp được mua dưới 1 năm: xe nước ngoài tạm nhập, tái xuất có thời hạn tham gia giao thông tại Việt Nam dưới 1 năm; xe có niên hạn sử dụng dưới 1 năm; xe đăng ký tạm thời; hoặc chủ xe có nhiều xe mua vào các thời điểm khác nhau và năm sau muốn đưa về cùng một thời điểm (thời hạn bằng hiệu lực còn lại của hợp đồng đầu tiên trong năm)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-015",
+   "q": "Bảo hiểm TNDS điện tử (bản mềm trên điện thoại) có giá trị như bản giấy khi CSGT kiểm tra không?",
+   "a": "Có. Giấy chứng nhận điện tử hợp lệ khi tuân thủ Luật Giao dịch điện tử và có đủ các nội dung bắt buộc như bản giấy (thông tin chủ xe, biển số, số khung, số máy, thời hạn, giới hạn trách nhiệm, đường dây nóng, mã số, mã vạch…)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-016",
+   "q": "Phí TNDS xe 4 chỗ, 5 chỗ, 7 chỗ không kinh doanh hiện nay bao nhiêu một năm?",
+   "a": "Xe dưới 6 chỗ (4–5 chỗ) không kinh doanh: 437.000đ chưa VAT, tức 480.700đ/năm. Xe 6–11 chỗ (7 chỗ) không kinh doanh: 794.000đ chưa VAT, tức 873.400đ/năm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-017",
+   "q": "Sao cùng xe 5 chỗ mà xe chạy Grab/taxi đắt hơn xe gia đình nhiều vậy?",
+   "a": "Phí do Nhà nước quy định theo loại xe và mục đích sử dụng. Xe đăng ký kinh doanh vận tải dưới 6 chỗ là 831.600đ/năm; taxi tính bằng 170% phí xe kinh doanh cùng số chỗ, tức 1.413.720đ/năm; xe gia đình 480.700đ/năm (đã gồm VAT)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-018",
+   "q": "Phí này là giá niêm yết của Nhà nước hay mỗi công ty thu một giá?",
+   "a": "Mức phí do Chính phủ quy định tại Phụ lục I Nghị định 67, áp dụng chung. Doanh nghiệp chỉ được chủ động tăng hoặc giảm tối đa 15% căn cứ lịch sử bồi thường của từng xe hoặc lịch sử gây tai nạn của chủ xe."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-019",
+   "q": "Bên em có chiết khấu, giảm giá gì so với giá trên ấn chỉ không?",
+   "a": "Phí TNDS theo mức Nhà nước quy định. Biên điều chỉnh tối đa 15% chỉ áp dụng theo lịch sử bồi thường, tai nạn của từng xe, không phải chương trình giảm giá."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-020",
+   "q": "Mua gộp TNDS và thân vỏ thì có được giảm giá sâu hơn không?",
+   "a": "Phí TNDS bắt buộc theo mức Nhà nước quy định. Với bảo hiểm thân vỏ, tư vấn viên sẽ báo giá theo biểu phí của DBV cho từng xe."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-021",
+   "q": "Mua thời hạn 2 hoặc 3 năm liên tục có được chiết khấu thêm không?",
+   "a": "Với TNDS bắt buộc: không có quy định giảm phí riêng vì mua nhiều năm; phí tính bằng phí năm chia 365 nhân số ngày bảo hiểm, có thể điều chỉnh tăng, giảm tối đa 15% theo lịch sử bồi thường của xe hoặc lịch sử gây tai nạn của chủ xe. Với các sản phẩm tự nguyện mua kèm (TNDS tự nguyện, tai nạn người ngồi trên xe, vật chất xe), DBV có biểu phí dài hạn: 24 tháng bằng 190%, 36 tháng 280%, 48 tháng 370%, 60 tháng 460% phí năm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-022",
+   "q": "Cần cung cấp giấy tờ gì để cấp đơn TNDS?",
+   "a": "Cần các thông tin ghi trên giấy chứng nhận: tên, địa chỉ chủ xe (số điện thoại nếu có); biển số, số khung, số máy; loại xe, trọng tải, số chỗ, mục đích sử dụng (có kinh doanh vận tải hay không)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-023",
+   "q": "Xe chưa đăng kiểm, chỉ có giấy hẹn đăng kiểm thì có mua được bảo hiểm không?",
+   "a": "Nghị định 67 không đưa giấy đăng kiểm vào nội dung giấy chứng nhận; doanh nghiệp được từ chối bán cho xe hết niên hạn sử dụng. Anh/chị liên hệ DBV để được xác nhận việc cấp đơn cho xe của mình."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-024",
+   "q": "Mua online bao lâu nhận giấy chứng nhận điện tử? Cần bản cứng có gửi về nhà không, có mất phí ship không?",
+   "a": "Tư vấn viên sẽ thông báo thời gian cấp và cách nhận giấy chứng nhận khi anh/chị đặt mua."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-025",
+   "q": "Nên kiểm tra gì trên giấy chứng nhận để biết bảo hiểm thật, không phải hàng giả?",
+   "a": "Kiểm tra đủ các nội dung bắt buộc: tên, địa chỉ, số điện thoại (nếu có) của chủ xe; biển số, số khung, số máy; loại xe, trọng tải, số chỗ, mục đích sử dụng; tên, địa chỉ, đường dây nóng của doanh nghiệp bảo hiểm; giới hạn trách nhiệm; trách nhiệm của chủ xe, lái xe khi tai nạn; thời hạn bảo hiểm, phí, thời hạn thanh toán phí; ngày cấp; mã số, mã vạch định danh. Đủ nội dung chưa đủ để khẳng định giấy thật — hãy gọi đường dây nóng của doanh nghiệp để xác minh."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-026",
+   "q": "Tra cứu mã QR trên bảo hiểm điện tử khi CSGT yêu cầu thế nào?",
+   "a": "Giấy chứng nhận có mã số, mã vạch định danh doanh nghiệp và sản phẩm theo quy định. Tư vấn viên sẽ hướng dẫn cách tra cứu giấy chứng nhận DBV."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-027",
+   "q": "Thông tin trên giấy chứng nhận bị sai (biển số, số khung) thì xử lý thế nào?",
+   "a": "Liên hệ ngay DBV để sửa đổi giấy chứng nhận, vì biển số, số khung, số máy là nội dung bắt buộc phải đúng."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-028",
+   "q": "Lỡ làm mất bản giấy bảo hiểm thì có được cấp lại miễn phí không?",
+   "a": "Được cấp lại: chủ xe gửi văn bản đề nghị DBV cấp lại giấy chứng nhận."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-029",
+   "q": "Bán xe, hủy bảo hiểm giữa chừng có được hoàn phí những tháng chưa dùng không?",
+   "a": "Bán xe không tự động được hoàn phí. Khi chuyển quyền sở hữu xe trong thời hạn bảo hiểm, chủ xe cũ có quyền chấm dứt hợp đồng theo Điều 11. Điều 11 quy định hoàn phí tương ứng thời hạn còn lại khi xe bị thu hồi giấy đăng ký, biển số (hợp đồng chấm dứt từ thời điểm thu hồi)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-030",
+   "q": "Mua qua đại lý/cộng tác viên có đảm bảo quyền lợi bằng mua trực tiếp tại công ty không?",
+   "a": "Quyền lợi bảo hiểm bắt buộc áp dụng theo Nghị định 67 cho hợp đồng hợp lệ do DBV cấp, không phụ thuộc kênh mua (đại lý, cộng tác viên hay trực tiếp). Anh/chị nên xác minh giấy chứng nhận qua đường dây nóng của DBV."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-031",
+   "q": "Công ty bảo hiểm bên em có uy tín không? Tỷ lệ bồi thường thực tế có cao không?",
+   "a": "DBV đứng thứ 5 về doanh thu, lũy kế 6 tháng đầu năm 2026 (Hiệp hội Bảo hiểm Việt Nam). Với TNDS, thời hạn giải quyết theo quy định: hướng dẫn trong 1 giờ, giám định trong 24 giờ, tạm ứng về người trong 3 ngày làm việc (Nghị định 67); bồi thường trong 15 ngày từ khi đủ hồ sơ hợp lệ (quy trình bồi thường DBV)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-032",
+   "q": "Có gói TNDS tự nguyện (nâng mức trách nhiệm) không? Khác gì gói bắt buộc?",
+   "a": "Có. DBV có sản phẩm TNDS tự nguyện để nâng tổng mức trách nhiệm (đã gồm phần bắt buộc): về người tới 500 triệu đồng/người/vụ, về tài sản tới 500 triệu đồng/vụ, về hành khách (xe kinh doanh chở người) tới 100 triệu đồng/người/vụ; tổng tới 5 tỷ đồng/vụ (xe đầu kéo: tới 100 triệu/người, 100 triệu tài sản). Phí tính theo tỷ lệ trên mức trách nhiệm chọn; ví dụ xe 5 chỗ gia đình chọn tổng mức 300 triệu về người và 300 triệu về tài sản: 0,25% × 300 triệu + 0,25% × 300 triệu = 1.500.000đ/năm (đã gồm VAT). Phần bắt buộc vẫn phải có và được tách riêng trong hợp đồng."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-033",
+   "q": "Bảo hiểm tai nạn lái, phụ xe và người ngồi trên xe có trong gói TNDS bắt buộc không hay phải mua rời?",
+   "a": "Không nằm trong TNDS bắt buộc. TNDS bắt buộc bảo hiểm bên thứ ba và sức khỏe, tính mạng hành khách; người lái xe và người trên xe không phải bên thứ ba. DBV có sản phẩm riêng là Bảo hiểm tai nạn lái xe và người được chở trên xe (tự nguyện) nếu anh/chị muốn bảo vệ thêm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-034",
+   "q": "Phí mua thêm bảo hiểm người ngồi trên xe là bao nhiêu, quyền lợi thế nào?",
+   "a": "Bảo hiểm tai nạn lái xe và người được chở trên xe: số tiền bảo hiểm tới 500 triệu đồng/người/vụ (tổng tới 5 tỷ/vụ). Phí = số tiền bảo hiểm × tỷ lệ phí × số người: 0,10% nếu số tiền bảo hiểm đến 100 triệu/người, 0,15% nếu trên 100 đến 500 triệu/người; sản phẩm này không chịu thuế GTGT. Ví dụ xe 5 chỗ, mỗi người 100 triệu: 100 triệu × 0,10% × 5 = 500.000đ/năm. Quyền lợi chi tiết theo quy tắc sản phẩm, tư vấn viên sẽ gửi khi anh/chị quan tâm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-035",
+   "q": "Thanh toán bằng hình thức nào? Có xuất hóa đơn VAT cho công ty không?",
+   "a": "Phí TNDS đã gồm thuế GTGT 10%. Tư vấn viên sẽ hướng dẫn hình thức thanh toán và xuất hóa đơn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-036",
+   "q": "Mức bồi thường tối đa cho thiệt hại về người là bao nhiêu một người/một vụ?",
+   "a": "Tối đa 150 triệu đồng cho một người trong một vụ tai nạn. Số tiền thực tế tính theo bảng Phụ lục VI, hoặc theo thỏa thuận hay quyết định Tòa án nhưng không vượt Phụ lục VI; nhiều xe gây tai nạn thì theo mức độ lỗi. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-037",
+   "q": "Mức bồi thường tối đa cho thiệt hại về tài sản là bao nhiêu một vụ?",
+   "a": "100 triệu đồng một vụ tai nạn đối với xe ô tô gây ra. Số tiền thực tế theo thiệt hại thực tế và mức độ lỗi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-038",
+   "q": "Gây tai nạn làm chết 2 người và hỏng xe của họ, tổng thiệt hại 500 triệu thì bảo hiểm đền bao nhiêu, tôi bỏ túi bao nhiêu?",
+   "a": "Bảo hiểm tính riêng từng phần: về người tối đa 150 triệu đồng mỗi người (2 người là tối đa 300 triệu), về tài sản tối đa 100 triệu đồng cả vụ — tổng giới hạn 400 triệu. Số tiền thực trả còn phụ thuộc phạm vi bảo hiểm, thiệt hại tài sản thực tế, mức độ lỗi và quy tắc bồi thường về người (Phụ lục VI). Phần vượt giới hạn, anh/chị tự chịu theo trách nhiệm dân sự."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-039",
+   "q": "Gây tai nạn làm hỏng tài sản công cộng (cột điện, dải phân cách, barie) thì TNDS có đền không?",
+   "a": "Có, nếu là tài sản của bên thứ ba bị thiệt hại do xe gây ra; bồi thường theo thiệt hại thực tế và mức độ lỗi, tối đa 100 triệu đồng/vụ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-040",
+   "q": "Va chạm lỗi hỗn hợp (cả hai cùng sai) thì bảo hiểm tính bồi thường thế nào?",
+   "a": "Bồi thường theo mức độ lỗi. Về người: nhiều xe gây tai nạn thì mỗi chủ xe chịu theo mức độ lỗi, tổng không vượt giới hạn. Về tài sản: theo thiệt hại thực tế và mức độ lỗi, không vượt 100 triệu/vụ. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-041",
+   "q": "Lỗi hoàn toàn thuộc bên kia (họ đâm vào tôi) thì TNDS của tôi có chi trả gì cho tôi không?",
+   "a": "TNDS của anh/chị không bồi thường thiệt hại cho chính anh/chị. Khi bên kia gây tai nạn, anh/chị là bên thứ ba: thiệt hại về người và tài sản (kể cả xe) của anh/chị được xem xét bồi thường theo bảo hiểm TNDS của xe bên kia, trong giới hạn và theo mức độ lỗi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-042",
+   "q": "Tai nạn chết người, ngoài tiền bồi thường bảo hiểm có hỗ trợ mai táng hay tạm ứng trước không?",
+   "a": "Có tạm ứng: trong 3 ngày làm việc từ khi nhận thông báo, DBV tạm ứng 70% mức bồi thường ước tính với trường hợp tử vong đã xác định thuộc phạm vi (30% giới hạn trách nhiệm nếu chưa xác định). Nghị định 67 không quy định khoản hỗ trợ mai táng riêng; tiền bồi thường về người tính theo Phụ lục VI."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-043",
+   "q": "Chi phí y tế, thuốc men nằm viện của nạn nhân tính theo hóa đơn thực tế hay bảng tỷ lệ thương tật?",
+   "a": "Theo bảng Phụ lục VI: với tổn thương bộ phận, số tiền bồi thường = tỷ lệ tổn thương × giới hạn trách nhiệm (150 triệu). Có thể theo thỏa thuận giữa chủ xe và người bị thiệt hại (người thừa kế, người đại diện) hoặc quyết định của Tòa án nhưng không vượt mức Phụ lục VI. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-044",
+   "q": "Mức bồi thường cho người bị thương tật tính dựa trên căn cứ nào?",
+   "a": "Dựa trên bảng tỷ lệ tổn thương cơ thể tại Phụ lục VI Nghị định 67: số tiền = tỷ lệ tổn thương × 150 triệu đồng. Một số trường hợp nặng (như tổn thương não gây sống thực vật) được bồi thường 100% giới hạn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-045",
+   "q": "Nạn nhân đòi bồi thường tổn thất tinh thần, thu nhập bị mất khi nằm viện thì bảo hiểm có trả không?",
+   "a": "Nghị định 67 không quy định thanh toán riêng tổn thất tinh thần hay thu nhập bị mất. Bồi thường về người xác định theo Phụ lục VI (hoặc thỏa thuận, quyết định Tòa án nhưng không vượt Phụ lục VI), tối đa 150 triệu/người/vụ. Phần nạn nhân đòi vượt giới hạn không thuộc trách nhiệm của bảo hiểm bắt buộc."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-046",
+   "q": "Tài sản bên thứ ba bị hư hỏng (xe máy, ô tô khác) thì bảo hiểm đền tiền sửa chữa hay tiền mặt?",
+   "a": "Bồi thường theo thiệt hại thực tế: DBV có thể trực tiếp sửa chữa, khắc phục thiệt hại hoặc bồi thường theo hóa đơn, chứng từ hay bằng chứng sửa chữa, thay mới; tối đa 100 triệu/vụ, theo mức độ lỗi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-047",
+   "q": "Xe bên thứ ba bị giảm giá trị sau tai nạn, họ bắt đền thêm tiền mất giá thì bảo hiểm có trả không?",
+   "a": "Không. Thiệt hại gián tiếp như giảm giá trị thương mại thuộc trường hợp loại trừ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-048",
+   "q": "Hàng hóa chở trên xe của bên thứ ba bị hư hỏng do tai nạn có được bồi thường không?",
+   "a": "Có thể được, vì đó là tài sản của bên thứ ba; tính theo thiệt hại thực tế và mức độ lỗi, trong giới hạn 100 triệu/vụ. Không bồi thường tài sản đặc biệt (vàng bạc, đá quý, giấy tờ có giá trị như tiền, đồ cổ…) và tài sản bị mất cắp, bị cướp trong tai nạn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-049",
+   "q": "Tự thỏa thuận đền tiền mặt tại hiện trường cho nạn nhân thì sau đó bảo hiểm có hoàn tiền cho tôi không?",
+   "a": "DBV bồi thường cho người được bảo hiểm số tiền người này đã bồi thường hoặc sẽ phải bồi thường cho người bị thiệt hại, trong phạm vi và giới hạn trách nhiệm bảo hiểm, có hồ sơ chứng minh. Mức thỏa thuận về người không vượt Phụ lục VI. Nên gọi tổng đài 1900 96 96 90 trước khi thỏa thuận để được hướng dẫn và giữ quyền lợi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-050",
+   "q": "Có giới hạn số vụ tai nạn được bồi thường trong một năm hợp đồng không?",
+   "a": "Nghị định 67 quy định giới hạn trách nhiệm theo từng người, từng vụ tai nạn, không quy định giới hạn số vụ trong năm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-051",
+   "q": "Cho bạn mượn xe và bạn gây tai nạn thì TNDS có bồi thường không?",
+   "a": "Có. Người được chủ sở hữu giao chiếm hữu, sử dụng hợp pháp xe cũng là chủ xe theo quy định. Bảo hiểm vẫn xem xét bồi thường nếu người lái đủ tuổi, có giấy phép lái xe hợp lệ, phù hợp loại xe và không thuộc các trường hợp loại trừ khác."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-052",
+   "q": "Xe đang đỗ ven đường, người khác tự đâm vào xe tôi và bị thương thì bảo hiểm của tôi có phải đền không?",
+   "a": "Xe đang dừng, đỗ có sự điều khiển của chủ xe hoặc lái xe vẫn được coi là xe hoạt động. Bảo hiểm chỉ chi trả khi chủ xe có trách nhiệm dân sự. Thiệt hại do chính người bị hại cố ý gây ra thì loại trừ. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-053",
+   "q": "Tai nạn liên hoàn (A đâm B, B đẩy vào C) thì TNDS giải quyết ra sao?",
+   "a": "Mỗi chủ xe chịu trách nhiệm theo mức độ lỗi của mình; bảo hiểm TNDS của từng xe bồi thường phần trách nhiệm của xe đó, tổng về người không vượt giới hạn trách nhiệm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-054",
+   "q": "Nạn nhân là người thân trong gia đình (đi xe khác hoặc đi bộ) bị tôi vô tình đâm phải thì có được bồi thường không?",
+   "a": "Có thể được. Quan hệ gia đình không phải điều kiện loại trừ. Người thân không ngồi trên xe anh/chị vẫn là bên thứ ba, trừ trường hợp người đó là chủ sở hữu xe (và chưa giao xe cho người khác sử dụng)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-055",
+   "q": "Từ lúc nộp đủ hồ sơ đến khi nhận tiền bồi thường mất bao lâu?",
+   "a": "DBV bồi thường trong 15 ngày kể từ khi nhận được đầy đủ hồ sơ hợp lệ. Về người có tạm ứng trong 3 ngày làm việc kể từ khi nhận thông báo tai nạn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-056",
+   "q": "Những trường hợp nào thì công ty bảo hiểm từ chối bồi thường TNDS?",
+   "a": "Các trường hợp loại trừ: (1) hành động cố ý gây thiệt hại của chủ xe, lái xe hoặc người bị thiệt hại; (2) lái xe cố ý bỏ chạy và không thực hiện trách nhiệm dân sự (đã thực hiện thì không bị loại trừ); (3) lái xe không đủ tuổi; không có giấy phép lái xe hoặc giấy phép không hợp lệ, bị tẩy xóa, hết hạn tại thời điểm tai nạn, không phù hợp loại xe; bị tước hoặc thu hồi giấy phép; (4) thiệt hại gián tiếp; (5) thiệt hại tài sản khi lái xe có nồng độ cồn vượt mức trị số bình thường theo hướng dẫn Bộ Y tế, hoặc sử dụng ma túy, chất kích thích bị cấm; (6) tài sản bị mất cắp, bị cướp trong tai nạn; (7) tài sản đặc biệt (vàng bạc, đá quý, giấy tờ có giá trị như tiền, đồ cổ, tranh ảnh quý hiếm, thi hài, hài cốt); (8) chiến tranh, khủng bố, động đất. Không bồi thường khoản tiền phát sinh, tăng thêm do gian lận bảo hiểm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-057",
+   "q": "Uống rượu bia (có nồng độ cồn) mà gây tai nạn thì bảo hiểm có bồi thường cho nạn nhân không?",
+   "a": "Thiệt hại về tài sản bị loại trừ khi lái xe có nồng độ cồn trong máu hoặc hơi thở vượt mức trị số bình thường theo hướng dẫn của Bộ Y tế. Thiệt hại về người không thuộc loại trừ này, vẫn được xem xét theo phạm vi và các điều kiện khác."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-058",
+   "q": "Bằng lái hết hạn vài ngày trước khi xảy ra tai nạn thì có được bảo hiểm chi trả không?",
+   "a": "Không. Giấy phép lái xe hết hạn tại thời điểm xảy ra tai nạn thuộc trường hợp loại trừ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-059",
+   "q": "Lái xe hạng B1 nhưng điều khiển xe tải/xe kinh doanh vận tải (sai hạng bằng) và gây tai nạn thì sao?",
+   "a": "Bị loại trừ: sử dụng giấy phép lái xe không phù hợp với loại xe bắt buộc phải có giấy phép."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-060",
+   "q": "Đi vào đường cấm, vượt đèn đỏ, chạy quá tốc độ dẫn đến tai nạn thì bảo hiểm có từ chối không?",
+   "a": "Các lỗi này không được liệt kê là trường hợp loại trừ tại Điều 7.2. DBV xem xét bồi thường cho bên thứ ba nếu thuộc phạm vi bảo hiểm, theo mức độ lỗi và không thuộc trường hợp loại trừ khác."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-061",
+   "q": "Xe hết hạn đăng kiểm 1 tuần trước khi xảy ra tai nạn thì bảo hiểm có đền không?",
+   "a": "Hết hạn đăng kiểm không được liệt kê là trường hợp loại trừ tại Điều 7.2. Việc bồi thường vẫn phải đáp ứng các điều kiện khác về phạm vi và loại trừ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-062",
+   "q": "Độ đèn, thay lốp, cải tạo xe không đúng đăng kiểm thì có bị từ chối bồi thường không?",
+   "a": "Không được liệt kê là trường hợp loại trừ tại Điều 7.2. Tuy nhiên, nếu trong thời gian hợp đồng anh/chị thay đổi những yếu tố làm cơ sở tính phí dẫn đến tăng rủi ro mà không thông báo, và DBV phát hiện sau khi xảy ra tai nạn, DBV được giảm trừ tối đa 5% tiền bồi thường tài sản."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-063",
+   "q": "Xe biển trắng nhưng thỉnh thoảng chạy dịch vụ, không may gây tai nạn thì bảo hiểm có đền không?",
+   "a": "Vẫn được xem xét bồi thường. Mục đích sử dụng là yếu tố tính phí: nếu trong thời gian hợp đồng chuyển sang chạy dịch vụ mà không thông báo, DBV được giảm trừ tối đa 5% tiền bồi thường tài sản. Hãy khai đúng mục đích sử dụng thực tế khi mua và báo DBV khi thay đổi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-064",
+   "q": "Gây tai nạn rồi hoảng loạn bỏ chạy, sau đó mới ra trình diện thì có mất quyền lợi không?",
+   "a": "Cố ý bỏ chạy và không thực hiện trách nhiệm dân sự thì bị loại trừ. Nếu bỏ chạy nhưng đã thực hiện trách nhiệm dân sự của chủ xe thì không thuộc trường hợp loại trừ này."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-065",
+   "q": "Nạn nhân cố tình lao vào xe để tự tử hoặc ăn vạ thì bảo hiểm xử lý thế nào?",
+   "a": "Hành động cố ý gây thiệt hại của người bị thiệt hại thuộc trường hợp loại trừ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-066",
+   "q": "Xe bị mất cắp, kẻ trộm lái xe đi gây tai nạn thì bảo hiểm có bồi thường không?",
+   "a": "Trường hợp này cần xem xét cụ thể theo quy định pháp luật; tư vấn viên sẽ trao đổi trực tiếp."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-067",
+   "q": "Thiên tai (bão lũ, cây đổ, sạt lở) làm xe trôi va vào xe khác có thuộc phạm vi TNDS không?",
+   "a": "Động đất thuộc trường hợp loại trừ. Với bão lũ, sạt lở: TNDS bảo hiểm thiệt hại do xe tham gia giao thông hoặc xe hoạt động (có sự điều khiển của chủ xe, lái xe) gây ra; trường hợp xe bị trôi không có người điều khiển cần xem xét cụ thể."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-068",
+   "q": "Mở cửa xe bất cẩn làm người đi xe máy đâm vào bị thương có được TNDS bồi thường không?",
+   "a": "Xe đang dừng, đỗ có sự điều khiển của chủ xe hoặc lái xe vẫn là xe hoạt động, nên thiệt hại cho bên thứ ba được xem xét bồi thường theo mức độ lỗi."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-069",
+   "q": "Xe lùi trong ngõ hoặc bãi đỗ va quệt xe khác/người đi bộ có được bồi thường không?",
+   "a": "Có thể được. Phạm vi gồm thiệt hại do xe hoạt động gây ra (di chuyển, dừng, đỗ có người điều khiển), không chỉ trên đường giao thông."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-070",
+   "q": "Chậm thông báo tai nạn quá thời hạn thì có bị từ chối hoặc giảm trừ bồi thường không?",
+   "a": "Phải thông báo ngay qua đường dây nóng, và gửi thông báo bằng văn bản hoặc điện tử trong 5 ngày làm việc từ ngày tai nạn, trừ bất khả kháng hoặc trở ngại khách quan. Chậm thông báo không làm mất toàn bộ quyền lợi, nhưng DBV được giảm trừ tối đa 5% tiền bồi thường tài sản."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-071",
+   "q": "Không gọi CSGT mà tự hòa giải, sau đó nạn nhân quay lại đòi thêm tiền thì bảo hiểm có hỗ trợ không?",
+   "a": "Khi có tai nạn, chủ xe phải thông báo ngay cho DBV qua đường dây nóng và bảo vệ hiện trường. Không phải vụ nào cũng cần hồ sơ công an: DBV tự thu thập tài liệu công an trong vụ gây tử vong hoặc cần xác minh lỗi hoàn toàn của bên thứ ba. DBV bồi thường số tiền chủ xe đã hoặc sẽ phải bồi thường, trong phạm vi, giới hạn và có hồ sơ chứng minh. Nên báo DBV ngay từ đầu để tránh tranh chấp."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-072",
+   "q": "Chở quá số người hoặc quá tải trọng khi gây tai nạn thì bị giảm trừ bao nhiêu phần trăm?",
+   "a": "Nghị định 67 không quy định tỷ lệ giảm trừ riêng cho chở quá người hoặc quá tải. Giảm trừ tối đa 5% tiền bồi thường tài sản chỉ áp dụng theo đúng điều kiện Điều 12.7 (không thông báo tai nạn theo quy định, hoặc không báo thay đổi yếu tố tính phí làm tăng rủi ro)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-073",
+   "q": "Người lái dùng chất kích thích/ma túy thì bảo hiểm có chi trả khoản nào không?",
+   "a": "Thiệt hại về tài sản bị loại trừ khi lái xe sử dụng ma túy và chất kích thích bị cấm theo quy định pháp luật. Thiệt hại về người không thuộc loại trừ này, vẫn được xem xét theo phạm vi và các điều kiện khác."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-074",
+   "q": "Xe tập lái hoặc xe đang thi sát hạch gây tai nạn thì bảo hiểm giải quyết thế nào?",
+   "a": "Xe tập lái có mức phí riêng bằng 120% phí xe cùng chủng loại. Việc giải quyết bồi thường khi học viên điều khiển cần xem xét cụ thể; tư vấn viên sẽ trao đổi trực tiếp."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-075",
+   "q": "Chi phí thuê luật sư hoặc án phí nếu vụ tai nạn ra tòa thì bảo hiểm có chịu không?",
+   "a": "Nghị định 67 không quy định quyền lợi riêng cho chi phí luật sư, án phí. Bảo hiểm bồi thường thiệt hại về người theo Phụ lục VI, thiệt hại tài sản thực tế, và chi phí phát sinh để giảm thiểu tổn thất hoặc làm theo chỉ dẫn của DBV (có chứng từ)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-076",
+   "q": "Vừa xảy ra va chạm, việc đầu tiên cần làm để đảm bảo quyền lợi bảo hiểm là gì?",
+   "a": "Cứu người, hạn chế thiệt hại, bảo vệ hiện trường và gọi ngay tổng đài DBV 1900 96 96 90 (24/7). Không tự di chuyển, tháo gỡ, sửa chữa tài sản khi DBV chưa đồng ý, trừ khi cần để bảo đảm an toàn, hạn chế thiệt hại hoặc theo yêu cầu cơ quan có thẩm quyền."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-077",
+   "q": "Hotline khai báo tai nạn có hoạt động 24/7 không? Gọi có dễ kết nối không?",
+   "a": "Tổng đài DBV 1900 96 96 90 hoạt động 24/7. Khi nhận thông báo, DBV phải hướng dẫn anh/chị trong vòng 1 giờ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-078",
+   "q": "Trong bao lâu kể từ lúc tai nạn phải thông báo bằng văn bản cho công ty bảo hiểm?",
+   "a": "5 ngày làm việc kể từ ngày xảy ra tai nạn, bằng văn bản hoặc hình thức điện tử, trừ trường hợp bất khả kháng hoặc trở ngại khách quan."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-079",
+   "q": "Có phải mọi vụ va chạm đều bắt buộc giữ nguyên hiện trường và gọi CSGT lập biên bản không?",
+   "a": "Theo quy định bảo hiểm, chủ xe phải bảo vệ hiện trường và không di chuyển tài sản khi DBV chưa đồng ý, trừ khi cần để bảo đảm an toàn, hạn chế thiệt hại. Việc có cần gọi CSGT hay không tùy từng vụ; hãy gọi tổng đài DBV để được hướng dẫn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-080",
+   "q": "Va chạm nhẹ (thiệt hại 10–20 triệu), tự chụp ảnh hiện trường rồi di chuyển xe để tránh tắc đường được không?",
+   "a": "Được di chuyển khi cần thiết để bảo đảm an toàn, hạn chế thiệt hại hoặc theo yêu cầu cơ quan có thẩm quyền. Nên chụp ảnh hiện trường và gọi tổng đài DBV trước khi di chuyển để được hướng dẫn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-081",
+   "q": "Cần chụp những góc ảnh nào tại hiện trường để hồ sơ được duyệt nhanh nhất?",
+   "a": "Tổng đài DBV sẽ hướng dẫn cụ thể khi anh/chị báo tai nạn."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-082",
+   "q": "Giám định viên có đến tận hiện trường ngay không? Ở tỉnh lẻ, vùng sâu vùng xa thì sao?",
+   "a": "Sau khi nhận thông báo, DBV phải tổ chức giám định trong vòng 24 giờ, phối hợp với các bên liên quan."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-083",
+   "q": "Bộ hồ sơ yêu cầu bồi thường TNDS gồm những giấy tờ gì?",
+   "a": "Gồm: văn bản yêu cầu bồi thường; giấy đăng ký xe (hoặc bản sao chứng thực kèm giấy biên nhận của tổ chức tín dụng nếu xe đang thế chấp; không có đăng ký thì chứng từ chuyển quyền sở hữu và nguồn gốc xe), giấy phép lái xe, giấy tờ tùy thân của lái xe, giấy chứng nhận bảo hiểm — nộp bản sao chứng thực, bản sao có xác nhận của DBV hoặc bản ảnh chụp; giấy tờ chứng minh thiệt hại về người (tùy mức độ, một hoặc một số: giấy chứng nhận thương tích, hồ sơ bệnh án, giấy báo tử…); hóa đơn, chứng từ hoặc bằng chứng sửa chữa, thay mới tài sản và chi phí giảm thiểu tổn thất (DBV tự thu thập nếu DBV sửa chữa, khắc phục); quyết định Tòa án nếu có. DBV thu thập tài liệu công an (trong các vụ quy định) và biên bản giám định."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-084",
+   "q": "Công ty bảo hiểm có hỗ trợ thu thập hồ sơ từ công an không, hay phải tự đi xin?",
+   "a": "DBV có trách nhiệm thu thập bản sao thông báo kết quả điều tra, xác minh, giải quyết vụ tai nạn hoặc thông báo kết luận điều tra của công an trong vụ gây tử vong cho bên thứ ba, hành khách hoặc cần xác minh lỗi hoàn toàn của bên thứ ba; và lập biên bản giám định. Các giấy tờ còn lại do chủ xe cung cấp."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-085",
+   "q": "Tiền bồi thường chuyển cho tôi hay chuyển thẳng cho nạn nhân?",
+   "a": "DBV bồi thường cho người được bảo hiểm (chủ xe) số tiền đã hoặc sẽ phải bồi thường cho người bị thiệt hại. Nếu chủ xe chết hoặc mất năng lực hành vi dân sự theo quyết định Tòa án, DBV bồi thường trực tiếp cho người bị thiệt hại; cho người thừa kế nếu người bị thiệt hại đã chết; hoặc cho người đại diện nếu người bị thiệt hại mất năng lực hành vi dân sự hay chưa thành niên."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-086",
+   "q": "Nạn nhân không hợp tác cung cấp giấy tờ, hóa đơn viện phí thì làm sao hoàn thiện hồ sơ?",
+   "a": "Hãy báo tổng đài DBV để được hướng dẫn. Tài liệu chứng minh thiệt hại về người chỉ cần một hoặc một số giấy tờ tùy mức độ, có thể là bản sao của cơ sở y tế hoặc bản sao được DBV xác nhận."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-087",
+   "q": "Công an giữ xe, bảo hiểm có hỗ trợ chi phí lưu kho bãi hay thuê xe đi lại không?",
+   "a": "Không. TNDS bồi thường thiệt hại cho bên thứ ba và hành khách, không chi trả chi phí của chính chủ xe như lưu kho bãi, thuê xe."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-088",
+   "q": "Không đồng ý với mức định giá thiệt hại của giám định viên thì có quyền khiếu nại hay thuê giám định độc lập không?",
+   "a": "Anh/chị có quyền phản hồi với DBV; tư vấn viên sẽ hướng dẫn thủ tục cụ thể."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-089",
+   "q": "Thời hiệu yêu cầu bồi thường bảo hiểm TNDS là bao lâu kể từ ngày tai nạn?",
+   "a": "Tư vấn viên sẽ trả lời theo quy định pháp luật về kinh doanh bảo hiểm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-090",
+   "q": "Mua qua bạn, khi có sự cố bạn có trực tiếp hỗ trợ làm thủ tục bồi thường không hay tôi phải tự làm với tổng đài?",
+   "a": "Khi có sự cố anh/chị gọi ngay tổng đài DBV 1900 96 96 90 (24/7) để khai báo."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-091",
+   "q": "Nhiều người nói \"mua dễ, đòi bồi thường khó như lên trời\", bên em cam kết quy trình minh bạch thế nào?",
+   "a": "Quy trình bồi thường TNDS có thời hạn rõ ràng: DBV hướng dẫn trong 1 giờ, giám định trong 24 giờ, tạm ứng về người trong 3 ngày làm việc (Nghị định 67); bồi thường trong 15 ngày từ khi đủ hồ sơ hợp lệ (quy trình bồi thường DBV). Hồ sơ cần những giấy tờ nào cũng được quy định rõ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-092",
+   "q": "Sao nhiều chủ xe mua TNDS chỉ để đối phó công an, đến lúc va chạm toàn tự bỏ tiền túi đền cho nhanh?",
+   "a": "Nếu tự thỏa thuận bồi thường mà không báo DBV, việc chứng minh thiệt hại và mức bồi thường có thể khó khăn hơn, và DBV được giảm trừ tới 5% tiền bồi thường tài sản nếu không thông báo tai nạn theo quy định. Báo DBV ngay giúp anh/chị được hướng dẫn, được tạm ứng về người trong 3 ngày làm việc và được xem xét bồi thường trong giới hạn 150 triệu/người, 100 triệu tài sản/vụ."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-093",
+   "q": "Khác biệt về dịch vụ bồi thường giữa công ty bạn và Bảo Việt, PVI, PTI, MIC là gì?",
+   "a": "Với TNDS bắt buộc, quyền lợi, giới hạn bồi thường và thời hạn giải quyết do Nghị định 67 quy định chung cho mọi doanh nghiệp. Em xin giới thiệu dịch vụ của DBV: tổng đài 1900 96 96 90 hoạt động 24/7, cấp giấy chứng nhận điện tử online trên DBV247."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-094",
+   "q": "TNDS bán qua app ngân hàng/ví điện tử (MoMo, ZaloPay) khác gì mua qua tư vấn viên?",
+   "a": "Quyền lợi TNDS như nhau vì theo Nghị định 67. Khác ở dịch vụ: mua qua tư vấn viên DBV247, anh/chị được hướng dẫn chọn đúng loại xe, mục đích sử dụng và hỗ trợ khi cần."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-095",
+   "q": "Mua online qua app, lúc xảy ra tai nạn thì gọi ai hỗ trợ?",
+   "a": "Gọi đường dây nóng của doanh nghiệp bảo hiểm in trên giấy chứng nhận. Với bảo hiểm DBV: 1900 96 96 90 (24/7)."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-096",
+   "q": "Có nên mua TNDS giá rẻ trôi nổi trên mạng, dọc đường không? Rủi ro là gì?",
+   "a": "Phí TNDS do Nhà nước quy định; doanh nghiệp chỉ điều chỉnh tăng, giảm tối đa 15% theo lịch sử bồi thường của từng xe hoặc lịch sử gây tai nạn của chủ xe. Giá thấp bất thường là dấu hiệu nên kiểm tra kỹ: xem giấy chứng nhận có đủ nội dung bắt buộc và gọi đường dây nóng của doanh nghiệp để xác minh."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-097",
+   "q": "Xe mới mua, chưa nhiều kinh nghiệm lái, tư vấn combo bảo hiểm nào đầy đủ và tiết kiệm nhất?",
+   "a": "Ngoài TNDS bắt buộc, chủ xe mới thường cân nhắc: bảo hiểm vật chất xe (bảo vệ xe của mình), bảo hiểm tai nạn lái xe và người được chở trên xe, và TNDS tự nguyện nếu muốn tăng mức trách nhiệm với người khác. Tư vấn viên sẽ báo phí theo xe cụ thể."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-098",
+   "q": "Cả năm lái an toàn, không tai nạn thì năm sau tái tục có được giảm phí không?",
+   "a": "Nghị định 67 cho phép doanh nghiệp chủ động xem xét giảm phí tối đa 15% căn cứ lịch sử bồi thường của xe. Việc áp dụng cụ thể tùy chính sách DBV, không mặc nhiên được giảm."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-099",
+   "q": "Bảo hiểm TNDS Việt Nam có hiệu lực khi lái xe sang Lào, Campuchia không?",
+   "a": "Tư vấn viên sẽ kiểm tra và trả lời cụ thể theo quy định hiện hành về xe qua biên giới."
+  },
+  {
+   "sp": "TNDS ô tô",
+   "ma": "TNDS-FAQ-100",
+   "q": "Trước khi hết hạn bảo hiểm, bên em có nhắc lịch tái tục tự động không?",
+   "a": "Tư vấn viên sẽ thông báo cách DBV247 nhắc tái tục khi anh/chị mua."
+  }
+ ]
+}

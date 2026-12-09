@@ -76,8 +76,8 @@ async function lapBaoCao(soNgay) {
   xd.slice(0, 8).forEach((l) => L.push('- Hỏi: ' + cat(l.q, 110) + '\n  Bot: ' + cat(l.a, 120) + (l.lyDo ? '\n  Lý do: ' + cat(l.lyDo, 100) : '')));
 
   const gy = await goiY(kb.concat(xd).map((l) => l.q));
-  if (gy) L.push('', '💡 NÊN BỔ SUNG VÀO kien-thuc/hoi-dap.md', gy);
-  L.push('', 'Cách bổ sung: mở tệp kien-thuc/hoi-dap.md trong netlify_upload, thêm "## câu hỏi" + câu trả lời, rồi deploy.');
+  if (gy) L.push('', '💡 NÊN BỔ SUNG VÀO KHO DBV247 ACADEMY (09.11 Bộ câu hỏi chuẩn)', gy);
+  L.push('', 'Cách bổ sung: gửi trưởng phòng đưa câu hỏi vào DBV247 ACADEMY → pháp chế rà → anh Hoàng duyệt → chạy scripts/xuat_kho_academy.py → deploy.');
   return L.join('\n');
 }
 

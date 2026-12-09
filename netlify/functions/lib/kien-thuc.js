@@ -60,6 +60,7 @@ function timDoan(cau, o) {
   const q = Array.from(new Set(tachTu(cau)));
   if (!q.length) return [];
   const k1 = 1.4, b = 0.7;
+  const qn = ' ' + boDau(cau) + ' ';
   const kq = [];
   for (const d of I.docs) {
     let s = 0;
@@ -71,7 +72,8 @@ function timDoan(cau, o) {
       s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / I.avg)) * (t.includes('_') ? 1.6 : 1);
     }
     if (s <= 0) continue;
-    if (d.c.hd) s *= 1.5;
+    if (d.c.ac) s *= (d.c.kx || []).some((w) => qn.includes(' ' + w + ' ')) ? 0.3 : 2.0;  // Kho ACADEMY đã duyệt: nguồn tập trung; khách hỏi sản phẩm khác thì hạ điểm
+    else if (d.c.hd) s *= 1.5;
     if (o.page && d.c.u === o.page) s *= 1.25;
     kq.push({ d, s });
   }
@@ -85,7 +87,8 @@ function timDoan(cau, o) {
     if ((moiTrang[d.c.u] = (moiTrang[d.c.u] || 0) + 1) > 3) continue; // đa dạng nguồn
     if (tong + d.c.x.length > gioiHan && out.length) continue;
     tong += d.c.x.length;
-    out.push({ u: d.c.u, h: d.c.h, x: d.c.x, hd: !!d.c.hd, title: d.c.hd ? 'Hỏi–đáp DBV247' : (I.tieuDe[d.c.u] || d.c.u) });
+    out.push({ u: d.c.ac ? (d.c.l || d.c.u) : d.c.u, h: d.c.h, x: d.c.x, hd: !!d.c.hd, ac: !!d.c.ac,
+      title: d.c.ac ? 'Kho DBV247 ACADEMY (đã duyệt)' : d.c.hd ? 'Hỏi–đáp DBV247' : (I.tieuDe[d.c.u] || d.c.u) });
   }
   return out;
 }

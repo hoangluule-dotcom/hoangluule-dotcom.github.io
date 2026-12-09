@@ -1012,3 +1012,10 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 /* 29/09/2026: ảnh thẻ "Sản phẩm tương tự" luôn đúng khung 4:3 dù ảnh gốc khác tỉ lệ */
 .plp-rel-img{overflow:hidden}
 .plp-rel-img img{position:absolute;inset:0}
+
+.plp-lead-dongy{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;line-height:1.5;color:var(--pmu);cursor:pointer}
+.plp-lead-dongy input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:var(--pg)}
+.plp-lead-dongy a{color:inherit;text-decoration:underline}
+.plp-lead.done .plp-lead-dongy{display:none}
+.plp-intro-cta{margin:16px 0 4px}
+@media (max-width:640px){.plp-cols-2.plp-stack{grid-template-columns:1fr}}

@@ -34,10 +34,10 @@ function moKhoLead() {
   }
 }
 
-async function docKhachThuCong() {
+async function docKhachThuCong(prefix) {
   try {
     const kho = moKhoLead();
-    const { blobs } = await kho.list({ prefix: "thu-cong/" });
+    const { blobs } = await kho.list({ prefix: prefix || "thu-cong/" });
     const ds = await Promise.all(blobs.map((b) => kho.get(b.key, { type: "json" }).catch(() => null)));
     return ds.filter(Boolean);
   } catch (err) {
@@ -64,6 +64,32 @@ async function themKhach(k, nv) {
   };
   await moKhoLead().setJSON("thu-cong/" + id, lead);
   return { statusCode: 200, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok: true, lead }) };
+}
+
+/* BẢN SAO DỰ PHÒNG (lead-du-phong.js, 02/12/2026). Mỗi lead website có một
+   bản sao trong Blobs. Forms đã nhận → cùng SĐT + cùng form trong 30 phút →
+   chỉ lấy các trường bản sao có mà Forms thiếu (Forms bỏ trường chưa khai báo),
+   rồi bỏ bản sao. Không khớp → Forms đã mất lead này: đưa bản sao vào CRM. */
+const K = require("./lib/kho-lead");
+function ghepDuPhong(ds, banSao) {
+  const CUA_SO = 30 * 60 * 1000;
+  banSao.forEach((b) => {
+    const sdt = K.sdtCuaLead(b.data || {});
+    const t = new Date(b.created_at).getTime();
+    const goc = sdt && ds.find((l) => l.form_name === b.form_name && !l.du_phong
+      && K.sdtCuaLead(l.data || {}) === sdt
+      && Math.abs(new Date(l.created_at).getTime() - t) <= CUA_SO);
+    if (goc) {
+      goc.data = goc.data || {};
+      Object.keys(b.data || {}).forEach((k) => {
+        if (String(goc.data[k] == null ? "" : goc.data[k]).trim() === "" && String(b.data[k]).trim() !== "") goc.data[k] = b.data[k];
+      });
+      return;
+    }
+    ds.push(Object.assign({}, b, {
+      data: Object.assign({}, b.data, { "nguon-luu": "Đường dự phòng — Netlify Forms: " + (b.ket_qua_forms || "không rõ") }),
+    }));
+  });
 }
 
 exports.handler = async function (event) {
@@ -108,11 +134,11 @@ exports.handler = async function (event) {
        kết quả quá 100 mục. Bản trước gọi /submissions không kèm tham số nào
        nên chỉ nhận được 100 lead — phần còn lại biến mất khỏi CRM mà không có
        lỗi nào hiện ra. Trần 200 trang để một lỗi phía API không treo hàm. */
-    async function docHetBanGhi(formId) {
+    async function docHetBanGhi(formId, trangThai) {
       const ra = [];
       for (let trang = 1; trang <= 200; trang++) {
         const r = await fetch(
-          `https://api.netlify.com/api/v1/forms/${formId}/submissions?per_page=100&page=${trang}`,
+          `https://api.netlify.com/api/v1/forms/${formId}/submissions?per_page=100&page=${trang}` + (trangThai ? `&state=${trangThai}` : ""),
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (!r.ok) break;
@@ -125,9 +151,11 @@ exports.handler = async function (event) {
     }
 
     let allSubmissions = [];
+    const daCo = new Set();
     for (const form of forms) {
       const subs = await docHetBanGhi(form.id);
       subs.forEach((s) => {
+        daCo.add(s.id);
         allSubmissions.push({
           id: s.id,                 // dùng làm leadId để ghép với dữ liệu chăm sóc
           form_name: form.name,
@@ -135,9 +163,22 @@ exports.handler = async function (event) {
           data: s.data,
         });
       });
+      /* LEAD BỊ NETLIFY LỌC VÀO SPAM (02/12/2026): không bắn thông báo, không
+         hiện ở danh sách thường — khách thật bị lọc nhầm là mất hẳn. Gộp vào
+         CRM, đánh dấu "nghi-spam" để nhân viên tự xem. Lọc theo id phòng khi
+         API bỏ qua tham số state và trả lại lead thường. */
+      (await docHetBanGhi(form.id, "spam").catch(() => [])).forEach((s) => {
+        if (daCo.has(s.id)) return;
+        daCo.add(s.id);
+        allSubmissions.push({
+          id: s.id, form_name: form.name, created_at: s.created_at,
+          data: Object.assign({}, s.data, { "nghi-spam": "Netlify lọc vào Spam — kiểm tra trước khi gọi" }),
+        });
+      });
     }
 
     (await docKhachThuCong()).forEach((l) => allSubmissions.push(l));
+    ghepDuPhong(allSubmissions, await docKhachThuCong("du-phong/"));
 
     allSubmissions.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
@@ -150,3 +191,5 @@ exports.handler = async function (event) {
     return { statusCode: 500, body: JSON.stringify({ error: String(err) }) };
   }
 };
+
+exports._ghepDuPhong = ghepDuPhong; // cho scripts/test_lead_du_phong.js

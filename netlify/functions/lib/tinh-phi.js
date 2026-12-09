@@ -315,8 +315,8 @@ let XNK = null;
 async function duLieuXnk() {
   if (!XNK) {
     const js = await taiTep('/assets/xnk-calc.js');
-    XNK = { NHOM: giaTri(catKhoi(js, 'var NHOM=')), MIN: giaTri(catKhoi(js, 'MIN=')),
-      HE_SO: soTrongDong(js, 'HE_SO'), VAT: soTrongDong(js, 'VAT'), B: soTrongDong(js, 'RATE_B'), C: soTrongDong(js, 'RATE_C') };
+    XNK = { NHOM: giaTri(catKhoi(js, 'var NHOM=')), MIN: giaTri(catKhoi(js, 'MIN=')), MIN_VND: soTrongDong(js, 'MIN_VND_NGUONG'),
+      B: soTrongDong(js, 'RATE_B'), C: soTrongDong(js, 'RATE_C') };
   }
   return XNK;
 }
@@ -335,20 +335,21 @@ async function phi_hang_hoa_xnk(a) {
   if (!v) return { ok: false, nhom_hang: g.ten, thong_diep: 'Cần giá trị hóa đơn lô hàng (VND hoặc USD).' };
   const stbh = v * 1.1;
   const tinh = (r) => {
-    let p = stbh * r / 100 * X.HE_SO * (1 + X.VAT);
+    // Tỷ lệ gốc biểu phí, không hệ số giảm, không cộng VAT; dưới mức tối thiểu → 10 USD (không quy đổi tiền đồng)
+    let p = stbh * r / 100;
     p = cur === 'VND' ? Math.round(p / 1000) * 1000 : Math.round(p * 100) / 100;
-    p = Math.max(p, X.MIN[cur]);
-    return cur === 'VND' ? VND(p) : p.toFixed(2) + ' USD';
+    if (p < (cur === 'VND' ? X.MIN_VND : X.MIN.USD)) return 'phí tối thiểu ' + X.MIN.USD + ' USD/đơn (đã gồm VAT)';
+    return (cur === 'VND' ? VND(p) : p.toFixed(2) + ' USD') + ' (tỷ lệ ' + String(r).replace('.', ',') + '%)';
   };
-  const out = { ok: true, nhom_hang: it ? g.ten + ' / ' + it.n : g.ten, so_tien_bao_hiem: (cur === 'VND' ? VND(stbh) : stbh.toFixed(2) + ' USD') + ' (110% giá trị hóa đơn)', phi_gom_vat: {} };
-  if (g.chiC) out.phi_gom_vat.dieu_kien_C = tinh(g.c);
+  const out = { ok: true, nhom_hang: it ? g.ten + ' / ' + it.n : g.ten, so_tien_bao_hiem: (cur === 'VND' ? VND(stbh) : stbh.toFixed(2) + ' USD') + ' (110% giá trị hóa đơn)', phi_tham_khao: {} };
+  if (g.chiC) out.phi_tham_khao.dieu_kien_C = tinh(g.c);
   else {
-    const rA = it ? it.r : (Array.isArray(g.a) ? g.a[0] : g.a);
-    out.phi_gom_vat.dieu_kien_A_toan_dien = tinh(rA);
-    if (!g.chiA) { out.phi_gom_vat.dieu_kien_B = tinh(X.B); out.phi_gom_vat.dieu_kien_C = tinh(X.C); }
+    out.phi_tham_khao.dieu_kien_A_toan_dien = it ? tinh(it.r)
+      : Array.isArray(g.a) ? (tinh(g.a[0]) === tinh(g.a[1]) ? tinh(g.a[0]) : tinh(g.a[0]) + ' đến ' + tinh(g.a[1]) + ' tùy mặt hàng (hỏi khách mặt hàng cụ thể)') : tinh(g.a);
+    if (!g.chiA) { out.phi_tham_khao.dieu_kien_B = tinh(X.B); out.phi_tham_khao.dieu_kien_C = tinh(X.C); }
   }
   out.luu_y = [g.luu, it && it.note, g.thamDinh ? 'Cần thẩm định phương án xếp dỡ trước khi chốt phí.' : '',
-    'Bảo hiểm phải có hiệu lực trước khi hàng khởi hành. Phí tham khảo; KHÔNG nêu % giảm hay hệ số.'].filter(Boolean).join(' ');
+    'Bảo hiểm phải có hiệu lực trước khi hàng khởi hành. Phí tham khảo theo tỷ lệ gốc biểu phí, chưa gồm thuế; thuế VAT (nếu có) thể hiện trên bản chào phí; phí chính thức theo bản chào phí. KHÔNG nêu % giảm hay hệ số.'].filter(Boolean).join(' ');
   return out;
 }
 

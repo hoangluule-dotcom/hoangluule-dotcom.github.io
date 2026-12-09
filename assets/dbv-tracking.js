@@ -319,17 +319,65 @@ var DBV_CAUHINH = {
              đếm trùng trong khi chờ máy chủ trả lời. */
           var bodyLead = String(tuyChon.body);
           mocBaoLeadCuoi = Date.now();
-          var hua = fetchGoc.apply(this, arguments);
-          hua.then(function (r) {
-            if (r && r.ok) baoLead(bodyLead, true);
-            else log('Gửi lead thất bại — không tính chuyển đổi. HTTP', r && r.status);
-          }, function (e) { log('Gửi lead thất bại — không tính chuyển đổi:', e); });
-          return hua;
+          /* LƯỚI AN TOÀN (02/12/2026): mọi lead gửi thêm một bản sao tới
+             lead-du-phong. Forms lỗi → chờ bản sao; lưu được thì trả "200" cho
+             trang (lead đã an toàn, nhóm vận hành được báo), không lưu được thì
+             hiện hộp hotline/Zalo — 22 trang báo "thành công" mà không xem
+             Netlify trả lời gì, nên không có hộp này khách sẽ chờ trong vô vọng. */
+          return fetchGoc.apply(this, arguments).then(function (r) {
+            if (r && r.ok) { baoLead(bodyLead, true); guiDuPhong(bodyLead, 'ok'); return r; }
+            log('Netlify Forms từ chối lead. HTTP', r && r.status);
+            return cuuLead(bodyLead, 'HTTP ' + (r && r.status), r, null);
+          }, function (e) {
+            log('Gửi lead lỗi mạng:', e);
+            return cuuLead(bodyLead, 'loi-mang', null, e);
+          });
         }
       } catch (e) { log('lỗi khi đọc lead:', e); }
       return fetchGoc.apply(this, arguments);
     };
     log('Đã sẵn sàng bắt sự kiện gửi form.');
+  }
+
+  function guiDuPhong(body, ketQua) {
+    try {
+      return fetchGoc.call(window, '/.netlify/functions/lead-du-phong', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body + '&ket-qua-forms=' + encodeURIComponent(ketQua)
+      }).then(function (r) { return !!(r && r.ok); }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+
+  function cuuLead(body, ketQua, phanHoi, loi) {
+    return guiDuPhong(body, ketQua).then(function (daLuu) {
+      if (daLuu) {
+        baoLead(body, true);
+        return new Response('', { status: 200 });
+      }
+      hienHopCuuHo();
+      if (phanHoi) return phanHoi;
+      throw loi;
+    });
+  }
+
+  /* Cả Forms lẫn đường dự phòng đều hỏng: nói thật với khách và đưa đường
+     liên hệ trực tiếp, đè lên thông báo "thành công" mà trang có thể đã hiện. */
+  function hienHopCuuHo() {
+    if (document.getElementById('dbv-cuu-ho')) return;
+    var hop = document.createElement('div');
+    hop.id = 'dbv-cuu-ho';
+    hop.setAttribute('role', 'alertdialog');
+    hop.setAttribute('aria-label', 'Chưa gửi được thông tin');
+    hop.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Be Vietnam Pro",sans-serif';
+    hop.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)">'
+      + '<div style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:8px">Chưa gửi được thông tin</div>'
+      + '<div style="font-size:14px;color:#475569;line-height:1.6;margin-bottom:18px">Đường truyền đang gặp sự cố nên thông tin của anh/chị chưa tới được DBV247. Anh/chị liên hệ trực tiếp giúp, chuyên viên sẽ hỗ trợ ngay.</div>'
+      + '<a href="tel:0869656561" style="display:block;background:#16a34a;color:#fff;text-decoration:none;border-radius:10px;padding:12px;font-weight:700;margin-bottom:10px">📞 Gọi 0869 656 561</a>'
+      + '<a href="https://zalo.me/1283738895804393564" style="display:block;background:#0068ff;color:#fff;text-decoration:none;border-radius:10px;padding:12px;font-weight:700;margin-bottom:12px">Nhắn Zalo DBV247</a>'
+      + '<button type="button" style="background:none;border:0;color:#64748b;font-size:13px;cursor:pointer;padding:6px">Đóng</button></div>';
+    hop.querySelector('button').onclick = function () { hop.parentNode.removeChild(hop); };
+    document.body.appendChild(hop);
   }
 
   /* Mốc thời gian lần báo lead gần nhất — dùng để chống đếm trùng.

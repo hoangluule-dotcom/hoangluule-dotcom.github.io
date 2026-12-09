@@ -146,6 +146,22 @@ def chia_doan(body_html):
 
 pages, chunks = [], []
 
+# ── Kho DBV247 ACADEMY (nguồn tập trung, phương án B — QD anh Hoàng 09/12/2026) ──
+# kien-thuc/academy.json do scripts/xuat_kho_academy.py sinh trên máy (chỉ phần đã duyệt).
+# Sản phẩm có trong gói: chatbot CHỈ dùng Academy; bỏ đoạn trang web + hoi-dap cũ của sản phẩm đó.
+AC = {'san_pham': [], 'hoi_dap': []}
+if os.path.isfile('kien-thuc/academy.json'):
+    AC = json.load(open('kien-thuc/academy.json', encoding='utf-8'))
+BO_TRANG = [re.compile(p) for sp in AC['san_pham'] for p in sp['trang']]
+BO_HD = [re.compile(sp['hoi_dap'], re.I) for sp in AC['san_pham'] if sp.get('hoi_dap')]
+for sp in AC['san_pham']:
+    for m in sp['fact_sheet']:
+        chunks.append({'u': '#academy', 'h': sp['ten'] + ' › ' + m['h'], 'x': m['x'], 'ac': 1, 'l': sp.get('trang_chinh', ''), 'kx': sp.get('khong_ap_dung', [])})
+for q in AC['hoi_dap']:
+    sp = next((s for s in AC['san_pham'] if s['ten'] == q['sp']), {})
+    chunks.append({'u': '#academy', 'h': q['q'], 'x': q['a'], 'ac': 1, 'l': sp.get('trang_chinh', ''), 'kx': sp.get('khong_ap_dung', [])})
+so_ac = len(chunks)
+
 def la_san_pham(f):
     return bool(re.match(r'(bao-hiem-|tnds-|cap-don|tinh-phi|boi-thuong|san-pham|ve-dbv|cong-tac-vien|hop-tac)', f))
 
@@ -164,8 +180,8 @@ for f in files:
     d = meta(s, 'description')
     pages.append({'url': url, 'title': t, 'desc': d, 'sp': 1 if la_san_pham(f) else 0})
     body = s[s.find('<body'):] if '<body' in s else s
-    if url in ('/tin-tuc', '/san-pham'):
-        continue  # trang danh sách: chỉ toàn tiêu đề bài khác, gây nhiễu khi tìm
+    if url in ('/tin-tuc', '/san-pham') or any(p.match(f.replace(os.sep, '/')) for p in BO_TRANG):
+        continue  # trang danh sách, hoặc sản phẩm đã chuyển sang Academy (trang vẫn nằm trong danh mục để gợi link)  # trang danh sách: chỉ toàn tiêu đề bài khác, gây nhiễu khi tìm
     for h, x in chia_doan(bo_the(body)):
         if len(x) < 60:
             continue
@@ -184,10 +200,11 @@ if os.path.isfile(HD):
         dong = blk.strip().split('\n', 1)
         hoi = dong[0].strip()
         dap = re.sub(r'\s+', ' ', dong[1]).strip() if len(dong) > 1 else ''
-        if hoi and dap:
+        if hoi and dap and not any(p.search(hoi) for p in BO_HD):
             chunks.append({'u': '#hoi-dap', 'h': hoi, 'x': dap, 'hd': 1})
             so_hd += 1
 
+print('Academy: %d đoạn (%s); trang web/hỏi-đáp: %d đoạn' % (so_ac, ', '.join(s['ten'] for s in AC['san_pham']) or 'chưa có', len(chunks) - so_ac))
 kb = {'company': COMPANY, 'pages': pages, 'chunks': chunks,
       'built': __import__('datetime').datetime.now().strftime('%Y-%m-%d %H:%M')}
 

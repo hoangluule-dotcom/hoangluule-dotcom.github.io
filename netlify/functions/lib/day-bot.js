@@ -61,7 +61,7 @@ async function timDaDay(ten, cau, toiDa) {
 /* Đoạn chèn vào prompt */
 function khoiPrompt(ds) {
   if (!ds.length) return '';
-  return '\n\n== HỎI ĐÁP DO QUẢN TRỊ VIÊN DẠY (ưu tiên cao nhất, đúng hơn mọi tư liệu khác) ==\n' +
+  return '\n\n== HỎI ĐÁP DO QUẢN TRỊ VIÊN DẠY (ưu tiên sau Kho DBV247 ACADEMY; mâu thuẫn thì theo Kho ACADEMY) ==\n' +
     ds.map((m) => 'Hỏi: ' + m.q + '\nĐáp: ' + m.a).join('\n\n');
 }
 
@@ -83,10 +83,22 @@ async function xuLyLenh(cau, { ten, bienAdmin, idNguoi, tenNguoi }) {
   const laXem = /^(da hoc|danh sach hoc|ds hoc)\s*$/.test(kd);
   const laLuu = /^luu(\s+[\d,\s]+)?\s*$/.test(kd);       // lưu  |  lưu 1,3,5
   const laHuy = /^huy\s*$/.test(kd);
-  if (!laHoc && !laQuen && !laXem && !laLuu && !laHuy) return null;
+  const laCho = /^(cho duyet|hang cho)\s*$/.test(kd);
+  if (!laHoc && !laQuen && !laXem && !laLuu && !laHuy && !laCho) return null;
 
   if (!laAdmin(bienAdmin, idNguoi)) {
     return 'Chỉ quản trị viên mới dạy được bot ạ. (Nhắn "tôi là ai" để lấy ID, rồi nhờ quản trị khai vào ' + bienAdmin + '.)';
+  }
+
+  /* Nguồn tập trung DBV247 ACADEMY (QD anh Hoàng 09/12/2026): kiến thức nghiệp vụ dạy mới KHÔNG dùng ngay
+     để trả lời khách — vào hàng chờ, anh Hoàng duyệt và đưa vào Academy (09.11) rồi mới dùng.
+     Mục đã dạy trước ngày này vẫn dùng như cũ (giai đoạn chuyển dần). Bot giải trí không đổi. */
+  const tenGhi = ten === 'nghiep-vu' ? 'nghiep-vu-cho-duyet' : ten;
+  const choDuyet = tenGhi !== ten;
+  if (laCho) {
+    const dc = await doc('nghiep-vu-cho-duyet');
+    if (!dc.length) return 'Hàng chờ duyệt đang trống.';
+    return 'Hàng chờ duyệt (' + dc.length + ' mục, CHƯA dùng trả lời khách):\n' + dc.slice(-25).map((m) => m.id + '. ' + m.q + ' → ' + m.a).join('\n');
   }
 
   /* ── Học từ tài liệu (link): bước duyệt "lưu" / "huỷ" ── */
@@ -102,7 +114,7 @@ async function xuLyLenh(cau, { ten, bienAdmin, idNguoi, tenNguoi }) {
     const chon = (c.match(/\d+/g) || []).map(Number);
     const lay = chon.length ? cho.muc.filter((m, i) => chon.includes(i + 1)) : cho.muc;
     if (!lay.length) return 'Số thứ tự không khớp. Gõ "lưu" để lưu hết, hoặc "lưu 1,3" để lưu mục 1 và 3.';
-    const ds0 = await doc(ten);
+    const ds0 = await doc(tenGhi);
     let id = ds0.reduce((m, x) => Math.max(m, x.id || 0), 0);
     const luc = new Date().toISOString();
     let moi = 0, capNhat = 0;
@@ -111,9 +123,9 @@ async function xuLyLenh(cau, { ten, bienAdmin, idNguoi, tenNguoi }) {
       if (cu) { Object.assign(cu, { a: m.a, nguoi: tenNguoi || '', luc, nguon: cho.nguon }); capNhat++; }
       else if (ds0.length < TOI_DA) { ds0.push({ id: ++id, q: m.q, a: m.a, nguoi: tenNguoi || '', luc, nguon: cho.nguon }); moi++; }
     }
-    await ghi(ten, ds0);
+    await ghi(tenGhi, ds0);
     await k.delete(khoaCho).catch(() => {});
-    return 'Đã lưu ✓ ' + moi + ' mục mới' + (capNhat ? ', cập nhật ' + capNhat + ' mục' : '') +
+    return (choDuyet ? 'Đã đưa vào HÀNG CHỜ DUYỆT ✓ ' : 'Đã lưu ✓ ') + moi + ' mục mới' + (capNhat ? ', cập nhật ' + capNhat + ' mục' : '') +
       (moi + capNhat < lay.length ? ' (kho đã đầy ' + TOI_DA + ' mục, bỏ bớt phần thừa)' : '') + '. Nhắn "đã học" để xem.';
   }
 
@@ -155,6 +167,16 @@ async function xuLyLenh(cau, { ten, bienAdmin, idNguoi, tenNguoi }) {
   }
 
   // học: câu hỏi | câu trả lời
+  if (choDuyet) {
+    const than0 = c.replace(/^[^:]*:/, '').trim(), cat0 = than0.split('|');
+    if (cat0.length >= 2 && cat0[0].trim() && cat0.slice(1).join('|').trim()) {
+      const dc = await doc(tenGhi);
+      const id0 = dc.reduce((m, x) => Math.max(m, x.id || 0), 0) + 1;
+      dc.push({ id: id0, q: cat0[0].trim().slice(0, 300), a: cat0.slice(1).join('|').trim().slice(0, 1500), nguoi: tenNguoi || '', luc: new Date().toISOString() });
+      await ghi(tenGhi, dc.slice(-TOI_DA));
+      return 'Đã đưa vào HÀNG CHỜ DUYỆT (mục ' + id0 + ') ✓ — chưa dùng để trả lời khách. Anh Hoàng duyệt đưa vào kho DBV247 ACADEMY rồi mới dùng. Xem: chờ duyệt';
+    }
+  }
   const than = c.replace(/^[^:]*:/, '').trim();
   const cat = than.split('|');
   if (cat.length < 2 || !cat[0].trim() || !cat.slice(1).join('|').trim()) {

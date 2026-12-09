@@ -314,6 +314,8 @@
       var sdt = chuanHoaSdt(inp.value);
       if(!sdt){ loi('Vui lòng nhập số điện thoại.'); inp.focus(); return; }
       if(!sdtHopLe(sdt)){ loi('Số điện thoại chưa đúng, ví dụ: 0912 345 678.'); inp.focus(); return; }
+      var chk = $('.plp-lead-chk', f);   /* chỉ trang nào có ô đồng ý mới bắt buộc */
+      if(chk && !chk.checked){ loi('Vui lòng tích ô đồng ý để DBV247 gọi lại cho bạn.'); chk.focus(); return; }
       loi('');
       var hp = $('.plp-hp', f);
       if(hp && hp.value){ xongTatCa(sdt); return; }          /* bot: giả vờ thành công */
@@ -324,6 +326,7 @@
         'loai-xe': bienThe.label || '',
         'nhu-cau': f.getAttribute('data-nhu-cau'),
         'dien-thoai': sdt,
+        'dong-y-lien-he': chk ? 'Đã tích ô đồng ý: ' + chk.parentNode.textContent.trim() : '',
         'trang': location.pathname,
         'nguon': 'Trang ' + (f.getAttribute('data-san-pham') || '') + ' — form ' + (f.getAttribute('data-nguon') || '')
       }).toString();

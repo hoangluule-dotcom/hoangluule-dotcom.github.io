@@ -17,6 +17,7 @@
 'use strict';
 
 const G = require('./lib/gas');
+const K = require('./lib/kho-lead');
 
 /* Thông báo Telegram trước đây do submission-created.js bắn khi có bản ghi mới
    trong Netlify Forms. Đơn không còn đi qua Forms nữa thì thông báo cũng tắt
@@ -117,6 +118,15 @@ exports.handler = async function (event) {
     nguoiNhan    : p['nguoi-nhan'] || p.nguoiNhan || '',
     sdtNhan      : p['sdt-nhan'] || p.sdtNhan || '',
   };
+
+  /* Chặn script tạo đơn rác hàng loạt (mỗi lượt là một dòng trong sổ cái).
+     Một đơn thật gửi 2–3 lượt (chờ thanh toán → đã chuyển khoản → nhận bản
+     giấy), nên trần rộng: 15 lượt/giờ mỗi SĐT, 40 lượt/giờ mỗi IP. */
+  const khoGh = K.moKho('dbv247-gioi-han');
+  if (await K.vuotGioiHan(khoGh, 'don-sdt', K.chuanSdt(goi.phone) || goi.phone, 15) ||
+      await K.vuotGioiHan(khoGh, 'don-ip', K.ipCua(event), 40)) {
+    return G.json(429, { error: 'Gửi quá nhiều lần. Gọi giúp 0869 656 561 nhé.' });
+  }
 
   /* NHÓM XE Ở ĐÂY LÀ NHÓM TÍNH HOA HỒNG, KHÔNG PHẢI NHÓM TÍNH PHÍ.
      ─────────────────────────────────────────────────────────────────────────

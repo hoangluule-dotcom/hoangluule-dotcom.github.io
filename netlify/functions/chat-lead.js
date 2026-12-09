@@ -10,6 +10,7 @@
 */
 
 const SITE_URL = process.env.URL || "https://dbv247.com.vn";
+const K = require("./lib/kho-lead");
 
 function json(statusCode, payload) {
   return {
@@ -63,6 +64,14 @@ exports.handler = async function (event) {
     return json(400, { error: "Số điện thoại chưa đúng. Anh/chị nhập lại giúp (10 số, bắt đầu bằng 0)." });
   }
 
+  /* Mỗi lượt là một phiếu AI (tốn tiền Gemini) + tin Zalo/Telegram + một bản
+     ghi Forms. Chặn script spam: 5 lượt/giờ mỗi SĐT, 20 lượt/giờ mỗi IP. */
+  const khoGh = K.moKho("dbv247-gioi-han");
+  if (await K.vuotGioiHan(khoGh, "chat-sdt", phone, 5) ||
+      await K.vuotGioiHan(khoGh, "chat-ip", K.ipCua(event), 20)) {
+    return json(429, { error: "Anh/chị đã gửi số nhiều lần. Gọi giúp 0869 656 561 nhé." });
+  }
+
   const name = String(p.name || "").trim().slice(0, 100);
   const need = String(p.need || "").trim().slice(0, 120);
 
@@ -113,11 +122,29 @@ exports.handler = async function (event) {
       body: form.toString(),
     });
     if (!res.ok && res.status !== 200 && res.status !== 303) {
-      return json(502, { error: "Chưa gửi được thông tin. Anh/chị gọi giúp 0869 656 561 nhé." });
+      return await duPhong(form, "HTTP " + res.status, coPhieu);
     }
     return json(200, { ok: true });
   } catch (err) {
     console.error("chat-lead.js:", err);
-    return json(502, { error: "Chưa gửi được thông tin. Anh/chị gọi giúp 0869 656 561 nhé." });
+    return await duPhong(form, "loi-mang", coPhieu);
   }
 };
+
+/* Forms từ chối: lưu bản sao để CRM vẫn thấy lead (leads.js đọc du-phong/).
+   Phiếu AI đã báo nhóm thì khách coi như đã được nhận; chưa báo thì gửi tin. */
+async function duPhong(form, ketQua, coPhieu) {
+  const data = Object.fromEntries(form);
+  delete data["form-name"];
+  try {
+    await K.luuDuPhong(K.moKho("dbv247-leads"), "chatbot-lead", data, ketQua);
+    if (!coPhieu) {
+      const { soanTin, guiTin } = require("./lib/bao-lead");
+      await guiTin(soanTin("chatbot-lead", data, "⚠️ *DBV247 — Lead chat qua đường DỰ PHÒNG* (Netlify Forms: " + ketQua + ")"));
+    }
+    return json(200, { ok: true });
+  } catch (err) {
+    console.error("chat-lead.js: dự phòng cũng lỗi", err);
+    return json(502, { error: "Chưa gửi được thông tin. Anh/chị gọi giúp 0869 656 561 nhé." });
+  }
+}
