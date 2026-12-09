@@ -30,6 +30,21 @@ SAN_PHAM = {
         # khách hỏi sản phẩm khác (viết không dấu) → hạ điểm đoạn Academy của sản phẩm này
         'khong_ap_dung': ['xe may', 'mo to', 'moto', 'xe gan may', 'xe dap dien'],
     },
+    'Vật chất ô tô xăng': {
+        'fact_sheet': '06.01 DBV - Sản phẩm/01 Xe cơ giới/Vật chất ô tô xăng/Vật chất ô tô xăng - 00 Tổng quan sản phẩm (Fact Sheet).md',
+        'trang': [r'^bao-hiem-vat-chat-oto\.html$', r'^tinh-phi-vat-chat-oto\.html$',
+                  r'^tin-tuc/.*(vat-chat|thuy-kich).*\.html$'],
+        'hoi_dap': r'^(?!.*điện).*(vật chất|thân vỏ|thủy kích|thuỷ kích)',
+        'trang_chinh': '/bao-hiem-vat-chat-oto',
+        'khong_ap_dung': ['xe dien', 'o to dien', 'oto dien', 'vinfast', 'xe may', 'mo to'],
+    },
+    'Vật chất ô tô điện': {  # xe điện, hybrid, pin nhiên liệu — Quy tắc 597, QĐ 598 PL02 (DIP-261209-10)
+        'fact_sheet': '06.01 DBV - Sản phẩm/01 Xe cơ giới/Vật chất ô tô điện/Vật chất ô tô điện - 00 Tổng quan sản phẩm (Fact Sheet).md',
+        'trang': [r'^bao-hiem-oto-dien\.html$', r'^tin-tuc/.*(o-to-dien|xe-dien|vinfast).*\.html$'],
+        'hoi_dap': r'(vật chất|thân vỏ).*(điện|hybrid)|(điện|hybrid).*(vật chất|thân vỏ)',
+        'trang_chinh': '/bao-hiem-oto-dien',
+        'khong_ap_dung': ['xe may', 'mo to', 'xe xang', 'may dau', 'diesel'],
+    },
 }
 FAQ = '09 EVALUATION - Kiểm tra@DBV/09.11@DBV Bộ câu hỏi chuẩn/09.11@DBV Bộ câu hỏi chuẩn.csv'
 PHI = '11 DATA - TOOLS - Dữ liệu và công cụ/11.01@DBV Bảng tham số phí/11.01@DBV Bảng tham số phí.csv'
@@ -93,6 +108,12 @@ def main():
         if thieu or la:
             sys.exit('DỪNG: phí TNDS ô tô lệch giữa Academy 11.01 và cap-don-tnds.js — Academy có mà web thiếu: %s; web có mà Academy không có: %s' % (thieu, la))
         print('Phí TNDS ô tô: Academy 11.01 khớp công cụ tính phí trên web ✓')
+    if 'Vật chất ô tô xăng' in da and '219/2026' in open(os.path.join(ROOT, 'assets', 'bieu-phi-dbv.js'), encoding='utf-8').read():
+        # shortcut: chỉ cảnh báo, chưa chặn — công cụ tính phí web còn theo QĐ 219; khi web cập nhật QĐ 598 thì đổi thành so phí từng nhóm
+        print('CẢNH BÁO: công cụ tính phí vật chất trên web (assets/bieu-phi-dbv.js) còn theo QĐ 219 — lệch Academy (QĐ 598)')
+    if 'Vật chất ô tô điện' in da and 'var PROG_ON=false' not in open(os.path.join(ROOT, 'bao-hiem-oto-dien.html'), encoding='utf-8').read():
+        # shortcut: chỉ kiểm cờ tắt ưu đãi cộng dồn; phí từng ô xe điện kiểm bằng `node scripts/test_bieu_phi.js` mục 6 (ca VCXD Academy)
+        print('CẢNH BÁO: công cụ tính phí trên bao-hiem-oto-dien.html bật lại ưu đãi cộng dồn — lệch Academy (QĐ 598 PL02, QD-261209-18)')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(goi, f, ensure_ascii=False, indent=1)

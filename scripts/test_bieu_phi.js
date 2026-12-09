@@ -25,7 +25,7 @@ function calcFeeGoc(catKey,V,namDK,kv,s01,s02,s06,laDien,pinVal){
   const rate=band.base[g]+(s01?cat.bs01[g]:0)+(d02?r02:0)+(s06?cat.bs06[g]:0);
   const hn=cat.uu_dai_hn&&kv==='hn'&&!laDien;
   const rateDisc=hn?rate*0.9:rate;
-  const applied=Math.max(rateDisc,cat.thuan[g]);
+  const applied=Math.max(rateDisc,(band.thuan||cat.thuan)[g]);
   let fee=STBH*applied/100;
   let minFee=MIN_FEE;
   if(!s01)minFee-=STBH*cat.bs01[g]/100;
@@ -42,7 +42,7 @@ const namDKs=[NAM,NAM-2,NAM-4,NAM-7,NAM-11,NAM-14,NAM-16];
 const kvs=['hn','khac'];
 const bs=[[1,1,1],[1,0,1],[0,0,0],[1,1,0],[0,1,1]];
 let n=0,lech=0,mau=[];
-for(const dien of [false,true])
+for(const dien of [false])  // xe điện dùng biểu PL02 riêng — kiểm ở mục 6 theo ca Academy
 for(const c of nhoms) for(const V of giatri) for(const y of namDKs) for(const kv of kvs) for(const b of bs){
   const a=calcFeeGoc(c,V,y,kv,!!b[0],!!b[1],!!b[2],dien,0);
   const m=P.tinhPhi({nhom_xe:c,gia_tri_xe:V,nam_dang_ky:y,khu_vuc:kv,xe_dien:dien,
@@ -89,3 +89,22 @@ console.log('\n5) Phí tối thiểu 6tr — bỏ bớt ĐKBS thì sàn giảm t
   const m=P.tinhPhi({nhom_xe:'nkd',gia_tri_xe:300e6,nam_dang_ky:NAM-1,khu_vuc:'khac',bs01:!!b[0],bs02:!!b[1],bs06:!!b[2]});
   console.log('   BS['+b+'] → phí '+P.dinhDangVND(m.phi).padStart(13)+(m.ap_phi_toi_thieu?'  (áp sàn '+P.dinhDangVND(m.phi_toi_thieu_quy_doi)+')':''));
 });
+
+console.log('\n6) Xe điện — QĐ 598 PL02, đối chiếu ca 09.06 Academy (VCXD)');
+const CA_DIEN=[ // [mã, nhóm, giá trị, năm ĐK, khu vực, tham số thêm, phí đúng]
+ ['VCXD-01','nkd',500e6,NAM,'khac',{},9750000],['VCXD-02','nkd',500e6,NAM,'khac',{giam_km:1},8000000],
+ ['VCXD-03','nkd',700e6,NAM-4,'khac',{},13300000],['VCXD-04','nkd',700e6,NAM-4,'khac',{giam_km:1},10850000],
+ ['VCXD-05','nkd',250e6,NAM,'khac',{},6000000],['VCXD-06','nkd',550e6,NAM-4,'khac',{ev21:1,ev24:1},12100000],
+ ['VCXD-07','nkd',550e6,NAM-4,'khac',{ev21:1,ev24:1,giam_km:1},10450000],['VCXD-08','nkd',1.2e9,NAM,'khac',{},13800000],
+ ['VCXD-09','nkd',2.5e9,NAM-7,'khac',{},33750000],['VCXD-10','kd',650e6,NAM,'khac',{},12675000],
+ ['VCXD-13','nkd',250e6,NAM,'khac',{bs02:0},5500000],['VCXD-14','nkd',1.2e9,NAM,'hn',{},12420000],
+ ['VCXD-15','nkd',700e6,NAM-4,'hn',{giam_km:1},10850000],['VCXD-18','pv',800e6,NAM,'khac',{},11280000]];
+let saiDien=0;
+for(const [ma,c,V,y,kv,them,dung] of CA_DIEN){
+  const m=P.tinhPhi(Object.assign({nhom_xe:c,gia_tri_xe:V,nam_dang_ky:y,khu_vuc:kv,xe_dien:true,bs01:1,bs02:1,bs06:1},them));
+  const ok=m.ok&&m.phi===dung; if(!ok)saiDien++;
+  console.log('   '+ma+' '+(ok?'ĐÚNG':'SAI')+' '+(m.ok?P.dinhDangVND(m.phi):m.ly_do)+(ok?'':' (đúng: '+P.dinhDangVND(dung)+')'));
+}
+const m11=P.tinhPhi({nhom_xe:'nkd',gia_tri_xe:500e6,nam_dang_ky:NAM-11,khu_vuc:'khac',xe_dien:true,bs01:1,bs02:1,bs06:1});
+console.log('   xe điện 11 năm: '+(m11.ok?'SAI — vẫn tính được':'CHẶN — '+m11.ly_do)); if(m11.ok)saiDien++;
+if(lech||saiDien){console.log('\nKẾT QUẢ: CÓ LỆCH');process.exitCode=1;}

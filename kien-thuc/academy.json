@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09 05:18",
+ "built": "2026-12-09 15:17",
  "san_pham": [
   {
    "ten": "TNDS ô tô",
@@ -58,6 +58,136 @@
     {
      "h": "Khi cần bồi thường",
      "x": "Gọi ngay tổng đài DBV 1900 96 96 90 (hoạt động 24/7); gửi thông báo trong 5 ngày làm việc kể từ ngày tai nạn. DBV tạm ứng về người trong 3 ngày làm việc kể từ khi nhận thông báo; bồi thường trong 15 ngày từ khi nhận đủ hồ sơ hợp lệ. Chi tiết: file \"04 Bồi thường\"."
+    }
+   ]
+  },
+  {
+   "ten": "Vật chất ô tô xăng",
+   "trang": [
+    "^bao-hiem-vat-chat-oto\\.html$",
+    "^tinh-phi-vat-chat-oto\\.html$",
+    "^tin-tuc/.*(vat-chat|thuy-kich).*\\.html$"
+   ],
+   "hoi_dap": "^(?!.*điện).*(vật chất|thân vỏ|thủy kích|thuỷ kích)",
+   "trang_chinh": "/bao-hiem-vat-chat-oto",
+   "khong_ap_dung": [
+    "xe dien",
+    "o to dien",
+    "oto dien",
+    "vinfast",
+    "xe may",
+    "mo to"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt 3 dòng",
+     "x": "Bảo hiểm vật chất xe bồi thường thiệt hại cho chính chiếc xe ô tô chạy xăng, dầu (kể cả LPG, CNG) khi xe bị đâm va, lật đổ, cháy nổ, thiên tai, hoặc bị mất cắp, mất cướp toàn bộ xe. Phí tính theo tỷ lệ % trên số tiền bảo hiểm, đã gồm VAT; xe gia đình đến 9 chỗ đời dưới 3 năm, tham gia lần đầu, đủ 3 điều khoản cơ bản từ 1,1% đến 2,25%/năm, tối thiểu 6.000.000đ/xe. Mỗi vụ tổn thất bộ phận anh/chị tự chịu 500.000đ (mức khấu trừ)."
+    },
+    {
+     "h": "Ai nên mua, xe nào được bảo hiểm",
+     "x": "- Xe ô tô, máy kéo, rơ moóc/sơ mi rơ moóc chỉ dùng động cơ đốt trong: xăng, dầu diesel, LPG, CNG. Xe hybrid, xe điện, xe pin nhiên liệu dùng sản phẩm vật chất xe điện và hybrid, có quyền lợi riêng về pin và sạc (Quy tắc 596 Đ1 k1.7–1.8). - Vật chất xe là bảo hiểm tự nguyện, giúp bảo vệ chính chiếc xe của anh/chị; không mua không bị phạt. - Xe khách kinh doanh vận tải trên 9 chỗ: chuyên viên DBV tư vấn riêng."
+    },
+    {
+     "h": "Bảo vệ gì",
+     "x": "- Rủi ro được bảo hiểm: đâm, va, lật, đổ, chìm, rơi, vật thể bên ngoài rơi vào; hỏa hoạn, cháy, nổ; thiên tai; mất toàn bộ xe do trộm, cướp (Quy tắc 596 Đ11 k11.1). - Chi phí hạn chế tổn thất, cứu hộ về nơi sửa chữa gần nhất: tối đa 10% số tiền bảo hiểm. Tổng bồi thường mỗi vụ không vượt số tiền bảo hiểm (k11.2, k11.3). - Tổn thất bộ phận: sửa, thay (khi không sửa được) hoặc trả tiền. Chỉ sơn lại toàn bộ xe khi trên 50% diện tích sơn hỏng (k15.1). - Khấu hao phụ tùng thay mới: xe dưới 3 năm 0%; xe không kinh doanh 15% / 25% / 35% (3–dưới 6 / 6–dưới 10 / 10–dưới 15 năm); xe kinh doanh 25% / 35% / 45%. Mua BS01 thì không trừ. Vật tư tiêu hao khấu hao 30% (xe dưới 1 năm) hoặc 50%; kính chắn gió, mặt gương không khấu hao (m15.1.3). - Tổn thất toàn bộ: chi phí sửa trên 75% giá trị xe, hoặc mất cắp có kết luận/đình chỉ điều tra của công an; bồi thường theo giá thị trường ngay trước tổn thất. Xe, bộ phận đã bồi thường thuộc DBV; anh/chị muốn giữ xe thì được trừ giá trị thu hồi (k15.2, Đ16)."
+    },
+    {
+     "h": "Số tiền bảo hiểm, khấu trừ",
+     "x": "- Số tiền bảo hiểm bằng hoặc thấp hơn giá thị trường: xe mới theo giá hãng công bố hoặc giá nhập khẩu đã gồm thuế; xe cũ theo giá xe cùng loại (Quy tắc 596 Đ12). - Mua thấp hơn giá xe: bồi thường theo tỷ lệ số tiền bảo hiểm / giá thị trường, trừ khi mua BS12 (m15.1.4). - Khấu trừ 500.000đ/vụ tổn thất bộ phận, áp cho cả quyền lợi chính và điều khoản bổ sung (trừ điều khoản có khấu trừ riêng) (m15.1.5)."
+    },
+    {
+     "h": "Điều khoản bổ sung (mua thêm)",
+     "x": "| Mã | Quyền lợi | Phụ phí (%/năm, gồm VAT) | Giới hạn / khấu trừ | |---|---|---|---| | BS01 | Thay mới không khấu hao (không áp cho vật tư tiêu hao) | 0 · 0,1 · 0,1 · 0,2 | — | | BS02 | Chọn cơ sở sửa chữa ủy quyền của hãng | 0,2 · 0,3 · 0,4 · 0,6 | Chi phí hợp lý theo mặt bằng thị trường; một số tuổi xe cần DBV duyệt riêng | | BS06 | Thủy kích (hệ thống điện, điện tử, động cơ) | 0,1 | Khấu trừ 20%, tối thiểu 1.000.000đ/vụ | | BS08 | Mất bộ phận do trộm, cướp | 0,1 | 1 lần/bộ phận, 2 vụ/năm; khấu trừ 20%, tối thiểu 1.000.000đ; không gồm chìa khóa | | BS16 | Thay chìa khóa, điều khiển bị mất, trộm, cướp | Theo từng trường hợp | 2 lần/năm; khấu trừ 20%, tối thiểu 1.000.000đ | | BS10 | Thiết bị, bạt phủ lắp thêm | STBH thiết bị × (tỷ lệ cơ bản + ĐKBS) | — | | BS11 | Thay đổi thông số kỹ thuật (la-zăng, lốp; thùng, thủy lực, thùng dầu xe hàng) | 0,3 | — | | BS12 | Bồi thường theo giới hạn trách nhiệm | Theo từng trường hợp | Bộ phận như đúng giá trị | | BS13 | Cứu hộ khi hỏng kỹ thuật | 0,1 | Kéo tối đa 50 km; không áp khi hết nhiên liệu, chạy thử khi sửa, bị truy đuổi, đường cấm | | BS03 | Thuê xe trong thời gian sửa | 600.000đ/năm | 500.000đ/ngày (chưa VAT), 30 ngày; khấu trừ 4 ngày | | BS17 | Thay xe mới khi tổn thất toàn bộ | 0,1 | Xe ≤ 1 năm tuổi; cùng năm, hãng, mẫu, thông số; không vượt STBH | | BS18 | Thuê xe tại thời điểm tai nạn | 0,1 | Tối đa 50 km, 3.000.000đ/vụ, 1 chặng | | BS19 | Gián đoạn kinh doanh (xe kinh doanh vận tải) | 0,1 | 500.000đ/ngày, tối đa 30 ngày; khấu trừ 4 ngày | | BS20 | Tổn thất do hàng hóa trên xe gây ra cho xe | 0,1 | Khấu trừ 20%, tối thiểu 1.000.000đ | | BS04, BS05, BS07, BS09, BS21 | Xe miễn thuế/tạm nhập; ngoài lãnh thổ Việt Nam; xe chỉ chạy trong công trường, cảng, kho; xe tập lái; hàng hóa cùng chủ | Theo biểu phí | Nhân viên tư vấn riêng | Phụ phí theo 4 nhóm tuổi xe (dưới 3 năm · 3–<6 · 6–<10 · 10–<15). Nguồn: Quy tắc 596 Phần VI; QĐ 598/2026/QĐ-DBV PL01 mục 2. Tổng quyền lợi chính và điều khoản bổ sung không vượt số tiền bảo hiểm."
+    },
+    {
+     "h": "Phí tham khảo",
+     "x": "- Phí đã gồm VAT. Xe gia đình đến 9 chỗ, tham gia lần đầu tại DBV, đăng ký dưới 3 năm, đủ 3 điều khoản BS01, BS02, BS06: dưới 400 triệu: 2,25%; 400–dưới 600 triệu: 1,8%; 600–dưới 800 triệu: 1,5%; 800 triệu–dưới 1 tỷ: 1,2%; 1–dưới 2 tỷ: 1,15%; từ 2 tỷ: 1,1%. Phí tối thiểu 6.000.000đ/xe/năm (gồm VAT và 3 điều khoản cơ bản) với xe gia đình ≤ 9 chỗ, xe kinh doanh ≤ 9 chỗ/taxi công nghệ, xe khách liên tỉnh, taxi truyền thống/thuê tự lái, pickup/van (QĐ 598/2026/QĐ-DBV PL01). - Ví dụ: xe 700 triệu, 2 năm → 10.500.000đ/năm; xe 450 triệu, 4 năm → 8.550.000đ; xe 250 triệu, 1 năm → tính ra 5.625.000đ, áp phí tối thiểu 6.000.000đ; xe 1,5 tỷ, 2 năm → 17.250.000đ. - Yếu tố làm thay đổi phí: loại xe, mục đích sử dụng; giá trị xe; số năm sử dụng; điều khoản bổ sung; mức khấu trừ; khi tái tục: lịch sử bồi thường của xe. - Mua 2 năm = 190%, 3 năm = 280%, 4 năm = 370%, 5 năm = 460% phí năm; dưới 30 ngày = phí năm ÷ 12; thời hạn lẻ khác = phí năm × số ngày ÷ 365 (QĐ 598/2026/QĐ-DBV PL04). - Báo phí chính thức do nhân viên tính và gửi."
+    },
+    {
+     "h": "Không bảo vệ gì",
+     "x": "Loại trừ chung (Quy tắc 596 Đ10): cố ý gây thiệt hại; xe không có kiểm định hợp lệ (trừ xe đang làm đăng ký lần đầu tối đa 30 ngày, lắp thiết bị bảo vệ, lắp thêm ghế không chở quá người; thay lốp, la-zăng phải mua BS11); lái xe không đủ tuổi, không có bằng, bằng không hợp lệ, tẩy xóa, hết hạn, không phù hợp loại xe, bị tước hoặc thu hồi; nồng độ cồn trên 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở, dùng ma túy; đi đường cấm, ngược chiều, vượt đèn đỏ, dừng đỗ nơi cấm, đua xe, chở hàng cấm; tổn thất do chính hàng hóa trên xe gây ra khi không có tai nạn (mua BS20); ngoài lãnh thổ Việt Nam (mua BS05); chiến tranh, bạo loạn, đình công; chạy quá tốc độ từ 50% trở lên. Loại trừ riêng (Đ13): quá tải, quá người trên 50% (không tính trẻ dưới 7 tuổi); hao mòn, khuyết tật, giảm giá trị thương mại; hỏng thêm khi sửa, tháo lắp, chạy thử; thủy kích (mua BS06); săm lốp, bạt, nhãn mác, chắn bùn (trừ khi hỏng cùng vụ tai nạn); thiết bị điện hỏng do quá tải, đoản mạch; mất bộ phận, mất hoặc hỏng chìa khóa (mua BS08, BS16); mất toàn bộ do lừa đảo, tranh chấp, không rõ nguyên nhân; thiết bị lắp thêm (mua BS10). Vi phạm nghĩa vụ có thể bị giảm trừ tiền bồi thường (Đ14)."
+    },
+    {
+     "h": "Điều kiện tham gia",
+     "x": "- Khách kê khai giấy yêu cầu bảo hiểm (giá trị xe); xe có đăng ký, kiểm định hợp lệ. - Chụp tối thiểu 5 ảnh trước khi cấp đơn: số khung/số máy (hoặc tem đăng kiểm) và 4 góc xe có biển số; hư hỏng có sẵn ghi vào biên bản. Miễn chụp: xe mới 100% (trong 5 ngày từ hóa đơn hoặc biên bản bàn giao), xe tái tục liên tục có đơn cũ và một số trường hợp khác (QĐ 598/2026/QĐ-DBV PL06 mục 2). - Thời gian sử dụng xe tính từ tháng đăng ký lần đầu tại Việt Nam; xe nhập khẩu đã qua sử dụng tính từ tháng 1 năm sản xuất (Quy tắc 596 Đ1 k1.9). - Hiệu lực theo giấy chứng nhận; không có thời gian chờ; trách nhiệm bồi thường chỉ phát sinh khi đã đóng phí đầy đủ, đúng hạn (Quy tắc 596 Đ2 k2.1). Bán xe: hợp đồng tự chuyển cho chủ xe mới, trừ khi anh/chị đề nghị chấm dứt (k2.2). Rủi ro thay đổi (ví dụ chuyển sang chạy kinh doanh) phải báo DBV trong 5 ngày (Đ5 m5.2.5). - Xe từ 15 năm, xe kinh doanh ≤ 9 chỗ/taxi/xe khách liên tỉnh/thuê tự lái từ 10 năm, số tiền bảo hiểm trên 10 tỷ: DBV xem xét riêng (QĐ 598/2026/QĐ-DBV PL08)."
+    },
+    {
+     "h": "Thủ tục mua",
+     "x": "Để lại số điện thoại trên dbv247.com.vn hoặc nhắn Zalo; nhân viên báo phí theo dòng xe, năm đăng ký, giá trị xe, hướng dẫn chụp ảnh xe và cấp giấy chứng nhận (bản giấy hoặc điện tử). Khi nhận giấy chứng nhận, anh/chị kiểm tra kỹ thông tin xe, số tiền bảo hiểm, điều khoản bổ sung; đã nộp đủ phí, nhận giấy chứng nhận và không thắc mắc thì được hiểu là đồng ý với thông tin trên đó (Quy tắc 596 Đ1 k1.11, k1.13)."
+    },
+    {
+     "h": "Khi cần bồi thường",
+     "x": "Gọi ngay tổng đài 1900 96 96 90 và báo công an nơi xảy ra tai nạn; cứu chữa, hạn chế thiệt hại, giữ hiện trường; không tự di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý; gửi thông báo tổn thất bằng văn bản trong 5 ngày (trừ bất khả kháng). DBV giám định với sự có mặt của chủ xe/lái xe và chịu phí giám định. Nộp hồ sơ bồi thường trong 1 năm kể từ ngày xảy ra tổn thất. DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể; trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do. DBV có 1.500 gara liên kết toàn quốc và bảo lãnh thanh toán tại gara liên kết; anh/chị thanh toán phần không thuộc trách nhiệm bảo hiểm (khấu trừ, khấu hao nếu có, khoản giảm trừ theo quy tắc) (Quy tắc 596 Đ5 m5.2.7, Đ6, Đ9; Hướng dẫn bồi thường DBV (file: DBV247 ACADEMY V1.0/06.01 DBV - Sản phẩm/01 Xe cơ giới/Vật chất ô tô xăng/04_BoiThuong/Huong dan boi thuong.docx)). Chi tiết: file \"04 Bồi thường\"."
+    },
+    {
+     "h": "Hoàn phí, khiếu nại",
+     "x": "- Hủy trước hạn khi xe chưa phát sinh bồi thường: gửi văn bản đề nghị chấm dứt qua kênh chính thức; trong 15 ngày DBV hoàn 70% phí phần thời gian còn lại. DBV đơn phương chấm dứt: hoàn 100% phí phần thời gian còn lại. Tiền hoàn chỉ chuyển vào tài khoản của bên mua bảo hiểm hoặc người được bên mua ủy quyền bằng văn bản (Quy tắc 596 Đ3; QĐ 230/2026 Điều 2.1, Điều 10 khoản 3). - Khiếu nại: tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561, trong 90 ngày kể từ khi nhận thông báo bồi thường. Tranh chấp: thương lượng; không được thì giải quyết theo quy định pháp luật (Quy tắc 596 Đ9 k9.2, k9.4)."
+    }
+   ]
+  },
+  {
+   "ten": "Vật chất ô tô điện",
+   "trang": [
+    "^bao-hiem-oto-dien\\.html$",
+    "^tin-tuc/.*(o-to-dien|xe-dien|vinfast).*\\.html$"
+   ],
+   "hoi_dap": "(vật chất|thân vỏ).*(điện|hybrid)|(điện|hybrid).*(vật chất|thân vỏ)",
+   "trang_chinh": "/bao-hiem-oto-dien",
+   "khong_ap_dung": [
+    "xe may",
+    "mo to",
+    "xe xang",
+    "may dau",
+    "diesel"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt 3 dòng",
+     "x": "Bảo hiểm vật chất xe bồi thường thiệt hại cho chính chiếc xe ô tô điện, hybrid hoặc pin nhiên liệu khi xe bị đâm va, lật đổ, cháy nổ, thiên tai, hoặc bị mất cắp, mất cướp toàn bộ xe, theo quy tắc riêng cho xe năng lượng xanh (Quy tắc 597). Pin được bảo hiểm khi hỏng do rủi ro được bảo hiểm nhưng bị trừ khấu hao theo tuổi xe (mua EV21 để bộ phận pin hỏng được thay mới không trừ khấu hao); cháy nổ khi sạc và thiết bị sạc có điều khoản riêng (EV24, EV23). Phí đã gồm VAT; xe gia đình đến 9 chỗ dưới 3 năm, đủ 3 điều khoản cơ bản từ 1,1% đến 2,35%/năm, tối thiểu 6.000.000đ/xe; xe 400 – dưới 800 triệu đi ít có thể được áp mức phí ưu đãi theo km. Mỗi vụ tổn thất bộ phận anh/chị tự chịu 500.000đ."
+    },
+    {
+     "h": "Ai nên mua, xe nào được bảo hiểm",
+     "x": "- Xe ô tô, máy kéo, rơ moóc/sơ mi rơ moóc sử dụng năng lượng xanh: xe thuần điện, xe pin nhiên liệu, xe hybrid (kể cả hybrid nhẹ, hybrid sạc ngoài). Không gồm mô tô, xe máy, xe máy điện. Xe chỉ dùng động cơ đốt trong (xăng, dầu, LPG, CNG) dùng sản phẩm Vật chất ô tô xăng (Quy tắc 597 Đ1 k1.7–1.8). - Nhân viên xác định theo loại động cơ thực tế trên giấy đăng ký, đăng kiểm, thông số hãng. - Vật chất xe là bảo hiểm tự nguyện, giúp bảo vệ chính chiếc xe của anh/chị; không mua không bị phạt. - Xe từ 10 năm tuổi: DBV xem xét riêng (QĐ 598/2026/QĐ-DBV PL02, PL08). Khác xe xăng (từ 15 năm)."
+    },
+    {
+     "h": "Bảo vệ gì",
+     "x": "- Rủi ro được bảo hiểm, chi phí cứu hộ tối đa 10% số tiền bảo hiểm, sửa chữa, sơn lại toàn bộ khi trên 50% diện tích sơn hỏng, tổn thất toàn bộ khi chi phí sửa trên 75% giá trị xe hoặc mất cắp có kết luận của công an: giống xe xăng (Quy tắc 597 Đ11, Đ15, Đ16). - Khấu hao Bộ pin khi thay mới (riêng xe điện): xe không kinh doanh 0% (dưới 2 năm), 20% (2 – dưới 3), 40% (3 – dưới 6), 70% (6 – dưới 10), 80% (10 – dưới 15), 90% (từ 15 năm); xe kinh doanh 0% (dưới 1 năm), 20%, 40%, 60%, 70%, 80%, 100% theo các mốc 1, 2, 3, 6, 10, 15 năm. Pin đã thay mới có chứng từ tính tuổi từ lần thay gần nhất. Mua EV21 thì không trừ (Quy tắc 597 m15.1.3.2). - Khấu hao phụ tùng khác (không gồm pin): xe dưới 3 năm 0%; không kinh doanh 15% / 25% / 35% / 50%, kinh doanh 25% / 35% / 45% / 75% (3 – dưới 6 / 6 – dưới 10 / 10 – dưới 15 / từ 15 năm); mua EV01 thì không trừ. Vật tư tiêu hao 30% (xe dưới 1 năm) hoặc 50%; kính chắn gió, gương không khấu hao (Quy tắc 597 m15.1.3.1, m15.1.3.3). - Khi pin hư hỏng, DBV có thể yêu cầu kiểm tra tại cơ sở chính hãng (FS v1.3 mục 9 bước 4; chi phí thuộc EV22 nếu mua). Bộ phận hư hỏng, pin đã được bồi thường thuộc DBV (Quy tắc 597 Đ16)."
+    },
+    {
+     "h": "Số tiền bảo hiểm, khấu trừ",
+     "x": "- Số tiền bảo hiểm bằng hoặc thấp hơn giá thị trường của xe; mua thấp hơn thì bồi thường theo tỷ lệ, trừ khi mua EV12 (Quy tắc 597 Đ12, m15.1.4). - Khấu trừ 500.000đ/vụ tổn thất bộ phận, áp cả cho điều khoản bổ sung (trừ điều khoản có khấu trừ riêng) (Quy tắc 597 m15.1.5). - Xe thuê pin của hãng: muốn bảo hiểm cả pin thì kê khai giá trị pin vào giá trị xe để tính phí; không kê khai thì pin không được bảo hiểm."
+    },
+    {
+     "h": "Điều khoản bổ sung (mua thêm)",
+     "x": "Riêng hoặc khác xe xăng: | Mã | Quyền lợi | Phụ phí (%/năm, gồm VAT; dưới 3 · 3–<6 · 6–<10 năm) | Giới hạn / khấu trừ | |---|---|---|---| | EV06 | Thủy kích, gồm cả Bộ pin | 0,1 · 0,1 · 0,1 (trong biểu phí) | Khấu trừ 20%, tối thiểu 1.000.000đ/vụ | | EV13 | Cứu hộ khi hỏng kỹ thuật | 0,1; miễn phụ phí với xe gia đình đến 9 chỗ và pickup giá trị từ 800 triệu | Kéo tối đa 100 km; không trả khi hết điện, hết pin | | EV21 | Thay mới chính hãng bộ phận Bộ pin bị hỏng cần thay, không trừ khấu hao | 0 · 0,1 · 0,2 | Khấu trừ theo tuổi xe: gia đình 0% (dưới 3 năm), 10%, 20%, 40%, 60%; kinh doanh 0% (dưới 1 năm), 5%, 10%, 20%, 30%, 50%, 70% | | EV22 | Vận chuyển, kiểm tra, lắp đặt Bộ pin | Theo từng trường hợp | 3.000.000đ/vụ, tối đa 3 vụ/năm; trả cả khi không thấy lỗi | | EV23 | Thiết bị sạc chính hãng bị cháy nổ khi sạc | STBH thiết bị × tỷ lệ cơ bản của loại xe | Khai báo số sê-ri | | EV24 | Xe, Bộ pin cháy nổ trong quá trình sạc | 0 · 0,1 · 0,2 | Cháy nổ (kể cả do chập điện) trong quá trình sạc, không phân biệt sạc ở đâu; không áp khi dùng trạm sạc, dây sạc không đúng tiêu chuẩn kỹ thuật của nhà sản xuất hoặc tự ý cải tạo, đấu nối sai tiêu chuẩn | | EV25 | Tai nạn người trên xe và người sạc pin khi sạc | 0,03% × STBH/người × số người, không chịu VAT | Chỉ khi có bảo hiểm tai nạn lái xe và người được chở | | EV26 | Trách nhiệm với bên thứ ba khi sạc | 0,05% (như TNDS tự nguyện) | Chỉ khi có TNDS tự nguyện | Giống xe xăng (cùng số, tên, phụ phí): EV01 thay mới không khấu hao (không áp cho pin), EV02 sửa ở hãng, EV03 thuê xe khi sửa, EV04, EV05, EV07, EV08 mất bộ phận, EV09, EV10 thiết bị lắp thêm, EV11, EV12, EV16 chìa khóa, EV17 thay xe mới, EV18, EV19, EV20, EV27 hàng hóa cùng chủ (khi có TNDS hàng hóa), EV28 điều khoản khác. Nguồn: Quy tắc 597 Phần VI; QĐ 598/2026/QĐ-DBV PL02 mục 2. Tổng quyền lợi chính và điều khoản bổ sung không vượt số tiền bảo hiểm."
+    },
+    {
+     "h": "Phí tham khảo",
+     "x": "- Phí đã gồm VAT (trừ EV25). Xe gia đình đến 9 chỗ, tham gia lần đầu tại DBV, đủ 3 điều khoản EV01, EV02, EV06: | Giá trị xe | Dưới 3 năm | 3 – dưới 6 năm | 6 – dưới 10 năm | |---|---|---|---| | Dưới 400 triệu | 2,35% | 2,5% | 3% | | Từ 400 đến dưới 600 triệu | 1,95% | 2% | 2,4% | | Từ 600 đến dưới 800 triệu | 1,85% | 1,9% | 2,3% | | Từ 800 triệu đến dưới 1 tỷ | 1,2% | 1,3% | 1,45% | | Từ 1 tỷ đến dưới 2 tỷ | 1,15% | 1,25% | 1,4% | | Từ 2 tỷ trở lên | 1,1% | 1,2% | 1,35% | - Giảm phí theo km (riêng xe năng lượng xanh): xe gia đình đến 9 chỗ, 400 – dưới 800 triệu, xe mới 100% hoặc chạy bình quân không quá 3.600 km/tháng (ODO ÷ số tháng sử dụng), có ảnh ODO rõ số đúng xe: 400 – dưới 600 triệu 1,6% · 1,7% · 2%; 600 – dưới 800 triệu 1,45% · 1,55% · 1,9% (theo 3 nhóm tuổi, gồm 3 điều khoản cơ bản) (QĐ 598/2026/QĐ-DBV PL02 mục 4). - Phí tối thiểu 6.000.000đ/xe/năm (gồm VAT và 3 điều khoản cơ bản) với xe gia đình ≤ 9 chỗ, xe kinh doanh ≤ 9 chỗ/taxi công nghệ, xe khách liên tỉnh, taxi truyền thống/thuê tự lái, pickup/van; mua thêm điều khoản khác thì mức tối thiểu cộng tương ứng (QĐ 598/2026/QĐ-DBV PL02 Lưu ý). - Ví dụ: xe 500 triệu, dưới 3 năm → 9.750.000đ/năm, đủ điều kiện km → 8.000.000đ; xe 700 triệu, 4 năm → 13.300.000đ, đủ điều kiện km → 10.850.000đ; xe 250 triệu, dưới 3 năm → áp phí tối thiểu 6.000.000đ; xe 1,2 tỷ, dưới 3 năm → 13.800.000đ. - Yếu tố làm thay đổi phí: loại xe, mục đích sử dụng; giá trị xe; tuổi xe; số km đã chạy (xe 400 – dưới 800 triệu); điều khoản bổ sung; mức khấu trừ; khi tái tục: lịch sử bồi thường. - Mua 2 năm = 190%, 3 năm = 280%, 4 năm = 370%, 5 năm = 460% phí năm; dưới 30 ngày = phí năm ÷ 12; thời hạn lẻ khác = phí năm × số ngày ÷ 365 (QĐ 598/2026/QĐ-DBV PL04 — giống xe xăng). - Báo phí chính thức do nhân viên tính và gửi."
+    },
+    {
+     "h": "Không bảo vệ gì",
+     "x": "Loại trừ chung giống xe xăng (Quy tắc 597 Đ10): cố ý; xe không có kiểm định hợp lệ (trừ đang làm đăng ký lần đầu tối đa 30 ngày…); lái xe không đủ tuổi, không có bằng hoặc bằng không hợp lệ; nồng độ cồn trên 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở, ma túy; đường cấm, ngược chiều, vượt đèn đỏ, dừng đỗ nơi cấm, đua xe, chở hàng cấm; tổn thất do chính hàng hóa trên xe gây ra khi không có tai nạn (mua EV20); ngoài lãnh thổ Việt Nam (mua EV05); chiến tranh, bạo loạn, đình công; chạy quá tốc độ từ 50% trở lên. Loại trừ riêng giống xe xăng (Đ13): quá tải, quá người trên 50%; hao mòn, giảm giá trị; hỏng thêm khi sửa; săm lốp, nhãn mác (trừ khi hỏng cùng vụ); mất bộ phận, chìa khóa (mua EV08, EV16); mất toàn bộ do lừa đảo, tranh chấp, không rõ nguyên nhân; thiết bị lắp thêm (mua EV10). Riêng xe điện: - Thủy kích, gồm cả Bộ pin, khi xe hoạt động trong vùng ngập nước — mua EV06 (k13.5). - Tổn thất do Bộ pin không chính hãng; thiết bị không đồng bộ, không tương thích; thao tác sử dụng, bảo dưỡng, thay thế, lắp ráp không đúng tiêu chuẩn nhà sản xuất (k13.6). - Động cơ điện, Bộ pin, thiết bị điện hỏng do quá tải, đoản mạch, tự đốt nóng, rò điện không do rủi ro được bảo hiểm (k13.8). - Cháy nổ xe, Bộ pin trong quá trình sạc — mua EV24; thiết bị sạc — mua EV23 (k13.12). - Hết điện, hết pin không thuộc cứu hộ EV13. Vi phạm nghĩa vụ có thể bị giảm trừ tiền bồi thường (Đ14)."
+    },
+    {
+     "h": "Điều kiện tham gia",
+     "x": "- Giống xe xăng: kê khai giấy yêu cầu bảo hiểm; xe có đăng ký, kiểm định; chụp tối thiểu 5 ảnh (số khung/số máy hoặc tem đăng kiểm và 4 góc có biển số), miễn chụp với xe mới 100% trong 5 ngày từ hóa đơn/biên bản bàn giao và một số trường hợp khác (QĐ 598/2026/QĐ-DBV PL06). - Thêm: muốn hưởng giảm phí theo km thì chụp ảnh đồng hồ ODO rõ số, đúng xe; mua EV23 thì khai báo số sê-ri thiết bị sạc. - Tuổi xe tính từ tháng đăng ký lần đầu tại Việt Nam; xe nhập khẩu đã qua sử dụng tính từ tháng 1 năm sản xuất (Quy tắc 597 Đ1 k1.12). - Hiệu lực theo giấy chứng nhận; không có thời gian chờ; trách nhiệm bồi thường phát sinh khi đã đóng phí đầy đủ, đúng hạn. Bán xe: hợp đồng tự chuyển cho chủ xe mới, trừ khi anh/chị đề nghị chấm dứt. Rủi ro thay đổi phải báo DBV trong 5 ngày (Quy tắc 597 Đ2, Đ5)."
+    },
+    {
+     "h": "Thủ tục mua",
+     "x": "Giống xe xăng: để lại số điện thoại trên dbv247.com.vn hoặc nhắn Zalo; nhân viên báo phí theo dòng xe, năm đăng ký, giá trị xe (và số km ODO nếu xe 400 – dưới 800 triệu), hướng dẫn chụp ảnh và cấp giấy chứng nhận bản giấy hoặc điện tử. Nhận giấy chứng nhận, anh/chị kiểm tra kỹ thông tin xe, số tiền bảo hiểm, điều khoản bổ sung; đã nộp đủ phí, nhận giấy và không thắc mắc thì được hiểu là đồng ý (Quy tắc 597 Đ1 k1.14, k1.16)."
+    },
+    {
+     "h": "Khi cần bồi thường",
+     "x": "Xe điện cháy hoặc ngập nước: tránh xa xe, chờ lực lượng cứu hộ chuyên dụng. Gọi ngay tổng đài 1900 96 96 90 và báo công an; không tự di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý; gửi thông báo tổn thất bằng văn bản trong 5 ngày; nộp hồ sơ trong 1 năm. DBV giám định và chịu phí giám định; với hư hỏng Bộ pin, DBV có thể yêu cầu kiểm tra tại cơ sở chính hãng (EV22 trả chi phí vận chuyển, kiểm tra nếu anh/chị mua). DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể; trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do. Sau bồi thường anh/chị bàn giao bộ phận, pin đã thay cho DBV (Quy tắc 597 Đ5 m5.2.7, Đ6, Đ7, Đ9, Đ16). Thủ tục chung như xe xăng."
+    },
+    {
+     "h": "Hoàn phí, khiếu nại",
+     "x": "Giống xe xăng: hủy trước hạn khi xe chưa phát sinh bồi thường, gửi văn bản qua kênh chính thức, trong 15 ngày DBV hoàn 70% phí phần thời gian còn lại (DBV đơn phương chấm dứt: hoàn 100%); tiền hoàn chỉ chuyển vào tài khoản bên mua bảo hiểm hoặc người được ủy quyền bằng văn bản. Khiếu nại qua tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561, trong 90 ngày kể từ khi nhận thông báo bồi thường (Quy tắc 597 Đ3, Đ9; QĐ 230/2026 Điều 2.1, Điều 10 khoản 3)."
+    },
+    {
+     "h": "Khác xe xăng ở điểm nào",
+     "x": "| Nội dung | Xe xăng, dầu (Quy tắc 596, PL01) | Xe điện, hybrid, pin nhiên liệu (Quy tắc 597, PL02) | |---|---|---| | Mã điều khoản bổ sung | BS01… | EV01… (cùng số cùng tên; EV27 = BS21; không có EV14, EV15; không có tương ứng BS22) | | Biểu phí | PL01, 4 nhóm tuổi đến dưới 15 năm | PL02, 3 nhóm tuổi đến dưới 10 năm | | Xe nhiều năm tuổi | Biểu phí đến dưới 15 năm | Biểu phí đến dưới 10 năm; xe từ 10 năm DBV xem xét riêng, chuyên viên liên hệ | | Tỷ lệ xe gia đình ≤ 9 chỗ dưới 3 năm, đủ 3 ĐKBS | 1,1% – 2,25% | 1,1% – 2,35% | | Giảm phí theo số km (xe gia đình 400 – dưới 800 triệu, ≤ 3.600 km/tháng, ảnh ODO) | Không có | Có (PL02 mục 4) | | Khấu hao khi thay mới | 1 bảng phụ tùng | Thêm bảng riêng cho Bộ pin (0% – 100%); bảng phụ tùng không gồm pin | | Thủy kích | BS06: điện, điện tử, động cơ | EV06: gồm cả Bộ pin | | Cứu hộ hỏng kỹ thuật | BS13: kéo tối đa 50 km; không trả khi hết nhiên liệu | EV13: kéo tối đa 100 km; không trả khi hết điện, hết pin | | Loại trừ thêm | — | k13.6 pin không chính hãng, thiết bị không đồng bộ, thao tác sai chuẩn; k13.12 cháy nổ khi sạc; k13.8 nêu rõ Bộ pin, động cơ điện | | Điều khoản riêng | — | EV21 thay mới bộ phận pin · EV22 vận chuyển, kiểm tra pin · EV23 thiết bị sạc · EV24 cháy nổ khi sạc · EV25 tai nạn khi sạc (không VAT) · EV26 trách nhiệm với bên thứ ba khi sạc | | Thuế GTGT | Mọi tỷ lệ đã gồm VAT | Đã gồm VAT, trừ EV25 | | Rơ moóc | Có dòng biểu phí | PL02 không có dòng rơ moóc |"
     }
    ]
   }
@@ -662,6 +792,1212 @@
    "ma": "TNDS-FAQ-100",
    "q": "Trước khi hết hạn bảo hiểm, bên em có nhắc lịch tái tục tự động không?",
    "a": "Tư vấn viên sẽ thông báo cách DBV247 nhắc tái tục khi anh/chị mua."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-001",
+   "q": "Bảo hiểm vật chất xe ô tô (bảo hiểm thân vỏ) là gì? Khác bảo hiểm TNDS bắt buộc thế nào?",
+   "a": "Bảo hiểm vật chất xe bồi thường thiệt hại cho chính chiếc xe của anh/chị khi xe bị đâm va, lật đổ, cháy nổ, thiên tai, hoặc bị mất cắp, mất cướp toàn bộ xe. TNDS bắt buộc bồi thường cho người bị xe mình gây thiệt hại. Hai loại bổ sung cho nhau, không thay thế nhau."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-002",
+   "q": "Bảo hiểm vật chất có bắt buộc phải mua không? Không mua có bị phạt không?",
+   "a": "Không. Vật chất xe là bảo hiểm tự nguyện, giúp bảo vệ chính chiếc xe của anh/chị; không có mức phạt nào khi không mua. Riêng xe đang vay ngân hàng, việc có phải mua hay không theo thỏa thuận trong hợp đồng vay."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-003",
+   "q": "\"Bảo hiểm hai chiều\" có phải là bảo hiểm vật chất không?",
+   "a": "\"Hai chiều\" thường được hiểu là gói gồm TNDS bắt buộc và bảo hiểm vật chất xe, nhưng cách gọi này không thống nhất. Anh/chị muốn bảo hiểm cho xe của mình (vật chất), cho người bị xe mình gây thiệt hại (TNDS), hay cả hai ạ?"
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-004",
+   "q": "Xe chạy dầu, xe dùng LPG/CNG có mua được không?",
+   "a": "Có, cùng sản phẩm này. Sản phẩm dành cho xe chỉ dùng động cơ đốt trong: xăng, dầu diesel, LPG, CNG."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-005",
+   "q": "Xe hybrid hoặc xe điện có dùng sản phẩm này không?",
+   "a": "Không. Xe hybrid, xe điện dùng sản phẩm vật chất xe điện và hybrid, có quyền lợi riêng về pin và sạc. Nhân viên xác định theo loại động cơ thực tế trên đăng ký, đăng kiểm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-006",
+   "q": "Xe cũ mua lại có mua bảo hiểm vật chất được không? Xe bao nhiêu năm thì không mua được?",
+   "a": "Được. Phí tính theo thời gian sử dụng xe. Xe gia đình từ 15 năm, xe kinh doanh đến 9 chỗ, taxi, xe khách liên tỉnh, xe thuê tự lái từ 10 năm phải trình DBV xem xét riêng, không cấp ngay được. Xe được kiểm tra, chụp ảnh trước khi cấp đơn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-007",
+   "q": "Thời gian sử dụng xe tính từ khi nào?",
+   "a": "Tính từ tháng đăng ký lần đầu tại Việt Nam. Xe nhập khẩu đã qua sử dụng: từ tháng 1 của năm sản xuất. Không rõ tháng đăng ký: nếu năm đăng ký trừ năm sản xuất không quá 2 thì tính từ tháng đăng ký; quá 2 thì tính từ tháng 1 năm sản xuất."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-008",
+   "q": "Phí bảo hiểm vật chất xe được tính thế nào?",
+   "a": "Phí tính theo tỷ lệ % trên số tiền bảo hiểm, đã gồm VAT. Tỷ lệ phụ thuộc loại xe, giá trị xe, số năm sử dụng và các điều khoản bổ sung anh/chị chọn. Xe gia đình đến 9 chỗ, taxi, xe khách liên tỉnh, bán tải có phí tối thiểu 6.000.000đ/xe/năm (gồm VAT và 3 điều khoản cơ bản). Ví dụ xe 700 triệu, 2 năm, đủ 3 điều khoản: 1,5% → 10.500.000đ/năm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-009",
+   "q": "Xe gia đình 5–7 chỗ đời mới thì tỷ lệ phí khoảng bao nhiêu?",
+   "a": "Xe đăng ký dưới 3 năm, tham gia lần đầu tại DBV, đủ 3 điều khoản BS01, BS02, BS06, theo giá trị xe — dưới 400 triệu: 2,25%; 400–dưới 600 triệu: 1,8%; 600–dưới 800 triệu: 1,5%; 800 triệu–dưới 1 tỷ: 1,2%; 1–dưới 2 tỷ: 1,15%; từ 2 tỷ: 1,1%. Phí năm = giá trị xe × tỷ lệ, tối thiểu 6.000.000đ. Báo phí chính xác cần năm đăng ký và giá trị xe."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-010",
+   "q": "Phí tối thiểu 6 triệu nghĩa là gì? Xe tôi rẻ mà vẫn phải đóng 6 triệu?",
+   "a": "Với xe gia đình đến 9 chỗ (và taxi, xe khách liên tỉnh, bán tải), nếu giá trị xe × tỷ lệ phí ra dưới 6.000.000đ thì đóng 6.000.000đ (đã gồm VAT và 3 điều khoản cơ bản). Ví dụ xe 250 triệu, 1 năm: 2,25% ra 5.625.000đ → đóng 6.000.000đ. Không mua một điều khoản cơ bản thì mức tối thiểu giảm đúng phụ phí điều khoản đó; mua thấp hơn giá trị xe thì mức tối thiểu tính theo tỷ lệ số tiền bảo hiểm/giá trị xe."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-011",
+   "q": "Vì sao xe giá rẻ lại có tỷ lệ phí cao hơn xe đắt?",
+   "a": "Biểu phí của DBV quy định tỷ lệ cơ bản cao hơn cho phân khúc giá trị thấp (xe dưới 400 triệu, dưới 3 năm: 2,25% gồm 3 điều khoản; xe từ 2 tỷ: 1,1%), cộng thêm phí tối thiểu 6 triệu/xe."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-012",
+   "q": "Xe càng cũ thì phí càng cao phải không?",
+   "a": "Thường là có: tỷ lệ cơ bản và phụ phí điều khoản thay đổi theo 4 nhóm tuổi (dưới 3 năm, 3–dưới 6, 6–dưới 10, 10–dưới 15 năm). Ví dụ xe 300 triệu: dưới 3 năm 2,25% (đủ 3 điều khoản); 6–dưới 10 năm 2,5% (BS01 + BS06; BS02 cần DBV duyệt riêng ở tuổi xe này)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-013",
+   "q": "Có được giảm phí không?",
+   "a": "Lần đầu tham gia: phí theo biểu phí; xe gia đình đến 9 chỗ giá trị dưới 800 triệu được giảm khi tăng mức khấu trừ lên 1.000.000đ/vụ. Khi tái tục, phí phụ thuộc lịch sử bồi thường của xe: xe ít bồi thường năm trước có thể được giảm. Nhân viên báo phí cụ thể, gồm các ưu đãi đang áp dụng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-014",
+   "q": "Năm sau tái tục phí tăng hay giảm?",
+   "a": "Phí tái tục phụ thuộc lịch sử bồi thường của xe: năm trước ít bồi thường có thể được giảm; bồi thường nhiều có thể tăng. Xe sang tên, đổi biển, đổi mục đích sử dụng thì tính như xe tham gia lần đầu."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-015",
+   "q": "Có mua bảo hiểm thấp hơn giá trị xe để đỡ tiền phí được không?",
+   "a": "Được, nhưng khi có tổn thất, DBV bồi thường theo tỷ lệ số tiền bảo hiểm/giá thị trường của xe, trừ khi mua điều khoản BS12 (bồi thường theo giới hạn trách nhiệm)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-016",
+   "q": "Có mua cao hơn giá trị xe được không?",
+   "a": "Không. Số tiền bảo hiểm bằng hoặc thấp hơn giá thị trường của xe; tổn thất toàn bộ được bồi thường theo giá thị trường ngay trước tổn thất."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-017",
+   "q": "Giá trị xe để mua bảo hiểm xác định thế nào?",
+   "a": "Xe mới: giá hãng công bố hoặc giá nhập khẩu đã gồm thuế. Xe cũ: giá xe cùng loại trên thị trường. Anh/chị kê khai trên giấy yêu cầu bảo hiểm; DBV đối chiếu hóa đơn, bảng giá tính lệ phí trước bạ, giá xe cùng loại. Mua thấp hơn giá xe thì bồi thường theo tỷ lệ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-018",
+   "q": "Mua bảo hiểm 2 năm, 3 năm một lần được không? Có rẻ hơn không?",
+   "a": "Được. 2 năm = 190%, 3 năm = 280%, 4 năm = 370%, 5 năm = 460% phí một năm. Ví dụ phí năm 10.500.000đ thì 2 năm là 19.950.000đ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-019",
+   "q": "Chỉ mua vài tháng được không?",
+   "a": "Có cách tính: dưới 30 ngày bằng phí năm chia 12; thời hạn lẻ khác bằng phí năm × số ngày ÷ 365. Nhân viên báo phí cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-020",
+   "q": "Mua bảo hiểm vật chất cần giấy tờ gì? Có phải chụp ảnh xe không?",
+   "a": "Cần giấy yêu cầu bảo hiểm (kê khai giá trị xe), đăng ký xe và giấy chứng nhận kiểm định. Trước khi cấp đơn chụp tối thiểu 5 ảnh: số khung/số máy (hoặc tem đăng kiểm) và 4 góc xe có biển số; hư hỏng có sẵn được ghi lại. Xe mới 100% trong 5 ngày từ hóa đơn hoặc biên bản bàn giao, xe tái tục liên tục có đơn cũ và một số trường hợp khác được miễn chụp."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-021",
+   "q": "Bảo hiểm có hiệu lực từ lúc nào? Có thời gian chờ không?",
+   "a": "Hiệu lực từ thời điểm bắt đầu đến kết thúc ghi trên giấy chứng nhận. Không có thời gian chờ. Trách nhiệm bồi thường chỉ phát sinh khi đã đóng phí đầy đủ, đúng hạn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-022",
+   "q": "Phí đã gồm VAT chưa?",
+   "a": "Đã gồm VAT."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-023",
+   "q": "Hủy bảo hiểm giữa chừng có được hoàn phí không?",
+   "a": "Có, nếu xe chưa phát sinh bồi thường: anh/chị gửi văn bản đề nghị chấm dứt; trong 15 ngày DBV hoàn 70% phí phần thời gian còn lại. Tiền hoàn chỉ chuyển vào tài khoản của bên mua bảo hiểm hoặc người được bên mua ủy quyền bằng văn bản."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-024",
+   "q": "Bán xe thì bảo hiểm vật chất xử lý thế nào?",
+   "a": "Hợp đồng tự chuyển cho chủ xe mới, trừ khi anh/chị đề nghị chấm dứt."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-025",
+   "q": "Bảo hiểm vật chất bồi thường những gì?",
+   "a": "Thiệt hại của xe do: đâm, va, lật, đổ, chìm, rơi, vật thể bên ngoài rơi vào; hỏa hoạn, cháy, nổ; thiên tai; mất toàn bộ xe do trộm, cướp. Ngoài ra trả chi phí hạn chế tổn thất, cứu hộ về nơi sửa chữa gần nhất tối đa 10% số tiền bảo hiểm. Tổng bồi thường mỗi vụ không vượt số tiền bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-026",
+   "q": "Xe bị ngập nước, thủy kích có được bồi thường không?",
+   "a": "Được khi anh/chị mua điều khoản BS06 (đã nằm trong gói 3 điều khoản cơ bản); mức khấu trừ 20% số tiền bồi thường, tối thiểu 1.000.000đ/vụ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-027",
+   "q": "Thay phụ tùng có bị trừ khấu hao không? BS01 là gì?",
+   "a": "Xe từ 3 năm tuổi bị trừ khấu hao khi thay phụ tùng mới: xe không kinh doanh 15% / 25% / 35% (3–dưới 6 / 6–dưới 10 / 10–dưới 15 năm), xe kinh doanh 25% / 35% / 45%. Mua BS01 thì không trừ. Vật tư tiêu hao khấu hao riêng 30% (xe dưới 1 năm) hoặc 50%, kể cả khi có BS01; kính chắn gió, mặt gương không khấu hao."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-028",
+   "q": "Có được sửa ở hãng không?",
+   "a": "Khi mua BS02 (chọn cơ sở sửa chữa ủy quyền của hãng, chi phí hợp lý theo mặt bằng thị trường). Với một số độ tuổi, loại xe cần DBV duyệt riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-029",
+   "q": "Bị trộm gương, logo, đèn có được bồi thường không? Mất chìa khóa thì sao?",
+   "a": "Mất bộ phận: được khi mua BS08 (1 lần/bộ phận, tối đa 2 vụ/năm; khấu trừ 20%, tối thiểu 1.000.000đ). Mất chìa khóa, điều khiển: mua BS16 (2 lần/năm). BS16 cần DBV duyệt riêng; BS08 với xe từ 10 năm cũng vậy."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-030",
+   "q": "Đồ lắp thêm (camera, màn hình) có được bảo hiểm không?",
+   "a": "Được khi mua BS10 cho thiết bị, bạt phủ lắp thêm. Thiết bị bảo vệ như cản, bodykit, giá nóc, tời, móc kéo không bị loại trừ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-031",
+   "q": "Thay la-zăng, lốp khác cỡ hoặc hoán cải xe có ảnh hưởng gì không?",
+   "a": "Cần mua điều khoản BS11 (thay đổi thông số kỹ thuật: xe chở người, pickup thay la-zăng, lốp; xe hàng thay thùng, thủy lực, thùng dầu). Không mua thì có thể bị loại trừ vì xe không đúng kiểm định."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-032",
+   "q": "Xe đi sửa lâu, có được hỗ trợ tiền thuê xe không?",
+   "a": "Có nếu mua BS03: tối đa 500.000đ/ngày (chưa VAT), 30 ngày trong thời hạn bảo hiểm, khấu trừ 4 ngày; phí 600.000đ/năm. Điều khoản này cần DBV duyệt riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-033",
+   "q": "Xe chết máy giữa đường (không tai nạn) có được cứu hộ không?",
+   "a": "Có nếu mua BS13: kéo xe tối đa 50 km khi hỏng kỹ thuật; không áp khi hết nhiên liệu, chạy thử khi sửa, bị truy đuổi, đi đường cấm. Phụ phí 0,1%/năm; một số xe giá trị cao được miễn phụ phí — nhân viên báo cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-034",
+   "q": "Xe mới bị hỏng hoàn toàn có được đổi xe mới không?",
+   "a": "Xe dưới 1 năm tuổi mua BS17: khi tổn thất toàn bộ được thay xe mới cùng năm, hãng, mẫu, thông số, không vượt số tiền bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-035",
+   "q": "Mức khấu trừ là gì?",
+   "a": "Là số tiền anh/chị tự chịu trong mỗi vụ tổn thất bộ phận: 500.000đ/vụ, trừ các điều khoản bổ sung có mức khấu trừ riêng (ví dụ BS06, BS08: 20%, tối thiểu 1.000.000đ/vụ)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-036",
+   "q": "Khi nào là tổn thất toàn bộ? Bồi thường thế nào?",
+   "a": "Khi chi phí sửa trên 75% giá trị xe, hoặc xe mất cắp có kết luận của công an. DBV bồi thường theo giá thị trường ngay trước tổn thất; xe đã bồi thường thuộc DBV, anh/chị muốn giữ xe thì được trừ giá trị thu hồi."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-037",
+   "q": "Xe bị trầy một bên, có được sơn lại cả xe không?",
+   "a": "DBV chỉ sơn lại toàn bộ xe khi trên 50% diện tích sơn bị hỏng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-038",
+   "q": "Những trường hợp nào không được bồi thường?",
+   "a": "Chính: cố ý gây thiệt hại; xe không có kiểm định hợp lệ; lái xe không đủ tuổi, không có hoặc sai giấy phép lái xe; nồng độ cồn trên 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở, dùng ma túy; đi đường cấm, ngược chiều, vượt đèn đỏ, dừng đỗ nơi cấm; đua xe, chở hàng cấm; quá tốc độ từ 50%; quá tải, quá người trên 50%; hao mòn, khuyết tật; thủy kích (nếu không mua BS06); săm lốp hỏng riêng; mất bộ phận, chìa khóa (nếu không mua BS08, BS16); thiết bị lắp thêm (nếu không mua BS10); mất xe do lừa đảo, tranh chấp; ngoài lãnh thổ Việt Nam; chiến tranh, bạo loạn, đình công."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-039",
+   "q": "Lái xe có uống rượu bia thì có được bồi thường không?",
+   "a": "Quy tắc DBV loại trừ khi nồng độ cồn trên 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở, hoặc sử dụng ma túy. Đây là điều kiện loại trừ của quy tắc bảo hiểm, không phải mức pháp luật giao thông cho phép lái xe."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-040",
+   "q": "Xe quá hạn đăng kiểm bị tai nạn có được đền không?",
+   "a": "Không, nếu xe không có giấy kiểm định hợp lệ. Ngoại lệ: xe đang làm đăng ký lần đầu (tối đa 30 ngày từ ngày hiệu lực bảo hiểm); lắp thêm thiết bị bảo vệ (cản, bodykit, giá nóc, tời, móc kéo); lắp thêm ghế mà không chở quá số người."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-041",
+   "q": "Chạy quá tốc độ bị tai nạn có được bồi thường không?",
+   "a": "Vượt từ 50% tốc độ cho phép trở lên: không được bồi thường. Vượt ít hơn mức đó có thể bị giảm trừ tiền bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-042",
+   "q": "Xe gia đình nhưng thỉnh thoảng chạy Grab có ảnh hưởng gì không?",
+   "a": "Có. Xe kinh doanh vận tải, taxi công nghệ có biểu phí khác. Anh/chị phải báo DBV trong 5 ngày khi rủi ro thay đổi; kê khai không đúng hoặc không báo có thể bị giảm trừ tiền bồi thường. Nên khai đúng mục đích sử dụng ngay từ đầu."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-043",
+   "q": "Lốp xe bị nổ, rách có được bồi thường không?",
+   "a": "Không bồi thường riêng săm lốp; chỉ khi lốp hỏng cùng vụ tai nạn với bộ phận khác."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-044",
+   "q": "Xe hỏng máy do dùng lâu, do sửa chữa có được bồi thường không?",
+   "a": "Không. Hao mòn, khuyết tật, giảm giá trị thương mại; hỏng thêm khi sửa, tháo lắp, chạy thử; thiết bị điện hỏng do quá tải, đoản mạch đều bị loại trừ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-045",
+   "q": "Xe bị tai nạn thì tôi phải làm gì?",
+   "a": "Gọi ngay tổng đài 1900 96 96 90 và báo công an nơi xảy ra tai nạn; cứu chữa, hạn chế thiệt hại, giữ hiện trường; không tự di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý; gửi thông báo tổn thất bằng văn bản trong 5 ngày."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-046",
+   "q": "Bao lâu thì nhận được tiền bồi thường?",
+   "a": "DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-047",
+   "q": "Hồ sơ bồi thường gồm những gì?",
+   "a": "Thông báo tổn thất và yêu cầu bồi thường (mẫu DBV); giấy chứng nhận bảo hiểm; đăng ký xe; giấy kiểm định; giấy phép lái xe; hóa đơn, chứng từ sửa chữa; biên bản hòa giải, bản án (nếu có). Mất trộm, cướp: đơn trình báo có xác nhận công an và các quyết định của cơ quan điều tra. Giấy tờ nộp bản sao có xác nhận hoặc được nhân viên DBV đối chiếu bản chính; anh/chị nộp qua kênh chính thức, không gửi CCCD, số tài khoản qua chat."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-048",
+   "q": "Sửa xe ở gara thì tôi có phải trả thêm tiền không?",
+   "a": "DBV bảo lãnh thanh toán tại gara liên kết; anh/chị thanh toán phần không thuộc trách nhiệm bảo hiểm: khấu trừ, khấu hao (nếu có) và các khoản giảm trừ theo quy tắc."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-049",
+   "q": "Bao lâu sau tai nạn thì không được yêu cầu bồi thường nữa?",
+   "a": "Thời hạn yêu cầu bồi thường là 1 năm kể từ ngày xảy ra tổn thất (thời gian bất khả kháng không tính). Khiếu nại quyết định bồi thường trong 90 ngày kể từ khi nhận thông báo bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-050",
+   "q": "Xe tôi bị xe khác đâm, DBV có sửa cho tôi trước không?",
+   "a": "Nếu thuộc phạm vi bảo hiểm, DBV bồi thường theo hợp đồng của anh/chị rồi đòi lại bên gây thiệt hại. Anh/chị cần bảo lưu quyền đòi và chuyển quyền cho DBV, không tự thỏa thuận bồi thường với bên gây tai nạn, vì có thể bị giảm trừ tiền bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-051",
+   "q": "Khiếu nại ở đâu?",
+   "a": "Tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561, trong 90 ngày kể từ khi nhận thông báo bồi thường. Tranh chấp được thương lượng; không được thì giải quyết theo quy định pháp luật."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-052",
+   "q": "Mua ở DBV có rẻ hơn công ty khác không?",
+   "a": "Em không so sánh với công ty khác ạ. Phí của DBV tính theo biểu phí đã ban hành, phụ thuộc giá trị xe, năm sử dụng và điều khoản anh/chị chọn. Anh/chị cho em biết dòng xe, năm đăng ký và giá trị xe, em báo phí cụ thể để anh/chị so sánh quyền lợi và mức khấu trừ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-053",
+   "q": "Xe trên 15 năm có mua được không?",
+   "a": "Không cấp ngay được; phải trình DBV xem xét. Nếu được duyệt, phí tối thiểu bằng 120% phí xe 10–dưới 15 năm cùng nhóm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-054",
+   "q": "Xe khách kinh doanh trên 9 chỗ có mua qua DBV247 được không?",
+   "a": "Với loại xe này, chuyên viên DBV sẽ tư vấn riêng cho anh/chị."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-055",
+   "q": "DBV có bao nhiêu gara liên kết? Gần nhà tôi có không?",
+   "a": "DBV có 1.500 gara liên kết trên toàn quốc. Nhân viên sẽ kiểm tra gara gần khu vực của anh/chị và báo lại."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-056",
+   "q": "Ở Hà Nội có được ưu đãi thêm không?",
+   "a": "Nhân viên sẽ báo phí cụ thể cho anh/chị, gồm các ưu đãi đang áp dụng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-057",
+   "q": "Mua bảo hiểm vật chất rồi có cần mua TNDS bắt buộc nữa không?",
+   "a": "Có. Vật chất xe bồi thường cho xe của mình; TNDS bắt buộc bồi thường cho người bị xe mình gây thiệt hại và là bảo hiểm pháp luật bắt buộc. Hai loại bổ sung cho nhau."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-058",
+   "q": "Có dịch vụ cứu trợ khẩn cấp trên đường (PROMY) không?",
+   "a": "Nhân viên sẽ kiểm tra và báo lại anh/chị các dịch vụ đi kèm của hợp đồng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-059",
+   "q": "Gói bảo hiểm vật chất này cụ thể bảo vệ những rủi ro nào cho xe của tôi?",
+   "a": "Bảo hiểm vật chất bồi thường thiệt hại cho chính chiếc xe khi: đâm, va, lật, đổ, chìm, rơi, vật thể bên ngoài rơi vào; hỏa hoạn, cháy, nổ; thiên tai; mất toàn bộ xe do trộm, cướp. DBV còn trả chi phí hạn chế tổn thất, cứu hộ xe về nơi sửa chữa gần nhất, tối đa 10% số tiền bảo hiểm. Thủy kích, mất bộ phận, thiết bị lắp thêm chỉ được bảo hiểm khi mua điều khoản bổ sung (BS06, BS08, BS10)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-060",
+   "q": "Xe bị đâm, va chạm, lật, đổ, chìm, rơi vật thể vào xe thì có được đền bù không?",
+   "a": "Có. Đâm, va, lật, đổ, chìm, rơi, vật thể bên ngoài rơi vào xe đều là rủi ro được bảo hiểm. Mỗi vụ tổn thất bộ phận anh/chị tự chịu mức khấu trừ 500.000đ. Trường hợp thuộc loại trừ (ví dụ lái xe có nồng độ cồn vượt mức, không có bằng lái hợp lệ, xe hết kiểm định) thì không được bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-061",
+   "q": "Xe bị cháy nổ, hỏa hoạn (kể cả do chập điện xe hay từ bên ngoài) có thuộc phạm vi bảo hiểm không?",
+   "a": "Hỏa hoạn, cháy, nổ thuộc rủi ro được bảo hiểm. Riêng động cơ điện, thiết bị điện tự hỏng do chạy quá tải, đoản mạch thì không thuộc phạm vi bảo hiểm. Nguyên nhân và mức bồi thường do giám định xác định. Xe chở người kinh doanh trên 9 chỗ: chuyên viên DBV tư vấn riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-062",
+   "q": "Thiên tai như bão, lũ lụt, ngập nước, sạt lở, mưa đá, sét đánh thì xử lý thế nào?",
+   "a": "Thiên tai (bão, lũ, sét, động đất…) thuộc rủi ro được bảo hiểm. Riêng hư hỏng hệ thống điện, điện tử, động cơ do nước (thủy kích) chỉ được bồi thường khi mua BS06."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-063",
+   "q": "Xe bị mất cắp, mất cướp toàn bộ xe thì công ty đền bù ra sao?",
+   "a": "Mất toàn bộ xe do trộm, cướp thuộc quyền lợi chính. Được giải quyết như tổn thất toàn bộ khi có kết luận hoặc quyết định đình chỉ điều tra của công an; DBV bồi thường theo giá thị trường của xe ngay trước khi mất, không vượt số tiền bảo hiểm (mua thấp hơn giá xe thì bồi thường theo tỷ lệ). Không bồi thường khi mất xe do lừa đảo, tranh chấp hoặc không rõ nguyên nhân."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-064",
+   "q": "Còn mất cắp bộ phận (gương, logo, camera, gạt mưa, bánh xe...) thì có được bảo hiểm không? Có giới hạn số lần/năm không?",
+   "a": "Mất bộ phận (gương, logo, camera, gạt mưa, bánh xe…) chỉ được bồi thường khi mua BS08: mỗi bộ phận bồi thường 1 lần, tối đa 2 vụ/năm, khấu trừ 20%, tối thiểu 1.000.000đ/vụ; không gồm chìa khóa (mất chìa khóa cần BS16). Camera, thiết bị lắp thêm ngoài nguyên bản cần mua thêm BS10."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-065",
+   "q": "Xe bị người khác cố tình phá hoại (cào xước sơn, đập vỡ kính, ném đá) thì có được bồi thường không?",
+   "a": "Xe bị người khác cố ý phá hoại (cào xước, đập kính, ném đá): anh/chị báo ngay tổng đài 1900 96 96 90, trình báo công an và giữ nguyên hiện trường. DBV xem xét theo quy tắc bảo hiểm và kết quả giám định."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-066",
+   "q": "Nếu xe tự va quệt vào cổng nhà, cột điện, gốc cây khi lùi/đỗ mà không có bên thứ ba thì có được đền không?",
+   "a": "Có. Đâm, va vào vật thể (cổng, cột điện, gốc cây…) thuộc rủi ro được bảo hiểm, không cần có bên thứ ba. Anh/chị vẫn báo DBV ngay, không tự sửa trước khi giám định; mỗi vụ tự chịu khấu trừ 500.000đ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-067",
+   "q": "Xe bị ngập nước nhưng không bị thủy kích (chỉ ngấm nước sàn, nội thất, hệ thống điện) thì có được bảo hiểm không?",
+   "a": "Lũ lụt thuộc nhóm rủi ro thiên tai. Hư hỏng hệ thống điện, điện tử, động cơ do nước (thủy kích) chỉ được bảo hiểm khi mua BS06. Xe bị ngập: hạng mục nào được bồi thường do giám định xác định theo quy tắc; anh/chị gọi ngay 1900 96 96 90 để được hướng dẫn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-068",
+   "q": "Thủy kích (nước tràn vào động cơ gây cong tay biên, gãy trục khuỷu) có nằm trong gói cơ bản hay phải mua điều khoản bổ sung?",
+   "a": "Thủy kích không nằm trong quyền lợi chính, chỉ được bảo hiểm khi mua BS06 (phụ phí 0,1%/năm). BS06 nằm trong gói 3 điều khoản BS01, BS02, BS06 mà phí tham khảo của DBV đang tính."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-069",
+   "q": "Nếu mua thêm điều khoản thủy kích, mức đền bù tối đa là bao nhiêu hay 100% chi phí sửa chữa?",
+   "a": "Không phải 100%. BS06 bồi thường chi phí sửa chữa hợp lý theo giám định, trong số tiền bảo hiểm; mỗi vụ anh/chị tự chịu khấu trừ 20%, tối thiểu 1.000.000đ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-070",
+   "q": "Trường hợp xe đi qua đoạn đường ngập nước, tài xế đã cố gắng tắt máy nhưng nước vẫn tràn vào thì có bị coi là lỗi cố ý không?",
+   "a": "Thủy kích được bảo hiểm khi anh/chị đã mua BS06. Có lỗi cố ý hay không do giám định căn cứ diễn biến thực tế. Khi xe chết máy trong nước, anh/chị gọi ngay tổng đài 1900 96 96 90 để được hướng dẫn trước khi xử lý tiếp."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-071",
+   "q": "Bảo hiểm có chi trả chi phí cứu hộ, cẩu kéo xe về gara gần nhất khi gặp sự cố không? Hạn mức cẩu kéo tối đa là bao nhiêu?",
+   "a": "Có. Khi sự cố thuộc phạm vi bảo hiểm, DBV trả chi phí hợp lý để hạn chế tổn thất và cứu hộ, đưa xe về nơi sửa chữa gần nhất, tối đa 10% số tiền bảo hiểm. Xe hỏng kỹ thuật (không do tai nạn) cần BS13: kéo xe tối đa 50 km."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-072",
+   "q": "Nếu tai nạn xảy ra ở xa (ví dụ đi tỉnh, đi đèo núi) thì chi phí cứu hộ đường dài có được hỗ trợ không?",
+   "a": "Với sự cố thuộc phạm vi bảo hiểm, chi phí cứu hộ về nơi sửa chữa gần nhất được tính trong hạn mức 10% số tiền bảo hiểm, đi tỉnh hay đường đèo đều áp dụng như nhau. Phần vượt hạn mức, và phần chi phí kéo xa hơn nơi sửa chữa gần nhất, anh/chị tự chịu."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-073",
+   "q": "Chi phí giám định tổn thất và chi phí khắc phục tạm thời để đưa xe về gara có được tính vào quyền lợi không?",
+   "a": "DBV chịu chi phí giám định. Chi phí hợp lý để hạn chế tổn thất, khắc phục tạm thời và đưa xe về nơi sửa chữa gần nhất được tính trong hạn mức 10% số tiền bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-074",
+   "q": "Nếu xe phải nằm gara sửa chữa nhiều ngày, công ty có hỗ trợ chi phí đi lại hoặc thuê xe thay thế không?",
+   "a": "Chỉ khi mua thêm điều khoản: BS03 thuê xe trong thời gian sửa (600.000đ/năm; 500.000đ/ngày chưa VAT, tối đa 30 ngày, khấu trừ 4 ngày); BS18 thuê xe tại thời điểm tai nạn (tối đa 50 km, 3.000.000đ/vụ, 1 chặng). Xe kinh doanh vận tải có BS19 gián đoạn kinh doanh."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-075",
+   "q": "Xe có lắp thêm phụ kiện (màn hình Android, camera hành trình, độ đèn, dán phim cách nhiệt, bodykit) thì có được bảo hiểm không?",
+   "a": "Thiết bị lắp thêm ngoài thiết kế của nhà sản xuất (màn hình, camera hành trình, đèn độ, phim cách nhiệt, bodykit…) không thuộc quyền lợi chính; muốn được bảo hiểm phải mua BS10, phí tính trên số tiền bảo hiểm của thiết bị. Thay la-zăng, lốp khác thông số cần BS11."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-076",
+   "q": "Cần làm gì để phụ kiện độ/lắp thêm được bảo hiểm đúng giá trị thay vì chỉ tính theo xe nguyên bản?",
+   "a": "Anh/chị kê khai các thiết bị lắp thêm và giá trị của chúng trong giấy yêu cầu bảo hiểm và mua BS10 với số tiền bảo hiểm cho thiết bị. Phí = số tiền bảo hiểm thiết bị × (tỷ lệ phí cơ bản + phụ phí điều khoản bổ sung) của xe. Nên giữ hóa đơn mua, lắp đặt và chụp ảnh thiết bị khi cấp đơn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-077",
+   "q": "Những trường hợp nào công ty bảo hiểm sẽ từ chối bồi thường 100%?",
+   "a": "DBV không bồi thường khi: cố ý gây thiệt hại; xe không có kiểm định hợp lệ; lái xe không có bằng hoặc bằng không hợp lệ, hết hạn, không phù hợp loại xe; có nồng độ cồn vượt mức hoặc dùng ma túy; đi đường cấm, ngược chiều, vượt đèn đỏ, đua xe, chở hàng cấm; chạy quá tốc độ từ 50% trở lên; chở quá tải, quá người trên 50%; ngoài lãnh thổ Việt Nam (trừ khi mua BS05); chiến tranh, bạo loạn, đình công; hao mòn, khuyết tật; mất toàn bộ xe do lừa đảo, tranh chấp, không rõ nguyên nhân."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-078",
+   "q": "Nếu lái xe không có giấy phép lái xe (hoặc bằng lái hết hạn, sai hạng) thì có bị từ chối bồi thường không?",
+   "a": "Có. Lái xe không có giấy phép lái xe, hoặc giấy phép không hợp lệ, bị tẩy xóa, hết hạn, không phù hợp loại xe, đang bị tước hay thu hồi thì DBV không bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-079",
+   "q": "Nếu người điều khiển xe có nồng độ cồn hoặc sử dụng chất kích thích thì xử lý thế nào?",
+   "a": "Không được bồi thường nếu lái xe có nồng độ cồn vượt 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở, hoặc sử dụng ma túy."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-080",
+   "q": "Xe chở quá tải, chở quá số người quy định khi xảy ra tai nạn có bị giảm trừ hoặc từ chối bồi thường không?",
+   "a": "Chở quá trọng tải hoặc quá số người trên 50% thì không được bồi thường (không tính trẻ em dưới 7 tuổi). Các trường hợp chở quá tải khác có thể bị giảm trừ tiền bồi thường theo quy tắc."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-081",
+   "q": "Xe sử dụng sai mục đích (ví dụ xe đăng ký không kinh doanh nhưng chạy dịch vụ/cho thuê tự lái) thì có bị từ chối không?",
+   "a": "Anh/chị phải khai đúng mục đích sử dụng; xe chuyển sang chạy dịch vụ, cho thuê tự lái thì báo DBV trong 5 ngày để điều chỉnh (biểu phí khác). Kê khai không đúng hoặc không báo khi rủi ro thay đổi có thể bị giảm trừ tiền bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-082",
+   "q": "Xe hết hạn đăng kiểm hoặc vi phạm quy định an toàn kỹ thuật khi lưu thông thì sao?",
+   "a": "Xe không có giấy chứng nhận kiểm định hợp lệ khi xảy ra tổn thất thì không được bồi thường; ngoại lệ là xe đang làm thủ tục đăng ký lần đầu, tối đa 30 ngày."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-083",
+   "q": "Những hư hỏng nào được coi là hao mòn tự nhiên hoặc lỗi kỹ thuật của nhà sản xuất nên không được bảo hiểm?",
+   "a": "Không được bảo hiểm: hao mòn tự nhiên, khuyết tật của xe, giảm giá trị thương mại; săm lốp, bạt, nhãn mác, chắn bùn hỏng riêng lẻ (trừ khi hỏng cùng vụ tai nạn); động cơ điện, thiết bị điện hỏng do quá tải, đoản mạch."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-084",
+   "q": "Xe bị trầy xước nhẹ, móp méo cũ từ trước khi mua bảo hiểm thì có được làm chung vào hồ sơ sửa chữa sau này không?",
+   "a": "Không. Hư hỏng có sẵn trước khi mua bảo hiểm được ghi lại khi kiểm tra, chụp ảnh xe lúc cấp đơn và không thuộc trách nhiệm bồi thường. Khi có tai nạn, DBV chỉ bồi thường phần hư hỏng do vụ đó gây ra."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-085",
+   "q": "Khi giám định đầu vào trước khi cấp đơn, nếu xe có vết xước cũ thì sẽ ghi nhận như thế nào?",
+   "a": "Trước khi cấp đơn chụp tối thiểu 5 ảnh: số khung/số máy (hoặc tem đăng kiểm) và 4 góc xe có biển số. Vết xước, móp có sẵn được ghi lại trong ảnh và biên bản kiểm tra; phần hư hỏng có sẵn đã ghi nhận không thuộc phạm vi bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-086",
+   "q": "Nếu tôi giao xe cho vợ/chồng, người thân, bạn bè hoặc nhân viên gara lái và xảy ra va chạm thì có được bảo hiểm không?",
+   "a": "Người thân, bạn bè, nhân viên lái xe vẫn được bảo hiểm nếu người lái có giấy phép lái xe hợp lệ, phù hợp loại xe và không vi phạm các trường hợp loại trừ. Riêng hư hỏng phát sinh khi xe đang sửa chữa, tháo lắp, chạy thử tại gara thì không được bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-087",
+   "q": "Xe chạy vào đường cấm, đi ngược chiều, vượt đèn đỏ dẫn đến tai nạn thì có bị chế tài hay giảm trừ quyền lợi không?",
+   "a": "Đi vào đường cấm, đi ngược chiều, vượt đèn đỏ là trường hợp loại trừ: DBV không bồi thường tổn thất xảy ra khi vi phạm các hành vi này. Chạy quá tốc độ từ 50% trở lên cũng bị loại trừ; vi phạm khác có thể bị giảm trừ tiền bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-088",
+   "q": "Trường hợp xe bị mất cắp chìa khóa rồi bị trộm lấy xe thì có được bồi thường không?",
+   "a": "Mất toàn bộ xe do trộm, cướp thuộc quyền lợi chính; DBV xem xét bồi thường khi có kết luận hoặc quyết định đình chỉ điều tra của công an. Không bồi thường khi mất xe do lừa đảo, tranh chấp hoặc không rõ nguyên nhân. Bản thân chìa khóa bị mất chỉ được thay khi có BS16."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-089",
+   "q": "Xe bị hư hỏng do đang trong quá trình sửa chữa, bảo dưỡng hoặc thử nghiệm thì có thuộc phạm vi không?",
+   "a": "Hư hỏng phát sinh trong quá trình sửa chữa, tháo lắp, bảo dưỡng, chạy thử không được bồi thường, trừ trường hợp do thiên tai như bão, lũ, sét, động đất."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-090",
+   "q": "Có điều khoản nào khiến tôi dễ bị \"mất quyền lợi\" nếu không đọc kỹ hợp đồng không?",
+   "a": "Anh/chị nên lưu ý 5 điểm: (1) xe còn kiểm định, lái xe có bằng hợp lệ, không có cồn; (2) khai đúng giá trị và mục đích sử dụng, báo DBV trong 5 ngày khi có thay đổi; (3) khi tai nạn báo ngay DBV và công an, không tự sửa xe, gửi thông báo bằng văn bản trong 5 ngày; (4) không tự thỏa thuận bồi thường với bên gây tai nạn; (5) thủy kích, mất bộ phận, đồ lắp thêm chỉ được bảo hiểm khi mua điều khoản bổ sung. Vi phạm nghĩa vụ có thể bị giảm trừ tiền bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-091",
+   "q": "Nếu xe bị tai nạn nhưng tôi tự ý sửa chữa trước khi báo bảo hiểm và chưa có biên bản giám định thì sao?",
+   "a": "Anh/chị không nên làm vậy. Tự ý di chuyển, tháo gỡ hoặc sửa xe khi DBV chưa đồng ý có thể bị giảm trừ tiền bồi thường. Hãy báo tổng đài 1900 96 96 90 trước để được giám định."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-092",
+   "q": "Nếu xảy ra va chạm mà tôi rời khỏi hiện trường không báo công an/bảo hiểm thì có bị từ chối không?",
+   "a": "Không báo công an hoặc DBV, không cứu chữa, hạn chế thiệt hại có thể bị giảm trừ tiền bồi thường. Trường hợp có người bị nạn hoặc tranh chấp, chuyên viên DBV sẽ xem xét cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-093",
+   "q": "Khi nào thì công ty bảo hiểm áp dụng chế tài giảm trừ tỷ lệ bồi thường (ví dụ giảm 10%, 20%, 50%)?",
+   "a": "Theo quy tắc, khi bên mua vi phạm nghĩa vụ (không báo tổn thất đúng hạn, tự ý sửa xe, kê khai không trung thực, không chuyển quyền đòi bên thứ ba…), số tiền bồi thường có thể bị giảm trừ. Mức cụ thể của từng vụ do chuyên viên bồi thường xác định."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-094",
+   "q": "Tôi có được tự chọn gara sửa chữa không hay bắt buộc phải vào gara liên kết của hãng bảo hiểm?",
+   "a": "DBV có 1.500 gara liên kết toàn quốc, bảo lãnh thanh toán tại gara liên kết. Muốn sửa tại cơ sở được hãng ủy quyền thì mua BS02. Nếu muốn sửa ở gara khác, anh/chị báo trước để DBV giám định và hướng dẫn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-095",
+   "q": "Xe của tôi đang còn bảo hành chính hãng, nếu vào gara ngoài làm đồng sơn/thay thế thì có mất bảo hành hãng không?",
+   "a": "Điều kiện bảo hành do hãng xe quy định, DBV không quyết định được. Nếu anh/chị muốn sửa tại cơ sở được hãng ủy quyền để yên tâm về bảo hành, nên mua BS02."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-096",
+   "q": "Tôi muốn vào gara chính hãng của dòng xe tôi đang đi thì có được chấp thuận không?",
+   "a": "Được, khi mua BS02 (chọn cơ sở sửa chữa được hãng ủy quyền; DBV trả chi phí hợp lý theo mặt bằng thị trường). Với một số tuổi xe, BS02 cần DBV duyệt riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-097",
+   "q": "Danh sách gara liên kết ở khu vực của tôi (hoặc các tuyến đường tôi hay đi) có nhiều và uy tín không?",
+   "a": "DBV có 1.500 gara liên kết trên toàn quốc. Anh/chị cho em biết khu vực hoặc tuyến đường hay đi, nhân viên sẽ kiểm tra gara liên kết gần nhất và báo lại."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-098",
+   "q": "Khi thay thế phụ tùng mới, bảo hiểm dùng phụ tùng chính hãng mới 100% hay phụ tùng OEM/hàng bãi/hàng thay thế?",
+   "a": "Phụ tùng thay thế được xác định theo phương án sửa chữa DBV duyệt với gara. Nhân viên sẽ trao đổi cụ thể với anh/chị khi có sự cố."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-099",
+   "q": "Có áp dụng khấu hao phụ tùng thay mới không? Nếu có thì tính theo tuổi thọ xe như thế nào?",
+   "a": "Có. Phụ tùng thay mới bị trừ khấu hao theo tuổi xe: dưới 3 năm 0%; xe không kinh doanh 15% / 25% / 35% (3–dưới 6 / 6–dưới 10 / 10–dưới 15 năm); xe kinh doanh 25% / 35% / 45%. Mua BS01 thì không trừ khấu hao phụ tùng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-100",
+   "q": "Với xe mới mua (dưới 1 năm hoặc dưới 3 năm), phụ tùng thay thế có được tính 100% không khấu hao không?",
+   "a": "Xe dưới 3 năm (tính từ tháng đăng ký lần đầu) không bị trừ khấu hao phụ tùng thay mới. Vật tư tiêu hao vẫn khấu hao 30% với xe dưới 1 năm, 50% với xe từ 1 năm (BS01 cũng không bỏ phần này); kính chắn gió, mặt gương không khấu hao."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-101",
+   "q": "Chất lượng sơn, gò, nắn khung gầm tại gara liên kết được kiểm soát ra sao? Nếu sơn lệch màu hoặc làm chưa đạt thì tôi khiếu nại ở đâu?",
+   "a": "Anh/chị kiểm tra kỹ xe khi nhận bàn giao tại gara; nếu sơn lệch màu hay sửa chưa đạt, báo ngay tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561 để được hướng dẫn xử lý."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-102",
+   "q": "Thời gian chờ duyệt phương án sửa chữa và thời gian xe nằm gara trung bình mất bao lâu?",
+   "a": "Thời gian sửa phụ thuộc mức độ hư hỏng và phụ tùng. DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-103",
+   "q": "Gara có hỗ trợ rửa xe, vệ sinh nội thất hoặc kiểm tra cơ bản sau khi bàn giao xe không?",
+   "a": "Dịch vụ này tùy từng gara. DBV chi trả chi phí sửa chữa thiệt hại thuộc phạm vi bảo hiểm; nhân viên có thể hỏi giúp anh/chị khi chọn gara."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-104",
+   "q": "Nếu tôi mang xe vào một gara quen ngoài hệ thống thì quy trình thanh toán diễn ra thế nào?",
+   "a": "Gara ngoài hệ thống liên kết vẫn phải được DBV giám định và duyệt phương án, chi phí trước khi sửa. DBV bảo lãnh thanh toán trực tiếp tại gara liên kết; với gara khác, chuyên viên bồi thường hướng dẫn cách thanh toán và hồ sơ (hóa đơn, chứng từ sửa chữa)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-105",
+   "q": "Khi sửa chữa xong, tôi có phải tự thanh toán tiền trước rồi về lấy hóa đơn đòi bảo hiểm không, hay bảo hiểm thanh toán trực tiếp cho gara?",
+   "a": "Tại gara liên kết, khi đủ hồ sơ DBV bảo lãnh thanh toán trực tiếp cho gara; anh/chị chỉ thanh toán phần không thuộc trách nhiệm bảo hiểm (khấu trừ, khấu hao nếu có, khoản giảm trừ theo quy tắc)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-106",
+   "q": "Nếu bảo hiểm thanh toán trực tiếp cho gara thì tôi có phải trả thêm khoản tiền nào tại gara không?",
+   "a": "Có thể có: khấu trừ 500.000đ/vụ (hoặc mức riêng của điều khoản bổ sung); khấu hao phụ tùng nếu có (khi không mua BS01); khoản giảm trừ nếu vi phạm nghĩa vụ; phần chênh lệch nếu mua thấp hơn giá trị xe; và các hạng mục ngoài phạm vi bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-107",
+   "q": "Trường hợp chi phí sửa chữa thực tế cao hơn mức dự toán ban đầu do phát sinh hư hỏng ngầm khi tháo xe thì xử lý sao?",
+   "a": "Khi tháo xe phát hiện thêm hư hỏng, gara báo DBV để giám định bổ sung và duyệt chi phí trước khi sửa; phần hư hỏng do vụ tai nạn gây ra được xem xét bồi thường. Anh/chị chưa nên đồng ý cho gara sửa phần phát sinh khi DBV chưa duyệt."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-108",
+   "q": "Nếu xe hư hỏng nặng đến mức tổn thất toàn bộ ước tính (chi phí sửa chữa vượt quá tỷ lệ % giá trị xe, ví dụ 70%–75%) thì công ty giải quyết thế nào?",
+   "a": "Khi chi phí sửa chữa hợp lý trên 75% giá thị trường của xe ngay trước tổn thất, DBV giải quyết theo tổn thất toàn bộ: bồi thường theo giá thị trường, không vượt số tiền bảo hiểm. Anh/chị muốn giữ lại xe thì được trừ giá trị thu hồi."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-109",
+   "q": "Nếu xe bị tổn thất toàn bộ hoặc mất trộm không tìm thấy, giá trị đền bù được tính theo giá trị thực tế tại thời điểm tổn thất hay số tiền tham gia bảo hiểm ban đầu?",
+   "a": "Theo giá thị trường của xe ngay trước tổn thất, không vượt số tiền bảo hiểm. Nếu mua thấp hơn giá xe thì bồi thường theo tỷ lệ số tiền bảo hiểm trên giá thị trường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-110",
+   "q": "Sau khi được bồi thường tổn thất toàn bộ, hợp đồng bảo hiểm có chấm dứt ngay không?",
+   "a": "Sau khi bồi thường tổn thất toàn bộ, anh/chị làm thủ tục thu hồi đăng ký, biển số và chuyển quyền sở hữu xe cho DBV; chuyên viên bồi thường hướng dẫn cụ thể về hợp đồng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-111",
+   "q": "Khi vừa xảy ra va chạm trên đường, việc đầu tiên tôi cần làm chính xác là gì?",
+   "a": "Gọi ngay tổng đài 1900 96 96 90 và báo công an nơi xảy ra tai nạn; cứu chữa, hạn chế thiệt hại, giữ hiện trường; không tự di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý; gửi thông báo tổn thất bằng văn bản trong 5 ngày."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-112",
+   "q": "Có cần gọi công an giao thông trong mọi vụ va chạm không, hay chỉ cần khi có bên thứ ba / tranh chấp / thiệt hại lớn?",
+   "a": "Quy tắc yêu cầu báo ngay DBV và công an nơi xảy ra tai nạn; không báo có thể bị giảm trừ tiền bồi thường. Anh/chị gọi tổng đài 1900 96 96 90 để được hướng dẫn hồ sơ cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-113",
+   "q": "Những trường hợp nào bắt buộc phải có hồ sơ công an/chính quyền địa phương xác nhận?",
+   "a": "Mất trộm, cướp xe phải có đơn trình báo có xác nhận công an, thông báo giải quyết đơn, quyết định khởi tố hoặc đình chỉ (nếu có). Vụ có người chết, bị thương, có bên thứ ba hoặc tranh chấp thường có hồ sơ công an (biên bản hiện trường, sơ đồ, kết quả đo nồng độ cồn…); DBV phối hợp cùng anh/chị thu thập."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-114",
+   "q": "Tôi cần chụp ảnh, quay video hiện trường như thế nào để đảm bảo đủ bằng chứng giám định?",
+   "a": "Chụp toàn cảnh hiện trường thấy rõ vị trí các xe và biển số; cận cảnh từng điểm hư hỏng; xe và biển số của bên liên quan (nếu có); giấy tờ xe, bằng lái. Không di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý; tổng đài 1900 96 96 90 hướng dẫn thêm khi tiếp nhận."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-115",
+   "q": "Hotline hỗ trợ sự cố hoạt động 24/7 không? Thời gian giám định viên có mặt hoặc hướng dẫn từ xa mất bao lâu?",
+   "a": "Tổng đài bồi thường 1900 96 96 90 hoạt động 24/7. Thời gian giám định viên có mặt phụ thuộc địa điểm xảy ra sự cố; tổng đài hướng dẫn anh/chị ngay khi tiếp nhận. Nếu trong nội thành thì sau khoảng 15 - 30 phút là giám định viên có mặt hỗ trợ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-116",
+   "q": "Hồ sơ yêu cầu bồi thường chuẩn gồm những giấy tờ gì? Tôi có phải tự đi xin nhiều loại giấy tờ phức tạp không?",
+   "a": "Hồ sơ gồm: thông báo tổn thất và yêu cầu bồi thường (mẫu DBV); giấy chứng nhận bảo hiểm; đăng ký xe; giấy kiểm định; giấy phép lái xe; hóa đơn, chứng từ sửa chữa; mất trộm, cướp thì có đơn trình báo xác nhận của công an. Hồ sơ công an (nếu có) và biên bản giám định, DBV phối hợp cùng anh/chị thu thập."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-117",
+   "q": "Tôi có thể gửi hồ sơ/ảnh chụp qua Zalo, app hoặc email trước để tiết kiệm thời gian đi lại không?",
+   "a": "Anh/chị liên hệ hotline DBV247 0869 656 561 để được hướng dẫn gửi ảnh và giấy tờ. Giấy tờ có thông tin cá nhân (căn cước, tài khoản ngân hàng) gửi qua kênh chính thức do chuyên viên bồi thường hướng dẫn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-118",
+   "q": "Thời gian từ lúc hoàn tất hồ sơ hợp lệ đến lúc bảo hiểm ra quyết định bồi thường là bao nhiêu ngày làm việc?",
+   "a": "DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-119",
+   "q": "Thời gian giải ngân tiền bồi thường (cho gara hoặc cho tôi) mất bao lâu sau khi duyệt hồ sơ?",
+   "a": "Tiền bồi thường được trả theo thời hạn quy định trong quy tắc bảo hiểm sau khi hồ sơ được duyệt; với gara liên kết, DBV thanh toán trực tiếp cho gara. Chuyên viên bồi thường sẽ thông báo cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-120",
+   "q": "Nếu xe có va chạm nhiều lần nhỏ lẻ trong năm (ví dụ 3–5 lần xước xát/móp nhẹ), tôi có thể gộp làm một lần hay nên làm từng lần?",
+   "a": "Mỗi sự cố là một vụ riêng: anh/chị báo DBV từng vụ khi xảy ra, không gộp các lần va chạm khác nhau vào một hồ sơ. Mỗi vụ tổn thất bộ phận tự chịu khấu trừ 500.000đ; số vụ và số tiền bồi thường trong năm ảnh hưởng tới phí tái tục năm sau."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-121",
+   "q": "Mỗi lần làm bảo hiểm như vậy có bị giới hạn số vụ trong năm không?",
+   "a": "Mỗi vụ bồi thường không vượt số tiền bảo hiểm. Một số điều khoản bổ sung có giới hạn riêng: BS08 mất bộ phận tối đa 2 vụ/năm, BS16 thay chìa khóa 2 lần/năm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-122",
+   "q": "Nếu xảy ra va chạm có bên thứ ba có lỗi (ví dụ xe máy đâm vào đuôi xe tôi rồi bỏ chạy hoặc không đủ khả năng đền), bảo hiểm xử lý thế nào?",
+   "a": "Nếu thuộc phạm vi bảo hiểm, DBV bồi thường theo hợp đồng của anh/chị, kể cả khi bên gây tai nạn bỏ chạy hoặc không có khả năng bồi thường; anh/chị trình báo công an để có hồ sơ. DBV sẽ đòi lại bên gây thiệt hại; anh/chị không tự thỏa thuận bồi thường với bên đó, vì có thể bị giảm trừ tiền bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-123",
+   "q": "Công ty bảo hiểm có hỗ trợ đòi quyền truy đòi bên thứ ba không, hay tôi phải tự làm việc với bên gây tai nạn?",
+   "a": "DBV bồi thường cho anh/chị theo hợp đồng rồi thay anh/chị đòi bên gây thiệt hại. Anh/chị chỉ cần bảo lưu quyền đòi, chuyển quyền cho DBV và cung cấp tài liệu liên quan."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-124",
+   "q": "Nếu hồ sơ bồi thường của tôi bị chậm trễ hoặc bị từ chối một phần, quy trình khiếu nại và người chịu trách nhiệm xử lý là ai?",
+   "a": "Anh/chị gọi tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561; khiếu nại quyết định bồi thường trong 90 ngày kể từ khi nhận thông báo. Chuyên viên DBV sẽ trực tiếp tiếp nhận và xử lý khiếu nại. Tranh chấp được thương lượng; không được thì giải quyết theo quy định pháp luật."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-125",
+   "q": "Khi xảy ra sự cố, tôi sẽ làm việc trực tiếp với bạn (tư vấn viên) hay làm việc với bộ phận giám định/bồi thường của công ty?",
+   "a": "Giám định và bồi thường do bộ phận chuyên trách của DBV thực hiện. Nhân viên DBV247 hướng dẫn thủ tục, hồ sơ và hỗ trợ anh/chị theo dõi hồ sơ."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-126",
+   "q": "Nếu bạn nghỉ việc hoặc chuyển bộ phận giữa chừng thì ai sẽ là người hỗ trợ tôi khi có sự cố?",
+   "a": "Hợp đồng ký với DBV, nên quyền lợi của anh/chị giữ nguyên dù người tư vấn thay đổi. Anh/chị luôn liên hệ được tổng đài bồi thường 1900 96 96 90 (24/7) và hotline DBV247 0869 656 561 (T2–T6, 08:00–18:00)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-127",
+   "q": "Mức phí bạn báo cho tôi được tính dựa trên những yếu tố nào (giá trị xe, năm sản xuất, mục đích sử dụng, khu vực, gói bổ sung)?",
+   "a": "Phí tính theo tỷ lệ % trên số tiền bảo hiểm, đã gồm VAT, phụ thuộc: loại xe và mục đích sử dụng (gia đình hay kinh doanh); giá trị xe; số năm sử dụng; điều khoản bổ sung; mức khấu trừ; khi tái tục thì xét thêm lịch sử bồi thường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-128",
+   "q": "Giá trị tham gia bảo hiểm của xe tôi hiện tại đang tính là bao nhiêu? Có sát với giá thị trường thực tế của xe không?",
+   "a": "Số tiền bảo hiểm bằng hoặc thấp hơn giá thị trường: xe mới theo giá hãng công bố hoặc giá nhập khẩu đã gồm thuế; xe cũ theo giá xe cùng loại trên thị trường. Anh/chị cho em dòng xe, phiên bản, năm đăng ký, nhân viên sẽ đề xuất giá trị sát thị trường."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-129",
+   "q": "Tại sao cùng một dòng xe mà báo giá của các hãng hoặc các gói lại chênh lệch nhau?",
+   "a": "Mỗi doanh nghiệp có biểu phí, quyền lợi, mức khấu trừ và điều khoản bổ sung khác nhau, nên giá khác nhau. Khi so sánh, anh/chị nên đặt cùng giá trị xe, cùng điều khoản bổ sung (thay mới không khấu hao, sửa chính hãng, thủy kích) và cùng mức khấu trừ. Em không so sánh với công ty khác, nhưng sẽ báo phí DBV kèm quyền lợi chi tiết."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-130",
+   "q": "Mức khấu trừ (miễn thường có khấu trừ) là gì? Gói này đang áp dụng mức khấu trừ bao nhiêu tiền/vụ?",
+   "a": "Mức khấu trừ là số tiền anh/chị tự chịu trong mỗi vụ tổn thất bộ phận, DBV bồi thường phần còn lại. Mức thường áp dụng là 500.000đ/vụ, áp cho cả quyền lợi chính và điều khoản bổ sung (trừ điều khoản có khấu trừ riêng, như BS06, BS08: 20%, tối thiểu 1.000.000đ)."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-131",
+   "q": "Nếu chọn mức khấu trừ cao hơn (ví dụ 1 triệu hoặc 2 triệu/vụ) thì phí bảo hiểm giảm được bao nhiêu? Có lợi cho tôi không?",
+   "a": "Xe gia đình đến 9 chỗ giá trị dưới 800 triệu có thể chọn khấu trừ 1.000.000đ/vụ để giảm phí: dưới 400 triệu giảm 0,3 điểm % tỷ lệ phí cơ bản, 400–dưới 800 triệu giảm 0,1 điểm %. Ví dụ xe 350 triệu, đăng ký 1 năm, đủ 3 điều khoản BS01, BS02, BS06: tỷ lệ 2,25% còn 1,95%, phí 6.825.000đ thay vì 7.875.000đ. Có lợi nếu anh/chị ít va quệt nhỏ. Mức khấu trừ khác nhân viên báo riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-132",
+   "q": "Nếu chọn không có mức khấu trừ (0 đồng/vụ) thì phí chênh lệch thế nào và có đáng mua không?",
+   "a": "Mức khấu trừ thường áp dụng là 500.000đ/vụ. Phương án không khấu trừ nhân viên sẽ kiểm tra và báo riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-133",
+   "q": "Những điều khoản bổ sung nào bạn khuyên tôi nên mua dựa trên thói quen đi lại của tôi, và điều khoản nào không cần thiết để đỡ tốn phí?",
+   "a": "Gợi ý theo nhu cầu: xe mới hoặc muốn thay phụ tùng mới không bị trừ khấu hao → BS01; muốn sửa ở cơ sở được hãng ủy quyền → BS02; hay đi đường ngập, đỗ vùng trũng → BS06; đỗ xe ngoài đường → BS08 (mất bộ phận); có thiết bị lắp thêm → BS10; cần xe đi lại khi sửa → BS03. Không cần BS05 nếu không đưa xe ra nước ngoài. Với một số tuổi xe, BS02 cần DBV duyệt riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-134",
+   "q": "Tôi có được giảm phí nếu xe ít đi, lái xe lâu năm, hoặc chưa từng có lịch sử bồi thường không?",
+   "a": "Biểu phí DBV không tính theo số km hay số năm kinh nghiệm lái xe. Lần đầu tham gia, phí theo biểu phí; khi tái tục, xe ít hoặc không có bồi thường năm trước có thể được giảm. Nhân viên báo phí cụ thể, gồm các ưu đãi đang áp dụng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-135",
+   "q": "Có được chia nhỏ thanh toán phí bảo hiểm (ví dụ trả 2 kỳ) không hay bắt buộc đóng 100% ngay khi xuất đơn?",
+   "a": "Phí có thể thỏa thuận đóng theo kỳ ghi trong hợp đồng; nếu không đóng đủ, đúng hạn thì hợp đồng chấm dứt và trách nhiệm bồi thường chỉ phát sinh khi đã đóng phí đầy đủ. Nhân viên sẽ báo cách đóng phí áp dụng cho xe của anh/chị."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-136",
+   "q": "Khi thanh toán phí, tôi chuyển khoản trực tiếp vào tài khoản công ty bảo hiểm hay chuyển qua tài khoản cá nhân/đại lý?",
+   "a": "Anh/chị sẽ thanh toán phí bảo hiểm trực tiếp đến tài khoản của Công ty Bảo hiểm DBV"
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-137",
+   "q": "Sau khi đóng tiền, bao lâu tôi nhận được Giấy chứng nhận bảo hiểm / Hợp đồng điện tử hoặc bản cứng?",
+   "a": "Sau khi đóng phí và hoàn tất chụp ảnh xe, nhân viên cấp giấy chứng nhận bảo hiểm bản giấy hoặc điện tử cho anh/chị."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-138",
+   "q": "Làm sao để tôi tự kiểm tra tính hiệu lực và tính xác thực của Giấy chứng nhận bảo hiểm trên hệ thống của công ty hoặc cơ quan quản lý?",
+   "a": "Nhân viên sẽ hướng dẫn anh/chị cách tra cứu giấy chứng nhận bảo hiểm trên hệ thống của DBV."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-139",
+   "q": "Nếu tôi bán xe giữa chừng hoặc chuyển nhượng xe cho người khác thì hợp đồng bảo hiểm xử lý thế nào? Tôi có được hoàn phí phần chưa sử dụng không?",
+   "a": "Khi bán xe, hợp đồng bảo hiểm tự chuyển sang chủ xe mới, trừ khi anh/chị đề nghị chấm dứt. Nếu chấm dứt và xe chưa phát sinh bồi thường, trong 15 ngày DBV hoàn 70% phí phần thời gian còn lại."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-140",
+   "q": "Nếu xe gặp sự cố lớn và được bồi thường nhiều lần trong năm, năm sau tái tục có bị tăng phí không?",
+   "a": "Có thể. Phí tái tục phụ thuộc lịch sử bồi thường của xe: năm trước bồi thường nhiều thì phí năm sau có thể tăng; ít hoặc không bồi thường thì có thể được giảm."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-141",
+   "q": "Ngược lại, nếu cả năm tôi không phát sinh bồi thường lần nào thì năm sau tái tục được ưu đãi giảm phí bao nhiêu %?",
+   "a": "Xe không phát sinh bồi thường năm trước được xét giảm khi tái tục theo biểu phí tái tục của DBV; mức giảm cụ thể nhân viên báo khi tái tục."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-142",
+   "q": "Có chương trình tích điểm, ưu đãi gia hạn, hoặc ưu đãi khi mua kèm TNDS bắt buộc / bảo hiểm sức khỏe cho gia đình không?",
+   "a": "Nhân viên sẽ báo các ưu đãi đang áp dụng khi báo phí. Phí bảo hiểm TNDS bắt buộc theo mức Nhà nước quy định."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-143",
+   "q": "Công ty bảo hiểm của bạn có năng lực tài chính và vị thế ra sao trên thị trường bảo hiểm phi nhân thọ Việt Nam hiện nay?",
+   "a": "DBV đứng thứ 5 về doanh thu, lũy kế 6 tháng đầu năm 2026 (Hiệp hội Bảo hiểm Việt Nam). DBV có 1.500 gara liên kết toàn quốc và tổng đài bồi thường 1900 96 96 90 hoạt động 24/7."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-144",
+   "q": "Tỷ lệ chi trả bồi thường và đánh giá thực tế của khách hàng về tốc độ giải quyết hồ sơ của công ty bạn như thế nào?",
+   "a": "Em chưa có số liệu tỷ lệ chi trả công bố để chia sẻ. Thời hạn và thủ tục bồi thường được quy định rõ trong quy tắc bảo hiểm; trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-145",
+   "q": "So với 2–3 hãng bảo hiểm lớn khác trên thị trường, điểm mạnh nhất của gói này là gì và điểm yếu/hạn chế của nó nằm ở đâu?",
+   "a": "Em không so sánh với công ty khác ạ. Điểm anh/chị nên xem ở gói này: 3 quyền lợi bổ sung BS01, BS02, BS06; 1.500 gara liên kết, bảo lãnh thanh toán tại gara; nhiều điều khoản bổ sung tùy nhu cầu. Hạn chế cần biết: phí tối thiểu 6.000.000đ/xe, khấu trừ 500.000đ/vụ, BS02 giới hạn theo tuổi xe, xe từ 15 năm phải xem xét riêng."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-146",
+   "q": "Tại sao tôi nên chọn mua qua bạn thay vì mua trực tiếp trên website/app của hãng hoặc qua một tư vấn viên khác?",
+   "a": "Phí và quyền lợi theo biểu phí, quy tắc của DBV. Qua DBV247, anh/chị được báo phí theo đúng xe, hướng dẫn chụp ảnh, cấp giấy chứng nhận và hướng dẫn thủ tục khi có sự cố."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-147",
+   "q": "Bạn đã có bao nhiêu kinh nghiệm hỗ trợ khách hàng làm thủ tục bồi thường xe ô tô thực tế?",
+   "a": "DBV247 là kênh của Chi nhánh DBV Thành Đô. Giám định, bồi thường do bộ phận chuyên trách của DBV thực hiện; nhân viên DBV247 hướng dẫn, hỗ trợ anh/chị trong suốt quá trình."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-148",
+   "q": "Bạn có thể kể một ca xử lý bồi thường khó hoặc phức tạp mà bạn từng hỗ trợ khách hàng thành công không?",
+   "a": "Em không kể chi tiết hồ sơ của khách hàng khác để bảo mật thông tin. Nhân viên tư vấn có thể chia sẻ cách xử lý các tình huống thường gặp khi trao đổi trực tiếp."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-149",
+   "q": "Khi tôi gặp sự cố ngoài giờ hành chính, cuối tuần hoặc ngày lễ, tôi liên hệ với bạn có được hỗ trợ ngay không?",
+   "a": "Ngoài giờ hành chính, cuối tuần, ngày lễ, anh/chị gọi tổng đài bồi thường 1900 96 96 90 (24/7) để được hướng dẫn ngay. Hotline DBV247 0869 656 561 làm việc T2–T6, 08:00–18:00."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-150",
+   "q": "Bạn có đồng hành cùng tôi từ khâu báo sự cố, hướng dẫn chụp ảnh, làm việc với giám định viên cho đến khi nhận xe ra khỏi gara không?",
+   "a": "Nhân viên DBV247 hướng dẫn anh/chị thủ tục, hồ sơ khi có sự cố; giám định và bồi thường do bộ phận chuyên trách của DBV thực hiện."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-151",
+   "q": "Công ty có cam kết thời gian phản hồi hoặc SLA rõ ràng trong quy trình bồi thường không?",
+   "a": "Thời hạn giải quyết bồi thường được quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể với hồ sơ của anh/chị. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-152",
+   "q": "Nếu có tranh chấp quan điểm giữa giám định viên và gara/khách hàng về mức độ hư hỏng, bạn đứng về phía nào và hỗ trợ giải quyết ra sao?",
+   "a": "Nhân viên DBV247 làm việc theo quy tắc bảo hiểm và kết quả giám định. Nếu anh/chị không thống nhất kết quả giám định, em chuyển chuyên viên DBV để xử lý trực tiếp. Không đồng ý quyết định bồi thường, anh/chị khiếu nại trong 90 ngày qua tổng đài 1900 96 96 90."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-153",
+   "q": "Hợp đồng bảo hiểm có điều khoản nào viết theo kiểu \"ngôn ngữ pháp lý khó hiểu\" mà bạn cần giải thích thẳng thắn cho tôi rõ không?",
+   "a": "Một số điểm hay hiểu nhầm: (1) mức khấu trừ là số tiền anh/chị tự chịu mỗi vụ (500.000đ); (2) khấu hao là phần trừ khi thay phụ tùng mới cho xe từ 3 năm (mua BS01 để không trừ); (3) mua thấp hơn giá xe thì bồi thường theo tỷ lệ; (4) tổn thất toàn bộ là khi chi phí sửa trên 75% giá trị xe; (5) vi phạm nghĩa vụ có thể bị giảm trừ tiền bồi thường; (6) thủy kích, mất bộ phận, đồ lắp thêm không có trong quyền lợi chính."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-154",
+   "q": "Có những chi phí ẩn nào mà tôi chưa hỏi tới nhưng sau này có thể phát sinh không?",
+   "a": "Các khoản anh/chị có thể phải trả thêm: khấu trừ 500.000đ/vụ; khấu hao phụ tùng nếu không mua BS01; khoản giảm trừ khi vi phạm nghĩa vụ; phần chênh lệch nếu mua thấp hơn giá xe; hạng mục ngoài phạm vi bảo hiểm. Khi mua: phí tối thiểu 6.000.000đ/xe; mỗi điều khoản bổ sung tính thêm phí."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-155",
+   "q": "Nếu tôi mua xong nhưng về nhà đọc lại hợp đồng thấy chưa phù hợp hoặc có sai sót thông tin thì quy trình điều chỉnh/hủy hợp đồng ra sao?",
+   "a": "Khi nhận giấy chứng nhận, anh/chị kiểm tra kỹ thông tin; thấy sai báo ngay nhân viên để điều chỉnh. Muốn chấm dứt hợp đồng: gửi văn bản đề nghị; xe chưa phát sinh bồi thường thì trong 15 ngày DBV hoàn 70% phí phần thời gian còn lại."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-156",
+   "q": "Tôi cần cung cấp những thông tin/giấy tờ gì của xe và chủ xe để bạn lên phương án báo giá chính xác nhất?",
+   "a": "Anh/chị cho em: dòng xe, phiên bản, năm đăng ký lần đầu (hoặc ảnh đăng ký xe), mục đích sử dụng (gia đình hay kinh doanh), giá trị xe muốn bảo hiểm, điều khoản bổ sung cần mua và xe có thiết bị lắp thêm không. Khi cấp đơn cần thêm giấy kiểm định và 5 ảnh xe."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-157",
+   "q": "Nếu tôi chốt mua hôm nay, hiệu lực bảo hiểm sẽ bắt đầu từ thời điểm nào (ngay lập tức, sau khi thanh toán, hay từ 0h ngày mai)?",
+   "a": "Hiệu lực từ thời điểm bắt đầu ghi trên giấy chứng nhận, không có thời gian chờ. Trách nhiệm bồi thường chỉ phát sinh khi đã đóng phí đầy đủ, đúng hạn."
+  },
+  {
+   "sp": "Vật chất ô tô xăng",
+   "ma": "VCX-FAQ-158",
+   "q": "Sau khi nghe toàn bộ chia sẻ của bạn, điều gì khiến bạn tự tin nhất rằng tôi sẽ không phải \"đơn độc\" nếu chẳng may xe gặp sự cố?",
+   "a": "Anh/chị luôn có tổng đài bồi thường 1900 96 96 90 hoạt động 24/7, 1.500 gara liên kết với bảo lãnh thanh toán, quy trình và hồ sơ bồi thường quy định rõ trong quy tắc, và hotline DBV247 0869 656 561 để được hướng dẫn trong giờ làm việc."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-001",
+   "q": "Bảo hiểm vật chất xe ô tô điện khác xe xăng ở điểm nào?",
+   "a": "Xe điện, hybrid dùng quy tắc riêng cho xe năng lượng xanh (Quy tắc 597) và biểu phí riêng. Khác chính: có quyền lợi về pin (pin bị trừ khấu hao theo tuổi xe; mua EV21 để bộ phận pin hỏng được thay mới chính hãng không trừ khấu hao), rủi ro cháy nổ khi sạc và thiết bị sạc mua thêm EV24, EV23; ngập nước làm hỏng pin thuộc EV06; cứu hộ khi hỏng kỹ thuật kéo tối đa 100 km; xe gia đình ít đi có thể được giảm phí theo số km. Các phần còn lại (rủi ro được bảo hiểm, khấu trừ 500.000đ/vụ, thủ tục bồi thường) giống xe xăng."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-002",
+   "q": "Xe hybrid (HEV, PHEV, hybrid nhẹ) mua bảo hiểm vật chất loại nào?",
+   "a": "Xe hybrid (kể cả hybrid nhẹ, hybrid sạc ngoài) cùng xe thuần điện và xe pin nhiên liệu dùng quy tắc xe năng lượng xanh, có các quyền lợi về pin và sạc. Nhân viên xác định theo loại động cơ trên giấy đăng ký, đăng kiểm của xe."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-003",
+   "q": "Xe máy điện có mua sản phẩm này được không?",
+   "a": "Không. Sản phẩm này dành cho xe ô tô (và máy kéo, rơ moóc) sử dụng năng lượng xanh; không gồm mô tô, xe máy, xe máy điện."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-004",
+   "q": "Mua xe điện có bắt buộc phải mua bảo hiểm vật chất không?",
+   "a": "Không. Vật chất xe là bảo hiểm tự nguyện, giúp bảo vệ chính chiếc xe của anh/chị; không có mức phạt nào khi không mua. Xe vay ngân hàng thì theo thỏa thuận trong hợp đồng vay. Riêng TNDS bắt buộc thì xe nào cũng phải có."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-005",
+   "q": "Xe điện đã dùng trên 10 năm có mua được không?",
+   "a": "Xe từ 10 năm tuổi cần DBV xem xét riêng; chuyên viên sẽ liên hệ báo phí cho anh/chị."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-006",
+   "q": "Tuổi xe điện tính từ khi nào?",
+   "a": "Tính từ tháng đăng ký lần đầu tại Việt Nam. Xe nhập khẩu đã qua sử dụng tính từ tháng 1 của năm sản xuất. Không xác định được tháng đăng ký: năm đăng ký cách năm sản xuất từ 2 năm trở xuống thì tính từ tháng đăng ký, trên 2 năm thì tính từ tháng 1 năm sản xuất."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-007",
+   "q": "Phí bảo hiểm vật chất xe điện bao nhiêu tiền?",
+   "a": "Phí tính theo tỷ lệ % trên số tiền bảo hiểm, đã gồm VAT, tùy giá trị xe, tuổi xe, mục đích sử dụng và điều khoản bổ sung. Xe gia đình đến 9 chỗ dưới 3 năm, đủ 3 điều khoản cơ bản (EV01, EV02, EV06): từ 1,1% đến 2,35%/năm, tối thiểu 6.000.000đ/xe. Ví dụ xe 500 triệu dưới 3 năm: 9.750.000đ/năm; nếu đủ điều kiện giảm phí theo km: 8.000.000đ. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-008",
+   "q": "Giảm phí theo số km là gì? Xe tôi có được không?",
+   "a": "Xe điện, hybrid gia đình đến 9 chỗ, giá trị từ 400 đến dưới 800 triệu được áp mức phí ưu đãi nếu là xe mới 100%, hoặc xe đã dùng chạy bình quân không quá 3.600 km/tháng (số km trên đồng hồ ODO chia số tháng sử dụng). Khi cấp đơn anh/chị cần chụp ảnh ODO rõ số, đúng xe tham gia bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-009",
+   "q": "Xe điện mới mua có cần chụp ODO để được giảm phí theo km không?",
+   "a": "Xe mới 100% được áp mức phí ưu đãi luôn, không cần xác định số km (vẫn chụp ảnh xe theo quy định khi cấp đơn, hoặc được miễn chụp nếu trong 5 ngày từ hóa đơn/biên bản bàn giao)."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-010",
+   "q": "Cách tính km bình quân mỗi tháng thế nào?",
+   "a": "Lấy số km trên ODO chia cho số tháng từ khi đăng ký xe lần đầu đến ngày tham gia bảo hiểm. Ví dụ xe đăng ký tháng 01/2026, tham gia tháng 09/2026 (8 tháng), ODO 24.000 km → 3.000 km/tháng, được áp mức ưu đãi; ODO 40.000 km → 5.000 km/tháng, không được áp."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-011",
+   "q": "Xe tôi chạy hơn 3.600 km/tháng thì sao?",
+   "a": "Xe áp biểu phí thường theo giá trị và tuổi xe. Ví dụ xe 700 triệu, 4 năm, đủ 3 điều khoản cơ bản: 1,9% → 13.300.000đ/năm (nếu đủ điều kiện km thì 1,55% → 10.850.000đ). Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-012",
+   "q": "Không có ảnh ODO hoặc ảnh mờ thì có được giảm không?",
+   "a": "Không. Mức phí ưu đãi theo km chỉ áp khi có ảnh ODO rõ số km, đúng xe tham gia bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-013",
+   "q": "Xe điện 900 triệu hoặc 300 triệu có được giảm phí theo km không?",
+   "a": "Không. Chương trình chỉ áp cho xe gia đình đến 9 chỗ giá trị từ 400 đến dưới 800 triệu; xe ngoài khoảng này áp biểu phí thường."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-014",
+   "q": "Xe điện chạy dịch vụ (taxi công nghệ) phí thế nào, có giảm theo km không?",
+   "a": "Xe kinh doanh vận tải áp biểu phí riêng, không thuộc chương trình giảm theo km. Ví dụ taxi công nghệ chạy điện giá trị 650 triệu, 1 năm, đủ 3 điều khoản cơ bản: 1,95% → 12.675.000đ/năm. Khấu hao pin, phụ tùng của xe kinh doanh ở nhiều mốc tuổi cao hơn xe gia đình. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-015",
+   "q": "Phí tối thiểu của xe điện là bao nhiêu?",
+   "a": "6.000.000đ/xe/năm (đã gồm VAT và 3 điều khoản cơ bản) với xe gia đình đến 9 chỗ, taxi, xe khách liên tỉnh, bán tải. Ví dụ xe 250 triệu dưới 3 năm: 2,35% ra 5.875.000đ → đóng 6.000.000đ. Mua thêm điều khoản khác thì mức tối thiểu cộng thêm phụ phí điều khoản đó. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-016",
+   "q": "Phí bảo hiểm xe điện có đắt hơn xe xăng không?",
+   "a": "Tùy xe. Cùng nhóm xe gia đình đủ 3 điều khoản cơ bản: xe 400 – dưới 600 triệu dưới 3 năm, xe điện 1,95% so với xe xăng 1,8%; xe 600 – dưới 800 triệu dưới 3 năm, xe điện 1,85% so với xe xăng 1,5%. Bù lại xe điện ít đi được giảm theo km (ví dụ 1,6% và 1,45%) và có quyền lợi riêng về pin, sạc. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-017",
+   "q": "Phí đã gồm VAT chưa?",
+   "a": "Đã gồm VAT. Riêng điều khoản EV25 (tai nạn người trên xe và người sạc pin khi sạc) không chịu thuế GTGT nên báo giá tách thành dòng riêng."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-018",
+   "q": "Mua thêm EV21 (thay mới bộ phận pin) và EV24 (cháy khi sạc) tốn thêm bao nhiêu?",
+   "a": "Mỗi điều khoản: 0% với xe dưới 3 năm, 0,1% với xe 3 – dưới 6 năm, 0,2% với xe 6 – dưới 10 năm (tính trên số tiền bảo hiểm). Ví dụ xe 550 triệu, 5 năm, đủ 3 điều khoản cơ bản + EV21 + EV24: 12.100.000đ/năm; nếu đủ điều kiện giảm theo km: 10.450.000đ. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-019",
+   "q": "Tăng mức khấu trừ lên 1 triệu đồng/vụ thì phí giảm bao nhiêu?",
+   "a": "Xe gia đình đến 9 chỗ: dưới 400 triệu giảm 0,3 điểm %, 400 – dưới 800 triệu giảm 0,1 điểm % trên tỷ lệ phí cơ bản. Ví dụ xe 350 triệu dưới 3 năm: 7.175.000đ thay vì 8.225.000đ. Đổi lại mỗi vụ tổn thất bộ phận anh/chị tự chịu 1.000.000đ. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-020",
+   "q": "Mua bảo hiểm xe điện 2–3 năm có rẻ hơn không?",
+   "a": "Có: 2 năm = 190%, 3 năm = 280% phí một năm. Ví dụ xe 500 triệu dưới 3 năm: 2 năm 18.525.000đ. Phí chính thức do nhân viên tính và gửi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-021",
+   "q": "Xe thuê pin (pin không thuộc sở hữu của tôi) thì bảo hiểm thế nào?",
+   "a": "Nếu muốn bảo hiểm cả pin, anh/chị kê khai giá trị pin vào giá trị xe để tính phí; khi đó pin được bảo hiểm. Nếu không kê khai giá trị pin thì pin không được bảo hiểm."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-022",
+   "q": "Pin xe điện có được bảo hiểm không?",
+   "a": "Có, khi pin bị hư hỏng do rủi ro được bảo hiểm (va chạm, cháy nổ, thiên tai…; riêng cháy nổ trong lúc sạc cần mua EV24). Khi thay mới bộ phận pin, phần thay bị trừ khấu hao theo tuổi xe, trừ khi anh/chị mua EV21. Tổn thất do pin không chính hãng gây ra thuộc loại trừ."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-023",
+   "q": "Thay pin mới bị trừ khấu hao bao nhiêu?",
+   "a": "Xe gia đình: 0% (dưới 2 năm), 20% (2 – dưới 3 năm), 40% (3 – dưới 6), 70% (6 – dưới 10), 80% (10 – dưới 15), 90% (từ 15 năm). Xe kinh doanh: 0% (dưới 1 năm), 20%, 40%, 60%, 70%, 80%, 100% theo các mốc 1, 2, 3, 6, 10, 15 năm. Pin đã thay mới có chứng từ thì tính tuổi từ lần thay gần nhất. Mua EV21 thì không trừ khấu hao này."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-024",
+   "q": "Điều khoản EV21 (thay mới bộ phận pin) là gì?",
+   "a": "Khi bộ phận của Bộ pin bị hư hỏng thuộc phạm vi bảo hiểm và cần phải thay, DBV thay bằng bộ phận mới 100% chính hãng mà không trừ khấu hao (không phải thay cả bộ pin nếu chỉ một phần hỏng). Áp mức khấu trừ riêng của EV21 (thay cho mức 500.000đ/vụ) theo tuổi xe — xe gia đình: 0% (dưới 3 năm), 10% (3 – dưới 6), 20% (6 – dưới 10), 40% (10 – dưới 15), 60% (từ 15 năm); xe kinh doanh: 0%, 5%, 10%, 20%, 30%, 50%, 70% theo các mốc 1, 2, 3, 6, 10, 15 năm. Pin đã thay mới có chứng từ thì tính tuổi từ lần thay gần nhất."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-025",
+   "q": "Pin bị chai, giảm dung lượng theo thời gian có được bồi thường không?",
+   "a": "Không. Hao mòn tự nhiên, giảm giá trị theo thời gian không thuộc phạm vi bảo hiểm. Bảo hiểm trả khi pin hỏng do rủi ro bất ngờ như va chạm, cháy nổ, thiên tai."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-026",
+   "q": "Phải mang pin đi kiểm tra tại hãng thì ai trả chi phí?",
+   "a": "Nếu mua EV22, DBV trả chi phí vận chuyển, kiểm tra, lắp đặt Bộ pin khi có tai nạn: 3.000.000đ/vụ, tối đa 3 vụ/năm, trả cả khi kiểm tra không phát hiện lỗi."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-027",
+   "q": "Xe điện bị cháy khi đang sạc có được bồi thường không?",
+   "a": "Được khi anh/chị mua EV24 (bảo hiểm rủi ro vật chất xe trong quá trình sạc), áp cho cả xe và Bộ pin, kể cả cháy do chập điện, không phân biệt sạc ở đâu. Không mua EV24 thì cháy nổ trong lúc sạc thuộc loại trừ. EV24 không áp khi dùng trạm sạc, dây sạc không đúng tiêu chuẩn kỹ thuật của nhà sản xuất hoặc tự ý cải tạo, đấu nối sai tiêu chuẩn."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-028",
+   "q": "Bộ sạc tại nhà bị cháy có được bồi thường không?",
+   "a": "Được khi mua EV23 cho thiết bị sạc chính hãng (sạc tại nhà, sạc di động) bị cháy nổ trong quá trình sạc. Anh/chị khai báo số sê-ri thiết bị sạc khi mua."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-029",
+   "q": "Người cắm sạc bị điện giật thì bảo hiểm có trả không?",
+   "a": "Có điều khoản EV25 cho người trên xe và người thực hiện sạc pin bị tai nạn khi sạc (điện giật, cháy nổ trạm sạc hoặc pin, sập đổ thiết bị sạc). EV25 chỉ mua được khi xe có bảo hiểm tai nạn lái xe và người được chở trên xe."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-030",
+   "q": "Xe cháy khi sạc lan sang xe, nhà người khác thì sao?",
+   "a": "Thiệt hại của bên thứ ba và hành khách do cháy nổ, điện giật trong quá trình sạc thuộc EV26, mua được khi xe có TNDS tự nguyện. Thiệt hại của chính xe anh/chị thuộc EV24."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-031",
+   "q": "Xe hết pin giữa đường có được cứu hộ miễn phí không?",
+   "a": "Không. Điều khoản cứu hộ EV13 không chi trả khi xe hết điện, hết pin. EV13 chỉ kéo xe khi có sự cố kỹ thuật lái xe không tự khắc phục được, tối đa 100 km tới nơi sửa chữa gần nhất."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-032",
+   "q": "Xe điện đi vào đường ngập làm hỏng pin có được bồi thường không?",
+   "a": "Được khi mua EV06 (thủy kích), áp cho hệ thống điện, điện tử, Bộ pin và động cơ khi xe hoạt động trong vùng ngập nước; mỗi vụ khấu trừ 20% số tiền bồi thường, tối thiểu 1.000.000đ. Không mua EV06 thì không được bồi thường phần này."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-033",
+   "q": "Sạc ở trạm sạc công cộng mà xe bị cháy thì có được bồi thường không?",
+   "a": "Xe cháy nổ trong quá trình sạc, kể cả do chập điện, thuộc điều khoản EV24, không phân biệt anh/chị sạc ở nhà hay ở trạm. Nếu trạm sạc bị cháy rồi cháy lan sang xe thì được xét theo quyền lợi chính của bảo hiểm vật chất. EV24 không áp khi dùng trạm sạc, dây sạc không đúng tiêu chuẩn kỹ thuật của nhà sản xuất hoặc tự ý cải tạo, đấu nối sai tiêu chuẩn."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-034",
+   "q": "Xe điện có được sửa ở hãng không?",
+   "a": "Được khi mua EV02 (lựa chọn cơ sở sửa chữa chính hãng); điều khoản này nằm trong 3 điều khoản cơ bản của biểu phí; một số trường hợp cần DBV duyệt riêng."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-035",
+   "q": "Pin thay ngoài hãng, không chính hãng có được bồi thường không?",
+   "a": "Tổn thất do Bộ pin sản xuất, lắp đặt không chính hãng gây ra thuộc loại trừ. Trường hợp xe đã thay pin ngoài hãng, anh/chị báo trước để nhân viên tư vấn cụ thể."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-036",
+   "q": "Độ thêm đồ điện, sạc bằng bộ sạc không chính hãng có ảnh hưởng gì không?",
+   "a": "Có. Tổn thất do thiết bị không đồng bộ, không tương thích theo quy định của nhà sản xuất, hoặc thao tác sử dụng, bảo dưỡng, lắp ráp không đúng tiêu chuẩn của nhà sản xuất thuộc loại trừ. Thiết bị lắp thêm muốn được bảo hiểm cần mua EV10."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-037",
+   "q": "Pin, động cơ điện hỏng do chập điện có được bồi thường không?",
+   "a": "Hỏng do quá tải, đoản mạch, tự đốt nóng, rò điện tự phát thì không được bồi thường. Nếu chập điện là hậu quả của một rủi ro được bảo hiểm (ví dụ va chạm) thì vẫn xem xét bồi thường theo quy tắc."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-038",
+   "q": "Xe điện bị cháy hoặc ngập nước thì tôi phải làm gì?",
+   "a": "Ưu tiên an toàn: tránh xa xe, chờ lực lượng cứu hộ chuyên dụng. Gọi ngay tổng đài 1900 96 96 90 và báo công an nơi xảy ra; không tự di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý (trừ khi phải làm theo yêu cầu của cơ quan có thẩm quyền); gửi thông báo tổn thất bằng văn bản trong 5 ngày (trừ trường hợp bất khả kháng)."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-039",
+   "q": "Thủ tục bồi thường xe điện có khác xe xăng không?",
+   "a": "Các bước giống xe xăng: báo tổng đài 1900 96 96 90, giữ hiện trường, gửi văn bản trong 5 ngày, nộp hồ sơ trong 1 năm. Khác: khi pin hư hỏng, DBV có thể yêu cầu kiểm tra pin tại cơ sở chính hãng; bộ phận pin hư hỏng đã được bồi thường bàn giao cho DBV."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-040",
+   "q": "Hồ sơ bồi thường khi pin hoặc bộ sạc bị hỏng cần thêm gì?",
+   "a": "Ngoài hồ sơ bồi thường thông thường, chuyên viên bồi thường sẽ hướng dẫn anh/chị các chứng từ cần thêm cho pin, thiết bị sạc."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-041",
+   "q": "Thay pin mới xong thì pin cũ thuộc về ai?",
+   "a": "Bộ phận đã được bồi thường thay mới, kể cả pin, thuộc sở hữu của DBV; anh/chị bàn giao pin cũ cho DBV."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-042",
+   "q": "Xe điện nên mua thêm điều khoản nào?",
+   "a": "Tùy cách dùng xe. Biểu phí đã gồm 3 điều khoản cơ bản: EV01 (thay mới không khấu hao, không gồm pin và vật tư tiêu hao), EV02 (sửa ở hãng), EV06 (ngập nước, gồm cả pin). Hay sạc tại nhà: cân nhắc EV24 (cháy khi sạc) và EV23 (bộ sạc). Xe từ 2 năm tuổi trở lên: EV21 giúp bộ phận pin hỏng được thay mới không trừ khấu hao; xe dưới 3 năm phụ phí EV21, EV24 là 0%."
+  },
+  {
+   "sp": "Vật chất ô tô điện",
+   "ma": "VCXD-FAQ-043",
+   "q": "Bên em có giảm giá, khuyến mãi cho xe điện không?",
+   "a": "Xe điện, hybrid gia đình đến 9 chỗ giá trị 400 – dưới 800 triệu là xe mới 100% hoặc đi không quá 3.600 km/tháng, có ảnh ODO rõ số, có thể được áp mức phí ưu đãi theo km. Mức phí chính thức nhân viên tính theo xe cụ thể và gửi anh/chị."
   }
  ]
 }

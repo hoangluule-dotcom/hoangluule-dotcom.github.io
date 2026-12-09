@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /* Canh lệch biểu phí giữa ba bản đang tồn tại trong site
    ---------------------------------------------------------------------------
-   Biểu phí QĐ 219/2026 hiện nằm ở ba nơi:
+   Biểu phí QĐ 598/2026 hiện nằm ở ba nơi:
      1. assets/bieu-phi-dbv.js       — trang tính phí nội bộ
      2. bao-hiem-vat-chat-oto.html   — công cụ cho khách (xăng/dầu)
-     3. bao-hiem-oto-dien.html       — công cụ cho khách (xe điện)
+     3. tinh-phi-vat-chat-oto.html   — công cụ tính phí cho khách (xăng/dầu)
+     (bao-hiem-oto-dien.html đã chuyển sang QĐ 598 Phụ lục 02, logic riêng)
 
    Không gộp về một chỗ được vì hai trang sản phẩm không được phép sửa. Vậy
    nên phải có cái canh: sửa một chỗ mà quên hai chỗ kia thì nhân viên báo
@@ -53,7 +54,8 @@ function rutGon(t) {
       bands: (c.bands || []).map((b) => ({
         max: b.max === Infinity ? "vo_cuc" : b.max,
         base: b.base,
-        bs02: b.bs02
+        bs02: b.bs02,
+        thuan: b.thuan || null
       }))
     };
   }
@@ -80,12 +82,13 @@ function soSanh(a, b, nhanA, nhanB) {
 const modun = require(path.join(GOC, "assets", "bieu-phi-dbv.js"));
 const xang = docTariffTuTrang("bao-hiem-vat-chat-oto.html");
 const dien = docTariffTuTrang("bao-hiem-oto-dien.html");
+const trangTinhPhi = docTariffTuTrang("tinh-phi-vat-chat-oto.html");  // bản thứ tư, thêm 09/12/2026
 
 let loi = 0;
 console.log("Canh lệch biểu phí — nguồn:", modun.nguon);
 console.log("");
 
-for (const [ten, kq] of [["bao-hiem-vat-chat-oto.html", xang], ["bao-hiem-oto-dien.html", dien]]) {
+for (const [ten, kq] of [["bao-hiem-vat-chat-oto.html", xang], ["tinh-phi-vat-chat-oto.html", trangTinhPhi], ["bao-hiem-oto-dien.html", dien]]) {
   process.stdout.write(("  " + ten).padEnd(44));
   if (kq.loi) { console.log("BỎ QUA — " + kq.loi); continue; }
   const d = soSanh(modun.TARIFF, kq.ok, "module", "trang");

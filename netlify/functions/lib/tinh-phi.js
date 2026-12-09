@@ -5,7 +5,7 @@
    website — sửa biểu phí trên web là bot tự theo, không có bản thứ hai để lệch:
 
      TNDS            /assets/cap-don-tnds.js      (qua lib/bieu-phi-tnds.js)
-     Vật chất ô tô   /assets/bieu-phi-dbv.js      (QĐ 219/2026, Phụ lục 01)
+     Vật chất ô tô   /assets/bieu-phi-dbv.js      (QĐ 598/2026, Phụ lục 01 xe xăng, Phụ lục 02 xe điện)
      Giá trị xe      /data/gia-xe-db.json         (CSDL giá xe DBV247)
      Cháy nổ         /assets/chay-no.js           (Phụ lục VI–VII NĐ 105/2025)
      Hàng nội địa    /assets/vc.js                (Biểu phí PL4/2026 mục II.A)
@@ -181,7 +181,8 @@ async function phi_vat_chat_oto(a) {
   const nhom = { gia_dinh: 'nkd', kinh_doanh: 'kd', pickup_van: 'pv' }[a.muc_dich] || 'nkd';
   const p = {
     nhom_xe: nhom, gia_tri_xe: so(a.gia_tri_xe), nam_dang_ky: parseInt(a.nam_dang_ky, 10),
-    khu_vuc: a.o_ha_noi ? 'hn' : 'khac', xe_dien: !!a.xe_dien,
+    khu_vuc: 'khac',  // chatbot không áp/không nói ưu đãi Hà Nội (QD-261209-13)
+    xe_dien: !!a.xe_dien,  // xe điện → biểu QĐ 598 PL02 (QD-261209-18)
   };
   const day = B.tinhPhi(Object.assign({}, p, { bs01: true, bs02: true, bs06: true }));
   if (!day.ok) return { ok: false, thong_diep: day.thong_diep || day.ly_do };
@@ -195,6 +196,7 @@ async function phi_vat_chat_oto(a) {
     ap_phi_toi_thieu: day.ap_phi_toi_thieu,
     _phi: day.phi,
     luu_y: (day.ap_phi_toi_thieu ? 'Đang áp phí tối thiểu 6.000.000đ cho gói đầy đủ. ' : '') +
+      (p.xe_dien && nhom === 'nkd' && day.gia_tri_xe >= 400e6 && day.gia_tri_xe < 800e6 ? 'Xe điện gia đình 400 – dưới 800 triệu là xe mới 100% hoặc đi không quá 3.600 km/tháng (có ảnh ODO rõ số) có thể được áp mức phí ưu đãi theo km: ' + VND(B.tinhPhi(Object.assign({}, p, { bs01: true, bs02: true, bs06: true, giam_km: true })).phi) + '/năm. ' : '') +
       'Phí tham khảo (đã gồm VAT) theo biểu phí DBV; phí chính thức sau khi tư vấn viên xem đăng ký/đăng kiểm và có thể giám định xe.',
   };
 }
@@ -366,7 +368,7 @@ const KHAI_BAO = [
     parameters: { type: 'OBJECT', properties: {
       hang: S('Hãng xe, vd VinFast, Toyota'), dong: S('Dòng xe, vd VF6, Vios — dùng khi khách chưa nói giá trị xe'),
       gia_tri_xe: N('Giá trị xe, số VNĐ đầy đủ (vd 450000000) — chỉ khi khách nói'), nam_dang_ky: N('Năm sản xuất / đăng ký lần đầu'),
-      muc_dich: S('Mục đích sử dụng', ['gia_dinh', 'kinh_doanh', 'pickup_van']), o_ha_noi: BL('Xe đăng ký/hoạt động ở Hà Nội'), xe_dien: BL('Xe điện') } } },
+      muc_dich: S('Mục đích sử dụng', ['gia_dinh', 'kinh_doanh', 'pickup_van']), xe_dien: BL('Xe điện') } } },
   { name: 'phi_chay_no', description: 'Ước tính phí bảo hiểm cháy nổ bắt buộc theo loại cơ sở và giá trị (NĐ 105/2025). Cũng cho biết ngưỡng thuộc diện bắt buộc.',
     parameters: { type: 'OBJECT', properties: {
       loai_co_so: S('Loại cơ sở, vd "nhà xưởng may mặc", "kho hàng", "căn hộ chung cư", "cửa hàng tạp hóa"'),
