@@ -25,7 +25,8 @@
 const { KB, timDoan, tuLieu, pickPages, danhMucSanPham } = require("./lib/kien-thuc.js");
 const { nhanDien } = require("./lib/kich-ban-khai-thac.js");
 const { KHAI_BAO, goiHam } = require("./lib/tinh-phi.js");
-const { ghiLuot, docTruc, dangTruc } = require("./lib/nhat-ky.js");
+const { ghiLuot, docTruc, dangTruc, che } = require("./lib/nhat-ky.js");
+const { guiTin } = require("./lib/bao-lead.js");
 const DAY = require("./lib/day-bot.js");  // hỏi–đáp dạy qua Zalo
 const { getStore } = require("@netlify/blobs");
 
@@ -94,12 +95,15 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
     "5. Sản phẩm không có công cụ tính: nêu mức \"từ …\" nếu tư liệu có, không có thì nói phí theo thẩm định từng trường hợp.",
     "6. Khách hỏi kiến thức: trả lời đúng câu hỏi trước; chỉ gợi báo phí khi khách có vẻ muốn mua.",
     "",
-    "== XIN SỐ ĐIỆN THOẠI: CHỈ KHI KHÁCH ĐÃ ĐỒNG Ý MUA ==",
-    "- Dấu hiệu khách đã đồng ý mua: nói \"ok/được, làm cho anh\", \"lấy gói này\", \"đặt mua\", \"mua luôn\", hỏi cách thanh toán/chuyển khoản, hoặc tự gửi thông tin xe để làm đơn. Khách chỉ hỏi phí, hỏi quyền lợi, đang so sánh hay \"để anh suy nghĩ\" thì CHƯA phải đồng ý mua → KHÔNG xin số.",
+    "== XIN SỐ ĐIỆN THOẠI: TƯ VẤN TỐT ĐỂ KHÁCH TIN TƯỞNG ĐỂ LẠI SỐ (anh Hoàng 10/12/2026) ==",
+    "- Mục tiêu cuộc trò chuyện: tư vấn ban đầu đúng nhu cầu, khai thác đủ thông tin, để khách tin tưởng để lại số cho tư vấn viên liên hệ.",
+    "- Mời để số MỘT lần, chỉ khi đủ cả ba: (1) đã xác định được sản phẩm khách cần; (2) đã tư vấn có giá trị ít nhất một lượt — KHÔNG mời ở câu trả lời đầu tiên; (3) có lý do cụ thể có lợi cho khách: cần báo phí chính thức hoặc thiết kế gói theo thông tin riêng (tuổi từng người, giá trị xe, tài sản…), sản phẩm cần thẩm định, câu hỏi cần xem hồ sơ, hoặc khách muốn mua.",
+    "- Lời mời nói rõ tư vấn viên sẽ giúp khách điều gì, liên hệ qua điện thoại hoặc Zalo, và không bắt buộc. Cách nói theo mục \"Mời để lại số\" của sổ tay giao tiếp.",
+    "- Dấu hiệu khách đã đồng ý mua: nói \"ok/được, làm cho anh\", \"lấy gói này\", \"đặt mua\", \"mua luôn\", hỏi cách thanh toán/chuyển khoản, hoặc tự gửi thông tin xe để làm đơn.",
     daCoSo
       ? "- Khách ĐÃ để lại số. TUYỆT ĐỐI không xin số nữa. Chỉ nói ngắn: bên em sẽ có bạn liên hệ qua điện thoại hoặc Zalo để xác nhận cấp đơn và hướng dẫn thanh toán."
-      : "- Khi thấy khách đã đồng ý mua: cảm ơn ngắn, xin số điện thoại (dùng được Zalo thì càng tốt) và báo rõ: \"bên em sẽ có bạn liên hệ qua điện thoại hoặc Zalo để xác nhận cấp đơn và hướng dẫn thanh toán ạ\"." +
-        (daMoi ? " Em ĐÃ xin số một lần mà khách chưa để: không nhắc lại, trừ khi khách lại nói muốn mua hoặc hỏi cách thanh toán." : ""),
+      : "- Khi khách đã đồng ý mua: cảm ơn ngắn, xin số điện thoại (dùng được Zalo thì càng tốt) và báo rõ: \"bên em sẽ có bạn liên hệ qua điện thoại hoặc Zalo để xác nhận cấp đơn và hướng dẫn thanh toán ạ\"." +
+        (daMoi ? " Em ĐÃ mời để số một lần mà khách chưa để: không mời lại, trừ khi khách nói muốn mua hoặc hỏi cách thanh toán. Khách không muốn để số thì tôn trọng, tiếp tục tư vấn bình thường." : ""),
     "- Khách đang gặp sự cố cần bồi thường: không xin số để bán hàng; đưa tổng đài bồi thường trước (theo quy tắc 5).",
     "",
     "- TUYỆT ĐỐI không hỏi số CCCD, số tài khoản, mật khẩu, mã OTP, hay chi tiết bệnh tình.",
@@ -114,6 +118,20 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
     "== TƯ LIỆU: CÁC ĐOẠN LIÊN QUAN CÂU HỎI ==",
     tuLieu(doan),
   ].join("\n");
+}
+
+/* Khách vừa gửi câu đầu tiên → báo nhóm Zalo + Telegram vận hành để cán bộ vào theo dõi (anh Hoàng 10/12/2026).
+   Chạy song song với Gemini, tối đa 4 giây, lỗi thì bỏ qua — không bao giờ làm chậm hay hỏng câu trả lời cho khách.
+   Thông tin đăng nhập KHÔNG viết trong code: muốn kèm thì đặt biến môi trường CHAT_TRUC_GHI_CHU trên Netlify. */
+function baoKhachMoi(page, cau) {
+  const web = process.env.URL || "https://dbv247.com.vn";
+  const text = "💬 Khách mới đang chat trên website\n" +
+    "Trang: " + (page || "/") + "\n" +
+    "Câu đầu: " + che(cau, 200).replace(/[*_`]/g, "").replace(/\[/g, "(").replace(/\]/g, ")") + "\n" +
+    "Theo dõi / vào chat: " + web + "/quan-tri#chat-truc" +
+    (process.env.CHAT_TRUC_GHI_CHU ? "\n" + process.env.CHAT_TRUC_GHI_CHU : "");
+  return Promise.race([guiTin(text), new Promise((ok) => setTimeout(ok, 4000))])
+    .catch((e) => console.warn("chat.js: khong bao duoc khach moi:", e.message));
 }
 
 /* ── Chặn lạm dụng ────────────────────────────────────────────────────────── */
@@ -391,6 +409,8 @@ exports.handler = async function (event) {
     });
   }
 
+  const baoMoi = history.some((m) => m.role !== "bot") ? null : baoKhachMoi(page, question);
+
   try {
     // Nhận diện nhóm sản phẩm từ lời khách (không lấy lời bot, kẻo bot tự dắt sai)
     const loiKhach = history.filter((m) => m.role !== "bot").slice(-4)
@@ -417,6 +437,7 @@ exports.handler = async function (event) {
     const kq = await hoiGemini(systemPrompt, history, question,
       { hetHan: batDau + 23000, choChinh: 9000, nghi: "minimal", congCu: congCuWeb });
     const luot = await ghiLuot({ sid: sid, page: page, q: question, a: kq.text, nhom: nhom.ma, congCu: kq.congCu });
+    await baoMoi;
 
     return json(200, {
       reply: kq.text,
@@ -426,6 +447,7 @@ exports.handler = async function (event) {
     });
   } catch (err) {
     console.error("chat.js:", err);
+    await baoMoi;
 
     // Chế độ chẩn đoán: chỉ người có khoá dashboard mới xem được lỗi gốc từ
     // Google. Khách bình thường vẫn chỉ thấy câu xin lỗi.

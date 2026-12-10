@@ -177,7 +177,7 @@ const NHOM = [
   },
   {
     ma: 'con-nguoi',
-    baoPhi: { can: "Bảo hiểm cho mấy người, khoảng tuổi — MỘT câu.", giaDinh: "Nêu mức phí \"từ …\" có trong tư liệu (gói sức khỏe, tai nạn).", congCu: "" },
+    baoPhi: { can: "TRƯỚC HẾT xác định đối tượng bằng MỘT câu (khách đã nói rõ thì bỏ qua): mua cho bản thân/gia đình hay cho nhân viên doanh nghiệp? Cá nhân/gia đình → Bảo hiểm sức khỏe An Tâm Vui Khỏe (/bao-hiem-suc-khoe); doanh nghiệp/nhóm nhân viên → DBVCare (/bao-hiem-cham-soc-suc-khoe-dbvcare). Chưa xác định thì KHÔNG giới thiệu gói, giá hay đường dẫn của sản phẩm nào. Xác định xong mới hỏi số người và khoảng tuổi.", giaDinh: "Nêu mức phí \"từ …\" có trong tư liệu của ĐÚNG sản phẩm đã xác định.", congCu: "" },
     ten: 'Sức khỏe / Tai nạn con người',
     url: ['/bao-hiem-suc-khoe', '/bao-hiem-tai-nan', '/bao-hiem-cham-soc-suc-khoe', '/bao-hiem-benh-nhiet-doi'],
     tuKhoa: ['suc khoe', 'vien phi', 'noi tru', 'ngoai tru', 'bao lanh vien phi', 'tai nan', 'thai san', 'dbvcare', 'sot xuat huyet', 'nhiet doi', 'bao hiem nhan vien'],
