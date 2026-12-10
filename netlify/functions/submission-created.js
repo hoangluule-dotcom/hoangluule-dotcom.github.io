@@ -16,7 +16,8 @@
 const { guiZalo } = require('./lib/zalo');  // gửi song song vào nhóm Zalo vận hành
 
 const FORM_CAP_DON = 'dbv-capdon-tnds';
-const TRANG_THAI_DA_CK = 'Khách báo đã chuyển khoản';
+const TRANG_THAI_DA_CK = 'Khách báo đã chuyển khoản';   // đơn cũ trước QD-261210-02
+const TRANG_THAI_GUI   = 'Khách gửi đăng ký';            // website không nhận thanh toán từ 10/12/2026
 const TRANG_THAI_GIAO  = 'Đăng ký nhận bản giấy';
 
 /* Telegram parse_mode=HTML chỉ cho phép vài thẻ, phải escape 3 ký tự này */
@@ -71,6 +72,7 @@ exports.handler = async function (event) {
        if (!daChuyenKhoan) return { statusCode: 200, body: 'skipped' };  */
   const trangThai     = (d['trang-thai'] || '').trim();
   const daChuyenKhoan = trangThai === TRANG_THAI_DA_CK;
+  const daGuiDangKy   = trangThai === TRANG_THAI_GUI;
   /* Khách điền địa chỉ nhận bản giấy ở màn hình hoàn tất — gửi thành bản ghi
      riêng cùng mã đơn, bộ phận phát hành cần biết để in và chuyển phát. */
   const dangKyGiao    = trangThai === TRANG_THAI_GIAO;
@@ -80,10 +82,12 @@ exports.handler = async function (event) {
   let msg = '';
   if (dangKyGiao) {
     msg += `📦 <b>ĐƠN TNDS — KHÁCH ĐĂNG KÝ NHẬN BẢN GIẤY</b>\n`;
+  } else if (daGuiDangKy) {
+    msg += `📝 <b>ĐƠN TNDS — KHÁCH GỬI ĐĂNG KÝ</b>\n`;
   } else if (daChuyenKhoan) {
     msg += `💰 <b>ĐƠN TNDS — KHÁCH BÁO ĐÃ CHUYỂN KHOẢN</b>\n`;
   } else {
-    msg += `🟡 <b>ĐƠN TNDS — CHỜ THANH TOÁN</b> (khách dừng ở bước quét QR)\n`;
+    msg += `🟡 <b>ĐƠN TNDS — KHÁCH DỪNG Ở BƯỚC XEM LẠI</b> (chưa bấm gửi đăng ký)\n`;
   }
   msg += `━━━━━━━━━━━━━━━━━━━━\n`;
   msg += dong('🔖 Mã đơn', d['ma-don']);
@@ -129,13 +133,14 @@ exports.handler = async function (event) {
   if (dangKyGiao) {
     msg += `🖨️ <b>In ấn chỉ giấy và chuyển phát</b> tới địa chỉ trên (miễn phí toàn quốc) `;
     msg += `sau khi đã đối soát xong khoản thanh toán của mã đơn này.`;
+  } else if (daGuiDangKy) {
+    msg += `📌 <b>Gọi lại khách</b> xác nhận thông tin, hướng dẫn thanh toán, rồi cấp giấy chứng nhận.`;
   } else if (daChuyenKhoan) {
     msg += `⚠️ <b>Đối soát sao kê Techcombank</b> với nội dung `;
     msg += `<code>TNDS ${esc(String(d['bien-so'] || d['ma-don'] || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase())}</code> `;
     msg += `trước khi cấp giấy chứng nhận.`;
   } else {
-    msg += `📌 Khách <b>chưa bấm xác nhận chuyển khoản</b>. Gọi lại hỗ trợ thanh toán `;
-    msg += `(VNPay, Momo, thẻ, thu tận nơi) trước khi đơn nguội.`;
+    msg += `📌 Khách đã khai thông tin nhưng <b>chưa bấm gửi đăng ký</b>. Gọi lại hỗ trợ trước khi đơn nguội.`;
   }
   if (sdt) msg += `\n📞 Gọi khách: <a href="tel:${esc(sdt)}">${esc(sdt)}</a>`;
 

@@ -40,6 +40,25 @@ const g = async (viec, q, body) => { const r = await T({ httpMethod: body ? 'POS
   [c, j] = await g('nhan', {}, { sid, nguoi: 'Chị Lan' }); [c, j] = await g('tra', {}, { sid, nguoi: 'Chị Lan' }); assert.strictEqual(j.truc, '');
   [c, j] = await g('', { sid }); assert.strictEqual(j.nguoi, null); assert.strictEqual(j.tin.length, 1);         // sự kiện nhận/trả không lộ ra khách
   [c, j] = await g('', { sid: 'sai' }); assert.strictEqual(c, 400);
+  // ── Claude gợi ý (bước 2) ──
+  process.env.CLAUDE_GOI_Y_KEY = 'k'.repeat(30);
+  const may = async (viec, body, khoa) => { const r = await T({ httpMethod: body ? 'POST' : 'GET', headers: { 'x-goi-y-key': khoa || 'k'.repeat(30) }, body: body && JSON.stringify(body), queryStringParameters: { viec } }); return [r.statusCode, JSON.parse(r.body)]; };
+  [c, j] = await may('viec-goi-y', null, 'sai'.repeat(10)); assert.strictEqual(c, 401);                          // sai khoá máy
+  [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 0);                                       // chưa ai nhờ
+  [c, j] = await g('xin-goi-y', {}, { sid, nguoi: 'Chị Lan' }); assert.strictEqual(c, 200);
+  [c, j] = await g('xem', { sid }); assert.ok(j.dangXin); assert.ok(j.claude.t > 0);                            // Claude vừa báo nhịp
+  [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 1); assert.ok(j.viec[0].hoiThoai.some((m) => m.ai === 'tvv' && m.ten === 'Chị Lan'));
+  [c, j] = await may('goi-y', { sid, chu: 'Dạ, gợi ý thử', choTin: j.viec[0].choTin }); assert.strictEqual(c, 200);
+  [c, j] = await g('xem', { sid }); assert.ok(!j.dangXin); assert.strictEqual(j.goiY.chu, 'Dạ, gợi ý thử'); assert.strictEqual(j.claude.so, 1);
+  [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 0);                                       // xong thì không soạn lại
+  // cán bộ đang chat + khách gửi tin mới (đã quá 8 giây) → tự soạn gợi ý, không cần bấm
+  [c, j] = await g('nhan', {}, { sid, nguoi: 'Chị Lan' });
+  await C({ httpMethod: 'POST', headers: {}, body: JSON.stringify({ message: 'Nhà anh 4 người', sid, history: [{ role: 'user', text: 'x' }] }) });
+  [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 0);                                       // chưa đủ 8 giây
+  await new Promise((ok) => setTimeout(ok, 8200));                                                         // chờ thật 8 giây
+  [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 1);
+  [c, j] = await may('goi-y', { sid, chu: 'Dạ, gợi ý 2', choTin: j.viec[0].choTin });
+  [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 0);
   assert.strictEqual(await NK.donCu(90), 0);
-  console.log('Chat trực tuyến: 17 kiểm tra đạt');
+  console.log('Chat trực tuyến + Claude gợi ý: 32 kiểm tra đạt');
 })().catch((e) => { console.error('LỖI', e); process.exit(1); });

@@ -41,6 +41,12 @@ main{flex:1;display:flex;min-height:0}
 .cb{align-self:flex-end;background:var(--gl);border:1px solid #B7E4C7}
 .cb small{color:var(--g)}
 .he{align-self:center;font-size:12px;color:var(--ts);background:#F2F4F7;border-radius:10px;padding:3px 10px}
+#goiy{margin:0 16px;padding:10px 12px;border:1.5px dashed #B7A6F5;background:#F6F3FF;border-radius:12px;font-size:14px}
+#goiy .dau{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#5925DC;font-weight:700;margin-bottom:4px;flex-wrap:wrap}
+#goiy .dau span{margin-left:auto;display:flex;gap:6px}
+#goiy .noi{white-space:pre-wrap}
+#goiy button{padding:4px 10px;font-size:13px}
+#claude-tt{font-size:12px;color:var(--ts)}
 #go{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--bd);background:#fff}
 #go textarea{flex:1;font:inherit;border:1.5px solid var(--bd);border-radius:10px;padding:9px 11px;resize:none;height:64px}
 .trong{color:var(--ts);text-align:center;margin:20vh auto;max-width:420px;padding:0 16px}
@@ -67,11 +73,14 @@ main{flex:1;display:flex;min-height:0}
       <button type="button" id="ve" class="an">← Danh sách</button>
       <span class="tt" id="tt"></span>
       <span style="margin-left:auto;display:flex;gap:8px">
+        <span id="claude-tt"></span>
+        <button type="button" id="nut-goiy">✨ Claude gợi ý</button>
         <button type="button" class="phu" id="nut-nhan">Tôi vào chat</button>
         <button type="button" id="nut-tra" class="an">Trả cho bot</button>
       </span>
     </div>
     <div id="thu" class="an"></div>
+    <div id="goiy" class="an"></div>
     <form id="go" class="an">
       <textarea id="chu" placeholder="Nhập tin gửi khách… (Enter để gửi, Shift+Enter xuống dòng). Gửi tin là tự vào chat, bot im." maxlength="1000"></textarea>
       <button type="submit" class="chinh" id="gui">Gửi</button>
@@ -181,8 +190,33 @@ function veThu(cuon){
     $('nut-nhan').classList.toggle('an', !!j.truc && j.truc===NGUOI);
     $('nut-nhan').textContent = j.truc && j.truc!==NGUOI ? 'Tôi nhận thay '+j.truc : 'Tôi vào chat';
     $('nut-tra').classList.toggle('an', !j.truc);
+    veGoiY(j, m);
   }).catch(function(e){ $('tt').textContent = e.message; });
 }
+
+/* ── Claude gợi ý: Claude trên máy anh Hoàng soạn, cán bộ sửa rồi mới gửi ── */
+var BO_GOIY = 0;
+function veGoiY(j, m){
+  var khachCuoi = 0; m.forEach(function(x){ if(x.lop==='khach') khachCuoi = Math.max(khachCuoi, x.t); });
+  var song = j.claude && j.claude.t && (j.bay - j.claude.t < 90000);
+  $('claude-tt').textContent = song ? 'Claude sẵn sàng · hôm nay '+j.claude.so+' gợi ý' : 'Claude đang nghỉ (máy chạy trợ lý chưa bật)';
+  $('nut-goiy').disabled = !song || j.dangXin;
+  var g = j.goiY, box = $('goiy');
+  if(j.dangXin){ box.classList.remove('an'); box.innerHTML = '<div class="dau">✨ Claude đang soạn gợi ý…</div>'; return; }
+  // chỉ hiện gợi ý soạn cho câu khách mới nhất, và chưa bị cán bộ ẩn
+  if(!g || g.choTin < khachCuoi || g.t === BO_GOIY){ box.classList.add('an'); return; }
+  box.classList.remove('an');
+  box.innerHTML = '<div class="dau">✨ Claude gợi ý lúc '+gio(g.t)+' — đọc kỹ, sửa nếu cần rồi mới gửi<span>'+
+    '<button type="button" id="dung-goiy" class="phu">Dùng gợi ý</button><button type="button" id="an-goiy">Ẩn</button></span></div>'+
+    '<div class="noi">'+esc(g.chu)+'</div>';
+  $('dung-goiy').onclick = function(){ $('chu').value = g.chu; $('chu').focus(); BO_GOIY = g.t; box.classList.add('an'); };
+  $('an-goiy').onclick = function(){ BO_GOIY = g.t; box.classList.add('an'); };
+}
+$('nut-goiy').onclick = function(){
+  if(!NGUOI){ moChon(); return; }
+  $('nut-goiy').disabled = true;
+  goi('xin-goi-y', { sid:CHON, nguoi:NGUOI }).then(function(){ veThu(false); }).catch(function(e){ alertNhe(e.message); });
+};
 
 function lam(viec, chu){
   if(!NGUOI){ moChon(); return Promise.reject(new Error('Chọn cán bộ đang trực trước')); }

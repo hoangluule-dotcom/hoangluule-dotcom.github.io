@@ -105,7 +105,7 @@ async function donCu(giuNgay) {
   const k = kho(); if (!k) return 0;
   const moc = ngayVN(Date.now() - (giuNgay || 90) * 864e5);
   let n = 0;
-  for (const tien of ['phien/', 'truc/']) for (const b of (await k.list({ prefix: tien })).blobs) {
+  for (const tien of ['phien/', 'truc/', 'goiy/']) for (const b of (await k.list({ prefix: tien })).blobs) {
     const ng = b.key.split('/')[1];
     if (ng && ng < moc) { await k.delete(b.key).catch(() => {}); n++; }
   }
@@ -141,5 +141,17 @@ async function suaTruc(sid, ngayPhien, ham) {
   return v;
 }
 
+/* Claude gợi ý (QD-261210-01 bước 2): khoá riêng goiy/<ngày>/<sid> = { xin:{t,nguoi}, goiY:{t,chu,choTin} }.
+   Tách khỏi truc/ để máy chạy Claude ghi gợi ý không bao giờ giành ghi với tin cán bộ gửi khách. */
+const docGoiY = (sid) => timKhoa('goiy/', sid);
+async function suaGoiY(sid, ngayPhien, ham) {
+  const k = kho(); if (!k) throw new Error('Kho nhật ký chưa sẵn sàng');
+  const cu = await docGoiY(sid);
+  const v = cu ? cu.v : { sid };
+  ham(v);
+  await k.setJSON('goiy/' + (cu ? cu.ngay : ngayPhien) + '/' + sid, v);
+  return v;
+}
+
 module.exports = { ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe,
-  kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT };
+  kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT, docGoiY, suaGoiY };

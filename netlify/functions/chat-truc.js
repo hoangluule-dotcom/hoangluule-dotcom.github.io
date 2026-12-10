@@ -12,6 +12,12 @@
      POST ?viec=nhan {sid, nguoi}      cán bộ vào chat → bot im
      POST ?viec=tra  {sid, nguoi}      trả cho bot
      POST ?viec=gui  {sid, nguoi, chu} gửi tin cho khách (chưa nhận thì tự nhận)
+     POST ?viec=xin-goi-y {sid, nguoi} nhờ Claude soạn gợi ý cho cuộc chat này
+
+   Máy chạy Claude (phần mềm trợ lý trên máy anh Hoàng, header x-goi-y-key = biến CLAUDE_GOI_Y_KEY):
+     GET  ?viec=viec-goi-y             → cuộc chat cần gợi ý: cán bộ bấm "Claude gợi ý", hoặc cán bộ
+                                         đang chat mà khách vừa gửi tin mới (chờ 8 giây cho khách gõ xong)
+     POST ?viec=goi-y {sid, chu, choTin} lưu gợi ý — cán bộ đọc, sửa rồi mới gửi; Claude không nói thẳng với khách
 
    Cán bộ im quá NK.HET_PHUT phút thì bot tự trả lời lại (chat.js) — ngoài giờ không ai trực
    thì Gemini vẫn trả lời như cũ.
@@ -21,8 +27,39 @@
 const NK = require('./lib/nhat-ky.js');
 const A = require('./lib/quan-tri-auth.js');
 
+const crypto = require('node:crypto');
 const json = (c, d) => ({ statusCode: c, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(d) });
 const MAX_CHU = 1000;
+
+/* Khoá của máy chạy Claude — so sánh hằng thời gian, khoá ngắn hơn 24 ký tự coi như chưa cấu hình */
+function khoaMayDung(event) {
+  const mong = String(process.env.CLAUDE_GOI_Y_KEY || '');
+  const gui = String((event.headers || {})['x-goi-y-key'] || '');
+  if (mong.length < 24 || gui.length !== mong.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(gui), Buffer.from(mong));
+}
+
+// shortcut: đọc mọi khoá trong một ngày mỗi lần gọi; khi một ngày vượt vài trăm phiên thì thêm khoá chỉ mục
+async function docHet(k, tien) {
+  const { blobs } = await k.list({ prefix: tien });
+  const out = {};
+  for (let i = 0; i < blobs.length; i += 25) {
+    (await Promise.all(blobs.slice(i, i + 25).map((b) => k.get(b.key, { type: 'json' }).catch(() => null))))
+      .forEach((v) => { if (v && v.sid) out[v.sid] = v; });
+  }
+  return out;
+}
+
+/* Gộp câu khách, bot, cán bộ theo thời gian — đầu vào cho Claude */
+function gopHoiThoai(p, tr) {
+  const m = [];
+  (p.luot || []).forEach((l) => {
+    if (l.q) m.push({ t: l.t, ai: 'khach', chu: l.q });
+    if (l.a) m.push({ t: l.t + 1, ai: 'bot', chu: l.a });
+  });
+  ((tr && tr.tin) || []).forEach((x) => { if (!x.loai) m.push({ t: x.t, ai: 'tvv', ten: x.ten, chu: x.chu }); });
+  return m.sort((a, b) => a.t - b.t);
+}
 
 async function tenCanBo() {
   return (await A.dsNv()).filter((n) => !n.biKhoa).map((n) => String(n.hoTen || n.ten)).sort();
@@ -57,6 +94,48 @@ exports.handler = async function (event) {
     });
   }
 
+  /* ── Máy chạy Claude ── */
+  if (q.viec === 'viec-goi-y' || q.viec === 'goi-y') {
+    if (!khoaMayDung(event)) return json(401, { error: 'Sai hoặc thiếu khoá máy gợi ý (CLAUDE_GOI_Y_KEY)' });
+    const k = NK.kho(); if (!k) return json(503, { error: 'Kho nhật ký chưa sẵn sàng' });
+    const ng = NK.ngayVN(), bay = Date.now();
+    const nhip = (await k.get('goiy-nhip', { type: 'json' })) || {};
+    const soHomNay = nhip.ngay === ng ? nhip.so || 0 : 0;
+    try {
+      if (q.viec === 'viec-goi-y') {
+        await k.setJSON('goiy-nhip', { t: bay, ngay: ng, so: soHomNay });   // nhịp: cán bộ biết Claude đang chạy
+        const [trs, gys] = await Promise.all([docHet(k, 'truc/' + ng + '/'), docHet(k, 'goiy/' + ng + '/')]);
+        const dangXin = (gy) => !!(gy && gy.xin && (!gy.goiY || gy.goiY.t < gy.xin.t));
+        const sids = new Set(Object.keys(gys).filter((sid) => dangXin(gys[sid]))
+          .concat(Object.keys(trs).filter((sid) => NK.dangTruc(trs[sid]))));
+        const viec = [];
+        for (const sid of sids) {
+          const ph = await NK.docMotPhien(sid); if (!ph) continue;
+          const tr = trs[sid] || { tin: [] }, gy = gys[sid] || {};
+          const hoi = gopHoiThoai(ph.v, tr);
+          const khachCuoi = Math.max(0, ...hoi.filter((m) => m.ai === 'khach').map((m) => m.t));
+          const cbCuoi = Math.max(0, ...hoi.filter((m) => m.ai === 'tvv').map((m) => m.t));
+          const tuDong = NK.dangTruc(tr) && khachCuoi > cbCuoi && khachCuoi > ((gy.goiY && gy.goiY.choTin) || 0) && bay - khachCuoi >= 8000;
+          if (dangXin(gy) || tuDong) viec.push({ sid, trang: ph.v.page || '/', choTin: khachCuoi, hoiThoai: hoi.slice(-20) });
+        }
+        return json(200, { viec: viec.slice(0, 5) });
+      }
+      let b;
+      try { b = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { error: 'JSON lỗi' }); }
+      if (event.httpMethod !== 'POST' || !NK.sidHopLe(b.sid)) return json(400, { error: 'Thiếu mã phiên' });
+      const chu = String(b.chu || '').trim().slice(0, 1500);
+      if (!chu) return json(400, { error: 'Gợi ý rỗng' });
+      const ph = await NK.docMotPhien(b.sid);
+      if (!ph) return json(404, { error: 'Không tìm thấy cuộc chat' });
+      await NK.suaGoiY(b.sid, ph.ngay, (v) => { v.goiY = { t: bay, chu, choTin: Number(b.choTin) || 0 }; });
+      await k.setJSON('goiy-nhip', { t: bay, ngay: ng, so: soHomNay + 1 });
+      return json(200, { ok: true });
+    } catch (e) {
+      console.error('chat-truc goi-y:', e);
+      return json(500, { error: 'Lỗi máy chủ: ' + e.message });
+    }
+  }
+
   /* ── Cán bộ ── */
   const quyen = await A.kiemQuyen(event);
   if (quyen.loi) return json(quyen.ma, { error: quyen.loi });
@@ -68,17 +147,7 @@ exports.handler = async function (event) {
     if (q.viec === 'ds') {
       const k = NK.kho(); if (!k) return json(503, { error: 'Kho nhật ký chưa sẵn sàng' });
       const ng = NK.ngayVN();
-      // shortcut: đọc mọi phiên hôm nay mỗi lần làm mới; khi một ngày vượt vài trăm phiên thì thêm khoá chỉ mục
-      const doc = async (tien) => {
-        const { blobs } = await k.list({ prefix: tien + ng + '/' });
-        const out = {};
-        for (let i = 0; i < blobs.length; i += 25) {
-          (await Promise.all(blobs.slice(i, i + 25).map((b) => k.get(b.key, { type: 'json' }).catch(() => null))))
-            .forEach((v) => { if (v) out[v.sid] = v; });
-        }
-        return out;
-      };
-      const [ph, tr] = await Promise.all([doc('phien/'), doc('truc/')]);
+      const [ph, tr] = await Promise.all([docHet(k, 'phien/' + ng + '/'), docHet(k, 'truc/' + ng + '/')]);
       const ds = Object.values(ph).map((p) => tomTat(p, tr[p.sid])).sort((a, b) => b.tCuoi - a.tCuoi).slice(0, 150);
       return json(200, { ds, het: NK.HET_PHUT, bay: Date.now() });
     }
@@ -89,10 +158,14 @@ exports.handler = async function (event) {
       const tr = await NK.docTruc(q.sid);
       const v = tr ? tr.v : { tin: [] };
       const ng = NK.dangTruc(v);
-      return json(200, { phien: ph.v, tin: v.tin, truc: ng ? ng.ten : '', trucLuc: ng ? ng.luc : 0, het: NK.HET_PHUT, bay: Date.now() });
+      const gy = ((await NK.docGoiY(q.sid)) || {}).v || {};
+      const nhip = (await NK.kho().get('goiy-nhip', { type: 'json' })) || {};
+      return json(200, { phien: ph.v, tin: v.tin, truc: ng ? ng.ten : '', trucLuc: ng ? ng.luc : 0, het: NK.HET_PHUT, bay: Date.now(),
+        goiY: gy.goiY || null, dangXin: !!(gy.xin && (!gy.goiY || gy.goiY.t < gy.xin.t)),
+        claude: { t: nhip.t || 0, so: nhip.ngay === NK.ngayVN() ? nhip.so || 0 : 0 } });
     }
 
-    if (event.httpMethod !== 'POST' || ['nhan', 'tra', 'gui'].indexOf(q.viec) < 0) return json(400, { error: 'Việc không hợp lệ' });
+    if (event.httpMethod !== 'POST' || ['nhan', 'tra', 'gui', 'xin-goi-y'].indexOf(q.viec) < 0) return json(400, { error: 'Việc không hợp lệ' });
     let b;
     try { b = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { error: 'JSON lỗi' }); }
     if (!NK.sidHopLe(b.sid)) return json(400, { error: 'Thiếu mã phiên' });
@@ -102,6 +175,10 @@ exports.handler = async function (event) {
     if (!ph) return json(404, { error: 'Không tìm thấy cuộc chat' });
 
     const bay = Date.now();
+    if (q.viec === 'xin-goi-y') {
+      await NK.suaGoiY(b.sid, ph.ngay, (x) => { x.xin = { t: bay, nguoi, tk }; });
+      return json(200, { ok: true });
+    }
     let chu = '';
     if (q.viec === 'gui') {
       chu = String(b.chu || '').trim().slice(0, MAX_CHU);

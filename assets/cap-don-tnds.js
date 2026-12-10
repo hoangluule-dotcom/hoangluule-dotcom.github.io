@@ -21,28 +21,10 @@
 /* Công cụ cấp đơn TNDS — đóng gói trong IIFE, chỉ lộ ra window.CD
    để không đụng tên hàm với JS sẵn có của landing page. */
 (function(){
-/* ══════════════════════════════════════════════════════════════════════════
-   ⚙️  CẤU HÌNH TÀI KHOẢN NHẬN TIỀN — SỬA 4 DÒNG DƯỚI ĐÂY LÀ CHẠY ĐƯỢC
-   ──────────────────────────────────────────────────────────────────────────
-   bankId : mã ngân hàng theo chuẩn VietQR (BIN hoặc short name).
-            VD: 'VCB' Vietcombank · 'BIDV' · 'TCB' Techcombank · 'MB' MBBank
-                'ACB' · 'VPB' VPBank · 'STB' Sacombank · 'ICB' VietinBank
-            Tra đầy đủ tại https://api.vietqr.io/v2/banks
-   Đổi số tài khoản thì KHÔNG cần sửa gì thêm — mã QR tự sinh lại theo
-   số tiền và mã đơn của từng khách.
-   ══════════════════════════════════════════════════════════════════════════ */
-var BANK = {
-  bankId     : 'TCB',          /* Techcombank — BIN 970407, dùng '970407' cũng được */
-  bankName   : 'Techcombank',
-  accountNo  : '123568568',
-  /* Tên hiện trên trang cho khách đối chiếu */
-  accountName: 'Công ty cổ phần Tập đoàn Bảo hiểm DBV - Chi nhánh DBV Thành Đô',
-  /* Tên không dấu, viết hoa — chuẩn VietQR yêu cầu, đừng thêm dấu vào đây */
-  accountNameQR: 'CONG TY CO PHAN TAP DOAN BAO HIEM DBV - CHI NHANH DBV THANH DO'
-};
+/* Website KHÔNG nhận thanh toán trực tuyến (QD-261210-02): khách gửi đăng ký, tư vấn viên
+   gọi lại xác nhận, hướng dẫn thanh toán và cấp giấy chứng nhận. Đã bỏ mã QR chuyển khoản. */
 var HOTLINE = '0869656561';
 var ZALO    = 'https://zalo.me/1283738895804393564';
-var QR_MINUTES = 15;
 
 /* ══════════ BIỂU PHÍ — Phụ lục I, Nghị định 67/2023/NĐ-CP ══════════
    Đơn vị: đồng/năm, CHƯA gồm VAT. Không sửa nếu chưa có nghị định mới. */
@@ -292,7 +274,12 @@ function go(n){
     st[j].classList.toggle('on', s===n);
     st[j].classList.toggle('done', s<n);
   }
-  if(n===4){ buildReview(); makeQR(); startClock(); }
+  if(n===4){
+    buildReview();
+    /* lưu đơn ngay khi khách tới bước xem lại — không mất lead nếu khách bỏ giữa chừng */
+    if(!S.code) S.code = maDon();
+    if(!S.sent){ S.sent = true; send('Chờ xác nhận'); }
+  }
   drawSummary();
   var top = document.querySelector('.cd-wrap');
   if(top) window.scrollTo({ top: top.offsetTop - 12, behavior:'smooth' });
@@ -334,7 +321,7 @@ function buildReview(){
     row('Hiệu lực', ngayVN(S.start) + ' → ' + hetHan()) +
     row('Phí bảo hiểm', VND(S.phiGoc)) +
     row('VAT 10%', VND(S.vat)) +
-    row('Tổng thanh toán', VND(S.tong));
+    row('Tổng phí (gồm VAT)', VND(S.tong));
 
   $('cdrev-veh').innerHTML =
     row('Biển kiểm soát', val('cdf-plate') || 'Chưa có biển số') +
@@ -351,7 +338,7 @@ function buildReview(){
     ($('cdf-vat').checked ? row('Hoá đơn VAT', val('cdf-cty') + (val('cdf-mst') ? ' — MST ' + val('cdf-mst') : '')) : '');
 }
 
-/* ══════════ MÃ ĐƠN + QR ══════════ */
+/* ══════════ MÃ ĐƠN ══════════ */
 function maDon(){
   var d = new Date(), p = function(x){ return (x<10?'0':'')+x; };
   var stamp = String(d.getFullYear()).slice(2) + p(d.getMonth()+1) + p(d.getDate());
@@ -359,80 +346,6 @@ function maDon(){
   var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   for(var i=0;i<4;i++) rnd += A.charAt(Math.floor(Math.random()*A.length));
   return 'TNDS' + stamp + rnd;
-}
-
-function makeQR(){
-  if(!S.code) S.code = maDon();
-  /* Nội dung chuyển khoản: "TNDS <biển số> <mã CTV>".
-     Ví dụ: TNDS 30H12345 2X84
-
-     Kế toán đọc sao kê ngân hàng, không đọc bảng tính — nên dòng đó phải tự
-     nó đủ để tìm ra đơn. Biển số là thứ người nhìn vào nhận ra ngay, mã CTV
-     cho biết đơn thuộc ai mà không phải mở thêm gì.
-
-     Xe mới chưa có biển thì thay bằng mã đơn để vẫn đối soát được.
-
-     Chỉ chữ và số, viết hoa, không dấu: nhiều ngân hàng lọc bỏ ký tự đặc biệt
-     và dấu tiếng Việt trong nội dung chuyển khoản, lọc xong thì chuỗi dính
-     liền không đọc được. Độ dài tối đa ~24 ký tự, nằm trong giới hạn của mọi
-     ngân hàng hỗ trợ VietQR. */
-  var plate = val('cdf-plate').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
-  var ctvQR = String(maCtvHienTai() || '').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
-  var info  = 'TNDS ' + (plate || S.code) + (ctvQR ? ' ' + ctvQR : '');
-
-  var url = 'https://img.vietqr.io/image/' +
-            encodeURIComponent(BANK.bankId) + '-' +
-            encodeURIComponent(BANK.accountNo) + '-compact2.png' +
-            '?amount=' + S.tong +
-            '&addInfo=' + encodeURIComponent(info) +
-            '&accountName=' + encodeURIComponent(BANK.accountNameQR || BANK.accountName);
-
-  $('cdqr-img').src = url;
-  $('cdqr-amt').textContent = VND(S.tong);
-  $('cdqr-bank-name').textContent = BANK.bankName;
-  $('cdqr-acc').textContent = BANK.accountNo;
-  $('cdqr-owner').textContent = BANK.accountName;
-  $('cdqr-info').textContent = info;
-
-  /* lưu đơn ngay khi tạo QR — không mất lead nếu khách bỏ giữa chừng.
-     Chỉ gửi một lần cho mỗi mã đơn, tránh trùng khi khách quay lại sửa. */
-  if(!S.sent){ S.sent = true; send('Chờ thanh toán'); }
-}
-
-function cp(id, btn){
-  var t = $(id).textContent;
-  var done = function(){ var o=btn.textContent; btn.textContent='Đã copy'; setTimeout(function(){btn.textContent=o;},1400); };
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, done); }
-  else{
-    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
-    ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
-  }
-}
-
-var clockT = null;
-function startClock(){
-  if(clockT) return;
-  var left = QR_MINUTES * 60;
-  var tick = function(){
-    var m = Math.floor(left/60), s = left%60;
-    $('cdqr-clock').textContent = m + ':' + (s<10?'0':'') + s;
-    if(left <= 0){
-      clearInterval(clockT); clockT=null;
-      $('cdqr-clock').textContent = 'đã hết hạn';
-      var w = document.querySelector('.qr-timer');
-      if(w) w.innerHTML = 'Mã đã hết hạn — <a href="javascript:CD.refreshQR()" style="color:var(--g);font-weight:800;text-decoration:underline">tạo mã mới</a>';
-      return;
-    }
-    left--;
-  };
-  tick(); clockT = setInterval(tick, 1000);
-}
-function refreshQR(){
-  S.code=''; S.sent=false;
-  if(clockT){ clearInterval(clockT); clockT=null; }
-  var w = document.querySelector('.qr-timer');
-  if(w) w.innerHTML = 'Mã có hiệu lực trong <b id="cdqr-clock">15:00</b>';
-  makeQR(); startClock();
 }
 
 /* ══════════ GỬI ĐƠN ══════════ */
@@ -516,7 +429,7 @@ function send(status){
   }catch(e){}
 }
 
-/* Khách điền địa chỉ nhận bản giấy sau khi đã báo chuyển khoản.
+/* Khách điền địa chỉ nhận bản giấy sau khi gửi đăng ký.
    Gửi thành một bản ghi riêng cùng mã đơn để bộ phận phát hành biết cần in
    và chuyển phát; không chặn luồng nếu khách bỏ qua. */
 function guiDiaChi(){
@@ -533,14 +446,13 @@ function guiDiaChi(){
 function finish(){
   var b = $('cdb4');
   b.disabled = true; b.textContent = 'Đang gửi...';
-  send('Khách báo đã chuyển khoản');
+  send('Khách gửi đăng ký');
   setTimeout(function(){
     $('cdok-code').textContent  = S.code;
     $('cdok-email').textContent = val('cdf-email');
     $('cdok-phone').textContent = val('cdf-phone');
     $('cdok-zalo').href = ZALO;
     go(5);
-    if(clockT){ clearInterval(clockT); clockT=null; }
   }, 500);
 }
 
@@ -706,5 +618,5 @@ function chonSanChiTiet(){
   khoiTaoGhiNhan();
 })();
 window.CD = { pickVeh:pickVeh, onGroup:onGroup, calc:calc, pickTerm:pickTerm, guiDiaChi:guiDiaChi,
-              go:go, toggleVat:toggleVat, cp:cp, finish:finish, refreshQR:refreshQR };
+              go:go, toggleVat:toggleVat, finish:finish };
 })();
