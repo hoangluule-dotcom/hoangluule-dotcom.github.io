@@ -45,10 +45,19 @@ SAN_PHAM = {
         'trang_chinh': '/bao-hiem-oto-dien',
         'khong_ap_dung': ['xe may', 'mo to', 'xe xang', 'may dau', 'diesel'],
     },
+    'An Tâm Vui Khỏe': {  # sức khỏe cá nhân/gia đình — CV 1051 + Quy tắc CSSK 909 (DIP-261209-12); DBV Care doanh nghiệp là trang khác
+        'fact_sheet': '06.01 DBV - Sản phẩm/02 Con người/An Tâm Vui Khỏe/An Tâm Vui Khỏe - 00 Tổng quan sản phẩm (Fact Sheet).md',
+        'trang': [r'^bao-hiem-suc-khoe\.html$', r'^tin-tuc/.*suc-khoe.*\.html$'],
+        'hoi_dap': r'^(?!.*(doanh nghiệp|DBVCare|DBV Care|nhân viên công ty)).*(sức khỏe|sức khoẻ|vui khỏe|viện phí|nằm viện|thai sản|nha khoa|ngoại trú)',
+        'trang_chinh': '/bao-hiem-suc-khoe',
+        'khong_ap_dung': ['doanh nghiep', 'dbvcare', 'dbv care', 'nhan vien cong ty', 'an tam song khoe', 'o to', 'xe may'],
+    },
 }
 FAQ = '09 EVALUATION - Kiểm tra@DBV/09.11@DBV Bộ câu hỏi chuẩn/09.11@DBV Bộ câu hỏi chuẩn.csv'
 PHI = '11 DATA - TOOLS - Dữ liệu và công cụ/11.01@DBV Bảng tham số phí/11.01@DBV Bảng tham số phí.csv'
 BO_MUC = ('Thẻ tài liệu', 'Câu hỏi mở', 'Trạng thái khóa')
+# Sổ tay giao tiếp (giọng, phong cách, tình huống) — chat.js đọc qua kb-data.js (KB.giaoTiep). Sửa giọng bot chỉ sửa file này.
+GIAO_TIEP = '12 ADVISORY - Logic tư vấn [CHUNG]/12.06@DBV247 Sổ tay giao tiếp chatbot/12.06@DBV247 Sổ tay giao tiếp chatbot.md'
 
 
 def go_nhan(t):
@@ -78,6 +87,14 @@ def doc_fact_sheet(p):
     return muc
 
 
+def doc_giao_tiep(p):
+    """Chỉ lấy các mục '## <số>.' của sổ tay; bỏ dòng gợi ý '>' và nhãn nội bộ."""
+    s = open(p, encoding='utf-8').read()
+    muc = ['## ' + b.strip() for b in re.split(r'^## ', s, flags=re.M)[1:] if b[:1].isdigit()]
+    t = '\n\n'.join(muc)
+    return go_nhan('\n'.join(d for d in t.split('\n') if not d.lstrip().startswith('>')))
+
+
 def kiem_phi_tnds():
     """11.01 (TNDS ô tô, phí năm chưa VAT) phải khớp số trong assets/cap-don-tnds.js."""
     ac = {int(r['gia_tri']) for r in csv.DictReader(open(os.path.join(AC, PHI), encoding='utf-8-sig'))
@@ -88,6 +105,16 @@ def kiem_phi_tnds():
     thieu_web = sorted(ac - set(map(int, re.findall(r'\b\d{6,7}\b', js))))
     la = sorted(web - ac)
     return thieu_web, la
+
+
+def kiem_phi_atvk():
+    """Mọi số phí An Tâm Vui Khỏe (11.01) phải có trong công cụ ước tính bao-hiem-suc-khoe.html (mảng FEE_*, nghìn đồng) và ngược lại."""
+    ac = {int(r['gia_tri']) for r in csv.DictReader(open(os.path.join(AC, PHI), encoding='utf-8-sig'))
+          if r['san_pham'] == 'An Tâm Vui Khỏe' and r['tham_so'].startswith('Phí') and r['gia_tri'].isdigit()}
+    html = open(os.path.join(ROOT, 'bao-hiem-suc-khoe.html'), encoding='utf-8').read()
+    web = {int(x) * 1000 for m in re.findall(r'var FEE_(?:MAIN|NT|TS|NK)=(\[[^;]*);', html) for x in re.findall(r'\d+', m)}
+    # shortcut: so tập số, không so từng ô/nhóm tuổi — nhóm tuổi web (11–17, 18–40) lệch bảng ngoại trú (11–16, 17–40), xem BaoCao 20261209 so-phi-web-atvk
+    return sorted(ac - web), sorted(web - ac)
 
 
 def main():
@@ -114,6 +141,16 @@ def main():
     if 'Vật chất ô tô điện' in da and 'var PROG_ON=false' not in open(os.path.join(ROOT, 'bao-hiem-oto-dien.html'), encoding='utf-8').read():
         # shortcut: chỉ kiểm cờ tắt ưu đãi cộng dồn; phí từng ô xe điện kiểm bằng `node scripts/test_bieu_phi.js` mục 6 (ca VCXD Academy)
         print('CẢNH BÁO: công cụ tính phí trên bao-hiem-oto-dien.html bật lại ưu đãi cộng dồn — lệch Academy (QĐ 598 PL02, QD-261209-18)')
+    if 'An Tâm Vui Khỏe' in da:
+        thieu, la = kiem_phi_atvk()
+        if thieu or la:
+            sys.exit('DỪNG: phí An Tâm Vui Khỏe lệch giữa Academy 11.01 và bao-hiem-suc-khoe.html — Academy có mà web thiếu: %s; web có mà Academy không có: %s' % (thieu, la))
+        print('Phí An Tâm Vui Khỏe: Academy 11.01 khớp bảng phí trên web ✓ (chưa kiểm nhóm tuổi, +30% trẻ độc lập)')
+    gt = os.path.join(AC, GIAO_TIEP)
+    goi['giao_tiep'] = doc_giao_tiep(gt) if os.path.isfile(gt) else ''
+    if len(goi['giao_tiep']) < 200:  # thiếu sổ tay thì bot mất giọng tư vấn viên → không cho xuất
+        sys.exit('DỪNG: không đọc được sổ tay giao tiếp (mục ## 1., ## 2. …) tại ' + gt)
+    print('Sổ tay giao tiếp: %d mục, %d ký tự ✓' % (goi['giao_tiep'].count('\n## ') + 1, len(goi['giao_tiep'])))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(goi, f, ensure_ascii=False, indent=1)

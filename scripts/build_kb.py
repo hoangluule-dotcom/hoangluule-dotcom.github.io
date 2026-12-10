@@ -205,7 +205,7 @@ if os.path.isfile(HD):
             so_hd += 1
 
 print('Academy: %d đoạn (%s); trang web/hỏi-đáp: %d đoạn' % (so_ac, ', '.join(s['ten'] for s in AC['san_pham']) or 'chưa có', len(chunks) - so_ac))
-kb = {'company': COMPANY, 'pages': pages, 'chunks': chunks,
+kb = {'company': COMPANY, 'pages': pages, 'chunks': chunks, 'giaoTiep': AC.get('giao_tiep', ''),
       'built': __import__('datetime').datetime.now().strftime('%Y-%m-%d %H:%M')}
 
 out = 'netlify/functions/kb-data.js'

@@ -54,6 +54,7 @@ async function ghiLuot(o) {
     p.luot.push({
       t: Date.now(), q: che(o.q, 600), a: che(o.a, 1500), nhom: o.nhom || '',
       cc: (o.congCu || []).slice(0, 5), kb: KHONG_BIET.test(o.a || '') ? 1 : 0,
+      ...(o.tv ? { tv: String(o.tv).slice(0, 60) } : {}),
     });
     await k.setJSON(key, p);
     return p.luot.length - 1;
@@ -103,13 +104,42 @@ async function docPhien(soNgay) {
 async function donCu(giuNgay) {
   const k = kho(); if (!k) return 0;
   const moc = ngayVN(Date.now() - (giuNgay || 90) * 864e5);
-  const { blobs } = await k.list({ prefix: 'phien/' });
   let n = 0;
-  for (const b of blobs) {
+  for (const tien of ['phien/', 'truc/']) for (const b of (await k.list({ prefix: tien })).blobs) {
     const ng = b.key.split('/')[1];
     if (ng && ng < moc) { await k.delete(b.key).catch(() => {}); n++; }
   }
   return n;
 }
 
-module.exports = { ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe };
+/* ── Chat trực tuyến (QD-261210-01): cán bộ vào chat thay bot ─────────────
+   Khoá riêng truc/<ngày bắt đầu phiên>/<sid> — chỉ cán bộ ghi, nên không giành ghi với
+   ghiLuot (khách) trên cùng một khoá phien/. { sid, nguoi:{ten,tk,luc}|null, tin:[{t,ten,tk,chu,loai?}] } */
+const HET_PHUT = 15;   // cán bộ im quá 15 phút → bot tự trả lời lại, khách không bị bỏ rơi
+
+async function timKhoa(tien, sid) {
+  const k = kho(); if (!k || !sidHopLe(sid)) return null;
+  for (const ng of [ngayVN(), ngayVN(Date.now() - 864e5)]) {
+    const v = await k.get(tien + ng + '/' + sid, { type: 'json' });
+    if (v) return { ngay: ng, v };
+  }
+  return null;
+}
+const docMotPhien = (sid) => timKhoa('phien/', sid);
+const docTruc = (sid) => timKhoa('truc/', sid);
+const dangTruc = (v) => (v && v.nguoi && Date.now() - v.nguoi.luc < HET_PHUT * 60000 ? v.nguoi : null);
+
+/* Sửa bản truc của phiên (tạo mới theo ngày của phiên nếu chưa có) */
+async function suaTruc(sid, ngayPhien, ham) {
+  const k = kho(); if (!k) throw new Error('Kho nhật ký chưa sẵn sàng');
+  const cu = await docTruc(sid);
+  const ngay = cu ? cu.ngay : ngayPhien;
+  const v = cu ? cu.v : { sid, nguoi: null, tin: [] };
+  ham(v);
+  if (v.tin.length > 300) v.tin = v.tin.slice(-300);
+  await k.setJSON('truc/' + ngay + '/' + sid, v);
+  return v;
+}
+
+module.exports = { ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe,
+  kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT };

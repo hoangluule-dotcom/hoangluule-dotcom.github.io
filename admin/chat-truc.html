@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DBV247 — Chat trực tuyến</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#007437;--gl:#E8F5E9;--navy:#0F2942;--tx:#101828;--tm:#475467;--ts:#667085;--bd:#E2E8F0;--bg:#f8fafb;--do:#B42318;--cam:#B54708;--caml:#FFFAEB}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14.5px;color:var(--tx);background:var(--bg);line-height:1.5;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--bd);background:#fff;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:800}
+.ai{margin-left:auto;font-size:13.5px;color:var(--tm)}
+.ai b{color:var(--g)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--bd);background:#fff;padding:7px 12px}
+button.chinh{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+button.phu{color:var(--g);border-color:var(--g);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+main{flex:1;display:flex;min-height:0}
+#ds{width:340px;border-right:1px solid var(--bd);overflow:auto;background:#fff}
+.dong{padding:10px 14px;border-bottom:1px solid var(--bd);cursor:pointer}
+.dong:hover{background:#f6faf7}.dong.chon{background:var(--gl)}
+.dong .t{font-size:12px;color:var(--ts);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dong .c{margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nhan{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:#F2F4F7;color:var(--tm)}
+.nhan.xanh{background:var(--gl);color:var(--g)}.nhan.cam{background:var(--caml);color:var(--cam)}.nhan.do{background:#FEF3F2;color:var(--do)}
+#xem{flex:1;display:flex;flex-direction:column;min-width:0}
+#dau{padding:10px 16px;border-bottom:1px solid var(--bd);background:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#dau .tt{font-size:13px;color:var(--tm)}
+#thu{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tn{max-width:78%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.tn small{display:block;font-size:11.5px;font-weight:700;margin-bottom:2px}
+.khach{align-self:flex-start;background:#fff;border:1px solid var(--bd)}
+.khach small{color:var(--ts)}
+.bot{align-self:flex-end;background:#EEF4FF;border:1px solid #D1E0FF}
+.bot small{color:#3538CD}
+.cb{align-self:flex-end;background:var(--gl);border:1px solid #B7E4C7}
+.cb small{color:var(--g)}
+.he{align-self:center;font-size:12px;color:var(--ts);background:#F2F4F7;border-radius:10px;padding:3px 10px}
+#go{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--bd);background:#fff}
+#go textarea{flex:1;font:inherit;border:1.5px solid var(--bd);border-radius:10px;padding:9px 11px;resize:none;height:64px}
+.trong{color:var(--ts);text-align:center;margin:20vh auto;max-width:420px;padding:0 16px}
+#chon{position:fixed;inset:0;background:rgba(15,41,66,.45);display:flex;align-items:center;justify-content:center;z-index:9}
+#chon .hop{background:#fff;border-radius:16px;padding:22px;width:min(420px,92vw)}
+#chon h2{margin:0 0 6px;font-size:18px}
+#chon .ds-nguoi{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:50vh;overflow:auto}
+#chon .ds-nguoi button{text-align:left;padding:10px 12px}
+.an{display:none!important}
+@media(max-width:760px){#ds{width:100%}main.mo #ds{display:none}main:not(.mo) #xem{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Chat trực tuyến</h1>
+  <span class="nhan" id="dem">…</span>
+  <span class="ai">Đang trực: <b id="ai-ten">chưa chọn</b> · <button type="button" id="doi-nguoi">Đổi</button></span>
+</header>
+<main id="khung">
+  <div id="ds"><p class="trong">Đang tải…</p></div>
+  <section id="xem">
+    <div class="trong" id="chua-chon">Chọn một cuộc chat bên trái để xem bot đang trả lời gì, hoặc vào chat thay bot.</div>
+    <div id="dau" class="an">
+      <button type="button" id="ve" class="an">← Danh sách</button>
+      <span class="tt" id="tt"></span>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button type="button" class="phu" id="nut-nhan">Tôi vào chat</button>
+        <button type="button" id="nut-tra" class="an">Trả cho bot</button>
+      </span>
+    </div>
+    <div id="thu" class="an"></div>
+    <form id="go" class="an">
+      <textarea id="chu" placeholder="Nhập tin gửi khách… (Enter để gửi, Shift+Enter xuống dòng). Gửi tin là tự vào chat, bot im." maxlength="1000"></textarea>
+      <button type="submit" class="chinh" id="gui">Gửi</button>
+    </form>
+  </section>
+</main>
+
+<div id="chon" class="an"><div class="hop">
+  <h2>Cán bộ nào đang trực?</h2>
+  <div style="color:var(--ts);font-size:13.5px">Tên này hiện cho mọi người thấy ai đang chat và ai đã trả lời câu nào. Khách thấy "Tư vấn viên + tên".</div>
+  <div class="ds-nguoi" id="ds-nguoi">Đang tải…</div>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var API = '/.netlify/functions/chat-truc';
+var NGUOI_LS = 'dbv247_truc_nguoi';
+function $(id){ return document.getElementById(id); }
+function doc(k,s){ try{ return (s?sessionStorage:localStorage).getItem(k)||''; }catch(e){ return ''; } }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function gio(t){ var d=new Date(t); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+var KHOA = doc('dbv_key',true) || doc('dbv247_key');
+var NGUOI = doc(NGUOI_LS);
+var CHON = '', DS = [], dangGui = false;
+
+function goi(viec, than, sid){
+  var o = { headers:{ 'x-dashboard-key':KHOA } };
+  if(than){ o.method='POST'; o.headers['Content-Type']='application/json'; o.body=JSON.stringify(than); }
+  return fetch(API+'?viec='+viec+(sid?'&sid='+sid:''), o).then(function(r){
+    return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||('Lỗi '+r.status)); return j; });
+  });
+}
+
+if(!KHOA){ document.body.innerHTML='<p class="trong">Mở trang này trong cổng quản trị <a href="/quan-tri">/quan-tri</a> sau khi đăng nhập.</p>'; return; }
+
+/* ── Ai đang trực ── */
+function hienNguoi(){ $('ai-ten').textContent = NGUOI || 'chưa chọn'; }
+function moChon(){
+  $('chon').classList.remove('an');
+  goi('nguoi').then(function(j){
+    $('ds-nguoi').innerHTML = j.nguoi.map(function(n){ return '<button type="button" data-n="'+esc(n)+'">'+esc(n)+'</button>'; }).join('') || 'Chưa có nhân viên nào. Tạo ở mục Nhân viên & phân quyền.';
+  }).catch(function(e){ $('ds-nguoi').textContent = e.message; });
+}
+$('ds-nguoi').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  NGUOI = b.dataset.n; try{ localStorage.setItem(NGUOI_LS, NGUOI); }catch(x){}
+  $('chon').classList.add('an'); hienNguoi(); veThu();
+};
+$('doi-nguoi').onclick = moChon;
+hienNguoi(); if(!NGUOI) moChon();
+
+/* ── Danh sách cuộc chat ── */
+function taiDs(){
+  return goi('ds').then(function(j){
+    DS = j.ds;
+    $('dem').textContent = DS.length+' cuộc chat hôm nay';
+    $('ds').innerHTML = DS.length ? DS.map(function(p){
+      var nh = '';
+      if(p.truc) nh += '<span class="nhan xanh">'+esc(p.truc)+' đang chat</span>';
+      if(p.lead) nh += '<span class="nhan cam">Đã để số</span>';
+      if(p.che) nh += '<span class="nhan do">👎</span>';
+      return '<div class="dong'+(p.sid===CHON?' chon':'')+'" data-sid="'+p.sid+'"><div class="t">'+gio(p.tCuoi)+' · '+esc(p.page||'/')+' · '+p.soLuot+' câu '+nh+'</div><div class="c">'+esc(p.cau||'(chưa có câu hỏi)')+'</div></div>';
+    }).join('') : '<p class="trong">Hôm nay chưa có khách chat.</p>';
+  }).catch(function(e){ $('ds').innerHTML='<p class="trong">'+esc(e.message)+'</p>'; });
+}
+$('ds').onclick = function(e){
+  var d = e.target.closest('.dong'); if(!d) return;
+  CHON = d.dataset.sid; $('khung').classList.add('mo');
+  [].forEach.call(document.querySelectorAll('.dong'), function(x){ x.classList.toggle('chon', x===d); });
+  ['dau','thu','go'].forEach(function(id){ $(id).classList.remove('an'); });
+  $('chua-chon').classList.add('an'); $('thu').innerHTML=''; veThu(true);
+};
+$('ve').onclick = function(){ $('khung').classList.remove('mo'); };
+if(matchMedia('(max-width:760px)').matches) $('ve').classList.remove('an');
+
+/* ── Một cuộc chat: gộp câu khách, bot, cán bộ theo thời gian ── */
+var DUOI = true, TRUC = '';
+function veThu(cuon){
+  if(!CHON) return Promise.resolve();
+  var sid = CHON;
+  return goi('xem', null, sid).then(function(j){
+    if(sid !== CHON) return;
+    var m = [];
+    (j.phien.luot||[]).forEach(function(l){
+      if(l.q) m.push({ t:l.t, lop:'khach', ten:'Khách', chu:l.q });
+      if(l.a) m.push({ t:l.t+1, lop:'bot', ten:'Bot (Gemini)', chu:l.a });
+    });
+    (j.tin||[]).forEach(function(x){
+      if(x.loai==='nhan') m.push({ t:x.t, lop:'he', chu:x.ten+' vào chat lúc '+gio(x.t)+' — bot im' });
+      else if(x.loai==='tra') m.push({ t:x.t, lop:'he', chu:x.ten+' trả cho bot lúc '+gio(x.t) });
+      else m.push({ t:x.t, lop:'cb', ten:x.ten+' (tư vấn viên)', chu:x.chu });
+    });
+    m.sort(function(a,b){ return a.t-b.t; });
+    var thu = $('thu');
+    DUOI = thu.scrollHeight - thu.scrollTop - thu.clientHeight < 60;
+    thu.innerHTML = m.map(function(x){
+      return x.lop==='he' ? '<div class="he">'+esc(x.chu)+'</div>'
+        : '<div class="tn '+x.lop+'"><small>'+esc(x.ten)+' · '+gio(x.t)+'</small>'+esc(x.chu)+'</div>';
+    }).join('') || '<div class="he">Chưa có tin nhắn</div>';
+    if(cuon || DUOI) thu.scrollTop = thu.scrollHeight;
+    TRUC = j.truc;
+    var conPhut = j.truc ? Math.max(0, Math.ceil((j.trucLuc + j.het*60000 - j.bay)/60000)) : 0;
+    $('tt').innerHTML = j.truc
+      ? '<b style="color:var(--g)">'+esc(j.truc)+'</b> đang chat — bot im. Im quá '+j.het+' phút thì bot tự trả lời lại (còn '+conPhut+' phút).'
+      : 'Bot đang tự trả lời. Trang: '+esc(j.phien.page||'/')+(j.phien.lead?' · khách đã để số':'');
+    $('nut-nhan').classList.toggle('an', !!j.truc && j.truc===NGUOI);
+    $('nut-nhan').textContent = j.truc && j.truc!==NGUOI ? 'Tôi nhận thay '+j.truc : 'Tôi vào chat';
+    $('nut-tra').classList.toggle('an', !j.truc);
+  }).catch(function(e){ $('tt').textContent = e.message; });
+}
+
+function lam(viec, chu){
+  if(!NGUOI){ moChon(); return Promise.reject(new Error('Chọn cán bộ đang trực trước')); }
+  return goi(viec, { sid:CHON, nguoi:NGUOI, chu:chu||'' }).then(function(){ veThu(true); taiDs(); });
+}
+$('nut-nhan').onclick = function(){ lam('nhan').catch(function(e){ alertNhe(e.message); }); };
+$('nut-tra').onclick = function(){ lam('tra').catch(function(e){ alertNhe(e.message); }); };
+$('go').onsubmit = function(e){
+  e.preventDefault();
+  var chu = $('chu').value.trim(); if(!chu || dangGui) return;
+  dangGui = true; $('gui').disabled = true;
+  lam('gui', chu).then(function(){ $('chu').value=''; })
+    .catch(function(e){ alertNhe(e.message); })
+    .then(function(){ dangGui=false; $('gui').disabled=false; $('chu').focus(); });
+};
+$('chu').addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $('go').requestSubmit(); } });
+function alertNhe(t){ $('tt').innerHTML = '<span style="color:var(--do)">'+esc(t)+'</span>'; }
+
+/* shortcut: làm mới theo chu kỳ (Netlify không giữ kết nối mở) — danh sách 15 giây, cuộc đang mở 3 giây, dừng khi tab ẩn */
+function lap(ham, ms){ (function chay(){ setTimeout(function(){ (document.hidden ? Promise.resolve() : ham()).then(chay, chay); }, ms); })(); }
+taiDs(); lap(taiDs, 15000); lap(function(){ return veThu(false); }, 3000);
+})();
+</script>
+</body>
+</html>

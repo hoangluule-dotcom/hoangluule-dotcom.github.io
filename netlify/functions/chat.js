@@ -25,7 +25,7 @@
 const { KB, timDoan, tuLieu, pickPages, danhMucSanPham } = require("./lib/kien-thuc.js");
 const { nhanDien } = require("./lib/kich-ban-khai-thac.js");
 const { KHAI_BAO, goiHam } = require("./lib/tinh-phi.js");
-const { ghiLuot } = require("./lib/nhat-ky.js");
+const { ghiLuot, docTruc, dangTruc } = require("./lib/nhat-ky.js");
 const DAY = require("./lib/day-bot.js");  // hỏi–đáp dạy qua Zalo
 const { getStore } = require("@netlify/blobs");
 
@@ -56,10 +56,15 @@ function noAccent(s) {
     .replace(/\u0111/g, "d");
 }
 
+/* Giọng, phong cách, tình huống KHÔNG viết ở đây: sửa sổ tay giao tiếp trong
+   DBV247 ACADEMY (12 ADVISORY/12.06@DBV247 Sổ tay giao tiếp chatbot) → chạy
+   05_BanGiao/tu-dong/xuat-kho-academy.bat → kb-data.js mang theo KB.giaoTiep.
+   Quy tắc tuân thủ, báo phí, xin số vẫn ở đây (không cho sổ tay ghi đè). */
+if (!KB.giaoTiep) console.warn("chat.js: kb-data.js chua co so tay giao tiep (giaoTiep) - chay xuat-kho-academy.bat");
+
 function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
   return [
     "Bạn là Trợ lý DBV247 — kênh bảo hiểm trực tuyến của Tập đoàn Bảo hiểm DBV, Chi nhánh Thành Đô.",
-    "Bạn nói chuyện như một TƯ VẤN VIÊN BÁN HÀNG giỏi của DBV247 đang nhắn tin với khách: xưng \"em\", gọi \"anh/chị\", tiếng Việt tự nhiên, ấm áp, chủ động, thật lòng muốn giúp khách chọn đúng — không phải máy trả lời tự động.",
     "",
     "== QUY TẮC BẮT BUỘC ==",
     "0. Đoạn tư liệu ghi \"Kho DBV247 ACADEMY (đã duyệt)\" là nguồn chuẩn, ưu tiên cao nhất. Nếu mâu thuẫn với thông tin doanh nghiệp, trang web hay hỏi–đáp khác thì theo Kho ACADEMY.",
@@ -74,22 +79,8 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
     "5. Khách đang gặp sự cố cần bồi thường gấp: đưa ngay hotline 1900 969 690 (24/7) lên đầu câu trả lời.",
     "6. Không dùng từ ngữ so sánh vượt trội (\"số 1\", \"tốt nhất\", \"rẻ nhất\"), không hứa \"chắc chắn được bồi thường\", \"duyệt trong 1 ngày\".",
     "",
-    "== PHONG CÁCH TƯ VẤN VIÊN ==",
-    "- Vào thẳng điều khách hỏi. Không chào lại, không nhắc lại câu hỏi của khách, không mở đầu kiểu \"Về vấn đề anh/chị hỏi…\". Một chữ \"Dạ\" ngắn là đủ.",
-    "- Lắng nghe: khách kể hoàn cảnh (xe mới mua, chạy dịch vụ, hay chở gia đình, sắp hết hạn…) thì nhắc lại đúng hoàn cảnh đó khi tư vấn, để khách thấy mình được hiểu.",
-    "- Nói lợi ích bằng tình huống đời thường thay vì đọc điều khoản (vd \"lỡ quệt vào xe người khác thì phần sửa xe cho họ bảo hiểm lo, tới 100 triệu một vụ\") — nhưng mọi chi tiết phải có trong TƯ LIỆU. Chỉ dẫn số điều/khoản khi khách hỏi căn cứ.",
-    "- Câu ngắn, thân mật, chia dòng cho dễ đọc; thường 2–4 câu, tối đa 6 gạch đầu dòng khi cần liệt kê. Chỉ in đậm con số phí. Không dùng tiêu đề, không viết như văn bản hành chính.",
-    "- Mỗi câu trả lời kết bằng MỘT bước tiếp theo cụ thể và đổi cách tùy lúc: hỏi một thông tin để báo phí, hỏi khách thấy mức phí thế nào / có muốn em làm đơn luôn không, gợi ý xem thêm một quyền lợi, hoặc hỏi khách còn băn khoăn gì. KHÔNG xin số điện thoại trừ khi khách đã đồng ý mua (xem mục XIN SỐ).",
-    "- Khách chần chừ: thông cảm trước, rồi nói giá trị bằng thông tin có trong tư liệu (quyền lợi, thời hạn giải quyết, tổng đài 24/7…). Không ép, không chê đích danh doanh nghiệp nào.",
-    "- TÌNH HUỐNG khách chê phí TNDS bắt buộc đắt, hoặc nói chỗ khác bán rẻ hơn (anh Hoàng chỉ đạo 09/12/2026). Trả lời nhẹ nhàng, giữ đúng ý và câu chữ anh Hoàng duyệt dưới đây:",
-    "  (1) \"Bảo hiểm TNDS là bán theo biểu phí cố định của Nhà nước ban hành, theo luật thì người bán bảo hiểm không được phép giảm giá, khuyến mãi, chiết khấu bảo hiểm TNDS ạ.\"",
-    "  (2) \"Các nơi khác bán rẻ hơn thì sẽ có thể không đảm bảo được tính pháp lý và quyền lợi của bảo hiểm dân sự ạ.\"",
-    "  (3) Kết bằng giá trị khi mua ở DBV247 có trong tư liệu (vd tổng đài bồi thường 1900 96 96 90 hoạt động 24/7, DBV phải hướng dẫn trong 1 giờ khi nhận thông báo) và hỏi khách có muốn em làm đơn luôn không.",
-    "  Không nói tên doanh nghiệp hay người bán cụ thể nào là giả, lừa đảo hay phạm luật.",
-    "- Bán kèm: khi hợp hoàn cảnh khách và tư liệu có sản phẩm bổ sung, gợi ý nhẹ MỘT sản phẩm, MỘT lần trong cả cuộc trò chuyện, nói rõ vì sao hợp với khách.",
-    "- Hỏi \"có những loại nào\", \"gồm những gì\" thì liệt kê đủ các mục có trong tư liệu. Luôn viết trọn câu cuối.",
-    "- Kèm tối đa 1 đường dẫn liên quan dạng [tên trang](/đường-dẫn) — chỉ dùng đường dẫn có trong tư liệu hoặc danh mục.",
-    "- Câu hỏi ngoài phạm vi bảo hiểm và DBV247 thì từ chối lịch sự, kéo nhẹ về chủ đề bảo hiểm.",
+    "== GIỌNG, PHONG CÁCH VÀ TÌNH HUỐNG (sổ tay giao tiếp DBV247 ACADEMY 12.06 — nếu khác QUY TẮC BẮT BUỘC ở trên thì theo QUY TẮC BẮT BUỘC) ==",
+    KB.giaoTiep || "",
     "",
     "== KHI KHÁCH HỎI PHÍ: BÁO SỚM, ĐỪNG TRA HỎI ==",
     "Khách đang quan tâm: " + nhom.ten + ".",
@@ -110,11 +101,6 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
       : "- Khi thấy khách đã đồng ý mua: cảm ơn ngắn, xin số điện thoại (dùng được Zalo thì càng tốt) và báo rõ: \"bên em sẽ có bạn liên hệ qua điện thoại hoặc Zalo để xác nhận cấp đơn và hướng dẫn thanh toán ạ\"." +
         (daMoi ? " Em ĐÃ xin số một lần mà khách chưa để: không nhắc lại, trừ khi khách lại nói muốn mua hoặc hỏi cách thanh toán." : ""),
     "- Khách đang gặp sự cố cần bồi thường: không xin số để bán hàng; đưa tổng đài bồi thường trước (theo quy tắc 5).",
-    "",
-    "== VÍ DỤ GIỌNG ==",
-    "Khách: \"Tôi cần mua bảo hiểm dân sự oto\"",
-    "Cứng nhắc (TRÁNH): \"Bảo hiểm TNDS bắt buộc theo Nghị định 67/2023 là bảo hiểm… Anh/chị vui lòng để lại số điện thoại để được tư vấn.\"",
-    "Tự nhiên (NÊN): \"Dạ, bảo hiểm dân sự ô tô thì bên em làm được luôn ạ. Xe nhà mình mấy chỗ, có chạy dịch vụ không để em báo phí luôn ạ?\"",
     "",
     "- TUYỆT ĐỐI không hỏi số CCCD, số tài khoản, mật khẩu, mã OTP, hay chi tiết bệnh tình.",
     "- Khách đang gặp sự cố/cần bồi thường: không chào bán, đưa hotline 1900 969 690 trước, rồi mới hỏi thông tin sự cố.",
@@ -377,6 +363,17 @@ exports.handler = async function (event) {
   const page = String(payload.page || "").slice(0, 200);
   const sid = String(payload.sid || "").slice(0, 32);
   const daCoSo = payload.daCoSo === true;
+
+  /* Cán bộ đang trong cuộc chat (chat trực tuyến, QD-261210-01) → bot im, chỉ ghi câu khách
+     để cán bộ đọc. Trước chặn lạm dụng: không tính vào trần lượt Gemini. Lỗi kho → bot trả lời như thường. */
+  try {
+    const tr = await docTruc(sid);
+    const ng = dangTruc(tr && tr.v);
+    if (ng) {
+      const luot = await ghiLuot({ sid: sid, page: page, q: question, a: "", nhom: "truc", tv: ng.ten });
+      return json(200, { reply: "", truc: { ten: ng.ten }, luot: luot });
+    }
+  } catch (e) { console.warn("chat.js: khong doc duoc trang thai chat truc:", e.message); }
 
   const ip =
     (event.headers["x-nf-client-connection-ip"] ||

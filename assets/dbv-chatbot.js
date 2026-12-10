@@ -17,6 +17,7 @@
   var API_CHAT = "/.netlify/functions/chat";
   var API_LEAD = "/.netlify/functions/chat-lead";
   var API_VOTE = "/.netlify/functions/chat-danh-gia";
+  var API_TRUC = "/.netlify/functions/chat-truc";   // cán bộ vào chat thay bot (QD-261210-01)
 
   /* Mã phiên chat (ngẫu nhiên, chỉ sống trong tab này) — để ghép các câu của cùng
      một cuộc chat trong nhật ký và gắn đánh giá 👍/👎. Không chứa thông tin cá nhân. */
@@ -123,6 +124,8 @@
       "word-wrap:break-word;white-space:pre-wrap}",
     ".dbvc-bot{background:#fff;color:#1C1C1C;border:1px solid #E2E8F0;border-bottom-left-radius:4px;align-self:flex-start}",
     ".dbvc-user{background:#007437;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}",
+    ".dbvc-tv{display:block;font-size:11.5px;font-weight:700;color:#007437;margin-bottom:2px}",
+    ".dbvc-note{align-self:center;font-size:12px;color:#667085;background:#F2F4F7;border-radius:10px;padding:4px 10px;max-width:92%;text-align:center}",
     ".dbvc-err{background:#fff5f5;color:#9b2c2c;border:1px solid #feb2b2;align-self:flex-start;max-width:92%}",
     ".dbvc-msg a{color:#007437;font-weight:600;text-decoration:underline}",
     ".dbvc-user a{color:#fff}",
@@ -370,6 +373,51 @@
     });
   }
 
+  /* ── Chat trực tuyến: tin của cán bộ ───────────────────────────────────
+     shortcut: hỏi lại theo chu kỳ vì Netlify không giữ kết nối mở — 4 giây khi cán bộ đang chat,
+     15 giây khi bot đang trả lời, dừng khi khách im 10 phút hoặc tab ẩn; tốn lượt gọi hàm quá thì nới chu kỳ */
+  var trucTen = "", trucTu = 0, trucHen = null, lanCuoi = 0;
+  function ghiChu(t) {
+    var d = document.createElement("div");
+    d.className = "dbvc-note";
+    d.textContent = t;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+  }
+  function doiTruc(ten) {
+    if (ten === trucTen) return;
+    if (ten) ghiChu("Tư vấn viên " + ten + " đang trò chuyện cùng anh/chị.");
+    else if (trucTen) ghiChu("Trợ lý DBV247 tiếp tục hỗ trợ anh/chị.");
+    trucTen = ten;
+  }
+  function henTruc(ngay) {
+    if (trucHen) { if (!ngay) return; clearTimeout(trucHen); }
+    if (Date.now() - lanCuoi > 10 * 60000) { trucHen = null; return; }
+    trucHen = setTimeout(hoiTruc, ngay ? 1500 : trucTen ? 4000 : 15000);
+  }
+  function hoiTruc() {
+    trucHen = null;
+    if (document.hidden) { henTruc(); return; }
+    fetch(API_TRUC + "?sid=" + SID + "&tu=" + trucTu)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.nguoi) doiTruc(j.nguoi);
+        (j.tin || []).forEach(function (m) {
+          trucTu = Math.max(trucTu, m.t);
+          var d = add("bot", m.chu);
+          var n = document.createElement("small");
+          n.className = "dbvc-tv";
+          n.textContent = "Tư vấn viên " + m.ten;
+          d.insertBefore(n, d.firstChild);
+          history.push({ role: "bot", text: m.chu });
+        });
+        if (!j.nguoi) doiTruc("");
+      })
+      .catch(function () {})
+      .then(function () { henTruc(); });
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && lanCuoi) henTruc(true); });
+
   /* ── Gửi câu hỏi ──────────────────────────────────────────────────────── */
 
   /* Khách gõ số điện thoại thẳng vào ô chat → gửi làm lead luôn, không cần ô riêng */
@@ -400,6 +448,7 @@
     if (!sdt) add("user", text);
     typing(true);
 
+    lanCuoi = Date.now();
     var payload = { message: text, history: history.slice(-10), page: location.pathname, sid: SID, daCoSo: leadSent };
     if (!sdt) history.push({ role: "user", text: text });
 
@@ -414,6 +463,11 @@
         if (!res.ok || res.j.error) {
           add("err", res.j.error || "Có lỗi xảy ra, anh/chị thử lại giúp em.");
           moOSo();
+          return;
+        }
+        if (res.j.truc) {          // cán bộ đang chat: bot im, tin cán bộ tới qua hoiTruc()
+          doiTruc(res.j.truc.ten);
+          henTruc(true);
           return;
         }
         add("bot", res.j.reply);
@@ -437,6 +491,7 @@
         moOSo();
       })
       .finally(function () {
+        henTruc();
         busy = false;
         send.disabled = false;
         input.focus();
