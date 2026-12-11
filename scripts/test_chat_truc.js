@@ -59,6 +59,14 @@ const g = async (viec, q, body) => { const r = await T({ httpMethod: body ? 'POS
   [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 1);
   [c, j] = await may('goi-y', { sid, chu: 'Dạ, gợi ý 2', choTin: j.viec[0].choTin });
   [c, j] = await may('viec-goi-y'); assert.strictEqual(j.viec.length, 0);
+  // ── Lịch sử theo ngày + tải file ──
+  const ngHn = NK.ngayVN();
+  [c, j] = await g('ds', { ngay: ngHn }); assert.strictEqual(j.ds.length, 1); assert.strictEqual(j.ngay, ngHn);
+  [c, j] = await g('ds', { ngay: '2020-01-01' }); assert.strictEqual(j.ds.length, 0);                          // ngày không có chat
+  [c, j] = await g('xem', { sid, ngay: ngHn }); assert.strictEqual(c, 200);
+  r = await T({ httpMethod: 'GET', headers: H, queryStringParameters: { viec: 'xuat', ngay: ngHn } });
+  assert.strictEqual(r.statusCode, 200); assert.match(r.body, /\*\*Khách\*\*/); assert.match(r.body, /\*\*Bot \(Gemini\)\*\*/); assert.match(r.body, /\*\*Tư vấn viên Chị Lan\*\*/);
+  r = await T({ httpMethod: 'GET', headers: H, queryStringParameters: { viec: 'xuat', ngay: 'sai' } }); assert.strictEqual(r.statusCode, 400);
   assert.strictEqual(await NK.donCu(90), 0);
-  console.log('Chat trực tuyến + Claude gợi ý: 32 kiểm tra đạt');
+  console.log('Chat trực tuyến + Claude gợi ý + lịch sử: 40 kiểm tra đạt');
 })().catch((e) => { console.error('LỖI', e); process.exit(1); });

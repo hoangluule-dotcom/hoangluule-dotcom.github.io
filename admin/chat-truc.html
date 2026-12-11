@@ -63,6 +63,8 @@ main{flex:1;display:flex;min-height:0}
 <header>
   <h1>Chat trực tuyến</h1>
   <span class="nhan" id="dem">…</span>
+  <label style="font-size:13.5px;color:var(--tm)">Ngày <input type="date" id="ngay" style="font:inherit;border:1.5px solid var(--bd);border-radius:8px;padding:4px 8px"></label>
+  <button type="button" id="tai" title="Tải toàn bộ cuộc chat của ngày đang xem thành file — làm tài liệu huấn luyện bot">⬇ Tải lịch sử ngày này</button>
   <span class="ai">Đang trực: <b id="ai-ten">chưa chọn</b> · <button type="button" id="doi-nguoi">Đổi</button></span>
 </header>
 <main id="khung">
@@ -106,11 +108,13 @@ function gio(t){ var d=new Date(t); return ('0'+d.getHours()).slice(-2)+':'+('0'
 var KHOA = doc('dbv_key',true) || doc('dbv247_key');
 var NGUOI = doc(NGUOI_LS);
 var CHON = '', DS = [], dangGui = false;
+var NGAY = '', HOM_NAY = '';   // NGAY rỗng = hôm nay
+function xemLichSu(){ return NGAY && HOM_NAY && NGAY !== HOM_NAY; }
 
 function goi(viec, than, sid){
   var o = { headers:{ 'x-dashboard-key':KHOA } };
   if(than){ o.method='POST'; o.headers['Content-Type']='application/json'; o.body=JSON.stringify(than); }
-  return fetch(API+'?viec='+viec+(sid?'&sid='+sid:''), o).then(function(r){
+  return fetch(API+'?viec='+viec+(sid?'&sid='+sid:'')+(NGAY?'&ngay='+NGAY:''), o).then(function(r){
     return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||('Lỗi '+r.status)); return j; });
   });
 }
@@ -136,15 +140,16 @@ hienNguoi(); if(!NGUOI) moChon();
 /* ── Danh sách cuộc chat ── */
 function taiDs(){
   return goi('ds').then(function(j){
-    DS = j.ds;
-    $('dem').textContent = DS.length+' cuộc chat hôm nay';
+    DS = j.ds; HOM_NAY = j.homNay;
+    if(!$('ngay').value){ $('ngay').value = j.ngay; } $('ngay').max = j.homNay;
+    $('dem').textContent = DS.length+' cuộc chat '+(xemLichSu() ? 'ngày '+j.ngay.split('-').reverse().join('/') : 'hôm nay');
     $('ds').innerHTML = DS.length ? DS.map(function(p){
       var nh = '';
       if(p.truc) nh += '<span class="nhan xanh">'+esc(p.truc)+' đang chat</span>';
       if(p.lead) nh += '<span class="nhan cam">Đã để số</span>';
       if(p.che) nh += '<span class="nhan do">👎</span>';
       return '<div class="dong'+(p.sid===CHON?' chon':'')+'" data-sid="'+p.sid+'"><div class="t">'+gio(p.tCuoi)+' · '+esc(p.page||'/')+' · '+p.soLuot+' câu '+nh+'</div><div class="c">'+esc(p.cau||'(chưa có câu hỏi)')+'</div></div>';
-    }).join('') : '<p class="trong">Hôm nay chưa có khách chat.</p>';
+    }).join('') : '<p class="trong">'+(xemLichSu() ? 'Ngày này không có cuộc chat nào.' : 'Hôm nay chưa có khách chat.')+'</p>';
   }).catch(function(e){ $('ds').innerHTML='<p class="trong">'+esc(e.message)+'</p>'; });
 }
 $('ds').onclick = function(e){
@@ -191,6 +196,10 @@ function veThu(cuon){
     $('nut-nhan').textContent = j.truc && j.truc!==NGUOI ? 'Tôi nhận thay '+j.truc : 'Tôi vào chat';
     $('nut-tra').classList.toggle('an', !j.truc);
     veGoiY(j, m);
+    // ngày cũ: chỉ xem, không vào chat được (khách đã rời trang)
+    var cu = xemLichSu();
+    ['nut-nhan','nut-goiy','claude-tt','go','goiy'].forEach(function(id){ if(cu) $(id).classList.add('an'); else if(id!=='goiy' && id!=='nut-nhan') $(id).classList.remove('an'); });
+    if(cu) $('tt').textContent = 'Lịch sử ngày '+NGAY.split('-').reverse().join('/')+' — chỉ xem. Trang: '+(j.phien.page||'/')+(j.phien.lead?' · khách đã để số':'');
   }).catch(function(e){ $('tt').textContent = e.message; });
 }
 
@@ -235,9 +244,30 @@ $('go').onsubmit = function(e){
 $('chu').addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $('go').requestSubmit(); } });
 function alertNhe(t){ $('tt').innerHTML = '<span style="color:var(--do)">'+esc(t)+'</span>'; }
 
+/* ── Xem lịch sử theo ngày + tải file làm tài liệu huấn luyện ── */
+$('ngay').onchange = function(){
+  NGAY = this.value && this.value !== HOM_NAY ? this.value : '';
+  CHON = ''; $('khung').classList.remove('mo');
+  ['dau','thu','go','goiy'].forEach(function(id){ $(id).classList.add('an'); });
+  $('chua-chon').classList.remove('an'); $('ds').innerHTML = '<p class="trong">Đang tải…</p>';
+  taiDs();
+};
+$('tai').onclick = function(){
+  var ng = NGAY || HOM_NAY, b = this; if(!ng) return;
+  b.disabled = true;
+  fetch(API+'?viec=xuat&ngay='+ng, { headers:{ 'x-dashboard-key':KHOA } }).then(function(r){
+    if(!r.ok) return r.json().then(function(j){ throw new Error(j.error||('Lỗi '+r.status)); });
+    return r.blob();
+  }).then(function(bl){
+    var a = document.createElement('a'); a.href = URL.createObjectURL(bl);
+    a.download = 'chat-dbv247-'+ng+'.md'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+  }).catch(function(e){ alert(e.message); }).then(function(){ b.disabled = false; });
+};
+
 /* shortcut: làm mới theo chu kỳ (Netlify không giữ kết nối mở) — danh sách 15 giây, cuộc đang mở 3 giây, dừng khi tab ẩn */
 function lap(ham, ms){ (function chay(){ setTimeout(function(){ (document.hidden ? Promise.resolve() : ham()).then(chay, chay); }, ms); })(); }
-taiDs(); lap(taiDs, 15000); lap(function(){ return veThu(false); }, 3000);
+taiDs(); lap(function(){ return xemLichSu() ? Promise.resolve() : taiDs(); }, 15000); lap(function(){ return veThu(false); }, 3000);
 })();
 </script>
 </body>

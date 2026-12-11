@@ -117,16 +117,18 @@ async function donCu(giuNgay) {
    ghiLuot (khách) trên cùng một khoá phien/. { sid, nguoi:{ten,tk,luc}|null, tin:[{t,ten,tk,chu,loai?}] } */
 const HET_PHUT = 15;   // cán bộ im quá 15 phút → bot tự trả lời lại, khách không bị bỏ rơi
 
-async function timKhoa(tien, sid) {
+const ngayHopLe = (ng) => /^\d{4}-\d{2}-\d{2}$/.test(String(ng || ''));
+/* Tìm theo ngày được chỉ định (xem lịch sử), không có thì hôm nay rồi hôm qua */
+async function timKhoa(tien, sid, ngay) {
   const k = kho(); if (!k || !sidHopLe(sid)) return null;
-  for (const ng of [ngayVN(), ngayVN(Date.now() - 864e5)]) {
+  for (const ng of ngayHopLe(ngay) ? [ngay] : [ngayVN(), ngayVN(Date.now() - 864e5)]) {
     const v = await k.get(tien + ng + '/' + sid, { type: 'json' });
     if (v) return { ngay: ng, v };
   }
   return null;
 }
-const docMotPhien = (sid) => timKhoa('phien/', sid);
-const docTruc = (sid) => timKhoa('truc/', sid);
+const docMotPhien = (sid, ngay) => timKhoa('phien/', sid, ngay);
+const docTruc = (sid, ngay) => timKhoa('truc/', sid, ngay);
 const dangTruc = (v) => (v && v.nguoi && Date.now() - v.nguoi.luc < HET_PHUT * 60000 ? v.nguoi : null);
 
 /* Sửa bản truc của phiên (tạo mới theo ngày của phiên nếu chưa có) */
@@ -143,7 +145,7 @@ async function suaTruc(sid, ngayPhien, ham) {
 
 /* Claude gợi ý (QD-261210-01 bước 2): khoá riêng goiy/<ngày>/<sid> = { xin:{t,nguoi}, goiY:{t,chu,choTin} }.
    Tách khỏi truc/ để máy chạy Claude ghi gợi ý không bao giờ giành ghi với tin cán bộ gửi khách. */
-const docGoiY = (sid) => timKhoa('goiy/', sid);
+const docGoiY = (sid, ngay) => timKhoa('goiy/', sid, ngay);
 async function suaGoiY(sid, ngayPhien, ham) {
   const k = kho(); if (!k) throw new Error('Kho nhật ký chưa sẵn sàng');
   const cu = await docGoiY(sid);
@@ -154,4 +156,4 @@ async function suaGoiY(sid, ngayPhien, ham) {
 }
 
 module.exports = { ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe,
-  kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT, docGoiY, suaGoiY };
+  kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT, docGoiY, suaGoiY, ngayHopLe };

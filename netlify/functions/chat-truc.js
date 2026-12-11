@@ -6,8 +6,9 @@
      GET  ?sid=&tu=<ms>                → { nguoi: tên cán bộ | null, tin:[{t,ten,chu}] mới hơn tu }
 
    Cổng quản trị (header x-dashboard-key, mọi tài khoản):
-     GET  ?viec=ds                     → các phiên chat hôm nay, mới nhất trên
-     GET  ?viec=xem&sid=               → { phien, truc } của một cuộc chat
+     GET  ?viec=ds[&ngay=YYYY-MM-DD]   → các phiên chat trong ngày (mặc định hôm nay), mới nhất trên
+     GET  ?viec=xem&sid=[&ngay=]       → { phien, truc } của một cuộc chat
+     GET  ?viec=xuat&ngay=YYYY-MM-DD   → toàn bộ cuộc chat trong ngày dạng văn bản (tài liệu huấn luyện bot)
      GET  ?viec=nguoi                  → tên cán bộ để chọn "ai đang trực"
      POST ?viec=nhan {sid, nguoi}      cán bộ vào chat → bot im
      POST ?viec=tra  {sid, nguoi}      trả cho bot
@@ -146,19 +147,38 @@ exports.handler = async function (event) {
 
     if (q.viec === 'ds') {
       const k = NK.kho(); if (!k) return json(503, { error: 'Kho nhật ký chưa sẵn sàng' });
-      const ng = NK.ngayVN();
+      const ng = NK.ngayHopLe(q.ngay) ? q.ngay : NK.ngayVN();
       const [ph, tr] = await Promise.all([docHet(k, 'phien/' + ng + '/'), docHet(k, 'truc/' + ng + '/')]);
-      const ds = Object.values(ph).map((p) => tomTat(p, tr[p.sid])).sort((a, b) => b.tCuoi - a.tCuoi).slice(0, 150);
-      return json(200, { ds, het: NK.HET_PHUT, bay: Date.now() });
+      const ds = Object.values(ph).map((p) => tomTat(p, tr[p.sid])).sort((a, b) => b.tCuoi - a.tCuoi);
+      return json(200, { ds, ngay: ng, homNay: NK.ngayVN(), het: NK.HET_PHUT, bay: Date.now() });
+    }
+
+    if (q.viec === 'xuat') {
+      if (!NK.ngayHopLe(q.ngay)) return json(400, { error: 'Thiếu ngày' });
+      const k = NK.kho(); if (!k) return json(503, { error: 'Kho nhật ký chưa sẵn sàng' });
+      const [ph, tr] = await Promise.all([docHet(k, 'phien/' + q.ngay + '/'), docHet(k, 'truc/' + q.ngay + '/')]);
+      const gioVN = (t) => new Date(t + 7 * 3600e3).toISOString().slice(11, 16);
+      const NHAN = { khach: 'Khách', bot: 'Bot (Gemini)' };
+      const ds = Object.values(ph).map((p) => ({ p, hoi: gopHoiThoai(p, tr[p.sid]) }))
+        .filter((x) => x.hoi.length).sort((a, b) => a.hoi[0].t - b.hoi[0].t);
+      const dong = ['# Lịch sử chat website DBV247 — ngày ' + q.ngay, '',
+        'Số cuộc chat: ' + ds.length + '. Số điện thoại, email trong lời khách đã được che. Nội dung nội bộ — dùng để huấn luyện bot, không đăng công khai.', ''];
+      ds.forEach((x, i) => {
+        dong.push('## Cuộc ' + (i + 1) + ' — ' + gioVN(x.hoi[0].t) + ' — trang ' + (x.p.page || '/') + (x.p.lead ? ' — khách đã để số' : ''), '');
+        x.hoi.forEach((m) => dong.push('**' + (m.ai === 'tvv' ? 'Tư vấn viên ' + m.ten : NHAN[m.ai]) + '** (' + gioVN(m.t) + '): ' + String(m.chu).replace(/\s*\n\s*/g, ' / ')));
+        (x.p.luot || []).filter((l) => l.vote === -1).forEach((l) => dong.push('', '> Khách bấm 👎' + (l.lyDo ? ': ' + l.lyDo : '') + ' — câu: ' + l.q));
+        dong.push('');
+      });
+      return { statusCode: 200, headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store' }, body: dong.join('\n') };
     }
 
     if (q.viec === 'xem') {
-      const ph = await NK.docMotPhien(q.sid);
+      const ph = await NK.docMotPhien(q.sid, q.ngay);
       if (!ph) return json(404, { error: 'Không tìm thấy cuộc chat' });
-      const tr = await NK.docTruc(q.sid);
+      const tr = await NK.docTruc(q.sid, ph.ngay);
       const v = tr ? tr.v : { tin: [] };
       const ng = NK.dangTruc(v);
-      const gy = ((await NK.docGoiY(q.sid)) || {}).v || {};
+      const gy = ((await NK.docGoiY(q.sid, ph.ngay)) || {}).v || {};
       const nhip = (await NK.kho().get('goiy-nhip', { type: 'json' })) || {};
       return json(200, { phien: ph.v, tin: v.tin, truc: ng ? ng.ten : '', trucLuc: ng ? ng.luc : 0, het: NK.HET_PHUT, bay: Date.now(),
         goiY: gy.goiY || null, dangXin: !!(gy.xin && (!gy.goiY || gy.goiY.t < gy.xin.t)),
