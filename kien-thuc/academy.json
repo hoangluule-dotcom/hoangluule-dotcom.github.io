@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10 05:14",
+ "built": "2026-12-14 08:56",
  "san_pham": [
   {
    "ten": "TNDS ô tô",
@@ -41,7 +41,7 @@
     },
     {
      "h": "Phí tham khảo",
-     "x": "- Không kinh doanh: dưới 6 chỗ 480.700đ · 6–11 chỗ 873.400đ · 12–24 chỗ 1.397.000đ · trên 24 chỗ 2.007.500đ · pickup 480.700đ (gồm VAT) - Kinh doanh: từ 831.600đ (dưới 6 chỗ) tới 5.294.300đ (25 chỗ); xe tải từ 938.300đ - Yếu tố thay đổi phí: mục đích sử dụng, số chỗ theo đăng ký / trọng tải, loại đặc biệt (taxi, đầu kéo…), thời hạn; DBV chủ động điều chỉnh tối đa ±15% theo lịch sử bồi thường của xe hoặc lịch sử gây tai nạn của chủ xe (Điều 8.2). - Bảng đầy đủ: file \"02 Biểu phí\"."
+     "x": "- Không kinh doanh: dưới 6 chỗ 480.700đ · 6–11 chỗ 873.400đ · 12–24 chỗ 1.397.000đ · trên 24 chỗ 2.007.500đ · pickup 480.700đ (gồm VAT) - Kinh doanh: từ 831.600đ (dưới 6 chỗ) tới 5.294.300đ (25 chỗ); xe tải từ 938.300đ - Phí phụ thuộc: mục đích sử dụng, số chỗ theo đăng ký / trọng tải, loại đặc biệt (taxi, đầu kéo…), thời hạn. DBV áp dụng đúng biểu phí Nhà nước; không khuyến mại, không chiết khấu TNDS bắt buộc (NĐ 67 Điều 75 khoản 1). - Mua 2 hoặc 3 năm: phí năm × số năm (ví dụ xe 5 chỗ gia đình 3 năm: 1.311.000đ + VAT 131.100đ = 1.442.100đ). Dưới 1 năm (chỉ các trường hợp Điều 9): phí năm ÷ 365 × số ngày; từ 30 ngày trở xuống: phí năm ÷ 12. - Cách tính tiền: làm tròn phí chưa VAT đến đồng trước (phần lẻ từ 0,5 làm tròn lên), VAT 10% tính trên phí đã làm tròn rồi làm tròn đến đồng, tổng = phí + VAT. Báo giá luôn có 3 dòng: phí, VAT, tổng. - Bảng đầy đủ: file \"02 Biểu phí\"."
     },
     {
      "h": "Không bảo vệ gì",
@@ -57,7 +57,15 @@
     },
     {
      "h": "Khi cần bồi thường",
-     "x": "Gọi ngay tổng đài DBV 1900 96 96 90 (hoạt động 24/7); gửi thông báo trong 5 ngày làm việc kể từ ngày tai nạn. DBV tạm ứng về người trong 3 ngày làm việc kể từ khi nhận thông báo; bồi thường trong 15 ngày từ khi nhận đủ hồ sơ hợp lệ. Chi tiết: file \"04 Bồi thường\"."
+     "x": "Gọi ngay tổng đài DBV 1900 96 96 90 (hoạt động 24/7); gửi thông báo trong 5 ngày làm việc kể từ ngày tai nạn. DBV hướng dẫn trong 1 giờ, giám định trong 24 giờ, tạm ứng về người trong 3 ngày làm việc kể từ khi nhận thông báo (Điều 12.2, 12.3). Anh/chị nộp hồ sơ trong vòng 1 năm kể từ ngày xảy ra tai nạn; DBV giải quyết bồi thường theo thời hạn pháp luật quy định, chuyên viên bồi thường sẽ thông báo cụ thể. Chi tiết: file \"04 Bồi thường\"."
+    },
+    {
+     "h": "Giấy chứng nhận, xử phạt, hoàn phí",
+     "x": "- Khi lái xe phải mang theo giấy chứng nhận bảo hiểm còn hiệu lực; giấy đã tích hợp tài khoản định danh điện tử (VNeID) thì xuất trình qua đó. Nên mang bản in hoặc tích hợp VNeID (Luật 36/2024 Điều 56). - Người điều khiển ô tô không có giấy chứng nhận bảo hiểm TNDS bắt buộc còn hiệu lực có thể bị phạt 400.000 – 600.000 đồng (NĐ 168/2024 Điều 18 khoản 4). - Tra cứu thời hạn, hiệu lực giấy chứng nhận DBV trên dbvi.com.vn hoặc quét mã QR trên giấy chứng nhận (NĐ 67 Điều 75 khoản 4). - Mất giấy chứng nhận: gửi văn bản đề nghị DBV cấp lại (Điều 10.1). - Được hoàn phí phần thời gian còn lại khi bán xe (chuyển quyền sở hữu) hoặc xe bị thu hồi giấy đăng ký, biển số; mua trùng hợp đồng thì hoàn 100% phí các hợp đồng sau. Chủ xe mới cần mua bảo hiểm mới. Tiền hoàn chỉ chuyển vào tài khoản bên mua hoặc người được ủy quyền bằng văn bản (NĐ 67 Điều 4.4, 9.3, 11, 12.9; QĐ 230/2026/QĐ-DBV Điều 10)."
+    },
+    {
+     "h": "Trường hợp chuyển chuyên viên (chatbot không tự trả lời)",
+     "x": "- Có người tử vong, bị thương nặng; khách hỏi số tiền bồi thường, tỷ lệ thương tật, mức tạm ứng cụ thể. - Lái xe có cồn, ma túy, không có hoặc hết hạn giấy phép lái xe: phần thiệt hại về người. - Tranh chấp lỗi, nhiều xe cùng gây tai nạn, lỗi hoàn toàn của bên thứ ba. - Người nhà, người ngồi trên xe gia đình bị thương (không nói \"được\" hay \"không được\" TNDS bồi thường). - Khách muốn hủy ngoài các trường hợp được hoàn phí; chậm đóng phí; đơn dưới 1 năm; đưa nhiều xe về cùng thời điểm. - Hỏi thời hạn trả tiền bồi thường cụ thể; thời hiệu khởi kiện; xuất trình giấy chứng nhận điện tử trên điện thoại. - Khiếu nại, phản ánh, yêu cầu xóa dữ liệu cá nhân; xe hết niên hạn, xe chuyên dùng không rõ nhóm phí, không xác định được có kinh doanh vận tải hay không."
     }
    ]
   },
@@ -190,9 +198,1569 @@
      "x": "| Nội dung | Xe xăng, dầu (Quy tắc 596, PL01) | Xe điện, hybrid, pin nhiên liệu (Quy tắc 597, PL02) | |---|---|---| | Mã điều khoản bổ sung | BS01… | EV01… (cùng số cùng tên; EV27 = BS21; không có EV14, EV15; không có tương ứng BS22) | | Biểu phí | PL01, 4 nhóm tuổi đến dưới 15 năm | PL02, 3 nhóm tuổi đến dưới 10 năm | | Xe nhiều năm tuổi | Biểu phí đến dưới 15 năm | Biểu phí đến dưới 10 năm; xe từ 10 năm DBV xem xét riêng, chuyên viên liên hệ | | Tỷ lệ xe gia đình ≤ 9 chỗ dưới 3 năm, đủ 3 ĐKBS | 1,1% – 2,25% | 1,1% – 2,35% | | Giảm phí theo số km (xe gia đình 400 – dưới 800 triệu, ≤ 3.600 km/tháng, ảnh ODO) | Không có | Có (PL02 mục 4) | | Khấu hao khi thay mới | 1 bảng phụ tùng | Thêm bảng riêng cho Bộ pin (0% – 100%); bảng phụ tùng không gồm pin | | Thủy kích | BS06: điện, điện tử, động cơ | EV06: gồm cả Bộ pin | | Cứu hộ hỏng kỹ thuật | BS13: kéo tối đa 50 km; không trả khi hết nhiên liệu | EV13: kéo tối đa 100 km; không trả khi hết điện, hết pin | | Loại trừ thêm | — | k13.6 pin không chính hãng, thiết bị không đồng bộ, thao tác sai chuẩn; k13.12 cháy nổ khi sạc; k13.8 nêu rõ Bộ pin, động cơ điện | | Điều khoản riêng | — | EV21 thay mới bộ phận pin · EV22 vận chuyển, kiểm tra pin · EV23 thiết bị sạc · EV24 cháy nổ khi sạc · EV25 tai nạn khi sạc (không VAT) · EV26 trách nhiệm với bên thứ ba khi sạc | | Thuế GTGT | Mọi tỷ lệ đã gồm VAT | Đã gồm VAT, trừ EV25 | | Rơ moóc | Có dòng biểu phí | PL02 không có dòng rơ moóc |"
     }
    ]
+  },
+  {
+   "ten": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "trang": [],
+   "hoi_dap": "người ngồi trên xe|lái xe.*tai nạn|tai nạn.*lái xe",
+   "trang_chinh": "",
+   "khong_ap_dung": [
+    "tai nan 24",
+    "suc khoe",
+    "hoc sinh",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "TÓM TẮT CHO KHÁCH",
+     "x": "Bảo hiểm tai nạn cho lái xe và người ngồi trên xe của anh/chị khi bị tai nạn lúc đang ở trên xe hoặc lên, xuống xe trong khi xe tham gia giao thông. · Người được bảo hiểm tử vong: DBV trả toàn bộ số tiền bảo hiểm của người đó. Bị thương: DBV trả theo Bảng tỷ lệ trả tiền thương tật. · Anh/chị chọn số tiền bảo hiểm cho mỗi người và số người được bảo hiểm. Phí từ 50.000 đồng/người/năm cho mức 50 triệu đồng/người. Phí không chịu thuế GTGT. · Có thể mua cho thời hạn ngắn hơn hoặc dài hơn 1 năm. · Trẻ em dưới 7 tuổi được hưởng đủ quyền lợi. · Đây là bảo hiểm tự nguyện, gợi ý mua thêm cùng TNDS hoặc vật chất xe, không bắt buộc. · Khác TNDS: TNDS bồi thường cho người khác bị xe mình gây thiệt hại; sản phẩm này trả tiền cho chính lái xe và người ngồi trên xe của mình. · Khi tai nạn: gọi ngay tổng đài 1900 96 96 90, báo công an, cứu người, giữ hiện trường; gửi thông báo bằng văn bản trong 5 ngày."
+    },
+    {
+     "h": "TÓM TẮT CHO KHÁCH › Thuật ngữ",
+     "x": "Số tiền bảo hiểm — Số tiền tối đa DBV trả cho mỗi người trong một vụ, anh/chị chọn khi mua · Số người được bảo hiểm — Số người ghi trên giấy chứng nhận; phí tính theo số người này · Bảng tỷ lệ thương tật — Bảng của DBV quy định mỗi loại thương tật được trả bao nhiêu % số tiền bảo hiểm · Thương tật tạm thời / vĩnh viễn — Bị thương rồi khỏi / bị tổn thương lâu dài, không hồi phục hoàn toàn"
+    },
+    {
+     "h": "AI MUA, AI ĐƯỢC BẢO HIỂM",
+     "x": "Người được bảo hiểm: lái xe và người được chở trên xe ô tô, theo số người ghi trên HĐ/GCN · Số tiền bảo hiểm do bên mua/chủ xe yêu cầu, ghi trên HĐ/GCN · Mua cùng GCN/HĐ với vật chất xe, TNDS (quy tắc kết hợp) hoặc mua riêng · Phạm vi: thiệt hại về tính mạng, sức khỏe do tai nạn khi đang ở trên xe, lên xuống xe trong quá trình xe đang tham gia giao thông · Chỉ là tai nạn: tử vong, bệnh tật không do tai nạn không thuộc phạm vi · Tử vong: trả toàn bộ số tiền bảo hiểm ghi trên HĐ/GCN · Thương tật, số tiền bảo hiểm đến 100 triệu đồng/người/vụ: trả theo Bảng tỷ lệ trả tiền thương tật · Thương tật, số tiền bảo hiểm trên 100 triệu đồng/người/vụ: tạm thời → chi phí y tế thực tế, hợp lý + chi phí bồi dưỡng tối đa 0,1% số tiền bảo hiểm/ngày trong thời gian điều trị, không vượt tỷ lệ trong Bảng; vĩnh viễn → theo Bảng · Số người thực tế trên xe (không tính trẻ dưới 7 tuổi) nhiều hơn số người được bảo hiểm: trả theo tỷ lệ số người được bảo hiểm / số người thực tế. (QX viết \"số chỗ ngồi được bảo hiểm\"; cách hiểu như nhau) · Trẻ em dưới 7 tuổi hưởng đầy đủ quyền lợi"
+    },
+    {
+     "h": "AI MUA, AI ĐƯỢC BẢO HIỂM",
+     "x": "EV25 (chỉ xe năng lượng xanh): tai nạn cho người ngồi trên xe và người thực hiện sạc pin do quá trình sạc (điện giật; cháy, nổ trạm sạc hoặc bộ pin; sập đổ, hỏng thiết bị sạc), mở rộng cả khi rời xe để sạc. Loại trừ thêm: trạm sạc, dây sạc, đấu nối sai chuẩn; tử vong do bệnh tật. Bồi thường theo Đ25. Chỉ mua được khi đã có sản phẩm tai nạn này"
+    },
+    {
+     "h": "LOẠI TRỪ · · QT, QX Đ23",
+     "x": "Loại trừ chung Điều 10 chỉ áp cho Phần II, III, VI, không áp cho Phần IV. Agent không dùng loại trừ của vật chất xe (ví dụ xe không có kiểm định) để nói người ngồi trên xe không được bồi thường. Khách hỏi xe hết hạn kiểm định → \"Không nằm trong loại trừ của sản phẩm này; chuyên viên bồi thường xem từng vụ.\" · · QT Đ10 tiêu đề, tr.9 in; QX Đ10 (mục lục)"
+    },
+    {
+     "h": "THỜI HẠN, HIỆU LỰC, THANH TOÁN PHÍ",
+     "x": "Hiệu lực từ thời điểm bắt đầu đến kết thúc ghi trên HĐ/GCN · Trách nhiệm bồi thường chỉ phát sinh sau khi bên mua đã đóng phí đầy đủ, đúng hạn · Thời hạn 1 năm, ngắn hơn hoặc dài hơn 1 năm (phí theo mục 6.2) · Không có thời gian chờ · Bán xe: HĐ mặc nhiên có hiệu lực với chủ xe mới, trừ khi chủ xe cũ yêu cầu chấm dứt · Bên mua phải báo DBV trong 05 ngày khi rủi ro thay đổi làm thay đổi cơ sở tính phí (ví dụ tăng số người được bảo hiểm)"
+    },
+    {
+     "h": "BIỂU PHÍ, CÁCH TÍNH, LÀM TRÒN › Biểu B1 – phí năm (12 tháng)",
+     "x": "Đến 100 triệu — 0,10% · Trên 100 triệu đến 500 triệu — 0,15% · Không chịu thuế GTGT – bảo hiểm liên quan đến con người thuộc đối tượng không chịu thuế (Luật 48/2024/QH15 Điều 5 khoản 8; Luật KDBH Điều 4 khoản 15: bảo hiểm sức khỏe gồm thương tật, tai nạn). Không ghi \"thuế suất 0%\". Báo giá chỉ có một dòng tổng phí; hóa đơn ghi \"Không chịu thuế GTGT\"."
+    },
+    {
+     "h": "BIỂU PHÍ, CÁCH TÍNH, LÀM TRÒN › Thời hạn khác 1 năm – BP Phụ lục 04",
+     "x": "Phụ lục 04 áp cho \"các loại hình bảo hiểm tự nguyện được nêu tại Phụ lục 01, Phụ lục 02, Phụ lục 03\"; Biểu B1 thuộc Phụ lục 03. · Dưới 30 ngày: phí = phí năm ÷ 12. · Dài hạn chẵn năm: 24 tháng = 190%, 36 tháng = 280%, 48 tháng = 370%, 60 tháng = 460% phí năm. · Các trường hợp còn lại: phí = phí năm × số ngày được bảo hiểm ÷ 365."
+    },
+    {
+     "h": "BIỂU PHÍ, CÁCH TÍNH, LÀM TRÒN › Ví dụ (tính bằng code 28/11/2026)",
+     "x": "5 người × 50 triệu (0,10%) — 250.000 — 20.833 — 30.822 — 136.986 — 475.000 — 700.000 · 5 người × 100 triệu (0,10%) — 500.000 — 41.667 — 61.644 — 273.973 — 950.000 — 1.400.000 · 7 người × 200 triệu (0,15%) — 2.100.000 — 175.000 — 258.904 — 1.150.685 — 3.990.000 — 5.880.000 · Đơn vị: đồng; không VAT."
+    },
+    {
+     "h": "BIỂU PHÍ, CÁCH TÍNH, LÀM TRÒN › EV25 (xe năng lượng xanh)",
+     "x": "EV25 không chịu thuế GTGT (tính như sản phẩm tai nạn; Luật 48/2024 Điều 5 khoản 8). Khác EV26 (TNDS tự nguyện khi sạc) vẫn tính VAT."
+    },
+    {
+     "h": "GIẤY CHỨNG NHẬN BẢO HIỂM",
+     "x": "GCN bản giấy hoặc bản điện tử; ghi số tiền bảo hiểm và số người được bảo hiểm · Anh/chị kiểm tra kỹ số tiền bảo hiểm, số người được bảo hiểm, thời hạn khi nhận GCN · Kê khai trung thực trên giấy yêu cầu; cố ý khai sai thì DBV có quyền hủy HĐ"
+    },
+    {
+     "h": "XỬ PHẠT",
+     "x": "Không áp dụng: đây là bảo hiểm tự nguyện, không có mức phạt nào khi không mua. · Câu cấm: \"Phải mua kèm TNDS\", \"không mua sẽ bị phạt\"."
+    },
+    {
+     "h": "KHI XẢY RA TAI NẠN – QUY TRÌNH TỪNG BƯỚC · · QT, QX Đ5 m5.2.7",
+     "x": "1 — Báo ngay DBV theo hotline trên GCN (tổng đài 1900 96 96 90) và công an nơi xảy ra tai nạn — Chủ xe, lái xe — Ngay · 2 — Cứu chữa người bị nạn, hạn chế thiệt hại; giữ hiện trường — Chủ xe, lái xe · 3 — Gửi thông báo tổn thất bằng văn bản cho DBV — Chủ xe — 05 ngày từ ngày xảy ra (trừ bất khả kháng) · 4 — Giữ lại toàn bộ giấy tờ khám, chữa bệnh, hóa đơn (mục 10) — Người bị nạn, gia đình · 5 — Nộp hồ sơ yêu cầu bồi thường — Chủ xe, người được bảo hiểm hoặc người thừa kế — Trong 01 năm (mục 11)"
+    },
+    {
+     "h": "HỒ SƠ BỒI THƯỜNG – CHECKLIST › Theo quy tắc",
+     "x": "Thông báo tổn thất và yêu cầu bồi thường (mẫu DBV) — Chủ xe · GCN và/hoặc HĐ bảo hiểm; các thỏa thuận khác bằng văn bản — Chủ xe · Giấy đăng ký xe; giấy phép lái xe của lái xe — Chủ xe · Biên bản hòa giải (nếu có); bản án, quyết định của Tòa án (nếu có) — Chủ xe · Hồ sơ công an (nếu công an giải quyết): phiếu nồng độ cồn, biên bản khám nghiệm hiện trường, sơ đồ, bản ảnh, thông báo kết quả điều tra — Chủ xe phối hợp DBV · Các tài liệu khác có liên quan (nếu có) — Theo hướng dẫn của DBV · Tài liệu về xe, lái xe nộp bản sao có xác nhận của cơ quan có thẩm quyền, hoặc bản sao có xác nhận của nhân viên DBV sau khi đối chiếu bản chính."
+    },
+    {
+     "h": "HỒ SƠ BỒI THƯỜNG – CHECKLIST › Chứng từ y tế và nhân thân",
+     "x": "Mọi trường hợp — Giấy chứng nhận thương tích hoặc giấy chứng thương; hồ sơ bệnh án hoặc trích sao bệnh án; giấy ra viện (nếu điều trị nội trú); giấy chứng nhận phẫu thuật (nếu có); kết quả chụp chiếu, xét nghiệm · Thương tật trả theo Bảng tỷ lệ (STBH đến 100 triệu/người; thương tật vĩnh viễn ở mọi mức) — Thêm: biên bản giám định tỷ lệ thương tật của cơ quan có thẩm quyền (khi thương tật vĩnh viễn hoặc DBV yêu cầu) · Thương tật tạm thời, STBH trên 100 triệu/người (trả chi phí y tế thực tế và bồi dưỡng 0,1% STBH/ngày) — Thêm: hóa đơn, biên lai, phiếu thu, bảng kê chi tiết chi phí điều trị; đơn thuốc, sổ khám bệnh; giấy tờ thể hiện số ngày điều trị (giấy ra viện, phiếu điều trị) · Tử vong — Trích lục khai tử hoặc giấy báo tử, hoặc văn bản xác nhận của công an, hoặc kết quả giám định pháp y; giấy tờ chứng minh quyền thừa kế hợp pháp · Người khác nhận tiền thay — Giấy ủy quyền hợp pháp · Chứng từ y tế nộp bản sao của cơ sở y tế, bản sao chứng thực, hoặc bản sao có xác nhận của DBV sau khi đối chiếu bản chính; DBV có thể yêu cầu bản gốc để đối chiếu. · Câu nói với khách: \"Hồ sơ thường gồm giấy chứng nhận thương tích, bệnh án hoặc giấy ra viện, hóa đơn điều trị (với mức bảo hiểm trên 100 triệu/người), giấy chứng tử và giấy tờ thừa kế khi tử vong. Chuyên viên bồi thường sẽ hướng dẫn đủ giấy tờ cho trường hợp của anh/chị; anh/chị giữ lại toàn bộ giấy tờ khám, chữa bệnh và hóa đơn.\" ("
+    },
+    {
+     "h": "THỜI HẠN NỘP HỒ SƠ, TRẢ TIỀN, TẠM ỨNG › Thời hạn yêu cầu bồi thường",
+     "x": "01 năm kể từ ngày xảy ra tai nạn. Thời gian bất khả kháng, trở ngại khách quan không tính vào thời hạn. Quá hạn, yêu cầu bồi thường không còn giá trị."
+    },
+    {
+     "h": "CHẤM DỨT, HOÀN PHÍ › Các trường hợp",
+     "x": "Khách đơn phương chấm dứt (văn bản), xe chưa phát sinh trách nhiệm bồi thường — Trong 15 ngày từ khi DBV nhận văn bản: hoàn 70% phí tương ứng thời gian còn lại · DBV đơn phương chấm dứt — Trong 15 ngày từ ngày phát hành thông báo: hoàn 100% phí thời gian còn lại · Bán xe — HĐ tự chuyển cho chủ xe mới; chủ xe cũ muốn chấm dứt thì làm như dòng \"khách đơn phương chấm dứt\""
+    },
+    {
+     "h": "CHẤM DỨT, HOÀN PHÍ › Thủ tục",
+     "x": "1. Khách gửi văn bản đề nghị chấm dứt qua kênh chính thức. · 2. Chi nhánh lập tờ trình; kế toán, bồi thường, Giám đốc Chi nhánh xác nhận (như VCX, BP Phần III mục I.3). · 3. DBV gửi Thông báo chấm dứt HĐBH (BM.XCG.07). Mẫu không có dòng số phí hoàn → báo số hoàn bằng văn bản riêng. · Tiền hoàn chỉ vào tài khoản của bên mua hoặc người được bên mua ủy quyền bằng văn bản; không hoàn qua cán bộ kinh doanh, đại lý, môi giới."
+    },
+    {
+     "h": "KHIẾU NẠI, TRANH CHẤP",
+     "x": "Kênh tiếp nhận: tổng đài 1900 96 96 90 (24/7); hotline DBV247 0869 656 561 · Thời hạn khiếu nại quyết định bồi thường: 90 ngày kể từ ngày nhận thông báo bồi thường của DBV; quá hạn DBV không giải quyết (trừ bất khả kháng) · Tranh chấp: thương lượng; không được thì giải quyết theo quy định pháp luật (quy tắc ghi Tòa án)"
+    },
+    {
+     "h": "Tai nạn lái xe và người ngồi trên xe ô tô › Khi nào chuyển chuyên viên (chatbot không tự trả lời, mời khách để lại số)",
+     "x": "Có người tử vong, thương tật nặng; khách hỏi tạm ứng. · Khách hỏi số tiền, tỷ lệ thương tật của một vụ cụ thể; không đồng ý kết quả giải quyết. · Tai nạn khi xe đang dừng, đỗ; tai nạn khi sạc pin có người bị thương (EV25). · Không xác định được loại động cơ để chọn quy tắc. · Số tiền bảo hiểm trên 500 triệu/người hoặc tổng trên 5 tỷ/vụ. · Khách chậm đóng, đóng thiếu phí; hỏi \"khoản chi phí hợp lý\"; muốn hủy riêng phần tai nạn trên GCN kết hợp; xe đã có bồi thường ở phần khác. · Hồ sơ cụ thể thiếu giấy tờ, khách hỏi giấy tờ ngoài danh mục 10.2; thời hiệu khởi kiện, tranh chấp. · Người nhà ngồi trên xe gia đình bị thương và khách hỏi TNDS (H1) – giải thích quyền lợi sản phẩm này nếu khách đã mua; phần TNDS chuyển chuyên viên. · Khiếu nại, phản ánh bị làm phiền, yêu cầu xóa dữ liệu cá nhân."
+    }
+   ]
+  },
+  {
+   "ten": "Cháy, nổ bắt buộc",
+   "trang": [
+    "^bao-hiem-chay-no.*\\.html$",
+    "^tin-tuc/.*chay-no.*\\.html$",
+    "^tin-tuc/danh-muc-44-co-so.*\\.html$",
+    "^tin-tuc/chung-cu-may-tang.*\\.html$"
+   ],
+   "hoi_dap": "cháy,? nổ",
+   "trang_chinh": "/bao-hiem-chay-no",
+   "khong_ap_dung": [
+    "xay dung",
+    "lap dat",
+    "o to",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt cho khách",
+     "x": "Cơ sở thuộc danh mục của Nhà nước (44 loại cơ sở, như chung cư từ 5 tầng, nhà ở kết hợp kinh doanh từ 200 m², nhà hàng từ 300 m², cửa hàng xăng dầu, nhà xưởng, kho) bắt buộc mua bảo hiểm cháy, nổ cho tài sản của cơ sở. · Bảo hiểm thiệt hại do cháy, nổ đối với nhà, công trình, máy móc, thiết bị và hàng hóa, vật tư của cơ sở. · Số tiền bảo hiểm tối thiểu là giá trị thị trường của tài sản tại thời điểm ký hợp đồng. · Phí = số tiền bảo hiểm × tỷ lệ phí theo loại hình cơ sở. Tỷ lệ phí không thấp hơn mức tối thiểu Nhà nước quy định (từ 0,05% đến 0,5%/năm), cộng VAT 10%. · Mỗi vụ tổn thất có mức khấu trừ (phần cơ sở tự chịu), ghi trên hợp đồng. · Khi xảy ra cháy, nổ: báo ngay cảnh sát PCCC (114) và tổng đài DBV 1900 96 96 90, cứu người, hạn chế thiệt hại."
+    },
+    {
+     "h": "Ai phải mua, điều kiện tham gia",
+     "x": "Cơ quan, tổ chức, cá nhân phải tham gia bảo hiểm cháy, nổ bắt buộc cho tài sản của cơ sở thuộc danh mục cơ sở phải mua · Danh mục cơ sở phải mua: 44 loại tại Phụ lục VII NĐ 105. NĐ 347 không sửa Phụ lục này · Nhóm hay gặp ở DBV247: chung cư, nhà tập thể từ 5 tầng hoặc từ 1.000 m² sàn (mục 1); cơ sở ăn uống, dịch vụ từ 300 m² (12); kinh doanh hàng hóa dễ cháy từ 200 m² (13); kinh doanh khí đốt tồn chứa trên 500 kg (15); cửa hàng xăng dầu (16); khách sạn, nhà nghỉ từ 3 tầng hoặc 500 m² (17); trụ sở làm việc từ 3 tầng hoặc 500 m² (19); nhà xưởng hạng A, B, C (25, 26); nhà xưởng hạng D, E từ 5.000 m³ hoặc 1.000 m² (27); kho hạng A, B, C từ 200 m² (28); nhà ở kết hợp sản xuất, kinh doanh có diện tích phục vụ kinh doanh từ 200 m² (44) · Cơ sở ngoài danh mục được khuyến khích tham gia · Mua tại doanh nghiệp bảo hiểm được phép triển khai · Đối tượng bảo hiểm là toàn bộ tài sản của cơ sở: (a) nhà, công trình và tài sản gắn liền, máy móc, thiết bị phục vụ sản xuất, kinh doanh, trừ nhà, công trình độc lập đạt tiêu chuẩn, quy chuẩn PCCC và có mức độ nguy hiểm cháy thấp; (b) hàng hóa, vật tư (gồm nguyên vật liệu, bán thành phẩm, thành phẩm) · Đối tượng và địa điểm bảo hiểm phải ghi rõ trong hợp đồng, giấy chứng nhận · Chi phí mua bảo hiểm được tính vào giá thành, chi phí kinh doanh (cơ sở sản xuất, kinh doanh) hoặc chi thường xuyên (cơ quan, đơn vị sự nghiệp)"
+    },
+    {
+     "h": "Ai phải mua, điều kiện tham gia",
+     "x": "Hồ sơ khách cung cấp khi yêu cầu bảo hiểm: giấy yêu cầu; danh mục tài sản và giá trị; văn bản thẩm duyệt, thẩm định thiết kế và nghiệm thu PCCC; biên bản kiểm tra PCCC gần nhất; sơ đồ mặt bằng; quy trình sản xuất; lịch sử tổn thất 5 năm; cơ sở có đang bị đình chỉ hoạt động không · Trách nhiệm của DBV chỉ phát sinh sau khi DBV chấp thuận giấy yêu cầu và ghi trong hợp đồng hoặc giấy chứng nhận"
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu",
+     "x": "DBV bồi thường thiệt hại xảy ra với đối tượng bảo hiểm phát sinh từ rủi ro cháy, nổ, trừ các trường hợp loại trừ (mục 4) · Số tiền bảo hiểm tối thiểu là giá trị tính thành tiền theo giá thị trường của tài sản tại thời điểm giao kết hợp đồng · Hàng hóa, vật tư được bảo hiểm phù hợp thời gian lưu trữ tại cơ sở · Số tiền bảo hiểm là giới hạn trách nhiệm tối đa của DBV trong toàn bộ thời hạn bảo hiểm · Số tiền bồi thường không vượt số tiền bảo hiểm của tài sản đó, trừ đi giảm trừ (mục 9) · Căn cứ bồi thường: giá thị trường của tài sản tại thời điểm, nơi xảy ra tổn thất và mức thiệt hại thực tế · Bảo hiểm dưới giá trị (số tiền bảo hiểm thấp hơn giá thị trường): bồi thường theo tỷ lệ số tiền bảo hiểm / giá thị trường · Hình thức bồi thường: sửa chữa, thay thế hoặc trả tiền; không thỏa thuận được thì trả tiền"
+    },
+    {
+     "h": "Loại trừ",
+     "x": "a) Động đất, núi lửa phun hoặc những biến động khác của thiên nhiên. b) Thiệt hại do biến cố về chính trị, an ninh và trật tự an toàn xã hội gây ra. c) Tài sản bị đốt cháy, làm nổ theo quyết định của cơ quan nhà nước có thẩm quyền. d) Tài sản tự lên men hoặc tự tỏa nhiệt; tài sản chịu tác động của một quá trình xử lý có dùng nhiệt. đ) Sét đánh trực tiếp vào tài sản được bảo hiểm nhưng không gây cháy, nổ. e) Nguyên liệu vũ khí hạt nhân gây cháy, nổ. g) Máy móc, thiết bị điện hay bộ phận của thiết bị điện bị thiệt hại do chịu tác động trực tiếp của việc chạy quá tải, quá áp lực, đoản mạch, tự đốt nóng, hồ quang điện, rò điện do bất kỳ nguyên nhân nào, kể cả do sét đánh. h) Thiệt hại do hành động cố ý gây cháy, nổ của người được bảo hiểm; do cố ý vi phạm quy định PCCC và là nguyên nhân trực tiếp gây cháy, nổ. i) Thiệt hại đối với dữ liệu, phần mềm và chương trình máy tính. k) Thiệt hại do đốt rừng, bụi cây, đồng cỏ hoặc đốt cháy với mục đích làm sạch đồng ruộng, đất đai. · Thêm: tổn thất do hao mòn tự nhiên hoặc bản chất vốn có của tài sản (Luật KDBH Điều 50); khoản tiền phát sinh, tăng thêm do gian lận bảo hiểm (NĐ 67 Điều 4 khoản 8). Cơ sở hạt nhân: loại trừ do các bên thỏa thuận (Điều 25 khoản 3) · CV."
+    },
+    {
+     "h": "Loại trừ",
+     "x": "Lưu ý: điểm g chỉ nói về chính máy móc, thiết bị điện bị hư do chập, quá tải. Khi khách hỏi \"chập điện gây cháy lan có được bồi thường không\": CV. Không viết \"chập điện không được bồi thường\"."
+    },
+    {
+     "h": "Thời hạn, hiệu lực, thanh toán phí",
+     "x": "NĐ 67 không quy định thời hạn tối thiểu, tối đa cho cháy, nổ bắt buộc. Thời hạn do hai bên thỏa thuận, ghi trên giấy chứng nhận; thời hạn khác 1 năm tính phí theo ngày (mục 6.3) · Phí coi là đã thanh toán khi tiền vào tài khoản DBV, có xác nhận chuyển tiền của ngân hàng, hoặc có biên lai thu tiền mặt của DBV · Trong thời hạn bảo hiểm, thay đổi tài sản, địa điểm hoặc tình trạng làm tăng rủi ro: báo DBV bằng văn bản để sửa đổi và điều chỉnh phí; không báo hoặc không đồng ý điều chỉnh, DBV có quyền đơn phương chấm dứt"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Công thức",
+     "x": "Phí bảo hiểm tối thiểu = số tiền bảo hiểm tối thiểu × tỷ lệ phí tối thiểu theo loại hình cơ sở. DBV và bên mua thỏa thuận tỷ lệ phí không thấp hơn tỷ lệ tối thiểu (NĐ 105 PL VI mục I.1). · Tỷ lệ phí và phí trong Phụ lục VI chưa bao gồm thuế GTGT."
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Tỷ lệ phí tối thiểu/năm và loại khấu trừ",
+     "x": "1 — Trụ sở làm việc, nhà làm việc từ 3 tầng hoặc 500 m² — M — 0,05% · 2.1 — Chung cư, nhà tập thể, nhà đa năng, hỗn hợp có sprinkler — M — 0,05% · 2.2 — Như 2.1, không có sprinkler — M — 0,1% · 3–8 — Nhà trẻ, trường học, cơ sở nghiên cứu, bệnh viện, phòng khám, cơ sở trợ giúp xã hội — M — 0,05% · 9 — Karaoke, vũ trường, vui chơi giải trí, biểu diễn nghệ thuật — N — 0,4% · 10 — Thủy cung — M — 0,05% · 11 — Nhà hát, rạp chiếu phim, rạp xiếc — M — 0,1% · 12, 13 — Sân vận động; nhà thi đấu, cơ sở thể thao — M — 0,06% · 14.1 — Chợ — N — 0,5% · 14.2 — Trung tâm thương mại — M — 0,06% · 14.3 — Siêu thị — M — 0,08% · 14.4 — Cơ sở ăn uống, dịch vụ khác từ 300 m² — M — 0,15% · 15 — Kinh doanh hàng hóa dễ cháy từ 200 m² — M — 0,08% · 16 — Kinh doanh hàng hóa khó cháy, không cháy đựng trong bao bì dễ cháy từ 1.000 m² — M — 0,1% · 17 — Kinh doanh khí đốt tồn chứa trên 500 kg — N — 0,3% · 18 — Cửa hàng xăng dầu — N — 0,3% · 19.1 — Khách sạn, nhà nghỉ, lưu trú có sprinkler — M — 0,05% · 19.2 — Như 19.1, không có sprinkler — M — 0,1% · 20 — Bưu điện, bưu chính, viễn thông — M — 0,075% · 21.1 — Nhà máy lọc, hóa dầu, chế biến khí, nhiên liệu sinh học — N — 0,35% · 21.2 — Kho dầu mỏ, khí hóa lỏng, trạm chiết nạp, phân phối khí — N — 0,3% · 22.1 — Nhiệt điện, điện rác, điện mặt trời trên bờ — N — 0,15% · 22.2 — Thủy điện và nhà máy điện khác — N — 0,12%"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Tỷ lệ phí tối thiểu/năm và loại khấu trừ",
+     "x": "22.3 — Điện gió ngoài khơi, điện mặt trời trên mặt nước — N — 0,5% · 22.4 — Điện gió trên bờ — N — 0,35% · 22.5 — Trạm biến áp từ 110 kV — N — 0,2% · 23 — Sản xuất, kho vật liệu nổ, vũ khí, công cụ hỗ trợ — N — 0,5% · 24.1 — Thư viện, bảo tàng, nhà trưng bày — M — 0,075% · 24.2 — Nhà triển lãm — M — 0,12% · 24.3 — Trung tâm hội nghị — M — 0,1% · 25–29 — Cảng cá, cảng và bến thủy, bến xe, trung tâm đăng kiểm, trạm dừng nghỉ, cảng cạn, nhà ga cáp treo — M — 0,1% · 30 — Nhà ga, đề-pô đường sắt — N — 0,12% · 31 — Nhà ga, công trình thuộc cảng hàng không — M — 0,08% · (không số) — Hầm đường ô tô, đường sắt từ 500 m — N — 0,12% · 32 — Sửa chữa, bảo dưỡng xe cơ giới từ 500 m²; sửa chữa tàu từ 1.000 m² — N — 0,15% · 33 — Nhà để xe, trưng bày ô tô, xe máy từ 500 m² — N — 0,12% · 34 — Nhà máy nước, xử lý chất thải — N — 0,12% · 35.1a — Sản xuất công nghiệp hạng A, B; hạng C trừ dệt may, gỗ, giày, giấy — N — 0,2% · 35.1b — Sản xuất dệt may — N — 0,25% · 35.1c — Sản xuất gỗ (kể cả mây tre, hương, vàng mã, than củi) — N — 0,5% · 35.1d — Sản xuất giày — N — 0,35% · 35.1đ — Sản xuất giấy, bao bì carton, tã, băng vệ sinh, mút xốp — N — 0,35% · 35.2 — Sản xuất công nghiệp hạng D, E từ 5.000 m³ hoặc 1.000 m² — M — 0,15% · 36.1a — Kho dự trữ quốc gia, kho hạng A, B; kho hạng C từ 200 m² (độc lập) — N — 0,2% · 36.1b — Kho bông vải sợi, len dạ, sản phẩm dệt (độc lập) — N — 0,25%"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Tỷ lệ phí tối thiểu/năm và loại khấu trừ",
+     "x": "36.1c — Kho giấy, bìa, bao bì (độc lập) — N — 0,35% · 36.1d — Kho đồ gỗ, sản phẩm gỗ (độc lập) — N — 0,5% · 36.2 — Kho hạng D, E từ 5.000 m³ hoặc 1.000 m² (độc lập) — M — 0,1% · 37 — Nhà ở kết hợp sản xuất, kinh doanh từ 200 m² phục vụ kinh doanh — N — 0,15%"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Thời hạn khác 1 năm",
+     "x": "Phí phải nộp = phí năm theo danh mục ÷ 365 × số ngày được bảo hiểm."
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › DBV có được tăng, giảm phí?",
+     "x": "NĐ 105 bãi bỏ quyền doanh nghiệp tăng hoặc giảm tối đa 25% phí (NĐ 105 Điều 44 khoản 1 điểm d). Tỷ lệ phí được thỏa thuận nhưng không thấp hơn tỷ lệ tối thiểu PL VI. · Phần bắt buộc báo giá theo biểu phí NĐ 105, không thấp hơn tỷ lệ tối thiểu PL VI . Cột \"Tỷ lệ phí THVC\" của PL2 chỉ dùng cho bảo hiểm tự nguyện (M3 đã đóng). Ô \"% giảm phí\" trên bản chào phí: xem M4."
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Thuế GTGT và làm tròn",
+     "x": "VAT 10% cộng trên phí: bảo hiểm tài sản không thuộc nhóm không chịu thuế, nên áp dụng thuế suất 10% (Luật 48/2024 Điều 5 khoản 8; Điều 9 khoản 3)"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Mức khấu trừ",
+     "x": "Loại M: tối đa 1% số tiền bảo hiểm, không thấp hơn bảng dưới. · Loại N: tối đa 10% số tiền bảo hiểm, không thấp hơn bảng dưới. · Đến 2.000 — 4 · Trên 2.000 đến 10.000 — 10 · Trên 10.000 đến 50.000 — 20 · Trên 50.000 đến 100.000 — 40 · Trên 100.000 đến 200.000 — 60 · Trên 200.000 — 100 · Số tiền bảo hiểm thấp (loại M dưới 400 triệu, loại N dưới 40 triệu): 1% hoặc 10% số tiền bảo hiểm nhỏ hơn mức sàn, nên áp mức sàn. Điểm c ghi \"Trong mọi trường hợp … không thấp hơn\" bảng sàn; số tiền bảo hiểm đến 2.000 triệu thì khấu trừ 4 triệu đồng"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Ví dụ tính phí (đã chạy code, mục \"Kết quả tự kiểm tra\")",
+     "x": "Chung cư không sprinkler (2.2), 1 năm — 50 tỷ — 0,1% — 50.000.000 — 5.000.000 — 55.000.000 — 20 – 500 triệu · Nhà ở kết hợp kinh doanh (37), 1 năm — 3 tỷ — 0,15% — 4.500.000 — 450.000 — 4.950.000 — 10 – 300 triệu · Cửa hàng xăng dầu (18), 1 năm — 5 tỷ — 0,3% — 15.000.000 — 1.500.000 — 16.500.000 — 10 – 500 triệu · Cửa hàng xăng dầu (18), 180 ngày — 5 tỷ — 0,3% — 7.397.260 — 739.726 — 8.136.986 — 10 – 500 triệu · Xưởng gỗ (35.1c), 1 năm — 10 tỷ — 0,5% — 50.000.000 — 5.000.000 — 55.000.000 — 10 triệu – 1 tỷ"
+    },
+    {
+     "h": "Giấy chứng nhận, bản điện tử",
+     "x": "DBV phải cấp giấy chứng nhận bảo hiểm cháy, nổ bắt buộc cho bên mua · Giấy chứng nhận điện tử phải tuân thủ Luật Giao dịch điện tử và có đủ nội dung như bản giấy"
+    },
+    {
+     "h": "Xử phạt khi không mua hoặc mua không đúng",
+     "x": "Mua không đủ đối tượng bảo hiểm hoặc không đúng mức phí theo quy định — 10 – 15 triệu đồng — 20 – 30 triệu đồng · Không mua, cơ sở có nguy hiểm về cháy, nổ thuộc nhóm 2 — 30 – 40 triệu đồng — 60 – 80 triệu đồng · Không mua, cơ sở thuộc nhóm 1 — 40 – 50 triệu đồng — 80 – 100 triệu đồng · Biện pháp khắc phục: buộc mua bảo hiểm cháy, nổ bắt buộc theo quy định"
+    },
+    {
+     "h": "Khi xảy ra cháy, nổ – quy trình từng bước",
+     "x": "1 — Báo ngay cơ quan cảnh sát PCCC; cứu chữa, bảo vệ tài sản, hạn chế thiệt hại; không được từ bỏ tài sản — Cơ sở — Ngay · 2 — Báo ngay DBV bằng phương tiện liên lạc: tổng đài 1900 96 96 90 (24/7, có ghi âm) — Bên mua — Ngay. Hợp đồng DBV: trong 24 giờ · 3 — Gửi thông báo tổn thất bằng văn bản — Bên mua — Báo DBV trong 72 giờ; văn bản chính thức trong 14 ngày kể từ ngày xảy ra tổn thất — Câu nói với khách: \"Anh/chị báo DBV trong 72 giờ, sau đó gửi văn bản thông báo chính thức trong 14 ngày kể từ ngày xảy ra tổn thất.\" · 4 — DBV cử giám định viên đến hiện trường; chi phí giám định do DBV trả; không thống nhất thì thuê giám định độc lập — DBV — Hợp đồng DBV: trong 72 giờ từ khi nhận thông báo · 5 — Tổn thất do người khác gây ra: báo DBV, làm thủ tục bảo lưu quyền đòi người đó; chuyển quyền đòi cho DBV sau khi được bồi thường — Bên mua · 6 — Thu thập, gửi hồ sơ phần của mình (mục 10) — Bên mua — Trong 01 năm (mục 11)"
+    },
+    {
+     "h": "Hồ sơ bồi thường – checklist",
+     "x": "1 — Văn bản yêu cầu bồi thường của bên mua — Bên mua — NĐ 67 Điều 29 khoản 1 · 2 — Hợp đồng bảo hiểm, giấy chứng nhận bảo hiểm — Bên mua — khoản 2 · 3 — Biên bản kiểm tra về PCCC của cơ quan Công an tại thời điểm gần nhất trước sự kiện (bản sao) — Bên mua — khoản 3; NĐ 105 Điều 44 khoản 1 điểm e · 4 — Biên bản giám định của DBV hoặc người được DBV ủy quyền — DBV — khoản 4 · 5 — Văn bản kết luận hoặc thông báo nguyên nhân vụ cháy, nổ của cơ quan có thẩm quyền (bản sao), hoặc bằng chứng chứng minh nguyên nhân — Bên mua — khoản 5 · 6 — Bản kê khai thiệt hại và giấy tờ chứng minh: báo giá sửa chữa, thay thế; hóa đơn, chứng từ — Bên mua — khoản 6; Hợp đồng DBV Điều 7 · 7 — Tài liệu khác: sổ sách kế toán, sổ theo dõi xuất nhập vật tư, tài sản — Bên mua — Hợp đồng DBV Điều 7 (thêm so với NĐ 67) · 8 — Giấy tờ khác DBV yêu cầu bằng văn bản (nếu có) — Bên mua — Hợp đồng DBV Điều 7 (thêm so với NĐ 67)"
+    },
+    {
+     "h": "Thời hạn nộp hồ sơ, trả tiền bồi thường › Nộp hồ sơ",
+     "x": "01 năm kể từ ngày xảy ra sự kiện bảo hiểm; thời gian bất khả kháng, trở ngại khách quan không tính (Luật KDBH Điều 30 khoản 1). · Không biết thời điểm xảy ra: tính từ ngày biết (Điều 30 khoản 2)."
+    },
+    {
+     "h": "Chấm dứt, hoàn phí",
+     "x": "Hết thời hạn; hai bên thỏa thuận chấm dứt trước hạn; không đóng phí đúng hạn; trường hợp khác theo luật — Hợp đồng chấm dứt"
+    },
+    {
+     "h": "Khiếu nại, tranh chấp",
+     "x": "Kênh tiếp nhận: tổng đài 1900 96 96 90 (24/7, có ghi âm); hotline DBV247 0869 656 561 · Tranh chấp: thương lượng; không được thì hòa giải, Trọng tài hoặc Tòa án theo thỏa thuận trong hợp đồng. Mẫu hợp đồng DBV chọn Tòa án có thẩm quyền tại Việt Nam"
+    },
+    {
+     "h": "Cháy, nổ bắt buộc › Khi nào chuyển chuyên viên (chatbot không tự trả lời, mời khách để lại số)",
+     "x": "Xác định cơ sở cụ thể có thuộc danh mục phải mua, thuộc nhóm phí nào, nhóm nguy hiểm 1 hay 2; cơ sở nhiều nhà, công trình khác tính chất. · Khách hỏi nhà của mình có được loại ra vì \"nguy hiểm cháy thấp\" (theo kết luận của cơ quan Cảnh sát PCCC, P1). · Cơ sở chưa có văn bản thẩm định, thẩm duyệt thiết kế hoặc nghiệm thu PCCC; cơ sở đang bị tạm đình chỉ, đình chỉ. · Tổng số tiền bảo hiểm tại một địa điểm từ 1.000 tỷ đồng; cơ sở hạt nhân; cơ sở CAT 4, CAT 5 (mức khấu trừ theo QĐ 50, M13). · Không xác định được giá thị trường tài sản; khách muốn mua dưới giá trị; bảo hiểm trùng. · Ngành DBV không khai thác hoặc khai thác có kiểm soát (mục 17), ví dụ karaoke, vũ trường, xưởng mây tre, sản xuất hương, vàng mã; hộ kinh doanh có bảo hiểm hàng hóa. · Mọi câu hỏi về vụ tổn thất cụ thể: số tiền bồi thường, giảm trừ, chập điện, nguyên nhân cháy, thời hạn trả tiền. · Khách muốn hủy, chấm dứt, đòi hoàn phí; chậm đóng phí; đóng phí nhiều kỳ; khôi phục hiệu lực. · Khiếu nại, tranh chấp, hỏi thời hiệu khởi kiện; yêu cầu xóa dữ liệu cá nhân. · Khách muốn mua trực tuyến qua DBV247 khi chưa có quy trình cấp đơn online (X1)."
+    }
+   ]
+  },
+  {
+   "ten": "Mọi rủi ro tài sản",
+   "trang": [
+    "^tin-tuc/bao-hiem-moi-rui-ro-tai-san.*\\.html$"
+   ],
+   "hoi_dap": "mọi rủi ro tài sản|all risk",
+   "trang_chinh": "/tin-tuc/bao-hiem-moi-rui-ro-tai-san-la-gi",
+   "khong_ap_dung": [
+    "xay dung",
+    "lap dat",
+    "cong trinh",
+    "o to",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt cho khách",
+     "x": "Bảo hiểm mọi rủi ro tài sản bảo vệ nhà xưởng, tòa nhà, máy móc thiết bị và hàng hóa của doanh nghiệp, tại địa điểm ghi trong hợp đồng, trước tổn thất vật chất bất ngờ do bất kỳ nguyên nhân nào không bị loại trừ trong quy tắc. · Khác với bảo hiểm cháy, nổ bắt buộc (chỉ cháy, nổ), sản phẩm này bảo vệ rộng hơn, nhưng vẫn có danh sách loại trừ và mức khấu trừ. · Cơ sở thuộc diện phải mua cháy, nổ bắt buộc có thể mua chung trong một hợp đồng hai phần: phần cháy, nổ bắt buộc và phần mọi rủi ro tài sản mở rộng. · Bồi thường tối đa bằng số tiền bảo hiểm của từng hạng mục, sau khi trừ mức khấu trừ; khai số tiền bảo hiểm thấp hơn giá trị thật thì bồi thường theo tỷ lệ. · Phí = số tiền bảo hiểm × tỷ lệ phí theo nhóm ngành nghề, cộng VAT 10%. Chuyên viên DBV lập bản chào phí chính thức sau khi đánh giá rủi ro. · Khi có tổn thất: báo ngay cảnh sát PCCC (nếu cháy, nổ), công an (nếu trộm cắp, phá hoại) và tổng đài DBV 1900 96 96 90."
+    },
+    {
+     "h": "Ai được mua, tài sản nào được nhận bảo hiểm",
+     "x": "Người được bảo hiểm: tổ chức, cá nhân có tài sản tại địa điểm ghi trong hợp đồng. Mẫu DBV dành cho doanh nghiệp (người mua ghi mã số thuế, người đại diện) · Tài sản được bảo hiểm chia 3 hạng mục: nhà xưởng/tòa nhà (vật kiến trúc); máy móc thiết bị, công cụ dụng cụ; hàng hóa. Bắt buộc bóc tách số tiền bảo hiểm theo từng hạng mục trong Danh mục tài sản · Tài sản không nhận bảo hiểm theo quy tắc (trừ khi được xác nhận riêng): tiền, séc, chứng khoán, đồ trang sức, đá quý, kim loại quý, tác phẩm nghệ thuật; hàng ký gửi, chứng từ, sổ sách, dữ liệu máy tính, khuôn mẫu, bản thiết kế, chất nổ · Tài sản loại trừ tuyệt đối theo quy tắc: xe cơ giới có biển, tàu, máy bay; tài sản đang vận chuyển ngoài địa điểm; công trình đang xây dựng, lắp đặt, phá dỡ; đất đai, đường, cầu, đê, đập, giếng, đường ống, mỏ, tài sản ngoài khơi; vật nuôi, cây trồng; tài sản đã có đơn bảo hiểm riêng · Điều kiện để DBV xem xét: khai báo trung thực; cung cấp hồ sơ PCCC; không đang bị đình chỉ hoạt động do vi phạm PCCC (câu hỏi trong giấy yêu cầu) · Trách nhiệm của DBV chỉ phát sinh sau khi DBV chấp thuận giấy yêu cầu và ghi trong hợp đồng hoặc giấy chứng nhận"
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu › Phạm vi \"mọi rủi ro\" – phần Thiệt hại vật chất",
+     "x": "DBV bồi thường khi tài sản được bảo hiểm tại địa điểm được bảo hiểm bị tổn thất, phá hủy hoặc thiệt hại về vật chất bất ngờ do bất kỳ nguyên nhân nào không bị loại trừ, xảy ra trong thời hạn bảo hiểm · Cách giải thích dễ hiểu: hợp đồng không liệt kê rủi ro được bảo hiểm; mọi nguyên nhân đều được bảo hiểm trừ những nguyên nhân và tài sản bị loại trừ (mục 5) · DBV bồi thường giá trị tài sản tại thời điểm tổn thất hoặc phần giá trị thiệt hại; DBV có thể chọn thay thế hoặc phục hồi tài sản · Trách nhiệm của DBV mỗi vụ và cả thời hạn không vượt: (i) số tiền bảo hiểm từng hạng mục hoặc tổng; (ii) giới hạn trách nhiệm ghi trong hợp đồng · Số tiền bảo hiểm là giới hạn trách nhiệm tối đa trong toàn bộ thời hạn bảo hiểm · Sửa chữa, thay thế chỉ đến mức hợp lý theo điều kiện thực tế; không vượt chi phí khôi phục về tình trạng lúc xảy ra tổn thất và không vượt số tiền bảo hiểm · Căn cứ bồi thường: giá thị trường tại thời điểm, nơi xảy ra tổn thất và mức thiệt hại thực tế; hình thức: sửa chữa, thay thế hoặc trả tiền"
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu › Giá trị bảo hiểm, số tiền bảo hiểm, dưới giá trị, trên giá trị",
+     "x": "Giấy yêu cầu và danh mục tài sản ghi cả giá trị tài sản và số tiền bảo hiểm cho từng hạng mục · Bảo hiểm dưới giá trị: nếu giá trị tài sản lúc tổn thất lớn hơn số tiền bảo hiểm, người được bảo hiểm tự chịu phần tổn thất theo tỷ lệ; có từ 2 hạng mục trở lên thì áp riêng từng hạng mục · Ví dụ dễ hiểu: nhà xưởng trị giá 10 tỷ, mua 8 tỷ, thiệt hại 1 tỷ → bồi thường 8/10 × 1 tỷ = 800 triệu, rồi trừ khấu trừ"
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu › Phần Gián đoạn kinh doanh (bán kèm – luôn chuyển chuyên viên)",
+     "x": "Bảo hiểm thiệt hại tài chính khi kinh doanh tại địa điểm bị gián đoạn do thiệt hại vật chất thuộc phạm vi bảo hiểm"
+    },
+    {
+     "h": "Quan hệ với bảo hiểm cháy, nổ bắt buộc",
+     "x": "MRRTS không thay thế bảo hiểm cháy, nổ bắt buộc. Cơ sở thuộc danh mục phải mua (PL VII NĐ 105) vẫn phải có phần cháy, nổ bắt buộc theo điều kiện, phí, số tiền bảo hiểm của Nghị định · Hai sản phẩm bổ trợ nhau và có thể ghép trong một hợp đồng: Phần 1 cháy, nổ bắt buộc; Phần 2 MRRTS – Thiệt hại vật chất; Phần 3 Gián đoạn kinh doanh (nếu có). Mục đích: mở rộng bảo vệ ngoài cháy, nổ cho khách · Trong hợp đồng ghép: phí, VAT, mức khấu trừ ghi từng dòng riêng cho cháy, nổ bắt buộc, thiệt hại vật chất, gián đoạn kinh doanh · Mức khấu trừ của rủi ro thuộc phạm vi cháy, nổ bắt buộc không vượt mức tối đa của pháp luật về cháy, nổ bắt buộc · Cơ sở không thuộc danh mục bắt buộc: mua MRRTS riêng (hợp đồng MRRTS 2 bên/3 bên)"
+    },
+    {
+     "h": "Loại trừ › Nguyên nhân bị loại trừ (QĐ 486 phần I – đọc ảnh tr. 2–5/9)",
+     "x": "1. Lỗi thiết kế, nguyên vật liệu khuyết tật, tay nghề kém, khuyết tật ẩn tì, nội tì, xuống cấp, biến dạng, hao mòn tự nhiên (1.1 a); gián đoạn cấp nước, khí, điện, nhiên liệu, hư hỏng hệ thống xử lý chất thải (1.1 b) – trừ tổn thất hậu quả do nguyên nhân không bị loại trừ. · 2. Sụp đổ, rạn nứt tòa nhà; ăn mòn, han gỉ, thay đổi nhiệt độ, độ ẩm, nấm mốc, co ngót, bay hơi, ô nhiễm, thay đổi màu sắc, mùi vị, sâu mọt, côn trùng, trầy xước (1.2) – trừ khi là hậu quả trực tiếp của thiệt hại do nguyên nhân không bị loại trừ. · 3. Trộm cắp – trừ trộm cắp trong tòa nhà có dùng bạo lực, vũ lực để đột nhập hoặc tẩu thoát (1.3 a); gian lận, không trung thực (b); mất không rõ nguyên nhân, thiếu hụt kiểm kê, sai sót sổ sách (c); nứt, vỡ, quá nhiệt nồi hơi, bình áp lực, đường ống (d); hư hỏng cơ khí, điện của máy móc thiết bị (e); vỡ, tràn nước khi địa điểm bỏ trống (f). · 4. Xói mòn bờ sông, bờ biển; lún, sạt lở đất; lún nền công trình mới; gió, mưa, bão, lũ, lụt, cát bụi tác động tài sản di chuyển được để ngoài trời hoặc trong nhà không che chắn, tường rào, cổng; đông đặc vật liệu nấu chảy (1.4). · 5. Hành động cố ý của người được bảo hiểm (2.1); ngừng việc, chậm trễ, mất thị trường, thiệt hại gián tiếp, hậu quả (2.2). · 6. Chiến tranh, nội chiến, bạo động dẫn tới nổi dậy, khủng bố, tịch thu, quốc hữu hóa, phá hủy theo lệnh cơ quan công quyền (3.1–3.5). · 7. Vũ khí hạt nhân, phóng xạ (4)."
+    },
+    {
+     "h": "Loại trừ › Tài sản bị loại trừ",
+     "x": "Xem mục 2 (QĐ 486 phần II.1–II.3). Thêm: kính tấm cố định; thủy tinh, đồ sứ, đá cẩm thạch, vật dễ vỡ; thiết bị điện tử, máy tính – nhưng vẫn được bảo hiểm nếu tổn thất do cháy, sét, nổ, máy bay rơi, bạo động, đình công, hành động ác ý, xe hoặc súc vật đâm va, động đất, bão, lũ, lụt, vỡ tràn nước (II.1.2–1.4) . Tài sản thuộc phạm vi bảo hiểm hàng hải (II.4); nổ, vỡ nồi hơi, bình áp lực (II.5) ."
+    },
+    {
+     "h": "Loại trừ › Loại trừ theo hợp đồng mẫu DBV và điều khoản bổ sung bắt buộc",
+     "x": "Cơ sở chưa được nghiệm thu, bàn giao hoặc đưa vào sử dụng; tổn thất xảy ra trước khi giao kết, trước ngày hiệu lực; không đóng phí đầy đủ, đúng hạn · 12 điều khoản bổ sung bắt buộc cho mọi đơn tài sản: trừng phạt thương mại; loại trừ khủng bố NMA 2921; chiến tranh, nội chiến LRMA–G51; ô nhiễm, nhiễm bẩn; năng lượng hạt nhân NMA 1975; làm rõ thiệt hại tài sản; amiăng; bệnh truyền nhiễm LMA5394; an ninh mạng LMA5410; cam kết có bảo vệ 24/24; cam kết tuân thủ PCCC; cấm vận"
+    },
+    {
+     "h": "Thời hạn bảo hiểm, hiệu lực, đóng phí",
+     "x": "Thời hạn bảo hiểm không quá 12 tháng; vượt 12 tháng phải có \"Điều khoản xem xét và đánh giá lại tài sản hàng năm\" · Hiệu lực từ ngày ghi trong hợp đồng; trách nhiệm DBV chỉ phát sinh sau khi DBV chấp thuận · Đóng phí tiền mặt hoặc chuyển khoản, một hoặc nhiều kỳ; phí coi là đã đóng khi tiền vào tài khoản DBV, có xác nhận ngân hàng hoặc biên lai · Hiệu lực với tài sản chấm dứt (trừ khi DBV chấp thuận bằng sửa đổi bổ sung trước tổn thất): thay đổi kinh doanh làm tăng rủi ro; tòa nhà không có người sử dụng trên 30 ngày liên tục; di chuyển tài sản khỏi địa điểm; chuyển quyền lợi cho người khác (quy tắc ghi \"hiệu lực bảo hiểm đối với tài sản bị thiệt hại sẽ chấm dứt\") · Hiệu lực bản chào phí: 30 ngày kể từ ngày ký"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT › Thuế GTGT và làm tròn",
+     "x": "VAT 10% cộng trên phí (bảo hiểm tài sản không thuộc nhóm không chịu thuế) (Luật 48/2024 Điều 5 khoản 8, Điều 9 khoản 3)"
+    },
+    {
+     "h": "Hồ sơ tham gia, đánh giá rủi ro, chứng từ bảo hiểm",
+     "x": "Khách cung cấp: giấy yêu cầu (ký, đóng dấu); danh mục tài sản (giá trị, STBH từng hạng mục); thẩm duyệt thiết kế và văn bản nghiệm thu PCCC; biên bản kiểm tra PCCC gần nhất; sơ đồ mặt bằng; quy trình sản xuất; lịch sử tổn thất 5 năm; hợp đồng bảo hiểm khác (nếu có) · Khách tạo điều kiện để DBV khảo sát, đánh giá tài sản trước và trong thời hạn bảo hiểm · Bộ hợp đồng gửi khách: hợp đồng; giấy chứng nhận cháy, nổ bắt buộc (nếu có); giấy chứng nhận bảo hiểm; giấy yêu cầu; danh mục tài sản; quy tắc; nội dung điều khoản bổ sung; phụ lục (nếu có) · Quy tắc cung cấp bằng văn bản hoặc qua mã QR trên hợp đồng"
+    },
+    {
+     "h": "Thông báo tổn thất, hồ sơ bồi thường › Khi xảy ra tổn thất – từng bước",
+     "x": "1 — Thực hiện ngay biện pháp giảm thiểu tổn thất, thu hồi tài sản; không từ bỏ tài sản — Ngay · 2 — Báo cảnh sát PCCC (cháy, nổ); báo công an nếu trộm cắp, nghi trộm cắp, hành động ác ý — Ngay · 3 — Báo DBV qua tổng đài 1900 96 96 90, sau đó bằng văn bản — Quy tắc: \"ngay lập tức\" bằng văn bản. Hợp đồng mẫu: liên lạc trong 24 giờ, văn bản trong 72 giờ — Câu nói với khách: \"Anh/chị báo ngay cho DBV qua tổng đài, sau đó gửi thông báo bằng văn bản theo thời hạn ghi trong hợp đồng\" · 4 — DBV cử giám định viên đến hiện trường — Hợp đồng: 72 giờ từ khi nhận thông báo · 5 — Gửi giấy yêu cầu bồi thường kèm bảng kê hạng mục và giá trị thiệt hại; thông tin hợp đồng bảo hiểm khác — Quy tắc: trong 30 ngày (hoặc lâu hơn nếu DBV đồng ý bằng văn bản) · 6 — Bảo lưu quyền đòi người thứ ba gây ra thiệt hại; chuyển quyền cho DBV"
+    },
+    {
+     "h": "Thông báo tổn thất, hồ sơ bồi thường › Hồ sơ bồi thường – checklist (Hợp đồng QT.04.01.01.a.05c Điều 7 khoản 5)",
+     "x": "1 — Văn bản yêu cầu bồi thường — Khách · 2 — Hợp đồng bảo hiểm, giấy chứng nhận — Khách · 3 — Biên bản kiểm tra an toàn PCCC gần nhất (bản sao) — Khách · 4 — Biên bản giám định — DBV · 5 — Kết luận hoặc thông báo nguyên nhân vụ cháy, nổ của cơ quan có thẩm quyền (bản sao) hoặc bằng chứng chứng minh nguyên nhân — Khách · 6 — Bản kê khai thiệt hại, báo giá sửa chữa, thay thế; hóa đơn, chứng từ — Khách · 7 — Sổ sách kế toán, sổ theo dõi xuất nhập vật tư, tài sản — Khách · 8 — Giấy tờ khác DBV yêu cầu bằng văn bản — Khách"
+    },
+    {
+     "h": "Thời hạn nộp hồ sơ, trả tiền bồi thường",
+     "x": "Quy tắc: DBV không chịu trách nhiệm với tổn thất sau 12 tháng kể từ khi xảy ra, trừ khi đang khởi kiện tại Tòa án hoặc Trọng tài · Luật: thời hạn nộp hồ sơ 01 năm kể từ ngày xảy ra sự kiện bảo hiểm; không tính thời gian bất khả kháng · Câu cho khách: \"Anh/chị nộp hồ sơ trong vòng 1 năm kể từ ngày xảy ra tổn thất. DBV giải quyết bồi thường theo thời hạn ghi trong hợp đồng và quy định pháp luật; chuyên viên bồi thường sẽ thông báo cụ thể.\""
+    },
+    {
+     "h": "Chấm dứt hợp đồng, hoàn phí",
+     "x": "Mô tả sai, khai sai, bỏ sót thông tin đánh giá rủi ro — DBV không bồi thường tài sản bị ảnh hưởng · Khiếu nại gian lận — Mất mọi quyền lợi"
+    },
+    {
+     "h": "Quyền và nghĩa vụ đáng chú ý; phòng ngừa, hạn chế tổn thất; tranh chấp",
+     "x": "Duy trì tài sản trong tình trạng sửa chữa phù hợp, thực hiện mọi biện pháp bảo vệ hợp lý, theo khuyến nghị của DBV, quy định pháp luật và khuyến cáo nhà sản xuất · Tuân thủ PCCC, an toàn lao động; DBV có quyền kiểm tra, khuyến nghị · Kê khai trung thực; báo bằng văn bản mọi thay đổi làm tăng rủi ro · Cam kết không mua bảo hiểm cho mức khấu trừ · Sau tổn thất DBV có quyền tiếp quản địa điểm, thu giữ, xử lý tài sản; khách không được từ bỏ tài sản cho DBV · Tranh chấp: thương lượng; không được thì Tòa án có thẩm quyền tại Việt Nam · Kênh tiếp nhận: tổng đài 1900 96 96 90; hotline DBV247 0869 656 561"
+    },
+    {
+     "h": "Mọi rủi ro tài sản › Khi nào chuyển chuyên viên (chatbot không tự trả lời, mời khách để lại số)",
+     "x": "Xác định nhóm ngành, CAT, tỷ lệ phí, mức khấu trừ cho khách cụ thể; mọi bản chào phí. · Cơ sở CAT 4, 5; ngành trong danh sách không phân cấp hoặc không khai thác (mục 7.2, 17); tổn thất 5 năm từ 50% (CAT 4) hoặc 100% (CAT 1–3). · Số tiền bảo hiểm vượt hạn mức Bảng 1; đồng bảo hiểm; tái chỉ định. · Phần gián đoạn kinh doanh; điều khoản bổ sung, hạn mức điều khoản; giá trị thay thế mới, khôi phục. · Khách muốn mua dưới giá trị, theo PML, First Loss; thời hạn trên 12 tháng; bảo hiểm trùng. · Hợp đồng ghép cháy, nổ bắt buộc: xác định danh mục cơ sở, tách phí. · Mọi vụ tổn thất cụ thể: phạm vi, số tiền bồi thường, giảm trừ, thời hạn trả tiền. · Hủy, chấm dứt, hoàn phí; chậm đóng phí; khôi phục hiệu lực; thay đổi, di chuyển tài sản. · Khiếu nại, tranh chấp, thời hiệu; yêu cầu xóa dữ liệu cá nhân. · Khách hỏi mua trực tuyến qua DBV247 (X1)."
+    }
+   ]
+  },
+  {
+   "ten": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "trang": [],
+   "hoi_dap": "nhà ở toàn diện|nhà tư nhân",
+   "trang_chinh": "",
+   "khong_ap_dung": [
+    "doanh nghiep",
+    "nha xuong",
+    "kho hang",
+    "cong trinh",
+    "o to",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt cho khách và bảng đọc nhanh › Câu được phép nói với khách:",
+     "x": "Bảo hiểm nhà ở toàn diện của DBV dành cho căn hộ, nhà để ở của gia đình, bảo vệ khung nhà trước cháy, sét, nổ, giông bão lũ lụt, vỡ hoặc tràn nước đường ống. · Với căn hộ chung cư thuộc diện cháy, nổ bắt buộc: một hợp đồng gồm phần cháy, nổ bắt buộc theo quy định Nhà nước và phần nhà tư nhân mở rộng không tính thêm phí. Phí cháy, nổ bắt buộc: 0,05%/năm (tòa nhà có hệ thống chữa cháy tự động sprinkler) hoặc 0,1%/năm (không có sprinkler), chưa gồm VAT 10%. · Với nhà để ở không thuộc diện bắt buộc (nhà riêng, nhà phố, biệt thự): phí bảo hiểm khung nhà 0,02%/năm, chưa gồm VAT 10%. · Anh/chị có thể chọn thêm: đồ đạc bên trong (hạn mức 50, 100 hoặc 200 triệu, phí 0,1% hạn mức, mỗi món tối đa 10 triệu, không cần kê khai chi tiết khi mua) và trách nhiệm công cộng (hạn mức 2 tỷ, phí 0,04%). · Có tạm ứng bồi thường đến 50% tổn thất ước tính; bồi thường tối đa bằng số tiền bảo hiểm, sau khi trừ mức khấu trừ ghi trên hợp đồng. · Mua qua chuyên viên DBV: để lại thông tin trên dbv247.com.vn hoặc gọi 0869 656 561. Khi có sự cố: báo 114 nếu cháy, gọi DBV 1900 96 96 90 trong 24 giờ."
+    },
+    {
+     "h": "Tóm tắt cho khách và bảng đọc nhanh › Bảng đọc nhanh (5 phút)",
+     "x": "Ai mua — Căn hộ chung cư, nhà tập thể từ 5 tầng hoặc 1.000 m² sàn — Nhà riêng, nhà phố, biệt thự, liền kề; chung cư dưới ngưỡng · Điều kiện chung — Nhà để ở, không cho thuê, không sản xuất, kinh doanh; xây bằng gạch, đá, sắt thép, xi măng — Như Gói A · Rủi ro được bảo hiểm (khung nhà, đồ đạc) — Phần 1: cháy, nổ (NĐ 67). Phần 2: A. Hỏa hoạn, sét · B. Nổ · H. Giông, bão, lũ lụt · I. Vỡ hoặc tràn nước — A, B, H, I (QĐ 1275) · Phí khung nhà/năm (chưa VAT) — CNBB theo NĐ 105: 0,05% (có sprinkler) / 0,1% (không); phần nhà tư nhân: không tính phí — 0,02% · Đồ đạc bên trong (tùy chọn) — Hạn mức 50 / 100 / 200 triệu; 10 triệu/món; phí 0,1% hạn mức — Như Gói A · Trách nhiệm công cộng (tùy chọn) — 2 tỷ/vụ và cả thời hạn; phí 0,04% — Như Gói A · Tổng số tiền bảo hiểm tối đa — 20 tỷ/căn hộ — 20 tỷ/căn hộ · Mức khấu trừ — Cháy, nổ bắt buộc và phần nhà tư nhân: theo NĐ 105 (đến 2 tỷ: 4 triệu/vụ). TNCC: 5 triệu/vụ (tài sản) — Nhà tư nhân: 5 triệu/vụ. TNCC: 5 triệu/vụ (tài sản) · Quyền lợi bổ sung — Tạm ứng 50%; tự động khôi phục số tiền bảo hiểm; 7 chi phí (dọn dẹp, chữa cháy, sửa chữa tạm thời…) mỗi loại 5% số tiền bảo hiểm hoặc 5 tỷ, số nào nhỏ hơn; thuê nhà tạm tối đa 30 ngày — Như Gói A · Không bảo hiểm — Mất trộm; tiền, vàng, điện thoại, laptop; lún, sụt; hao mòn — Như Gói A · Bán online — Không. Chỉ thu lead; chuyên viên báo giá, lập hợp đồng"
+    },
+    {
+     "h": "Ai được mua, nhà nào được nhận › Điều kiện nhận bảo hiểm",
+     "x": "Ngôi nhà: công trình để ở và phục vụ sinh hoạt của hộ gia đình, cá nhân, xây bằng gạch, đá, sắt thép và xi măng, trong lãnh thổ Việt Nam, ghi trong hợp đồng · Địa điểm được bảo hiểm: nhà để ở, không dùng để cho thuê hoặc có hoạt động sản xuất, kinh doanh khác, trong lãnh thổ Việt Nam (cả Gói A và B) · Ngôi nhà thuộc sở hữu của người được bảo hiểm, hoặc người được bảo hiểm có trách nhiệm pháp lý trông coi, quản lý · Gói A: căn hộ trong nhà chung cư, nhà tập thể từ 5 tầng hoặc tổng diện tích sàn từ 1.000 m². HĐ thực tế ghi mục đích \"Nhà ở sinh hoạt (2.2 – Nhà chung cư … không có hệ thống chữa cháy tự động)\" · Gói B: nhà để ở không thuộc danh mục cháy, nổ bắt buộc · Nhà cho thuê, nhà trọ, nhà có kinh doanh: ngoài phạm vi chương trình · Nhà đang xây, sửa: giông, bão, lũ lụt bị loại trừ cho đến khi cửa ra vào, cửa sổ và các cửa khác hoàn thiện · Nhà bỏ trống (không có người cư trú) từ 30 ngày liên tục: phải báo DBV trước; vỡ, tràn nước khi nhà bỏ trống bị loại trừ"
+    },
+    {
+     "h": "Ai được mua, nhà nào được nhận › Nhà tư nhân nào phải mua cháy, nổ bắt buộc (Team rà NĐ 67, 105, 220, 347 và Luật 55 theo P6)",
+     "x": "Nghĩa vụ: \"Cơ quan, tổ chức, cá nhân phải tham gia bảo hiểm cháy, nổ bắt buộc đối với tài sản của cơ sở thuộc danh mục cơ sở phải mua bảo hiểm cháy, nổ bắt buộc\" · Nhà ở thuộc danh mục phải mua (PL VII NĐ 105, NĐ 347 không sửa): (1) nhà chung cư, nhà ở tập thể cao từ 5 tầng hoặc tổng diện tích sàn từ 1.000 m²; (20) nhà đa năng, nhà hỗn hợp (trừ nhà ở kết hợp sản xuất, kinh doanh) cao từ 3 tầng hoặc sàn từ 500 m²; (44) nhà ở kết hợp sản xuất, kinh doanh có diện tích phục vụ sản xuất, kinh doanh từ 200 m²; (17) cơ sở dịch vụ lưu trú (nhà nghỉ…) cao từ 3 tầng hoặc sàn từ 500 m² · Nhà ở riêng lẻ chỉ để ở (nhà phố, biệt thự, liền kề, nhà cấp 4) không có trong danh mục PL VII → không bắt buộc; Nhà nước khuyến khích mua · Kết luận Team: với chung cư, danh mục và nghĩa vụ áp cho cơ sở chung cư (cả tòa nhà). Văn bản đã rà không tách riêng nghĩa vụ của từng chủ căn hộ đối với phần sở hữu riêng; Luật 55 Điều 2 khoản 11 chỉ nêu chủ hộ gia đình là \"người đứng đầu cơ sở\" khi nhà ở của họ là cơ sở. Vì vậy DBV247 nói: \"Căn hộ nằm trong nhà chung cư thuộc danh mục phải mua bảo hiểm cháy, nổ bắt buộc\"; không khẳng định \"cá nhân anh/chị bị phạt nếu không mua\""
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu › Rủi ro của QĐ 1275 (Phần 2 Gói A; Phần 1 Gói B)",
+     "x": "A — Hỏa hoạn (do nổ hoặc nguyên nhân khác) — Loại trừ: động đất, núi lửa, biến động thiên nhiên; tài sản tự lên men, tỏa nhiệt, tự cháy; đốt theo lệnh cơ quan công quyền; lửa ngầm dưới đất; cháy rừng, cây bụi, đồng cỏ, đốt dọn đất — Mục IX.1 A · A — Sét đánh — Chỉ khi sét đánh trực tiếp làm thay đổi hình dạng hoặc bốc cháy — Mục IX.1 A · B — Nổ – thiết bị dùng duy nhất cho mục đích sinh hoạt — Loại trừ do động đất, núi lửa, biến động thiên nhiên — Mục IX.1 B · H — Giông, bão, lũ lụt (gồm nước biển tràn) — Loại trừ: lún, sụt lở đất; nhà đang xây, sửa chưa hoàn thiện cửa; mái hiên, rèm che, biển hiệu, ti vi và ăng ten ngoài trời, cột, tháp, máy móc thiết bị ngoài trời, cổng và hàng rào — Mục IX.1 H · I — Vỡ hoặc tràn nước từ bể chứa, thiết bị chứa, đường ống dẫn nước — Loại trừ: nhà bỏ trống hoặc không sử dụng; lún, sụt lở; hư hỏng của chính bể, thiết bị, đường ống; rò rỉ từ sprinkler — Mục IX.1 I · Trộm cắp, trộm cướp — Không có trong QĐ 1275. Chỉ có điều khoản bổ sung \"trộm cắp xảy ra trong và/hoặc ngay sau khi có tổn thất\" (mục 8) — QĐ 1275 mục IX; CT 2.1 ĐKBS II"
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu › Số tiền bảo hiểm, hạn mức",
+     "x": "Tổng số tiền bảo hiểm khung nhà và đồ đạc không vượt 20 tỷ đồng/căn hộ · Khung nhà: theo khai báo của bên mua, tham khảo 15 triệu đồng/m² × diện tích căn hộ (ví dụ 70 m² → 1,05 tỷ đồng) · Đồ đạc bên trong – tùy chọn: khách quyết định mua hay không; không yêu cầu kê khai danh mục chi tiết; tổng giới hạn bồi thường/căn hộ/vụ và tổng vụ chọn 50, 100 hoặc 200 triệu đồng; giới hạn 10 triệu đồng/đồ vật · Đồ đạc bên trong là đồ đạc, trang thiết bị, dụng cụ phục vụ sinh hoạt gia đình thuộc sở hữu, chiếm hữu hoặc sử dụng hợp pháp của bên mua, người được bảo hiểm hoặc thành viên gia đình sống cùng, nằm trong khuôn viên ngôi nhà · TNCC – tùy chọn: 2.000.000.000 đồng/vụ và cả thời hạn tại mỗi địa điểm · Bồi thường tối đa mỗi sự cố và cả thời hạn: không vượt số tiền bảo hiểm và không vượt thiệt hại thực tế · Tự động khôi phục số tiền bảo hiểm sau tổn thất, phí bổ sung tính theo tỷ lệ · Cơ sở bồi thường: chi phí thực tế sửa chữa, thay thế hoặc xây mới (nếu không sửa được); thay bằng tài sản tương tự, cùng quy mô, tính năng, chủng loại; không vượt giá trị tài sản trước thời điểm tổn thất; DBV quyết định sửa chữa, thay thế hay trả tiền · Bồi thường theo giá thị trường tại thời điểm, nơi tổn thất; bảo hiểm dưới giá trị bồi thường theo tỷ lệ"
+    },
+    {
+     "h": "Bảo hiểm cái gì, tối đa bao nhiêu › Chi phí bổ sung (theo CT 2.1",
+     "x": "Chi phí chữa cháy — 5% số tiền bảo hiểm/địa điểm/vụ và tổng cộng hoặc 5 tỷ đồng, số nào nhỏ hơn — CT 2.1 ĐKBS II · Chi phí cho đội chữa cháy chuyên nghiệp — Như trên — Như trên — Như trên · Chi phí phá hủy, dọn dẹp và lắp đặt hàng rào — Như trên — Như trên — Như trên · Dọn dẹp hiện trường sau tổn thất — Như trên — Như trên — Như trên · Chi phí sửa chữa tạm thời — Như trên — Như trên — Như trên · Trộm cắp xảy ra trong và/hoặc ngay sau khi có tổn thất — Như trên — Như trên — Như trên · Chi phí kế toán chuyên nghiệp và chi phí lập hồ sơ khiếu nại — Như trên — Như trên — Như trên · Chi phí thuê nhà sau tổn thất (thuê chỗ ở tạm, hoặc bù tiền thuê nhà mất trong thời gian phục hồi) — Tối đa 30 ngày; hạn mức ghi trên HĐ – mẫu HĐ ghi 5% số tiền bảo hiểm/vụ và tổng cộng (ĐKBS.TS.VC.138) — QĐ 1275 IX.2 c (quyền lợi có sẵn trong quy tắc); HĐ thực tế Điều 4 · Tạm ứng bồi thường — 50% tổn thất ước tính thuộc phạm vi bảo hiểm — CT 2.1 ĐKBS I"
+    },
+    {
+     "h": "Quan hệ với bảo hiểm cháy, nổ bắt buộc",
+     "x": "Gói A không thay thế cháy nổ bắt buộc mà bao gồm nó: Phần 1 là cháy nổ bắt buộc đúng điều kiện, phí, số tiền bảo hiểm của Nghị định · Gói B không có phần cháy nổ bắt buộc; chỉ bán cho nhà không thuộc danh mục PL VII · Tỷ lệ phí và mức khấu trừ Phần 1 không thấp hơn NĐ 105"
+    },
+    {
+     "h": "Loại trừ › Loại trừ chung (QĐ 1275)",
+     "x": "1. Gây rối, quần chúng nổi dậy, bãi công, sa thải công nhân. · 2. Nguyên liệu vũ khí hạt nhân; tên lửa, vũ khí chiến tranh; phóng xạ từ nhiên liệu, chất thải hạt nhân. · 3. Ô nhiễm, nhiễm bẩn, hao mòn – trừ khi ô nhiễm phát sinh từ rủi ro được bảo hiểm, hoặc rủi ro được bảo hiểm phát sinh từ ô nhiễm. · 4. Chiến tranh, khủng bố."
+    },
+    {
+     "h": "Loại trừ › Tài sản không được bảo hiểm",
+     "x": "QĐ 1275 mục X.5 — Tài sản đã dỡ bỏ, cất trong kho, hết giá trị sử dụng; vàng bạc, trang sức, đá quý, tác phẩm nghệ thuật, bản thảo, tranh ảnh, bản vẽ, mô hình, khuôn mẫu, huân chương, sách quý; chứng khoán, giấy tờ có giá, tem thư, tiền mặt, séc, hối phiếu; vật nuôi; tài sản cá nhân: quần áo, đồ mang theo người, kể cả điện thoại di động và máy tính xách tay · CT 2.1, CT 2.2 định nghĩa \"Tài sản bên trong\" (thêm) — Tài sản đã bảo hiểm ở hợp đồng khác; động vật, thực vật; xe cơ giới, xe thô sơ; tranh, vật dụng trang trí và đồ tương tự"
+    },
+    {
+     "h": "Thời hạn, hiệu lực, đóng phí",
+     "x": "Thời hạn bảo hiểm: 1 năm kể từ ngày hiệu lực · Hiệu lực bắt đầu, kết thúc ghi trên HĐ, GCN; HĐ có hiệu lực từ ngày ký · Thanh toán 100% tổng phí trong 30 ngày kể từ ngày hiệu lực; hạn cụ thể ghi trên HĐ · DBV chỉ chịu trách nhiệm khi bên mua đóng phí đầy đủ, đúng hạn · Phải báo DBV trước khi: chuyển quyền sở hữu, quản lý (cần DBV chấp thuận bằng văn bản); nhà bỏ trống từ 30 ngày liên tục; di chuyển tài sản ra khỏi ngôi nhà; quyền lợi với tài sản chấm dứt. Không báo: bị chế tài một phần hoặc toàn bộ · Thay đổi tính chất sử dụng làm tăng rủi ro (ví dụ chuyển sang cho thuê, kinh doanh): báo bằng văn bản; không báo hoặc không đồng ý điều chỉnh phí → DBV có quyền đơn phương chấm dứt"
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Biểu phí chương trình",
+     "x": "A — Phần 1 – CNBB — Chung cư, nhà tập thể, nhà đa năng, hỗn hợp có sprinkler (PL VI mục 2.1) — 0,05% số tiền bảo hiểm — CT 2.1 \"theo NĐ 105\"; NĐ 105 PL VI · A — Phần 1 – CNBB — Như trên, không có sprinkler (mục 2.2) — 0,1% — Như trên; HĐ thực tế Điều 6 · A — Phần 2 – Nhà tư nhân mở rộng (khung nhà) — Không tính phí (HĐ ghi 0%, phí 0) — CT 2.1; HĐ thực tế Điều 6 · B — Phần 1 – Nhà tư nhân (khung nhà) — Nhà không thuộc diện CNBB — 0,02% — CT 2.2 · A, B — Đồ đạc bên trong (tùy chọn) — Hạn mức 50 / 100 / 200 triệu — 0,1% hạn mức — CT 2.1, CT 2.2 · A, B — TNCC (tùy chọn) — Hạn mức 2 tỷ — 0,04% — CT 2.1, CT 2.2 · Công thức: Phí = số tiền bảo hiểm (hoặc hạn mức) × tỷ lệ phí; VAT 10% cộng thêm (Luật 48/2024). Tổng phí = phí khung nhà + phí các phần khách chọn."
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Bảng phí tham khảo (chạy code `check_fs_nha_cnbb.py`)",
+     "x": "Gói A – căn hộ có sprinkler, khung nhà 500 triệu — 250.000 — 25.000 — 275.000 — 0,05% · Gói A – căn hộ không sprinkler, khung nhà 500 triệu (đúng HĐ thực tế) — 500.000 — 50.000 — 550.000 — 0,1% · Gói A – căn hộ có sprinkler, khung nhà 1,2 tỷ — 600.000 — 60.000 — 660.000 — 0,05% · Gói A – căn hộ không sprinkler, khung nhà 3 tỷ — 3.000.000 — 300.000 — 3.300.000 — 0,1% · Gói B – nhà riêng, khung nhà 3 tỷ — 600.000 — 60.000 — 660.000 — 0,02% · Thêm đồ đạc bên trong 50 / 100 / 200 triệu — 50.000 / 100.000 / 200.000 — 5.000 / 10.000 / 20.000 — 55.000 / 110.000 / 220.000 — 0,1% · Thêm TNCC 2 tỷ — 800.000 — 80.000 — 880.000 — 0,04% · Ví dụ trọn gói A: căn hộ có sprinkler 1,2 tỷ + đồ đạc 100 triệu = 660.000 + 110.000 = 770.000đ/năm; thêm TNCC = 1.650.000đ/năm."
+    },
+    {
+     "h": "Phí, cách tính phí, thuế GTGT, mức khấu trừ › Mức khấu trừ",
+     "x": "A – Phần 1 CNBB — Theo NĐ 105, loại M: tối đa 1% số tiền bảo hiểm, không thấp hơn mức sàn (đến 2 tỷ: 4 triệu; trên 2 đến 10 tỷ: 10 triệu; trên 10 đến 50 tỷ: 20 triệu; trên 50 đến 100 tỷ: 40 triệu; trên 100 đến 200 tỷ: 60 triệu; trên 200 tỷ: 100 triệu); sàn thắng trần — NĐ 105 PL VI mục II.1 · A – Phần 2 Nhà tư nhân — Theo mức khấu trừ NĐ 105 như Phần 1 – HĐ thực tế (khung nhà 500 triệu) ghi 4.000.000đ/vụ cho cả hai phần. Không dùng mức 5 triệu của CT 2.1 — HĐ thực tế Điều 6 khoản 2 · A – Phần 2, số tiền bảo hiểm trên 2 tỷ — Áp cùng bảng sàn NĐ 105 (ví dụ 3 tỷ: 10 triệu/vụ) — P2; NĐ 105 PL VI mục II.1 · B – Phần 1 Nhà tư nhân — 5.000.000đ/vụ — CT 2.2 · A, B – TNCC — 5.000.000đ/vụ, chỉ áp cho thiệt hại tài sản — CT 2.1, CT 2.2"
+    },
+    {
+     "h": "Điều khoản bổ sung (theo CT 2.1, CT 2.2",
+     "x": "I. Áp chung — Thanh toán bồi thường tạm ứng — 50% tổn thất ước tính thuộc phạm vi bảo hiểm · I — Tự động khôi phục số tiền bảo hiểm — Phí bổ sung tính theo tỷ lệ · I — Thông báo tổn thất — CT ghi 14 ngày (cháy, nổ) / 30 ngày (rủi ro khác); văn bản trong 72 giờ (mục 10) · I — Không mất hiệu lực bảo hiểm; thỏa thuận giám định viên; vi phạm cam kết hợp đồng; vi phạm các điều kiện hợp đồng · I — Điều chỉnh thời gian — 72h · II. Thiệt hại vật chất (khung nhà, đồ đạc) — Chi phí chữa cháy; đội chữa cháy chuyên nghiệp; phá hủy, dọn dẹp và lắp đặt hàng rào; dọn dẹp hiện trường; sửa chữa tạm thời; trộm cắp xảy ra trong và/hoặc ngay sau tổn thất; kế toán chuyên nghiệp và lập hồ sơ khiếu nại — Mỗi điều khoản: 5% số tiền bảo hiểm/địa điểm/vụ và tổng cộng hoặc 5 tỷ đồng/địa điểm/vụ và tổng cộng, số nào nhỏ hơn · III. TNCC — Ngộ độc thức ăn và đồ uống; đồ uống có cồn; chi phí y tế khẩn cấp; thiết bị cấp cứu — 50 triệu đồng/người/vụ, tối đa 200 triệu đồng tổng vụ · IV. Loại trừ chung — 10 điều khoản (mục 5.3)"
+    },
+    {
+     "h": "Hồ sơ tham gia, chứng từ bảo hiểm",
+     "x": "Bộ HĐ theo thứ tự ưu tiên: HĐ/GCN, danh mục tài sản, quy tắc, phụ lục hoặc sửa đổi bổ sung; giấy yêu cầu; tài liệu khác · Thông tin cần để báo giá: loại nhà, địa chỉ (căn hộ, tòa), diện tích m², năm sử dụng, số tầng toàn tòa nhà, có sprinkler hay không, giá trị khung nhà; có mua đồ đạc bên trong (hạn mức nào), có mua TNCC không · Website DBV247 chỉ thu: họ tên, điện thoại, tên tòa nhà, diện tích, mục đích sử dụng, đồng ý chính sách dữ liệu. Không thu CCCD, số tài khoản qua chat, form · HĐ: bên mua xác nhận đã được giải thích quyền lợi, loại trừ; đã đọc Chính sách bảo vệ dữ liệu cá nhân của DBV; có Phụ lục 01 thỏa thuận chuyển giao dữ liệu cá nhân · Quy tắc giao bằng văn bản hoặc qua mã QR trên HĐ, GCN (mỗi phần một mã QR) · GCN là bằng chứng giao kết; có thể cấp GCN không kèm hợp đồng (mẫu QT.04.01.01.a.06)"
+    },
+    {
+     "h": "Khi có tổn thất – từng bước",
+     "x": "1 — Hạn chế tổn thất ở mức tối thiểu, tìm tài sản bị mất; báo ngay cảnh sát PCCC nếu cháy — Ngay · 2 — Báo DBV bằng phương tiện nhanh nhất (tổng đài 1900 96 96 90; hotline chi nhánh ghi trên HĐ) — Trong 24 giờ · 3 — Gửi thông báo tổn thất bằng văn bản — Trong 72 giờ kể từ khi xảy ra tổn thất · 4 — Báo công an khi thiệt hại do phá hoại, hành động ác ý hoặc trộm cắp sau tổn thất — Ngay · 5 — DBV cử giám định viên đến hiện trường; có thể niêm phong, tạm giữ tài sản bị tổn thất; khách không được từ bỏ tài sản cho DBV — Giám định trong 72 giờ từ khi nhận thông báo · 6 — Thiệt hại do người khác gây ra: báo DBV, bảo lưu quyền đòi, chuyển quyền cho DBV; từ chối hoặc từ bỏ quyền đòi thì DBV khấu trừ bồi thường theo mức lỗi"
+    },
+    {
+     "h": "Khi có tổn thất – từng bước › Hồ sơ bồi thường – checklist",
+     "x": "1 — Thông báo tổn thất và giấy yêu cầu bồi thường theo mẫu DBV — Khách · 2 — Giấy tờ chứng minh quyền sở hữu, chiếm hữu, sử dụng ngôi nhà (sổ đỏ, hợp đồng thuê, mua, mượn nhà) — Khách · 3 — Chứng minh đồ đạc bên trong có thật: hóa đơn, chứng từ, biên lai, phiếu bảo hành, hoặc ảnh tài sản trước tổn thất — Khách · 4 — Ảnh thiệt hại; trích đoạn camera (nếu có) — Khách · 5 — Biên bản giám định của DBV hoặc đơn vị DBV chỉ định — DBV · 6 — Báo giá sửa chữa; hợp đồng, hóa đơn sửa chữa, biên bản nghiệm thu (nếu có); chứng từ thanh toán — Khách · 7 — Phần cháy, nổ: biên bản kiểm tra an toàn PCCC gần nhất; kết luận nguyên nhân vụ cháy của cơ quan có thẩm quyền — Khách · 8 — Giấy tờ khác DBV yêu cầu; văn bản cam kết khiếu nại là trung thực — Khách"
+    },
+    {
+     "h": "Thời hạn nộp hồ sơ, trả tiền bồi thường",
+     "x": "Nộp hồ sơ trong 01 năm kể từ ngày xảy ra sự kiện bảo hiểm; không tính thời gian bất khả kháng · Tạm ứng 50% tổn thất ước tính thuộc phạm vi bảo hiểm · Câu cho khách: \"Anh/chị nộp hồ sơ trong vòng 1 năm kể từ ngày xảy ra tổn thất. DBV giải quyết bồi thường theo thời hạn ghi trong hợp đồng, có thể tạm ứng đến 50% tổn thất ước tính; chuyên viên bồi thường sẽ thông báo cụ thể.\""
+    },
+    {
+     "h": "Chấm dứt hợp đồng, hoàn phí › Phương án đồng thuận : hoàn phí theo QĐ 1275 mục VI áp cho toàn bộ hợp đồng, gồm cả dòng phí cháy nổ bắt buộc. Lý do: Gói A là một hợp đồng, quy tắc QĐ 1275 là bộ phận của hợp đồng; NĐ 67 không có điều riêng về hoàn phí khi khách chấm dứt (FS KB-02-37 câu C1). Cơ sở thuộc danh mục vẫn phải duy trì bảo hiểm cháy, nổ bắt buộc (Luật 55 Điều 48), nên khi khách chấm dứt Gói A, chuyên viên nhắc khách điều này.",
+     "x": "Khách yêu cầu chấm dứt — Báo bằng văn bản trước 15 ngày; DBV hoàn 80% phí của thời gian còn lại, cho tất cả các dòng phí. Ví dụ: tổng phí 700.000đ chưa VAT (khung nhà 600.000đ + đồ đạc 100.000đ), chấm dứt sau 100 ngày → hoàn 80% × 700.000 × 265/365 = 406.575đ · DBV chấm dứt — Báo trước 15 ngày; hoàn 100% phí của thời gian còn lại · Đã xảy ra sự kiện bảo hiểm trong thời hạn — Không hoàn phí còn lại · Chuyển quyền sở hữu, quản lý mà không báo DBV — DBV chấm dứt, hoàn phí theo quy tắc · Khai sai, cung cấp thông tin không đúng hoặc không khai thông tin quan trọng — HĐ bị hủy bỏ · Khiếu nại man trá, cố ý trục lợi, cố ý gây thiệt hại — Mất toàn bộ số tiền bồi thường"
+    },
+    {
+     "h": "Quyền và nghĩa vụ đáng chú ý; tranh chấp",
+     "x": "Bên mua: tuân thủ PCCC; kê khai đầy đủ, trung thực; đọc hiểu quy tắc, loại trừ; đóng phí đủ, đúng hạn; tạo điều kiện DBV khảo sát; áp dụng biện pháp phòng ngừa; báo DBV bằng văn bản mọi thay đổi làm tăng rủi ro · DBV: giải thích rõ quyền lợi, loại trừ; cung cấp bằng chứng giao kết, hóa đơn; bảo mật thông tin; cử giám định viên · Tranh chấp: thương lượng; không được thì Tòa án có thẩm quyền tại Việt Nam · Kênh tiếp nhận: tổng đài DBV 1900 96 96 90; hotline DBV247 0869 656 561"
+    },
+    {
+     "h": "Nhà ở toàn diện (gồm cháy nổ bắt buộc) › Khi nào chuyển chuyên viên (chatbot không tự trả lời, mời khách để lại số)",
+     "x": "Mọi báo giá cho khách cụ thể; xác định tòa nhà có sprinkler hay không; xác định Gói A hay Gói B; giá trị khung nhà. · Nhà ở có kinh doanh, cho thuê, nhà trọ, nhà nghỉ; nhà đa năng, hỗn hợp. · Người thuê nhà, bên mua khác người được bảo hiểm, nhà thế chấp ngân hàng (HĐ 3 bên). · Khách hỏi cá nhân có bị phạt vì không mua cháy, nổ bắt buộc không (mục 2.2). · Mọi vụ việc trách nhiệm công cộng cụ thể (phạm vi, loại trừ QĐ 468). · Nhà xây bằng vật liệu khác gạch, đá, thép, xi măng; nhà đang xây sửa; nhà bỏ trống. · Mọi vụ tổn thất cụ thể: có được đền không, số tiền, tạm ứng, giảm trừ, thời hạn trả tiền; bồi thường cháy, nổ khi có cả Phần 1 và Phần 2. · Hủy hợp đồng, tính tiền hoàn phí; chậm đóng phí; chuyển nhượng nhà; khôi phục số tiền bảo hiểm. · Khiếu nại, tranh chấp, câu hỏi về \"05 ngày giải thích\" trên GCN; yêu cầu xóa dữ liệu cá nhân."
+    }
+   ]
+  },
+  {
+   "ten": "Mọi rủi ro xây dựng",
+   "trang": [
+    "^bao-hiem-xay-dung.*\\.html$",
+    "^tin-tuc/.*(cong-trinh|xay-nha|xay-dung).*\\.html$"
+   ],
+   "hoi_dap": "công trình|xây dựng|lắp đặt|thi công|chạy thử|khấu trừ|thiết kế|Nắng Vàng",
+   "trang_chinh": "/bao-hiem-xay-dung",
+   "khong_ap_dung": [
+    "o to",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt cho khách",
+     "x": "Bảo hiểm mọi rủi ro xây dựng bảo vệ công trình đang thi công trước tổn thất vật chất bất ngờ, không lường trước được do bất kỳ nguyên nhân nào không bị loại trừ, và có thể kèm trách nhiệm bồi thường cho bên thứ ba (người và tài sản xung quanh công trường). · Một số công trình bắt buộc phải mua theo Luật Xây dựng: công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng; công trình có nguy cơ tác động xấu đến môi trường; công trình quy mô lớn, kỹ thuật phức tạp. Chủ đầu tư mua, hoặc giao nhà thầu mua. · Số tiền bảo hiểm tối thiểu là giá trị đầy đủ của công trình khi hoàn thành; khai thấp hơn sẽ bị bồi thường theo tỷ lệ. · Phí = giá trị công trình × tỷ lệ phí theo loại công trình (tính cho cả thời gian xây dựng), cộng VAT 10%. Chuyên viên DBV lập bản chào phí sau khi đánh giá rủi ro. · Mỗi vụ tổn thất có mức khấu trừ, phân biệt rủi ro thiên tai và rủi ro khác. · Khi có sự cố: hạn chế thiệt hại, giữ nguyên bộ phận bị tổn thất để giám định, báo ngay DBV qua 1900 96 96 90 và gửi thông báo bằng văn bản."
+    },
+    {
+     "h": "Ai phải mua, ai được bảo hiểm, công trình nào được nhận › Loại bắt buộc",
+     "x": "Bảo hiểm bắt buộc trong hoạt động xây dựng gồm: (a) công trình trong thời gian xây dựng do chủ đầu tư mua; (b) TNNN tư vấn (ngoài phạm vi FS); (c) người lao động thi công và TNDS đối với bên thứ ba do nhà thầu thi công xây dựng mua · Công trình phải mua bảo hiểm công trình: (1) có ảnh hưởng lớn đến an toàn, lợi ích cộng đồng theo pháp luật về xây dựng; (2) có nguy cơ tác động xấu đến môi trường ở mức độ cao hoặc có nguy cơ tác động xấu theo pháp luật bảo vệ môi trường; (3) quy mô lớn, kỹ thuật phức tạp theo pháp luật về xây dựng"
+    },
+    {
+     "h": "Ai phải mua, ai được bảo hiểm, công trình nào được nhận › Loại bắt buộc",
+     "x": "Nhóm (1) – ảnh hưởng lớn đến an toàn, lợi ích cộng đồng: công trình thuộc danh mục Phụ lục IV NĐ 217, gồm xây mới và cải tạo, sửa chữa làm thay đổi quy mô, công suất, công năng, kết cấu chịu lực chính. Dân dụng (chung cư, nhà tập thể; giáo dục, y tế, thể thao, văn hóa, thương mại, dịch vụ, trụ sở, đa năng, dân sinh khác); công nghiệp (vật liệu xây dựng, luyện kim, mỏ, dầu khí, năng lượng, hóa chất, công nghiệp nhẹ); hạ tầng kỹ thuật (cấp nước, thoát nước, chất thải rắn, viễn thông thụ động, tang lễ, nhà để xe, tuy nen): từ cấp II. Giao thông: đường ô tô, đô thị, bến phà, bến xe, ga, cầu, hầm đường bộ/sắt, cảng thủy nội địa, hàng hải, cáp treo chở hàng: từ cấp II; đường cao tốc, đường sắt (gồm metro), hầm metro, hàng không, cáp treo chở người: mọi cấp. Thủy lợi cấp nước: từ cấp II; hồ chứa, đập: từ cấp III; đê điều: mọi cấp; nông nghiệp – môi trường khác: từ cấp II · Nhóm (3) – quy mô lớn, kỹ thuật phức tạp: cảng hàng không ≥ 25 triệu khách/năm; đường sắt tốc độ cao (mọi quy mô); cầu có nhịp lớn nhất ≥ 350 m; cảng biển cho tàu ≥ 100.000 DWT; nhà máy điện hạt nhân ≥ 1.000 MW; thủy điện, nhiệt điện ≥ 1.000 MW · Chủ đầu tư có quyền giao nhà thầu mua; việc giao không làm thay đổi trách nhiệm của chủ đầu tư, chủ đầu tư phải theo dõi, giám sát · TNDS bên thứ ba bắt buộc: đối tượng là TNDS của nhà thầu thi công đối với bên thứ ba trong quá trình thi công"
+    },
+    {
+     "h": "Ai phải mua, ai được bảo hiểm, công trình nào được nhận › Loại tự nguyện và người được bảo hiểm",
+     "x": "Nhà nước khuyến khích chủ đầu tư, nhà thầu mua bảo hiểm ngoài loại bắt buộc → công trình không thuộc diện bắt buộc mua MRRXD tự nguyện theo QĐ 477 · Người được bảo hiểm: người có tên trong hợp đồng; giấy yêu cầu ghi chủ đầu tư (chủ công trình), nhà thầu chính, nhà thầu phụ, kỹ sư tư vấn"
+    },
+    {
+     "h": "Phần I – Thiệt hại vật chất › Phạm vi và hạng mục được bảo hiểm",
+     "x": "DBV bồi thường khi hạng mục có tên trong hợp đồng bị tổn thất bất ngờ, không lường trước được do bất kỳ nguyên nhân nào khác với nguyên nhân bị loại trừ, đến mức cần sửa chữa hoặc thay thế; bồi thường bằng tiền, sửa chữa hoặc thay thế (DBV chọn) · Bắt buộc: bồi thường tổn thất công trình phát sinh từ mọi rủi ro, trừ loại trừ tại Điều 34 k2 · Hạng mục theo giấy yêu cầu: (1) giá trị công trình (công việc vĩnh cửu, tạm thời, gồm vật liệu) = giá trị hợp đồng + vật liệu, hạng mục chủ đầu tư cung cấp; (2) trang thiết bị xây dựng; (3) máy móc xây dựng (danh sách kèm); (4) chi phí dọn dẹp · Chi phí dọn dẹp hiện trường: chỉ bồi thường khi số tiền được quy định riêng trong hợp đồng · Giới hạn: từng hạng mục ≤ số tiền của hạng mục; mỗi sự cố ≤ hạn mức trách nhiệm; tổng ≤ tổng số tiền Phần I"
+    },
+    {
+     "h": "Phần I – Thiệt hại vật chất › Số tiền bảo hiểm, bảo hiểm dưới giá trị",
+     "x": "Công việc xây dựng: STBH ≥ giá trị đầy đủ của công trình theo hợp đồng tại thời điểm hoàn thành, gồm vật liệu, tiền lương, cước vận chuyển, thuế hải quan, thuế khác, vật liệu, hạng mục do chủ đầu tư cung cấp · Bắt buộc: STBH tối thiểu = giá trị đầy đủ khi hoàn thành (vật liệu, nhân công, thiết bị lắp đặt vào công trình, vận chuyển, thuế, phí, hạng mục chủ đầu tư cung cấp), không thấp hơn tổng giá trị hợp đồng xây dựng kể cả điều chỉnh, bổ sung. Giá trị công trình thay đổi → bên mua báo DNBH trong 05 ngày làm việc (hoặc theo hợp đồng) · Trang thiết bị và máy móc thi công: giá trị thay thế mới cùng loại, cùng tính năng; người được bảo hiểm cam kết tăng, giảm số tiền khi giá biến động, có hiệu lực sau khi DBV ghi nhận · STBH thấp hơn số lẽ ra phải mua → bồi thường giảm theo tỷ lệ STBH / số lẽ ra phải mua; áp riêng cho từng đối tượng, khoản mục chi phí · Ví dụ: công trình 10 tỷ, mua 8 tỷ, tổn thất 1 tỷ → bồi thường 800 triệu, rồi trừ khấu trừ"
+    },
+    {
+     "h": "Phần I – Thiệt hại vật chất › Cơ sở bồi thường",
+     "x": "Sửa chữa được: chi phí sửa chữa cần thiết đưa về trạng thái trước tổn thất, trừ giá trị thu hồi. Tổn thất toàn bộ: giá trị thực tế ngay trước sự cố, trừ giá trị thu hồi. Chi phí sửa chữa ≥ giá trị hạng mục → tính như toàn bộ · Bắt buộc: sửa chữa được → chi phí phục hồi trừ thu hồi và khấu trừ; toàn bộ → giá trị thị trường tại thời điểm, nơi tổn thất trừ khấu trừ (và giá trị thu hồi nếu có) · Chỉ bồi thường sau khi xuất trình hóa đơn, chứng từ chứng minh đã sửa chữa, thay thế; chi phí sửa tạm thời được bồi thường nếu là một phần sửa chữa chính thức và không làm tăng tổng chi phí; không bồi thường chi phí sửa đổi, bổ sung, hoàn thiện thêm"
+    },
+    {
+     "h": "Phần II – Trách nhiệm đối với bên thứ ba",
+     "x": "DBV bồi thường số tiền người được bảo hiểm có trách nhiệm pháp lý bồi thường cho: (a) thương tật thân thể, ốm đau bất ngờ của bên thứ ba (kể cả chết); (b) tổn thất, thiệt hại bất ngờ tài sản bên thứ ba — xảy ra liên quan trực tiếp đến việc xây dựng các hạng mục Phần I, tại công trường hoặc phụ cận, trong thời hạn bảo hiểm · Bồi thường thêm: chi phí kiện tụng bên nguyên đơn đòi được từ người được bảo hiểm; chi phí đã thực hiện với sự đồng ý bằng văn bản của DBV — trong hạn mức ghi trong hợp đồng · Giới hạn trách nhiệm – tự nguyện: theo thỏa thuận ghi trong hợp đồng, mỗi vụ (một hay một loạt tai nạn từ một sự cố) và tổng; giấy yêu cầu tách: thương tật mỗi người/vụ, tổng; thiệt hại tài sản · Giới hạn trách nhiệm – bắt buộc: sức khỏe, tính mạng 100 triệu đồng/người/vụ, không giới hạn số vụ; tài sản và chi phí pháp lý: công trình dưới 1.000 tỷ = 10% giá trị công trình cho cả thời hạn; từ 1.000 tỷ = 100 tỷ cho cả thời hạn; không giới hạn số vụ"
+    },
+    {
+     "h": "Loại trừ › Loại trừ chung (QĐ 477 mục I)",
+     "x": "Chiến tranh, nội chiến, bạo loạn, nổi loạn, đình công, bãi công, bế xưởng, bạo động (mở rộng được bằng MR 001), tịch thu, phá hủy theo lệnh cơ quan công quyền; phản ứng hạt nhân, phóng xạ; hành động cố ý hoặc cố tình sơ suất, bất cẩn của người được bảo hiểm hoặc đại diện; ngừng công việc toàn bộ hay một phần. Khi tranh chấp, người được bảo hiểm phải chứng minh tổn thất thuộc trách nhiệm bảo hiểm."
+    },
+    {
+     "h": "Loại trừ › Loại trừ riêng Phần I (QĐ 477)",
+     "x": "a) Mức khấu trừ; b) tổn thất hậu quả: tiền phạt, chậm trễ, không đảm bảo công việc, hủy hợp đồng; c) lỗi thiết kế; d) chi phí thay thế, sửa chữa khuyết tật vật liệu hoặc tay nghề (chỉ hạng mục bị ảnh hưởng trực tiếp; tổn thất hạng mục khác do tai nạn từ khuyết tật đó vẫn được bồi thường); e) ăn mòn, mài mòn, oxy hóa, mục rữa do ít sử dụng hoặc áp suất, nhiệt độ bình thường; f) đổ vỡ cơ, điện, trục trặc của nhà xưởng, trang thiết bị, máy móc xây dựng (tổn thất bên ngoài do hậu quả vẫn được bồi thường); g) xe cơ giới được phép lưu hành đường công cộng, tàu thủy, xà lan; h) tài liệu, bản vẽ, chứng từ, tiền, tem phiếu, chứng khoán, séc; i) tổn thất chỉ phát hiện khi kiểm kê."
+    },
+    {
+     "h": "Loại trừ › Loại trừ riêng Phần II (QĐ 477)",
+     "x": "1) Mức khấu trừ; 2) chi phí làm, làm lại, sửa chữa, thay thế hạng mục được (hoặc có thể được) bảo hiểm ở Phần I; 3) thiệt hại tài sản, đất đai, nhà cửa do chấn động, dịch chuyển hoặc suy yếu bộ phận chống đỡ, và thương tật, thiệt hại do hậu quả đó (trừ khi có SĐBS – MR 120); 4) trách nhiệm do: (a) thương tật, ốm đau của người làm thuê, công nhân của chủ thầu, chủ đầu tư, doanh nghiệp liên quan công trình, hoặc gia đình họ; (b) tài sản thuộc sở hữu hoặc chăm nom, kiểm soát của chủ thầu, chủ đầu tư, doanh nghiệp liên quan hoặc người làm thuê của họ; (c) xe cơ giới lưu hành đường công cộng, tàu thuyền, xà lan, máy bay; (d) thỏa thuận riêng của người được bảo hiểm về trả tiền, trừ khi DBV vẫn phải chịu nếu không có thỏa thuận đó."
+    },
+    {
+     "h": "Loại trừ › Loại trừ của bảo hiểm bắt buộc (áp cho hợp đồng bắt buộc)",
+     "x": "Công trình: chiến tranh, bạo loạn, đình công, nổi loạn, tịch biên, trưng thu…; khủng bố; hạt nhân, phóng xạ; danh sách cấm vận; dịch bệnh do cơ quan có thẩm quyền công bố; vi phạm pháp luật cố ý; không có quyền lợi có thể được bảo hiểm; ngừng thi công; dữ liệu, phần mềm; lỗi thiết kế của nhà thầu tư vấn đối với công trình từ cấp II; ăn mòn, mài mòn, oxy hóa; mục rữa trong điều kiện áp suất, nhiệt độ bình thường; han gỉ, đóng cặn (NĐ 220 bỏ giới hạn chỉ áp một nhóm công trình); khuyết tật vật liệu, tay nghề (chỉ hạng mục ảnh hưởng trực tiếp); tổn thất phát hiện khi kiểm kê · TPL: các loại trừ a–i Điều 34; ô nhiễm, nhiễm bẩn (trừ bất ngờ, không lường trước); chấn động, dịch chuyển, suy yếu bộ phận chịu lực (trừ khi có SĐBS); xe cơ giới, tàu thuyền, xà lan, máy bay đã có bảo hiểm TNDS chủ phương tiện; người lao động của chủ đầu tư, nhà thầu; tài sản của chủ đầu tư, nhà thầu, người lao động; amiăng"
+    },
+    {
+     "h": "Thời hạn bảo hiểm",
+     "x": "Trách nhiệm DBV bắt đầu từ lúc khởi công hoặc sau khi dỡ xong các hạng mục xuống công trường, dù ngày trên hợp đồng khác; chấm dứt với từng phần đã bàn giao hoặc đưa vào sử dụng; chấm dứt chậm nhất vào ngày ghi trong hợp đồng; gia hạn phải được DBV đồng ý trước bằng văn bản · Bắt buộc – công trình lắp đặt < 50%: từ ngày bắt đầu đến ngày kết thúc thời gian xây dựng theo văn bản của cấp có thẩm quyền quyết định đầu tư (kể cả điều chỉnh); hạng mục bàn giao, đưa vào sử dụng thì chấm dứt từ thời điểm đó · Bắt buộc – lắp đặt ≥ 50%: đến khi bàn giao hoặc hoàn tất lần chạy thử có tải đầu tiên, thời điểm nào đến trước, không quá 28 ngày kể từ ngày bắt đầu chạy thử; thiết bị đã qua sử dụng: chấm dứt khi bắt đầu chạy thử · DBV: tổng thời hạn đơn CAR không quá 80 tháng (gồm gia hạn, chạy thử, bảo hành); bảo hành tối đa 36 tháng (MR 003 hoặc MR 004); chạy thử tối đa 04 tuần (MR 100), vượt cần bảng tiến độ trình Công ty; cách ghi thời hạn: từ ngày khởi công đến ngày bàn giao nhưng không quá ngày…, cộng … tháng bảo hành theo SĐBS"
+    },
+    {
+     "h": "Phí, khấu trừ, thuế GTGT › Khấu trừ",
+     "x": "Ví dụ của Nghị định: công trình 15.000 triệu, loại M → thiên tai 150 triệu, rủi ro khác 30 triệu; loại N → 200 và 40 triệu"
+    },
+    {
+     "h": "Phí, khấu trừ, thuế GTGT › Thuế GTGT và làm tròn",
+     "x": "VAT 10% cộng trên phí; bản chào phí mẫu ghi \"Tỷ lệ phí (chưa gồm VAT)\", \"Thuế VAT (10%)\" (BMQT.02.04.NVKT mục III.5; Luật 48/2024)"
+    },
+    {
+     "h": "Hồ sơ tham gia, đánh giá rủi ro, chứng từ",
+     "x": "Giấy yêu cầu kiêm bản câu hỏi MRRXD: tên, địa điểm công trình; chủ đầu tư, nhà thầu chính, phụ, kỹ sư tư vấn; mô tả công việc, kích thước, loại móng, độ đào sâu nhất, phương pháp, vật liệu; kinh nghiệm nhà thầu; thời gian khởi công, xây dựng, hoàn thành, bảo hành; rủi ro đặc biệt (cháy nổ, lũ lụt, đất lở, bão, động đất…); điều kiện đất, mực nước ngầm, sông hồ gần nhất, khí tượng; nhà cửa xung quanh có thể bị ảnh hưởng; STBH Phần I, giới hạn Phần II · Bộ HĐBH: giấy yêu cầu; danh mục; GCN/HĐBH, SĐBS; nội dung ĐKBS; quy tắc. Mẫu dùng chung cho bắt buộc và tự nguyện: hợp đồng BMQT.02.05, GCN BMQT.02.06"
+    },
+    {
+     "h": "Thông báo tổn thất, hồ sơ bồi thường › Khi có sự cố – từng bước",
+     "x": "1 — Thực hiện mọi biện pháp hạn chế tổn thất — Ngay · 2 — Báo DBV bằng điện thoại (1900 96 96 90), sau đó bằng văn bản nêu tính chất, mức độ tổn thất — Quy tắc: lập tức; DBV không chịu trách nhiệm nếu không nhận thông báo trong 14 ngày kể từ ngày xảy ra sự cố. Bắt buộc: văn bản trong 14 ngày. Hợp đồng mẫu: 24 giờ, văn bản 72 giờ — Câu nói với khách: \"báo ngay qua tổng đài, gửi văn bản theo thời hạn hợp đồng\" · 3 — Báo Công an nếu trộm cắp — Ngay · 4 — Giữ nguyên bộ phận bị tổn thất cho giám định — Đến khi giám định"
+    },
+    {
+     "h": "Thông báo tổn thất, hồ sơ bồi thường › Hồ sơ bồi thường – checklist",
+     "x": "1. Văn bản yêu cầu bồi thường · 2. Hợp đồng, GCN · 3. Hồ sơ sự cố công trình (bản sao chứng thực hoặc xác nhận) theo pháp luật quản lý chất lượng (NĐ 220 Điều 9 k4) hoặc bằng chứng tổn thất; hóa đơn, chứng từ sửa chữa, thay mới · 4. Chứng từ chi phí hạn chế tổn thất · 5. Biên bản giám định (DBV lập) · 6. Tài liệu khác — a) Thông báo tổn thất · b) Yêu cầu bồi thường của bên thứ ba (nếu có) · c) Biên bản giám định, hiện trường · d) Biên bản khối lượng, nhật ký thi công · e) Lịch trình thi công · f) Báo cáo khả thi · g) Bản vẽ thiết kế · h) Dự toán · i) Danh sách nhà thầu · j) Tài liệu Công an (cháy, trộm cắp, phá hoại) · k) Bảng kê thiệt hại, chứng từ · l) Chi phí sửa chữa, hạn chế tổn thất · m) Tài liệu khác DBV yêu cầu · TPL bắt buộc (NĐ 67 Điều 60) thêm: văn bản yêu cầu của bên thứ ba; chứng từ y tế (giấy chứng nhận thương tích, ra viện, phẫu thuật, bệnh án, trích lục khai tử…); quyết định Tòa án (nếu có) ."
+    },
+    {
+     "h": "Thời hạn nộp hồ sơ, trả tiền bồi thường",
+     "x": "Luật: nộp hồ sơ trong 01 năm kể từ ngày xảy ra sự kiện bảo hiểm (không tính bất khả kháng) · Câu cho khách: \"Anh/chị nộp hồ sơ trong vòng 1 năm kể từ ngày xảy ra tổn thất. DBV giải quyết theo thời hạn ghi trong hợp đồng và quy định pháp luật; chuyên viên bồi thường sẽ thông báo cụ thể.\""
+    },
+    {
+     "h": "Chấm dứt hợp đồng, hoàn phí",
+     "x": "Thay đổi quan trọng làm tăng rủi ro — Phải báo ngay; không tự ý thay đổi khi DBV chưa chấp nhận bằng văn bản; phạm vi, phí có thể điều chỉnh · Khiếu nại gian lận, khai báo sai; khiếu nại bị từ chối mà không khởi kiện trong 03 năm — Mất mọi quyền lợi"
+    },
+    {
+     "h": "Quyền, nghĩa vụ đáng chú ý; tranh chấp",
+     "x": "Tuân thủ quy tắc, khai báo, trả lời bản câu hỏi trung thực là điều kiện tiên quyết để DBV bồi thường · Tự chịu chi phí thực hiện biện pháp đề phòng hợp lý, theo kiến nghị của DBV, pháp luật và khuyến nghị nhà sản xuất; DBV được vào kiểm tra rủi ro bất kỳ thời gian hợp lý · Thế quyền: phối hợp để DBV đòi người thứ ba (chi phí do DBV chịu) · Bảo hiểm trùng: DBV chỉ bồi thường theo tỷ lệ của mình · Tranh chấp: thương lượng, sau đó Tòa án có thẩm quyền tại Việt Nam"
+    },
+    {
+     "h": "Mọi rủi ro xây dựng › Khi nào chuyển chuyên viên (chatbot không tự trả lời, mời khách để lại số)",
+     "x": "Xác định công trình có thuộc diện bắt buộc; loại công trình, cấp công trình, mã biểu phí, loại khấu trừ M/N. · Mọi bản chào phí chính thức; khách đề nghị phí thấp hơn phí cơ sở PL 3.1 (trình phê duyệt riêng); tăng/giảm phí bắt buộc (±25%); công trình từ 1.000 tỷ hoặc ngoài biểu phí. · Công trình trong danh sách không nhận, không phân cấp (mục 2.3), rủi ro ướt, thủy điện, hầm, miền núi, miền Trung. · ĐKBS, giới hạn TPL, MR 120, tài sản sẵn có, bảo hành, chạy thử, gia hạn. · Công trình có lắp đặt từ 50% (chuyển sang mọi rủi ro lắp đặt). · Mọi vụ tổn thất, giám định, sửa chữa trước giám định, khiếu nại của bên thứ ba. · Chấm dứt, hoàn phí, chậm đóng phí, tạm dừng thi công. · Đồng bảo hiểm, tái bảo hiểm, đấu thầu."
+    }
+   ]
+  },
+  {
+   "ten": "Mọi rủi ro lắp đặt",
+   "trang": [],
+   "hoi_dap": "lắp đặt",
+   "trang_chinh": "",
+   "khong_ap_dung": [
+    "o to",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt cho khách",
+     "x": "Bảo hiểm mọi rủi ro lắp đặt bảo vệ máy móc, thiết bị đang lắp đặt (và phần xây dựng đi kèm) trước tổn thất vật chất bất ngờ, không lường trước được do bất kỳ nguyên nhân nào không bị loại trừ, từ khi dỡ hàng xuống công trường đến khi bàn giao hoặc chạy thử xong; có thể kèm trách nhiệm với bên thứ ba. · Dùng khi phần lắp đặt (gồm giá trị thiết bị) chiếm phần lớn giá trị công trình; nếu phần xây dựng lớn hơn thì dùng bảo hiểm mọi rủi ro xây dựng. Chuyên viên DBV xác định. · Một số công trình bắt buộc mua theo Luật Xây dựng (an toàn cộng đồng, môi trường, quy mô lớn). Chuyên viên kiểm tra công trình cụ thể. · Số tiền bảo hiểm = giá trị đầy đủ của thiết bị khi lắp xong, gồm vận chuyển, thuế, chi phí lắp đặt; khai thấp sẽ bồi thường theo tỷ lệ. · Thời gian chạy thử được bảo hiểm tối đa 4 tuần; thiết bị đã qua sử dụng hết bảo hiểm khi bắt đầu chạy thử. · Phí tính một lần cho cả thời gian lắp đặt, cộng VAT 10%; chuyên viên lập bản chào phí. · Khi có sự cố: hạn chế thiệt hại, giữ nguyên bộ phận hỏng, báo ngay DBV qua 1900 96 96 90 và gửi văn bản; DBV không chịu trách nhiệm nếu không nhận thông báo trong 14 ngày."
+    },
+    {
+     "h": "Phân định, đối tượng, người được bảo hiểm › Bảng phân định (tiêu chí Brief số 2)",
+     "x": "Bắt buộc / tự nguyện — Công trình thuộc 3 nhóm NĐ 67 Điều 32 (NĐ 220 Điều 1), có lắp đặt thiết bị ≥ 50% tổng giá trị hạng mục được bảo hiểm — Bảo hiểm bắt buộc công trình trong thời gian xây dựng; phí, khấu trừ NĐ 220 PL III Mục II; chủ đầu tư mua · Công trình không thuộc 3 nhóm — Tự nguyện: QĐ 400 + PL 3.2 · TNDS bên thứ ba của nhà thầu thi công (công trình bắt buộc) — Bắt buộc, nhà thầu thi công mua"
+    },
+    {
+     "h": "Phân định, đối tượng, người được bảo hiểm › Diện bắt buộc",
+     "x": "Chủ đầu tư mua bảo hiểm bắt buộc công trình trong thời gian xây dựng cho: (1) công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng; (2) công trình có nguy cơ tác động xấu đến môi trường; (3) công trình quy mô lớn, kỹ thuật phức tạp · Công trình có lắp đặt thiết bị từ 50% vẫn thuộc bảo hiểm bắt buộc; chỉ khác biểu phí (Mục II) · Chủ đầu tư được giao nhà thầu mua; trách nhiệm vẫn thuộc chủ đầu tư"
+    },
+    {
+     "h": "Phân định, đối tượng, người được bảo hiểm › Người được bảo hiểm và quyền lợi từng bên",
+     "x": "Người được bảo hiểm là người có tên trong hợp đồng; giấy yêu cầu kê: chủ đầu tư (chủ giao thầu), nhà thầu chính, nhà thầu phụ, người chế tạo các hạng mục chính, công ty giám sát lắp đặt, kỹ sư tư vấn; ghi rõ ai là bên mua, ai là người được bảo hiểm · Thế quyền: DBV được đòi người thứ ba khác với những người được bảo hiểm theo quy tắc"
+    },
+    {
+     "h": "Phân định, đối tượng, người được bảo hiểm › Đối tượng được bảo hiểm (Phần I)",
+     "x": "1. Công tác lắp đặt: hạng mục được lắp ráp; cước vận chuyển; thuế hải quan và thuế khác; chi phí lắp đặt — Có – là đối tượng chính · 2. Công việc phần xây dựng (công trình dân dụng kèm theo) — Có nếu kê khai, STBH riêng · 5. Chi phí dọn dẹp hiện trường — Chỉ khi số tiền quy định riêng trong hợp đồng · Lưu kho tại công trường trước lắp đặt — Có, từ khi dỡ hàng xuống công trường"
+    },
+    {
+     "h": "Phần I – Thiệt hại vật chất › Phạm vi",
+     "x": "DBV bồi thường khi hạng mục có tên trong hợp đồng bị tổn thất bất ngờ, không lường trước được do bất kỳ nguyên nhân nào khác với nguyên nhân bị loại trừ, đến mức cần sửa chữa hoặc thay thế; bằng tiền, sửa chữa hoặc thay thế (DBV chọn) · Giới hạn: từng hạng mục ≤ số tiền của hạng mục; mỗi sự cố ≤ hạn mức trách nhiệm; tổng ≤ tổng số tiền Phần I · Bắt buộc: bồi thường tổn thất công trình phát sinh từ mọi rủi ro, trừ loại trừ Điều 34 k2"
+    },
+    {
+     "h": "Phần I – Thiệt hại vật chất › Số tiền bảo hiểm, dưới giá trị, điều chỉnh",
+     "x": "STBH (công việc lắp đặt và công trình dân dụng) không thấp hơn trị giá đầy đủ của mỗi hạng mục tại thời điểm hoàn thành lắp đặt, gồm cước vận chuyển, thuế hải quan, thuế khác, chi phí lắp đặt · Người được bảo hiểm cam kết tăng/giảm STBH khi nguyên vật liệu, tiền lương, giá cả biến động; chỉ hiệu lực sau khi DBV ghi nhận trong hợp đồng · STBH thấp hơn số lẽ ra phải mua → bồi thường giảm theo tỷ lệ STBH ÷ số lẽ ra phải mua; áp riêng từng đối tượng, khoản mục chi phí · Ví dụ: thiết bị phải khai 10 tỷ, khai 8 tỷ, tổn thất 1 tỷ → bồi thường 800 triệu rồi trừ khấu trừ · Bắt buộc: STBH tối thiểu = giá trị đầy đủ khi hoàn thành, gồm thiết bị lắp đặt vào công trình, vận chuyển, thuế, phí, hạng mục chủ đầu tư cung cấp; không thấp hơn tổng giá trị hợp đồng xây dựng kể cả điều chỉnh; giá trị thay đổi → báo DNBH trong 05 ngày làm việc"
+    },
+    {
+     "h": "Phần I – Thiệt hại vật chất › Cơ sở bồi thường",
+     "x": "Sửa chữa được: chi phí sửa chữa cần thiết đưa về trạng thái trước tổn thất, trừ phần thu hồi. Tổn thất toàn bộ: giá trị thực tế ngay trước sự cố, trừ thu hồi. Chi phí sửa ≥ giá trị hạng mục trước tổn thất → tính như toàn bộ · Chỉ bồi thường chi phí thực tế phải gánh chịu, trong STBH, khi xuất trình hóa đơn, chứng từ sửa chữa/thay thế; sửa tạm được bồi thường nếu là một phần sửa chính thức và không làm tăng tổng chi phí; không bồi thường chi phí sửa đổi, bổ sung, hoàn thiện thêm · Bắt buộc: sửa được → chi phí phục hồi trừ thu hồi, khấu trừ; toàn bộ → giá trị thị trường trừ khấu trừ"
+    },
+    {
+     "h": "Phần II – Trách nhiệm đối với bên thứ ba",
+     "x": "DBV bồi thường số tiền người được bảo hiểm có trách nhiệm pháp lý bồi thường cho: (a) thương tật thân thể, ốm đau bất ngờ của bên thứ ba (dù chết hay không); (b) tổn thất, thiệt hại bất ngờ tài sản bên thứ ba — liên quan trực tiếp đến việc xây dựng, lắp đặt hay chạy thử hạng mục Phần I, tại công trường hoặc phụ cận, trong thời hạn bảo hiểm; không vượt STBH ghi trong hợp đồng · Bồi thường thêm: chi phí kiện tụng bên nguyên đòi được; chi phí đã thực hiện với sự đồng ý bằng văn bản của DBV; trong hạn mức · Giới hạn tự nguyện: theo thỏa thuận; giấy yêu cầu tách thương tật mỗi người, tổng số; thiệt hại tài sản; hoặc giới hạn hỗn hợp, mỗi sự cố · Giới hạn bắt buộc: sức khỏe, tính mạng 100 triệu/người/vụ; tài sản và chi phí pháp lý: công trình < 1.000 tỷ = 10% giá trị công trình cả thời hạn; từ 1.000 tỷ = 100 tỷ cả thời hạn; không giới hạn số vụ"
+    },
+    {
+     "h": "Loại trừ › Loại trừ chung",
+     "x": "a) Chiến tranh, nội chiến, bạo loạn, nổi loạn, đình công, bãi công, bế xưởng, bạo động (mở rộng được bằng MR 001), tịch biên, tịch thu, phá hủy theo lệnh cơ quan công quyền; b) phản ứng hạt nhân, phóng xạ; c) hành động cố ý hay cố tình sơ suất/bất cẩn của người được bảo hiểm hay đại diện; d) ngừng công việc toàn bộ hay một phần. Tranh chấp thuộc điểm a: người được bảo hiểm chứng minh."
+    },
+    {
+     "h": "Loại trừ › Loại trừ của bảo hiểm bắt buộc",
+     "x": "Công trình: NĐ 67 Điều 34 k2 a–p (chiến tranh, khủng bố, hạt nhân, cấm vận, dịch bệnh, vi phạm pháp luật cố ý, ngừng thi công, dữ liệu phần mềm, lỗi thiết kế của nhà thầu tư vấn với công trình từ cấp II, ăn mòn, mục rữa, han gỉ, đóng cặn, khuyết tật vật liệu – tay nghề (chỉ hạng mục ảnh hưởng trực tiếp), tổn thất phát hiện khi kiểm kê) . TPL: NĐ 67 Điều 56 k2 ."
+    },
+    {
+     "h": "Thời hạn bảo hiểm",
+     "x": "Bắt đầu: từ lúc khởi công hoặc sau khi đã dỡ xong các hạng mục xuống công trường, dù ngày trên hợp đồng có thể khác · Kết thúc: sau khi bàn giao hoặc hoàn tất lần vận hành thử hay chạy thử có tải đầu tiên, tùy thời điểm nào trước, không chậm quá 04 tuần kể từ ngày bắt đầu chạy thử (trừ thỏa thuận khác bằng văn bản); chậm nhất ngày ghi trong hợp đồng · Bộ phận, máy đã chạy thử, vận hành hoặc bàn giao → bảo hiểm phần đó chấm dứt, phần còn lại vẫn tiếp tục · Thiết bị cũ sử dụng lại: hiệu lực chấm dứt ngay khi bắt đầu chạy thử hạng mục đó · Gia hạn phải được DBV đồng ý trước bằng văn bản · Bắt buộc (lắp đặt ≥ 50%): đến bàn giao hoặc hoàn tất chạy thử có tải đầu tiên, không quá 28 ngày kể từ bắt đầu chạy thử; thiết bị đã qua sử dụng chấm dứt khi bắt đầu chạy thử · Cách ghi thời hạn EAR: từ ngày khởi công đến ngày bàn giao/đưa vào sử dụng nhưng không quá ngày…, và … tháng bảo hành theo SĐBS (đã gồm thời gian chạy thử … tuần); tổng thời hạn (gồm gia hạn, chạy thử, bảo hành) ≤ 80 tháng; bảo hành (MR 003/004) ≤ 36 tháng; chạy thử (MR 100) ≤ 04 tuần, vượt → bảng tiến độ trình Công ty"
+    },
+    {
+     "h": "Phí, khấu trừ, thuế GTGT › Khấu trừ",
+     "x": "Ví dụ của Nghị định: công trình 15.000 triệu, loại M → thiên tai 150, khác 30 triệu; loại N → 200 và 40 triệu"
+    },
+    {
+     "h": "Hồ sơ tham gia, khảo sát rủi ro, chứng từ",
+     "x": "Bản câu hỏi và giấy yêu cầu bảo hiểm lắp đặt (BMQT.02.01.NVKT): bên mua, người được bảo hiểm; tên, địa điểm công trình; chủ đầu tư, nhà thầu chính, phụ, người chế tạo, công ty giám sát lắp đặt, kỹ sư tư vấn; loại thiết bị (thiết bị cũ ghi rõ; máy móc: hãng, số, loại, kích thước, công suất, trọng lượng, áp suất, nhiệt độ; nhà máy hoàn chỉnh: sơ đồ, công việc xây dựng); thời gian lưu kho, lắp đặt, chạy thử, bảo hành; kinh nghiệm công trình tương tự; mở rộng nhà máy sẵn có, nhà máy có hoạt động trong khi lắp đặt; nhà xưởng đã xong chưa; việc nhà thầu phụ đảm nhận; cháy nổ, mực nước ngầm, sông hồ gần nhất, khí tượng, động đất, đất đai; tổn thất lớn nhất ước tính; trang thiết bị, máy móc xây lắp; tài sản sẵn có; TPL; chi phí phụ; STBH Phần I chia theo hạng mục; giới hạn Phần II · Bộ HĐBH: giấy yêu cầu; GCN/HĐBH, SĐBS; ĐKBS; quy tắc. Mẫu HĐ BMQT.02.05, GCN BMQT.02.06 dùng chung"
+    },
+    {
+     "h": "Thông báo tổn thất, hồ sơ bồi thường",
+     "x": "1 — Hạn chế tổn thất ở mức thấp nhất — Ngay · 2 — Báo DBV bằng điện thoại (1900 96 96 90), điện tín và bằng văn bản, nêu tính chất, mức độ tổn thất — Lập tức; DBV không chịu trách nhiệm nếu không nhận thông báo trong 14 ngày kể từ ngày xảy ra sự cố. Bắt buộc: văn bản trong 14 ngày (NĐ 67 Điều 39). Hợp đồng mẫu: 24 giờ / 72 giờ (M3 FS KB-02-40) — Câu nói với khách: \"báo ngay, gửi văn bản theo thời hạn hợp đồng\" · 3 — Bảo quản bộ phận tổn thất cho giám định; cung cấp thông tin, chứng từ — Đến khi giám định · 4 — Báo Công an nếu trộm cắp — Ngay"
+    },
+    {
+     "h": "Thời hạn nộp hồ sơ, trả tiền bồi thường",
+     "x": "Nộp hồ sơ trong 01 năm kể từ ngày xảy ra sự kiện bảo hiểm · Câu cho khách: \"Anh/chị nộp hồ sơ trong vòng 1 năm kể từ ngày xảy ra tổn thất. DBV giải quyết theo thời hạn ghi trong hợp đồng và quy định pháp luật; chuyên viên bồi thường sẽ thông báo cụ thể.\""
+    },
+    {
+     "h": "Chấm dứt, điều chỉnh, hoàn phí",
+     "x": "Thay đổi quan trọng làm tăng rủi ro — Báo ngay bằng điện tín và văn bản; không tự ý thay đổi khi DBV chưa chấp nhận bằng văn bản; phạm vi, phí có thể điều chỉnh · Khiếu nại gian lận, khai báo sai; khiếu nại bị từ chối mà không tố tụng trong 03 năm — Mất mọi quyền lợi"
+    },
+    {
+     "h": "Quyền, nghĩa vụ đáng chú ý; tranh chấp",
+     "x": "Tuân thủ quy tắc, khai báo trung thực là điều kiện tiên quyết để DBV bồi thường · Tự chịu chi phí đề phòng hợp lý; tuân thủ kiến nghị DBV, pháp luật, khuyến nghị của nhà sản xuất/chế tạo; DBV được kiểm tra rủi ro bất kỳ thời gian hợp lý · Bảo hiểm trùng: DBV chỉ bồi thường theo tỷ lệ"
+    },
+    {
+     "h": "Mọi rủi ro lắp đặt › Khi nào chuyển chuyên viên (chatbot không tự trả lời, mời khách để lại số)",
+     "x": "Xác định diện bắt buộc; tỷ trọng lắp đặt/xây dựng (kể cả 50/50); mã biểu phí, loại khấu trừ. · Mọi bản chào phí; phí thấp hơn phí cơ sở; tăng/giảm ±25% (bắt buộc); công trình từ 1.000 tỷ, ngoài biểu; dòng 2.4.1, 2.5.17, 4.4.1, 5.3. · Không phân cấp (II.3.5): dầu khí, thủy điện, điện gió/mặt trời trên hồ, biển, turbine khí > 750 MW, turbine gió > 12 MW/chiếc, máy móc chạy thử nghiệm, máy trên tàu, xà lan, hệ nổi, trong lòng đất…; rủi ro ướt. · ĐKBS (MR 200–222, MR 100, 001–013), chạy thử > 4 tuần, bảo hành, thiết bị cũ, lưu kho ngoài công trường. · Mọi vụ tổn thất, giám định, khiếu nại bên thứ ba, tranh chấp trọng tài. · Chấm dứt, hoàn phí, gia hạn, điều chỉnh STBH. · Đồng bảo hiểm, tái bảo hiểm, đấu thầu."
+    }
+   ]
+  },
+  {
+   "ten": "TNNN khám chữa bệnh",
+   "trang": [],
+   "hoi_dap": "trách nhiệm nghề nghiệp|khám (bệnh|chữa)",
+   "trang_chinh": "",
+   "khong_ap_dung": [
+    "vien phi",
+    "an tam",
+    "suc khoe ca nhan",
+    "o to",
+    "xe may"
+   ],
+   "fact_sheet": [
+    {
+     "h": "Tóm tắt cho khách",
+     "x": "Luật Khám bệnh, chữa bệnh quy định cơ sở khám bệnh, chữa bệnh có trách nhiệm mua bảo hiểm trách nhiệm nghề nghiệp theo quy định của Chính phủ; điều kiện, hạn mức và phí do cơ sở và doanh nghiệp bảo hiểm thỏa thuận. · Bảo hiểm của DBV chi trả khoản tiền cơ sở phải bồi thường cho người bệnh bị thương tật hoặc tử vong do sai sót chuyên môn kỹ thuật vì sơ suất, bất cẩn của người hành nghề, cùng chi phí pháp lý được DBV đồng ý trước bằng văn bản – tất cả trong hạn mức. · Không bảo hiểm tai biến khi người hành nghề đã làm đúng chuyên môn (không có lỗi), hành vi cố ý, hành nghề ngoài phạm vi giấy phép, khi chịu ảnh hưởng chất gây say, gây nghiện, phẫu thuật thẩm mỹ (trừ tái tạo sau tai nạn, dị tật bẩm sinh), hỗ trợ sinh sản, phá thai, và các trường hợp loại trừ khác của quy tắc. · Bảo hiểm theo khiếu nại: khiếu nại phải được đưa ra lần đầu trong thời hạn bảo hiểm, về sự cố xảy ra sau ngày hồi tố (nếu có) hoặc sau ngày bắt đầu đơn; báo DBV chậm nhất 30 ngày sau khi hết hạn đơn. · Khi có sự cố: báo DBV bằng văn bản, giữ nguyên hồ sơ bệnh án; không tự nhận lỗi, hứa hẹn hay trả tiền khi chưa có đồng ý bằng văn bản của DBV. · Phí tính theo tổng hạn mức, hạn mức mỗi vụ và số người hành nghề; phí đã gồm VAT 10%. Chuyên viên DBV lập bản chào phí."
+    },
+    {
+     "h": "Tính chất pháp lý – nghĩa vụ mua, nguồn kinh phí",
+     "x": "Nghĩa vụ của cơ sở KCB, nguyên văn: \"Mua bảo hiểm trách nhiệm nghề nghiệp trong hoạt động khám bệnh, chữa bệnh theo quy định của Chính phủ.\" · Tự thỏa thuận, nguyên văn: DNBH và cơ sở KCB \"được chủ động thỏa thuận bảo hiểm điều kiện bảo hiểm, giới hạn trách nhiệm bảo hiểm, mức phí bảo hiểm trên cơ sở đánh giá rủi ro của cơ sở khám bệnh, chữa bệnh và những yếu tố liên quan theo quy định pháp luật.\" → không có hạn mức tối thiểu, biểu phí, mức khấu trừ, thời hạn tối thiểu theo luật · Cơ sở ngoài công lập: \"do cơ sở khám bệnh, chữa bệnh tự chi trả.\" · Cơ sở công lập: \"thực hiện từ nguồn tài chính của đơn vị sự nghiệp công lập theo quy định của Chính phủ về cơ chế tự chủ tài chính của đơn vị sự nghiệp công lập.\""
+    },
+    {
+     "h": "Người được bảo hiểm, bên mua, điều kiện tham gia",
+     "x": "Cơ sở KCB \"được cấp giấy phép hoạt động tại Việt Nam và cung cấp dịch vụ khám bệnh, chữa bệnh và được kê khai trong mục NĐBH trên Giấy yêu cầu bảo hiểm\" · Người hành nghề được cấp phép, thực hiện KCB, kê khai đích danh trong mục NĐBH của giấy yêu cầu: bác sỹ, y sỹ; điều dưỡng viên; hộ sinh viên; kỹ thuật viên; lương y; người có bài thuốc gia truyền hoặc phương pháp chữa bệnh gia truyền · Quy tắc không tách bên mua: ký trên cơ sở giấy yêu cầu của NĐBH và NĐBH đã đóng phí. Với DBV247: bên mua = cơ sở KCB, cơ sở kê khai danh sách người hành nghề · Nhân viên khác (hành chính, kế toán, bảo vệ…): không phải NĐBH; không thuộc phạm vi · Bác sĩ part-time, hành nghề nhiều nơi: Luật cho đăng ký hành nghề tại nhiều cơ sở \"nhưng không được trùng thời gian\". Đơn của cơ sở chỉ bảo hiểm khi người đó được kê khai trong danh sách của cơ sở; sự cố tại cơ sở khác không thuộc đơn này · Hành nghề ngoài cơ sở (tự khám tại nhà, cơ sở khác): không thuộc đơn của cơ sở ; đơn cá nhân không phân cấp, DBV247 không bán · Điều kiện tiên quyết: tuân thủ quy tắc và khai trung thực trên giấy yêu cầu; khai gian, lừa đảo → hợp đồng mất hiệu lực hoàn toàn"
+    },
+    {
+     "h": "Phạm vi bảo hiểm và cơ sở bồi thường",
+     "x": "Sự cố y tế (định nghĩa DBV), nguyên văn: \"bất kỳ tai biến trong khám bệnh, chữa bệnh do sai sót chuyên môn kỹ thuật gây ra bởi lỗi sơ suất, bất cẩn của người hành nghề tại cơ sở khám bệnh, chữa bệnh dẫn đến hoặc có thể dẫn đến thương tật thân thể hoặc tử vong cho bệnh nhân.\" · Phạm vi áp dụng : chỉ tai biến do sai sót chuyên môn kỹ thuật bởi lỗi sơ suất, bất cẩn. Tai biến khi đã tuân thủ chuyên môn (Luật Điều 2 k23 a; Điều 100 k2 a–c) không được bảo hiểm. Cố ý không được bảo hiểm · DBV bồi thường, trong tổng hạn mức: (1) khoản tiền NĐBH phải chịu trách nhiệm pháp lý bồi thường; (2) chi phí bào chữa, giải quyết được DBV chấp thuận trước bằng văn bản · Chi phí pháp lý gồm chi phí thuê luật sư, chi phí tòa án và chi phí pháp lý khác liên quan việc điều tra, giải quyết, bào chữa khiếu nại → nằm TRONG hạn mức · Cơ sở bồi thường: theo khiếu nại (claims-made). Khiếu nại \"được lập lần đầu tiên bằng văn bản trong thời hạn bảo hiểm\", phát sinh từ sự cố xảy ra vào hoặc sau ngày bắt đầu đơn hoặc ngày hồi tố (theo thỏa thuận) và trước ngày hết hạn · Ngày hồi tố: ghi trên GCN/HĐ; sự cố xảy ra trước ngày hồi tố không được bảo hiểm · Thời hạn kéo dài báo cáo: thông báo sự kiện có thể dẫn tới khiếu nại không muộn hơn 30 ngày kể từ ngày hết hạn hợp đồng; khiếu nại phát sinh từ sự kiện đã báo trong khoảng này coi như lập vào ngày cuối thời hạn bảo hiểm"
+    },
+    {
+     "h": "Loại trừ (toàn bộ – QĐ 473 II.2)",
+     "x": "2.1 — Dịch vụ vượt phạm vi chuyên môn, điều trị, tư vấn được cấp phép theo quy định và nguyên tắc đạo đức nghề Y · 2.2 — Phẫu thuật chỉnh hình/thẩm mỹ, trừ vì chẩn đoán, chữa bệnh; chỉ bảo hiểm tái tạo cần thiết sau tai nạn và/hoặc dị tật bẩm sinh · 2.3 — Điều trị kích thích/phòng tránh thai, sinh sản: vô sinh, thụ tinh ống nghiệm, phá thai và tổn thất tài chính hệ quả, kể cả nghĩa vụ bảo hành · 2.4 — Nhiễm, lây truyền viêm gan B, C, D, HIV/AIDS và hội chứng liên quan · 2.6 — Thiệt hại, can thiệp liên quan công nghệ gen · 2.8 — Dịch vụ thực hiện khi chịu ảnh hưởng chất gây say, gây nghiện · 2.9 — Hành động cố ý, thiếu trung thực, ác ý, tội phạm, phạm pháp của NĐBH hoặc người NĐBH chịu trách nhiệm · 2.11 — Khiếu nại giữa các NĐBH trong cùng hợp đồng · 2.12 — Trách nhiệm theo thỏa thuận, cam kết làm tăng trách nhiệm pháp lý (không áp cho trách nhiệm vẫn phải chịu khi không có cam kết) · 2.13 — Tranh chấp thù lao, phí dịch vụ · 2.14 — Thuốc giảm cân, silicone · 2.16 — Thử nghiệm thuốc · 2.18 — Phóng xạ ion hóa, nhiễm phóng xạ · 2.19 — Chiến tranh, khủng bố, nội chiến, bạo loạn…"
+    },
+    {
+     "h": "Số tiền bảo hiểm, hạn mức trách nhiệm",
+     "x": "Luật không quy định hạn mức tối thiểu; hai bên thỏa thuận · Hạn mức mỗi khiếu nại: số tiền tối đa DBV trả cho thiệt hại, chi phí, phí tổn của một khiếu nại từ một sự cố y tế (ghi trên GCN/HĐ) · Tổng hạn mức (THMTN): mức tối đa DBV trả cho mọi thiệt hại, chi phí trong suốt thời hạn bảo hiểm, bất kể số khiếu nại, số NĐBH · Hạn mức mỗi người hành nghề: quy tắc không có; hạn mức áp cho cả đơn (cơ sở + mọi người hành nghề kê khai) · Chi phí pháp lý trong hạn mức (mục 5)"
+    },
+    {
+     "h": "Mức khấu trừ",
+     "x": "DBV chỉ trả phần vượt mức khấu trừ ghi trên GCN/HĐ, áp cho mọi tổn thất, chi phí, phí tổn · Khấu trừ tối thiểu 10.000.000 đồng/vụ tổn thất"
+    },
+    {
+     "h": "Thời hạn bảo hiểm",
+     "x": "Thời hạn = từ ngày bắt đầu đến ngày hết hạn ghi trên GCN/HĐ; luật không quy định tối thiểu"
+    },
+    {
+     "h": "Hồ sơ yêu cầu bảo hiểm và câu hỏi đánh giá rủi ro",
+     "x": "Giấy yêu cầu bảo hiểm kê khai NĐBH (cơ sở + danh sách người hành nghề), là cơ sở pháp lý của hợp đồng · Danh sách người hành nghề do cơ sở cung cấp (dùng tính phụ phí/người) · Không thu thập dữ liệu bệnh nhân, hồ sơ bệnh án khi chào phí · Chứng từ: Giấy chứng nhận bảo hiểm và/hoặc Hợp đồng bảo hiểm"
+    },
+    {
+     "h": "Chấm dứt, hoàn phí",
+     "x": "Khai gian, lừa đảo → hợp đồng mất hiệu lực hoàn toàn, mất toàn bộ quyền lợi"
+    },
+    {
+     "h": "Khi có sự cố – nghĩa vụ của cơ sở và người hành nghề",
+     "x": "1 — Thực hiện mọi biện pháp hợp lý đề phòng, giảm thiểu hậu quả sự cố · 2 — Thông báo nhanh bằng văn bản cho DBV khi có sự kiện có thể dẫn tới khiếu nại; chậm nhất 30 ngày sau ngày hết hạn đơn · 3 — Không thừa nhận trách nhiệm, không giải quyết, không hứa hay trả bất kỳ khoản nào khi chưa có chấp thuận bằng văn bản của DBV; DBV được tiếp quản, kiểm soát việc bào chữa, giải quyết; NĐBH cung cấp thông tin, hỗ trợ · 4 — Bảo quản hồ sơ: duy trì hồ sơ mô tả chính xác toàn bộ dịch vụ chuyên môn để DBV điều tra; cung cấp báo cáo có chữ ký khi DBV yêu cầu; tự chịu chi phí hỗ trợ bào chữa · 7 — Gửi DBV kết luận Hội đồng, thư, đơn khiếu nại, giấy triệu tập, bản án ngay khi nhận · 8 — Hồ sơ bệnh án là dữ liệu sức khỏe nhạy cảm: chỉ gửi qua kênh chuyên viên bồi thường; Agent không thu qua chat, không lưu vào kho"
+    },
+    {
+     "h": "Hồ sơ, nguyên tắc, thời hạn bồi thường",
+     "x": "Ai bồi thường cho người bệnh: \"cơ sở khám bệnh, chữa bệnh có trách nhiệm bồi thường cho người bệnh theo quy định của pháp luật, trừ trường hợp quy định tại khoản 2 Điều 100\"; DBV bồi thường cho cơ sở theo hợp đồng · Người hành nghề không phải chịu trách nhiệm khi đã thực hiện đúng quy định mà vẫn xảy ra sự cố y khoa · Căn cứ bồi thường: khoản NĐBH phải chịu trách nhiệm pháp lý – theo bản án, quyết định của tòa hoặc thỏa thuận hòa giải, thương lượng có chấp thuận bằng văn bản của DBV; kết luận Hội đồng chuyên môn"
+    },
+    {
+     "h": "Quan hệ với sản phẩm khác",
+     "x": "Người bệnh, người nhà bị thương do tai nạn tại cơ sở (trơn trượt, sập trần…) không phải sai sót chuyên môn → TNCC (QĐ 468, FS TNCC). QĐ 50 III.2.5.3: TNCC không phân cấp \"những sơ suất về hoạt động y tế\" → không ghép TNNN vào đơn TNCC · Thiết bị y tế, tòa nhà → mọi rủi ro tài sản / cháy nổ bắt buộc (FS khác)"
+    }
+   ]
   }
  ],
  "hoi_dap": [
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-01",
+   "q": "Khác gì TNDS?",
+   "a": "TNDS bồi thường cho người khác (bên thứ ba, hành khách) theo trách nhiệm của chủ xe. Sản phẩm này trả tiền cho chính lái xe và người ngồi trên xe mình khi bị tai nạn trên xe."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-02",
+   "q": "Ai được bảo hiểm?",
+   "a": "Lái xe và người ngồi trên xe, theo số người ghi trên giấy chứng nhận."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-03",
+   "q": "Phí bao nhiêu?",
+   "a": "Số tiền bảo hiểm × tỷ lệ × số người. Ví dụ mức 50 triệu/người: 50.000đ/người/năm; mức 100 triệu/người: 100.000đ/người/năm. Phí không chịu thuế GTGT."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-04",
+   "q": "Mua ngắn hạn hoặc nhiều năm được không?",
+   "a": "Được. Dưới 30 ngày tính bằng 1/12 phí năm; 2 năm bằng 190%, 3 năm bằng 280% phí năm; thời hạn khác tính theo số ngày."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-05",
+   "q": "Mua tối đa bao nhiêu?",
+   "a": "DBV247 cấp đến 500 triệu đồng/người/vụ, tổng 5 tỷ đồng/vụ. Mức cao hơn: chuyên viên sẽ liên hệ."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-06",
+   "q": "Tử vong được trả bao nhiêu?",
+   "a": "Toàn bộ số tiền bảo hiểm của người đó."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-07",
+   "q": "Bị thương được trả thế nào?",
+   "a": "Theo Bảng tỷ lệ thương tật của DBV. Mức trên 100 triệu/người có thêm chi phí y tế thực tế và tiền bồi dưỡng khi thương tật tạm thời."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-08",
+   "q": "Chở quá số người được bảo hiểm thì sao?",
+   "a": "DBV trả theo tỷ lệ số người được bảo hiểm trên số người thực tế (không tính trẻ dưới 7 tuổi)."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-09",
+   "q": "Lái xe có cồn hoặc không có bằng lái?",
+   "a": "Lái xe và người ngồi trên xe đều không được bồi thường."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-10",
+   "q": "Xe hết hạn kiểm định có ảnh hưởng không?",
+   "a": "Không nằm trong loại trừ của sản phẩm này; chuyên viên bồi thường xem từng vụ."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-11",
+   "q": "Xe điện có mua được không?",
+   "a": "Được, theo quy tắc riêng cho xe năng lượng xanh. Có thể mua thêm điều khoản tai nạn khi sạc pin (EV25)."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-12",
+   "q": "Tai nạn thì làm gì?",
+   "a": "Gọi tổng đài 1900 96 96 90, báo công an, cứu người, giữ hiện trường, gửi văn bản cho DBV trong 5 ngày; giữ lại giấy tờ khám, chữa bệnh."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-13",
+   "q": "Nộp hồ sơ bồi thường trong bao lâu?",
+   "a": "Trong 1 năm kể từ ngày xảy ra tai nạn."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-14",
+   "q": "Cần giấy tờ gì?",
+   "a": "Giấy chứng nhận, đăng ký xe, giấy phép lái xe, biên bản công an (nếu có); giấy chứng nhận thương tích, bệnh án hoặc giấy ra viện, hóa đơn điều trị (mức trên 100 triệu/người); khi tử vong: giấy chứng tử và giấy tờ thừa kế. Chuyên viên bồi thường sẽ hướng dẫn đủ cho trường hợp của anh/chị."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-15",
+   "q": "Bao lâu nhận tiền?",
+   "a": "DBV giải quyết theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-16",
+   "q": "Hủy giữa chừng có được hoàn phí?",
+   "a": "Hoàn 70% phí phần thời gian còn lại nếu xe chưa phát sinh bồi thường."
+  },
+  {
+   "sp": "Tai nạn lái xe và người ngồi trên xe ô tô",
+   "ma": "FS-17",
+   "q": "Khiếu nại ở đâu?",
+   "a": "Tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561, trong 90 ngày kể từ khi nhận thông báo bồi thường."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-01",
+   "q": "Bảo hiểm cháy, nổ bắt buộc là gì?",
+   "a": "Là bảo hiểm tài sản mà cơ sở thuộc danh mục của Nhà nước bắt buộc phải mua. Bảo hiểm bồi thường thiệt hại do cháy, nổ gây ra cho nhà, công trình, máy móc và hàng hóa của cơ sở. (Luật 55 Điều 48; NĐ 67 Điều 23, 25)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-02",
+   "q": "Cơ sở của tôi có phải mua không?",
+   "a": "Phải mua nếu cơ sở thuộc 44 loại trong Phụ lục VII NĐ 105/2025, ví dụ nhà hàng từ 300 m² sàn, cửa hàng xăng dầu, khách sạn từ 3 tầng hoặc 500 m². Chuyên viên sẽ kiểm tra loại hình và quy mô cụ thể của cơ sở."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-03",
+   "q": "Nhà ở có kinh doanh có phải mua không?",
+   "a": "Phải mua nếu phần diện tích phục vụ sản xuất, kinh doanh từ 200 m² trở lên. (PL VII mục 44)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-04",
+   "q": "Chung cư có phải mua không?",
+   "a": "Chung cư, nhà tập thể cao từ 5 tầng hoặc có tổng diện tích sàn từ 1.000 m² thuộc diện phải mua. (PL VII mục 1)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-05",
+   "q": "Bảo hiểm những tài sản nào?",
+   "a": "Nhà, công trình và tài sản gắn liền; máy móc, thiết bị phục vụ sản xuất, kinh doanh; hàng hóa, vật tư (nguyên vật liệu, bán thành phẩm, thành phẩm). Tài sản và địa điểm phải ghi rõ trong hợp đồng."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-06",
+   "q": "Phải mua với số tiền bao nhiêu?",
+   "a": "Số tiền bảo hiểm tối thiểu là giá trị thị trường của tài sản tại thời điểm ký hợp đồng. Hàng hóa được bảo hiểm phù hợp với thời gian lưu kho."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-07",
+   "q": "Phí tính thế nào?",
+   "a": "Phí = số tiền bảo hiểm × tỷ lệ phí theo loại hình cơ sở, cộng VAT 10%. Tỷ lệ phí không thấp hơn mức tối thiểu Nhà nước quy định, từ 0,05% đến 0,5%/năm."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-08",
+   "q": "Ví dụ nhà ở kết hợp kinh doanh trị giá 3 tỷ đóng bao nhiêu?",
+   "a": "Tỷ lệ tối thiểu 0,15%/năm: phí 4.500.000đ, VAT 450.000đ, tổng 4.950.000đ/năm. Báo giá chính thức do chuyên viên lập."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-09",
+   "q": "DBV có giảm phí không?",
+   "a": "Tỷ lệ phí không được thấp hơn mức tối thiểu Nhà nước quy định. DBV báo giá đúng biểu phí theo loại hình cơ sở."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-10",
+   "q": "Mua ngắn hơn 1 năm được không?",
+   "a": "Được, phí tính theo số ngày: phí năm ÷ 365 × số ngày bảo hiểm."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-11",
+   "q": "Mức khấu trừ là gì?",
+   "a": "Là phần thiệt hại cơ sở tự chịu trong mỗi vụ. Mức cụ thể ghi trên hợp đồng, trong khoảng Nhà nước quy định theo loại cơ sở và số tiền bảo hiểm."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-12",
+   "q": "Những trường hợp nào không được bồi thường?",
+   "a": "Theo NĐ 67 Điều 25, ví dụ: động đất, thiên tai; bạo loạn; tài sản bị đốt theo quyết định của cơ quan nhà nước; tài sản tự lên men, tự tỏa nhiệt; cố ý gây cháy; dữ liệu, phần mềm máy tính. Chi tiết ghi trong hợp đồng."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-13",
+   "q": "Bảo hiểm này có bảo hiểm bão, lụt, trộm cắp không?",
+   "a": "Không. Phạm vi chỉ là cháy, nổ. Muốn bảo vệ rộng hơn, anh/chị có thể mua thêm bảo hiểm tài sản tự nguyện; chuyên viên sẽ tư vấn."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-14",
+   "q": "Khai số tiền bảo hiểm thấp hơn giá trị thật thì sao?",
+   "a": "Khi tổn thất, DBV bồi thường theo tỷ lệ giữa số tiền bảo hiểm và giá trị thị trường của tài sản. (Luật KDBH Điều 48)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-15",
+   "q": "Cần giấy tờ gì để mua?",
+   "a": "Giấy yêu cầu bảo hiểm, danh mục tài sản và giá trị, hồ sơ PCCC của cơ sở (thẩm duyệt, thẩm định thiết kế, nghiệm thu, biên bản kiểm tra gần nhất), sơ đồ mặt bằng, lịch sử tổn thất 5 năm."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-16",
+   "q": "DBV có thể từ chối bán không?",
+   "a": "Có, khi cơ sở thuộc diện phải thẩm định thiết kế về PCCC nhưng chưa có văn bản thẩm định thiết kế. (NĐ 67 Điều 4 khoản 5, sửa bởi NĐ 347)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-17",
+   "q": "Khi nào bảo hiểm có hiệu lực?",
+   "a": "Từ ngày ghi trên hợp đồng, giấy chứng nhận, sau khi DBV chấp thuận yêu cầu và anh/chị đóng phí theo thỏa thuận."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-18",
+   "q": "Quên đóng phí đúng hạn thì sao?",
+   "a": "Hợp đồng tự động chấm dứt sau ngày cuối cùng phải nộp. Muốn khôi phục, anh/chị đóng đủ phí và gửi yêu cầu; tổn thất trong thời gian gián đoạn không được bồi thường."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-19",
+   "q": "Khi cháy, tôi làm gì trước?",
+   "a": "Báo ngay 114 và tổng đài DBV 1900 96 96 90, cứu người, hạn chế thiệt hại, bảo vệ tài sản còn lại. Không bỏ mặc tài sản."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-20",
+   "q": "Phải báo DBV trong bao lâu?",
+   "a": "Báo ngay qua tổng đài, chậm nhất trong 72 giờ; sau đó gửi văn bản thông báo chính thức trong 14 ngày kể từ ngày xảy ra tổn thất ."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-21",
+   "q": "Hồ sơ bồi thường gồm những gì?",
+   "a": "Văn bản yêu cầu bồi thường; hợp đồng, giấy chứng nhận; biên bản kiểm tra PCCC gần nhất; văn bản kết luận nguyên nhân vụ cháy của cơ quan có thẩm quyền; bản kê thiệt hại và hóa đơn, chứng từ. Biên bản giám định do DBV lập."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-22",
+   "q": "Nộp hồ sơ trong bao lâu?",
+   "a": "Trong 1 năm kể từ ngày xảy ra tổn thất."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-23",
+   "q": "Bao lâu nhận tiền bồi thường?",
+   "a": "DBV giải quyết theo thời hạn ghi trong hợp đồng và quy định pháp luật; chuyên viên bồi thường sẽ thông báo cụ thể."
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-24",
+   "q": "Không làm theo kiến nghị PCCC có ảnh hưởng bồi thường không?",
+   "a": "Có. Nếu không thực hiện đầy đủ, đúng hạn các kiến nghị trong biên bản kiểm tra PCCC và việc đó làm thiệt hại tăng lên, số tiền bồi thường có thể bị giảm trừ. (NĐ 67 Điều 28 khoản 3)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-25",
+   "q": "Không mua bảo hiểm bị phạt bao nhiêu?",
+   "a": "Cá nhân, hộ kinh doanh: 30–40 triệu đồng (cơ sở nhóm 2) hoặc 40–50 triệu đồng (nhóm 1); tổ chức gấp đôi; kèm buộc mua bảo hiểm. (NĐ 106 Điều 4, Điều 17; sửa bởi NĐ 69)"
+  },
+  {
+   "sp": "Cháy, nổ bắt buộc",
+   "ma": "FS-26",
+   "q": "Khiếu nại ở đâu?",
+   "a": "Tổng đài 1900 96 96 90 hoặc hotline DBV247 0869 656 561."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-01",
+   "q": "Bảo hiểm mọi rủi ro tài sản là gì?",
+   "a": "Bảo hiểm nhà xưởng, tòa nhà, máy móc và hàng hóa của doanh nghiệp tại địa điểm ghi trong hợp đồng, trước tổn thất vật chất bất ngờ do mọi nguyên nhân không bị loại trừ. (QĐ 486)"
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-02",
+   "q": "\"Mọi rủi ro\" có nghĩa là bồi thường mọi thứ không?",
+   "a": "Không. Mọi nguyên nhân đều được bảo hiểm trừ những nguyên nhân và tài sản quy tắc loại trừ, ví dụ hao mòn, hỏng máy do điện, cơ khí, trộm cắp không có dấu hiệu đột nhập, lún sụt, hàng để ngoài trời bị mưa bão."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-03",
+   "q": "Khác gì bảo hiểm cháy, nổ bắt buộc?",
+   "a": "Cháy, nổ bắt buộc chỉ bồi thường thiệt hại do cháy, nổ và là nghĩa vụ của cơ sở thuộc danh mục Nhà nước. Mọi rủi ro tài sản là bảo hiểm tự nguyện, bảo vệ thêm nhiều nguyên nhân khác như sét đánh, va chạm, bão, lụt (tùy điều kiện), vỡ ống nước…"
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-04",
+   "q": "Mua mọi rủi ro tài sản rồi có cần cháy, nổ bắt buộc không?",
+   "a": "Có, nếu cơ sở thuộc diện phải mua. Hai sản phẩm có thể ghép trong một hợp đồng: phần cháy, nổ bắt buộc và phần mọi rủi ro tài sản mở rộng."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-05",
+   "q": "Ghép chung một hợp đồng thì phí, khấu trừ tính thế nào?",
+   "a": "Mỗi phần ghi riêng tỷ lệ phí, phí, VAT và mức khấu trừ; phần cháy, nổ bắt buộc theo đúng quy định Nhà nước."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-06",
+   "q": "Tài sản nào được bảo hiểm?",
+   "a": "Nhà xưởng, tòa nhà, vật kiến trúc; máy móc thiết bị, công cụ dụng cụ; hàng hóa – kê trong danh mục tài sản kèm hợp đồng."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-07",
+   "q": "Tài sản nào không được bảo hiểm?",
+   "a": "Tiền, chứng khoán, trang sức, vàng bạc, đá quý, tác phẩm nghệ thuật; xe có biển số, tàu, máy bay; tài sản đang vận chuyển ngoài địa điểm; công trình đang xây, lắp đặt; đất đai, đường, cầu, đê, đập; vật nuôi, cây trồng…"
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-08",
+   "q": "Máy tính, thiết bị điện tử có được bảo hiểm không?",
+   "a": "Được, khi tổn thất do cháy, sét, nổ, bão, lụt, động đất, vỡ tràn nước, hành động ác ý, va chạm… Hỏng do chính sự cố điện, cơ khí của máy thì không thuộc phạm vi cơ bản."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-09",
+   "q": "Trộm cắp có được bồi thường không?",
+   "a": "Chỉ khi trộm cắp trong tòa nhà được bảo hiểm có dùng bạo lực, vũ lực để đột nhập hoặc tẩu thoát. Mất không rõ nguyên nhân, thiếu hụt kiểm kê không được bồi thường."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-10",
+   "q": "Bão, lụt có được bảo hiểm không?",
+   "a": "Thiệt hại do bão, lụt với nhà xưởng, máy móc trong nhà thường thuộc phạm vi; tài sản di chuyển được để ngoài trời hoặc trong nhà không che chắn, tường rào, cổng bị loại trừ. Chuyên viên sẽ tư vấn điều khoản phù hợp với địa điểm."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-11",
+   "q": "Số tiền bảo hiểm nên khai bao nhiêu?",
+   "a": "Bằng giá trị thực của tài sản theo từng hạng mục. Khai thấp hơn thì khi tổn thất bị bồi thường theo tỷ lệ."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-12",
+   "q": "Ví dụ bồi thường theo tỷ lệ?",
+   "a": "Nhà xưởng trị giá 10 tỷ, mua 8 tỷ, thiệt hại 1 tỷ: bồi thường 800 triệu, sau đó trừ mức khấu trừ."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-13",
+   "q": "Mức khấu trừ là gì?",
+   "a": "Phần thiệt hại doanh nghiệp tự chịu trong mỗi vụ, ghi trên hợp đồng. Doanh nghiệp cam kết không mua bảo hiểm cho phần này."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-14",
+   "q": "Phí tính thế nào?",
+   "a": "Phí = số tiền bảo hiểm × tỷ lệ phí theo nhóm ngành nghề, cộng VAT 10%. Chuyên viên lập bản chào phí sau khi đánh giá rủi ro; bản chào có hiệu lực 30 ngày."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-15",
+   "q": "Mua ngắn hơn 1 năm được không?",
+   "a": "Được; phí tính theo số ngày. Thời hạn dưới 30 ngày vẫn tính phí 30 ngày."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-16",
+   "q": "Có mua dài hơn 1 năm được không?",
+   "a": "Thời hạn thông thường tối đa 12 tháng; dài hơn cần điều khoản đánh giá lại tài sản hàng năm, chuyên viên xem xét."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-17",
+   "q": "Có thể mua thêm quyền lợi không?",
+   "a": "Có, bằng điều khoản bổ sung trong danh mục của DBV, ví dụ mở rộng trộm cắp, lũ lụt, thiết bị điện, đổ vỡ máy móc, giá trị thay thế mới. Mỗi điều khoản có hạn mức riêng; chuyên viên tư vấn."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-18",
+   "q": "Có bảo hiểm mất lợi nhuận khi phải ngừng kinh doanh không?",
+   "a": "Có phần gián đoạn kinh doanh mua kèm phần thiệt hại vật chất (lợi nhuận gộp, lương, chi phí tăng thêm). Chuyên viên tính riêng."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-19",
+   "q": "Cần giấy tờ gì để mua?",
+   "a": "Giấy yêu cầu, danh mục tài sản và giá trị, hồ sơ PCCC (thẩm duyệt, nghiệm thu, biên bản kiểm tra gần nhất), sơ đồ mặt bằng, quy trình sản xuất, lịch sử tổn thất 5 năm."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-20",
+   "q": "Khi nào bảo hiểm có hiệu lực?",
+   "a": "Từ ngày ghi trên hợp đồng, sau khi DBV chấp thuận yêu cầu và anh/chị đóng phí theo thỏa thuận."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-21",
+   "q": "Quên đóng phí đúng hạn thì sao?",
+   "a": "Hợp đồng tự chấm dứt sau ngày cuối cùng phải đóng; muốn khôi phục phải đóng đủ phí, có văn bản yêu cầu và DBV đồng ý; tổn thất trong thời gian gián đoạn không được bồi thường."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-22",
+   "q": "Nhà xưởng tạm ngừng hoạt động có ảnh hưởng không?",
+   "a": "Có. Tòa nhà không có người sử dụng trên 30 ngày liên tục, di chuyển tài sản sang địa điểm khác hoặc thay đổi ngành nghề làm tăng rủi ro phải báo DBV trước; nếu không, hiệu lực với tài sản đó có thể chấm dứt."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-23",
+   "q": "Khi có tổn thất tôi làm gì?",
+   "a": "Hạn chế thiệt hại, báo cảnh sát PCCC hoặc công an nếu cần, báo ngay DBV qua 1900 96 96 90, rồi gửi thông báo bằng văn bản theo thời hạn trong hợp đồng."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-24",
+   "q": "Hồ sơ bồi thường gồm gì?",
+   "a": "Văn bản yêu cầu bồi thường; hợp đồng, giấy chứng nhận; biên bản kiểm tra PCCC gần nhất; kết luận nguyên nhân (nếu cháy, nổ); bảng kê thiệt hại, báo giá, hóa đơn; sổ sách kế toán, xuất nhập kho. Biên bản giám định do DBV lập."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-25",
+   "q": "Nộp hồ sơ trong bao lâu, bao lâu nhận tiền?",
+   "a": "Nộp trong vòng 1 năm kể từ ngày tổn thất (quy tắc DBV giới hạn trách nhiệm 12 tháng kể từ ngày tổn thất, trừ khi đang khởi kiện). DBV giải quyết theo thời hạn trong hợp đồng; chuyên viên bồi thường thông báo cụ thể."
+  },
+  {
+   "sp": "Mọi rủi ro tài sản",
+   "ma": "FS-26",
+   "q": "Muốn hủy hợp đồng giữa chừng có được hoàn phí không?",
+   "a": "Được chấm dứt bằng văn bản. DBV giữ lại phí tính theo số ngày đã được bảo hiểm và hoàn phần phí còn lại. Chuyên viên sẽ tính cụ thể."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-01",
+   "q": "Bảo hiểm nhà ở toàn diện là gì?",
+   "a": "Bảo hiểm cho căn hộ, nhà để ở của gia đình trước cháy, sét, nổ, giông bão lũ lụt, vỡ hoặc tràn nước đường ống; có thể mua thêm đồ đạc bên trong và trách nhiệm công cộng."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-02",
+   "q": "\"Bao gồm cháy nổ bắt buộc\" nghĩa là gì?",
+   "a": "Với căn hộ chung cư thuộc diện bắt buộc, phần cháy, nổ bắt buộc nằm ngay trong hợp đồng, ghi riêng một dòng phí và mức khấu trừ theo Nghị định."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-03",
+   "q": "Căn hộ chung cư có phải mua bảo hiểm cháy, nổ bắt buộc không?",
+   "a": "Nhà chung cư từ 5 tầng hoặc có tổng diện tích sàn từ 1.000 m² thuộc danh mục phải mua bảo hiểm cháy, nổ bắt buộc. Gói cho căn hộ đã bao gồm phần này."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-04",
+   "q": "Nhà riêng, nhà phố có phải mua bảo hiểm cháy, nổ bắt buộc không?",
+   "a": "Nhà ở riêng lẻ chỉ để ở không thuộc danh mục bắt buộc; Nhà nước khuyến khích mua. DBV có gói bảo hiểm tự nguyện cho nhà riêng."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-05",
+   "q": "Phí căn hộ bao nhiêu?",
+   "a": "Phí cháy, nổ bắt buộc = giá trị khung nhà × 0,05%/năm nếu tòa nhà có hệ thống chữa cháy tự động sprinkler, hoặc 0,1% nếu không có, cộng VAT 10%. Phần mở rộng nhà tư nhân không tính thêm phí."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-06",
+   "q": "Ví dụ căn hộ 500 triệu?",
+   "a": "Có sprinkler: 250.000đ + VAT 25.000đ = 275.000đ/năm. Không có sprinkler: 500.000đ + VAT 50.000đ = 550.000đ/năm."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-07",
+   "q": "Nhà riêng phí bao nhiêu?",
+   "a": "0,02%/năm giá trị khung nhà, cộng VAT 10%. Ví dụ nhà 3 tỷ: 600.000đ + VAT 60.000đ = 660.000đ/năm."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-08",
+   "q": "Giá trị khung nhà khai thế nào?",
+   "a": "Theo giá trị thực; có thể tham khảo 15 triệu đồng/m² nhân diện tích. Tổng số tiền bảo hiểm tối đa 20 tỷ đồng/căn hộ."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-09",
+   "q": "Đồ đạc trong nhà có được bảo hiểm không?",
+   "a": "Có, nếu anh/chị chọn mua thêm: hạn mức 50, 100 hoặc 200 triệu đồng, phí 0,1% hạn mức (55.000đ, 110.000đ hoặc 220.000đ/năm đã gồm VAT). Mỗi món bồi thường tối đa 10 triệu đồng."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-10",
+   "q": "Có phải kê khai từng món đồ không?",
+   "a": "Không khi mua. Khi bồi thường cần chứng minh đồ có thật bằng hóa đơn, phiếu bảo hành hoặc ảnh chụp trước khi xảy ra sự cố."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-11",
+   "q": "Điện thoại, laptop, tiền mặt, vàng có được bảo hiểm không?",
+   "a": "Không. Quy tắc loại trừ tiền mặt, vàng bạc, trang sức, giấy tờ có giá, điện thoại, máy tính xách tay, quần áo, đồ trang trí, vật nuôi."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-12",
+   "q": "Mất trộm có được đền không?",
+   "a": "Không với trộm cắp thông thường. Chỉ bồi thường trộm cắp xảy ra trong hoặc ngay sau một sự cố được bảo hiểm, ví dụ đồ bị lấy mất khi đang cháy."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-13",
+   "q": "Ngập nước có được đền không?",
+   "a": "Ngập do giông, bão, lũ lụt được đền. Lún, sụt lở đất; nhà đang sửa chưa hoàn thiện cửa; cổng, hàng rào, đồ để ngoài trời thì không."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-14",
+   "q": "Vỡ đường ống nước làm hỏng trần, sàn có được đền không?",
+   "a": "Thiệt hại do nước tràn được đền; riêng đường ống bị vỡ thì không. Nhà bỏ trống thì không được đền."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-15",
+   "q": "Sét đánh hỏng ti vi có được đền không?",
+   "a": "Được nếu sét đánh trực tiếp làm thiết bị thay đổi hình dạng hoặc bốc cháy."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-16",
+   "q": "Có quyền lợi chi phí nào thêm không?",
+   "a": "Có: chi phí chữa cháy, dọn dẹp hiện trường, sửa chữa tạm thời và một số chi phí khác, mỗi loại tối đa 5% số tiền bảo hiểm hoặc 5 tỷ đồng; chi phí thuê chỗ ở tạm tối đa 30 ngày; tạm ứng bồi thường đến 50%."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-17",
+   "q": "Trách nhiệm công cộng là gì, có bắt buộc mua không?",
+   "a": "Là tùy chọn. DBV bồi thường trách nhiệm pháp lý của anh/chị khi gây thiệt hại bất ngờ về người, tài sản cho người khác, hạn mức 2 tỷ đồng/vụ, phí 0,04%/năm (800.000đ + VAT). Chuyên viên giải thích chi tiết phạm vi."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-18",
+   "q": "Nhà cho thuê, nhà trọ, nhà có kinh doanh có mua được không?",
+   "a": "Chương trình này dành cho nhà để ở. Chuyên viên sẽ tư vấn sản phẩm phù hợp."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-19",
+   "q": "Nhà đang vay ngân hàng có mua được không?",
+   "a": "Được; ngân hàng có thể là người thụ hưởng. Chuyên viên lập hợp đồng phù hợp."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-20",
+   "q": "Mức khấu trừ là gì?",
+   "a": "Phần thiệt hại anh/chị tự chịu mỗi vụ, ghi trên hợp đồng. Căn hộ chung cư: theo Nghị định, thấp nhất 4 triệu đồng với số tiền bảo hiểm đến 2 tỷ. Nhà riêng: 5 triệu đồng/vụ."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-21",
+   "q": "Đi vắng lâu ngày có ảnh hưởng không?",
+   "a": "Nhà bỏ trống từ 30 ngày liên tục phải báo DBV trước; nếu không, bồi thường có thể bị giảm."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-22",
+   "q": "Muốn mua thì làm thế nào?",
+   "a": "Để lại thông tin trên dbv247.com.vn hoặc gọi 0869 656 561; chuyên viên DBV liên hệ tư vấn, báo giá và lập hợp đồng."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-23",
+   "q": "Bảo hiểm có hiệu lực bao lâu, đóng phí khi nào?",
+   "a": "1 năm kể từ ngày hiệu lực. Đóng đủ phí trong 30 ngày kể từ ngày hiệu lực, theo hạn ghi trên hợp đồng; quá hạn thì hợp đồng tự chấm dứt."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-24",
+   "q": "Khi có sự cố tôi làm gì?",
+   "a": "Hạn chế thiệt hại, gọi 114 nếu cháy, báo công an nếu bị phá hoại, gọi DBV 1900 96 96 90 trong 24 giờ và gửi thông báo bằng văn bản trong 72 giờ."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-25",
+   "q": "Hồ sơ bồi thường gồm gì?",
+   "a": "Giấy yêu cầu bồi thường, giấy tờ nhà, chứng từ hoặc ảnh đồ đạc, ảnh thiệt hại, báo giá và hóa đơn sửa chữa; biên bản giám định do DBV lập."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-26",
+   "q": "Bao lâu nhận tiền?",
+   "a": "Nộp hồ sơ trong 1 năm kể từ ngày tổn thất. DBV giải quyết theo thời hạn trên hợp đồng và có thể tạm ứng đến 50% tổn thất ước tính."
+  },
+  {
+   "sp": "Nhà ở toàn diện (gồm cháy nổ bắt buộc)",
+   "ma": "FS-27",
+   "q": "Hủy hợp đồng giữa chừng có được hoàn phí không?",
+   "a": "Báo DBV bằng văn bản trước 15 ngày; DBV hoàn 80% phí của thời gian còn lại. Nếu trong thời hạn đã có tổn thất thì không hoàn."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-01",
+   "q": "Bảo hiểm mọi rủi ro xây dựng là gì?",
+   "a": "Bảo hiểm công trình đang thi công trước tổn thất vật chất bất ngờ do mọi nguyên nhân không bị loại trừ, và có thể kèm trách nhiệm với bên thứ ba quanh công trường."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-02",
+   "q": "Công trình nào bắt buộc phải mua?",
+   "a": "Công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng (phần lớn là chung cư, trường học, bệnh viện, trung tâm thương mại, khách sạn, văn phòng, nhà máy, hạ tầng… từ cấp II; đường cao tốc, đường sắt, metro, sân bay, đê điều ở mọi cấp); công trình có nguy cơ tác động xấu đến môi trường; công trình quy mô lớn, kỹ thuật phức tạp. Cải tạo làm thay đổi quy mô, công năng, kết cấu chịu lực chính cũng thuộc diện. Chuyên viên kiểm tra cấp và loại công trình cụ thể của anh/chị."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-03",
+   "q": "Ai phải mua?",
+   "a": "Chủ đầu tư mua bảo hiểm công trình (có thể giao nhà thầu mua); nhà thầu thi công mua bảo hiểm trách nhiệm với bên thứ ba."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-04",
+   "q": "Công trình không bắt buộc có nên mua?",
+   "a": "Nhà nước khuyến khích mua; anh/chị chọn bảo hiểm tự nguyện theo quy tắc DBV."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-05",
+   "q": "Số tiền bảo hiểm khai bao nhiêu?",
+   "a": "Bằng giá trị đầy đủ của công trình khi hoàn thành (vật liệu, nhân công, vận chuyển, thuế, hạng mục chủ đầu tư cấp); không thấp hơn giá trị hợp đồng xây dựng."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-06",
+   "q": "Khai thấp thì sao?",
+   "a": "Bồi thường theo tỷ lệ. Ví dụ công trình 10 tỷ, mua 8 tỷ, thiệt hại 1 tỷ: bồi thường 800 triệu rồi trừ khấu trừ."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-07",
+   "q": "Máy móc, thiết bị thi công có được bảo hiểm?",
+   "a": "Có, nếu kê khai trong danh sách, theo giá trị thay thế mới. Hỏng do sự cố cơ, điện của chính máy không được bồi thường."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-08",
+   "q": "Chi phí dọn dẹp hiện trường?",
+   "a": "Được bồi thường khi số tiền này ghi riêng trong hợp đồng."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-09",
+   "q": "Nhà dân xung quanh bị nứt do thi công có được bồi thường?",
+   "a": "Phần trách nhiệm bên thứ ba loại trừ thiệt hại do rung, dịch chuyển, suy yếu chống đỡ, trừ khi có điều khoản bổ sung riêng."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-10",
+   "q": "Công nhân bị tai nạn có thuộc phần bên thứ ba?",
+   "a": "Không. Người lao động của chủ đầu tư, nhà thầu thuộc loại bảo hiểm khác."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-11",
+   "q": "Lỗi thiết kế có được bồi thường?",
+   "a": "Không thuộc phạm vi cơ bản."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-12",
+   "q": "Bảo hiểm bắt đầu và kết thúc khi nào?",
+   "a": "Từ khi khởi công hoặc khi hạng mục được dỡ xuống công trường; kết thúc với phần đã bàn giao, đưa vào sử dụng, chậm nhất ngày ghi trong hợp đồng. Có thể thêm thời gian bảo hành theo điều khoản bổ sung."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-13",
+   "q": "Thi công chậm tiến độ thì sao?",
+   "a": "Phải đề nghị gia hạn và được DBV đồng ý trước bằng văn bản; có thể tính thêm phí."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-14",
+   "q": "Phí tính thế nào?",
+   "a": "Giá trị công trình × tỷ lệ phí theo loại công trình, tính cho cả thời gian xây dựng, cộng VAT 10%. Chuyên viên lập bản chào phí."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-15",
+   "q": "Mức khấu trừ là gì?",
+   "a": "Phần anh/chị tự chịu mỗi vụ, phân theo rủi ro thiên tai và rủi ro khác, ghi trên hợp đồng."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-16",
+   "q": "Cần giấy tờ gì để mua?",
+   "a": "Giấy yêu cầu kiêm bản câu hỏi; thông tin công trình, nhà thầu, tiến độ, địa chất, xung quanh công trường; với dự án lớn: thuyết minh, bản vẽ, dự toán, biện pháp thi công."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-17",
+   "q": "Khi có sự cố tôi làm gì?",
+   "a": "Hạn chế thiệt hại, giữ nguyên bộ phận hư hỏng, báo ngay DBV qua 1900 96 96 90 rồi gửi văn bản theo thời hạn hợp đồng; báo Công an nếu trộm cắp."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-18",
+   "q": "Được tự sửa chữa ngay không?",
+   "a": "Hư hỏng nhỏ trong mức khấu trừ được sửa sau khi đã báo DBV; trường hợp khác chờ DBV giám định."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-19",
+   "q": "Hồ sơ bồi thường gồm gì?",
+   "a": "Văn bản yêu cầu bồi thường, hợp đồng, hồ sơ sự cố, nhật ký thi công, bảng kê thiệt hại, chứng từ sửa chữa; biên bản giám định do DBV lập."
+  },
+  {
+   "sp": "Mọi rủi ro xây dựng",
+   "ma": "FS-20",
+   "q": "Nộp hồ sơ trong bao lâu?",
+   "a": "Trong vòng 1 năm kể từ ngày xảy ra tổn thất; DBV giải quyết theo thời hạn trong hợp đồng."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-01",
+   "q": "Bảo hiểm mọi rủi ro lắp đặt là gì?",
+   "a": "Bảo hiểm máy móc, thiết bị đang được lắp đặt (và phần xây dựng đi kèm nếu kê khai) trước tổn thất bất ngờ do mọi nguyên nhân không bị loại trừ, có thể kèm trách nhiệm với bên thứ ba quanh công trường."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-02",
+   "q": "Khác bảo hiểm xây dựng thế nào?",
+   "a": "Khi phần lắp đặt, kể cả giá trị thiết bị, chiếm phần lớn giá trị công trình thì dùng bảo hiểm lắp đặt; phần xây dựng lớn hơn thì dùng bảo hiểm xây dựng. Chuyên viên xác định."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-03",
+   "q": "Ai phải mua?",
+   "a": "Công trình thuộc diện bắt buộc: chủ đầu tư mua (có thể giao nhà thầu); nhà thầu thi công mua trách nhiệm với bên thứ ba. Công trình khác mua tự nguyện."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-04",
+   "q": "Công trình nào bắt buộc?",
+   "a": "Công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng; có nguy cơ tác động xấu đến môi trường; quy mô lớn, kỹ thuật phức tạp. Chuyên viên kiểm tra công trình cụ thể."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-05",
+   "q": "Ai được bảo hiểm?",
+   "a": "Những bên có tên trong hợp đồng: chủ đầu tư, nhà thầu chính, nhà thầu phụ, nhà chế tạo… theo kê khai."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-06",
+   "q": "Mua từ lúc nào? Bảo hiểm bắt đầu khi nào?",
+   "a": "Nên mua trước khi thiết bị về công trường; bảo hiểm bắt đầu từ khi khởi công hoặc khi thiết bị đã dỡ xuống công trường."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-07",
+   "q": "Chạy thử có được bảo hiểm không?",
+   "a": "Có, đến khi chạy thử có tải lần đầu xong hoặc bàn giao, tối đa 4 tuần kể từ khi bắt đầu chạy thử; dài hơn cần DBV đồng ý bằng văn bản."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-08",
+   "q": "Thiết bị cũ thì sao?",
+   "a": "Bảo hiểm kết thúc ngay khi bắt đầu chạy thử thiết bị đó."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-09",
+   "q": "Bảo hiểm kết thúc khi nào?",
+   "a": "Khi bàn giao hoặc chạy thử xong (tùy cái nào trước), phần nào đã bàn giao, vận hành thì hết bảo hiểm phần đó; chậm nhất ngày ghi trên hợp đồng."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-10",
+   "q": "Máy hỏng do lỗi thiết kế có được đền?",
+   "a": "Không: lỗi thiết kế, khuyết tật vật liệu hay khuôn mẫu, tay nghề kém là điểm loại trừ. Tổn thất do sơ ý trong khi lắp đặt thì được bồi thường theo điều kiện hợp đồng; chuyên viên xem xét từng vụ."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-11",
+   "q": "Số tiền bảo hiểm khai bao nhiêu?",
+   "a": "Bằng giá trị đầy đủ của thiết bị khi lắp xong, gồm vận chuyển, thuế hải quan, thuế khác và chi phí lắp đặt; giá thay đổi thì đề nghị DBV điều chỉnh."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-12",
+   "q": "Khai thấp thì sao?",
+   "a": "Bồi thường theo tỷ lệ. Ví dụ phải khai 10 tỷ, khai 8 tỷ, thiệt hại 1 tỷ: bồi thường 800 triệu rồi trừ khấu trừ."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-13",
+   "q": "Phí tính thế nào?",
+   "a": "Giá trị hạng mục, thiết bị × tỷ lệ theo loại công trình, thiết bị, tính một lần cho cả thời gian bảo hiểm, cộng VAT 10%. Chuyên viên lập bản chào phí."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-14",
+   "q": "Mức khấu trừ là gì?",
+   "a": "Phần anh/chị tự chịu mỗi vụ, ghi trên hợp đồng; với bảo hiểm bắt buộc phân theo rủi ro thiên tai và rủi ro khác."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-15",
+   "q": "Cần giấy tờ gì để mua?",
+   "a": "Bản câu hỏi kiêm giấy yêu cầu; thông tin thiết bị, nhà thầu, nhà chế tạo, tiến độ, địa điểm; dự án lớn: thuyết minh, bản vẽ lắp đặt, dự toán, biện pháp thi công, thông số máy móc."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-16",
+   "q": "Khi có sự cố tôi làm gì?",
+   "a": "Hạn chế thiệt hại, giữ nguyên bộ phận hỏng, báo ngay DBV qua 1900 96 96 90 rồi gửi văn bản; DBV không chịu trách nhiệm nếu không nhận thông báo trong 14 ngày; báo Công an nếu trộm cắp."
+  },
+  {
+   "sp": "Mọi rủi ro lắp đặt",
+   "ma": "FS-17",
+   "q": "Nộp hồ sơ bồi thường trong bao lâu?",
+   "a": "Trong 1 năm kể từ ngày xảy ra tổn thất; DBV giải quyết theo thời hạn trong hợp đồng."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-01",
+   "q": "Phòng khám có phải mua bảo hiểm này không?",
+   "a": "Luật quy định cơ sở KCB có trách nhiệm mua bảo hiểm trách nhiệm nghề nghiệp theo quy định của Chính phủ; điều kiện, hạn mức, phí do cơ sở và DNBH thỏa thuận."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-02",
+   "q": "Bệnh viện công lấy tiền đâu mua?",
+   "a": "Từ nguồn tài chính của đơn vị sự nghiệp công lập theo cơ chế tự chủ tài chính. Cơ sở ngoài công lập tự chi trả."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-03",
+   "q": "Ai được bảo hiểm?",
+   "a": "Cơ sở và những người hành nghề có giấy phép được kê khai trong giấy yêu cầu (bác sĩ, y sĩ, điều dưỡng, hộ sinh, kỹ thuật viên, lương y, người có bài thuốc gia truyền)."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-04",
+   "q": "Bác sĩ part-time có được bảo hiểm không?",
+   "a": "Có, nếu có tên trong danh sách người hành nghề của cơ sở; bảo hiểm cho công việc tại cơ sở đó. Việc khám ở nơi khác không thuộc đơn này."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-05",
+   "q": "Bác sĩ muốn tự mua riêng được không?",
+   "a": "DBV247 hiện chỉ nhận yêu cầu của cơ sở KCB."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-06",
+   "q": "Tai biến không do lỗi có được đền không?",
+   "a": "Không. Bảo hiểm chỉ chi trả khi có sai sót chuyên môn do sơ suất, bất cẩn. Nếu người hành nghề đã làm đúng chuyên môn, theo Luật cơ sở cũng không phải bồi thường."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-07",
+   "q": "Ai xác định có sai sót hay không?",
+   "a": "Hội đồng chuyên môn: cơ sở thành lập khi có tranh chấp; không đồng ý thì đề nghị cơ quan quản lý, rồi Bộ Y tế; kết luận của Hội đồng Bộ Y tế là cuối cùng."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-08",
+   "q": "Bệnh nhân kiện sau 2 năm thì sao?",
+   "a": "Bảo hiểm theo khiếu nại: được xét nếu khiếu nại lập lần đầu trong thời hạn đơn đang hiệu lực, sự cố xảy ra sau ngày hồi tố. Vì vậy nên tái tục liên tục, giữ ngày hồi tố."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-09",
+   "q": "Hết hạn đơn rồi mới biết sự cố thì sao?",
+   "a": "Phải báo DBV bằng văn bản chậm nhất 30 ngày sau ngày hết hạn đơn."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-10",
+   "q": "Chi phí thuê luật sư có được trả không?",
+   "a": "Có, khi DBV chấp thuận trước bằng văn bản; nằm trong hạn mức."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-11",
+   "q": "Bác sĩ say rượu khám gây tai biến?",
+   "a": "Không được bảo hiểm."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-12",
+   "q": "Làm kỹ thuật ngoài phạm vi giấy phép?",
+   "a": "Không được bảo hiểm."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-13",
+   "q": "Phòng khám cam kết \"khỏi bệnh\" với bệnh nhân thì sao?",
+   "a": "Trách nhiệm phát sinh do cam kết, thỏa thuận làm tăng trách nhiệm bị loại trừ; phần trách nhiệm vẫn phải chịu khi không có cam kết thì vẫn xét."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-14",
+   "q": "Có sự cố thì phòng khám làm gì?",
+   "a": "Báo DBV bằng văn bản ngay; giữ hồ sơ bệnh án đầy đủ; không nhận lỗi, không hứa hay trả tiền khi chưa có đồng ý bằng văn bản của DBV; lập Hội đồng chuyên môn khi có tranh chấp."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-15",
+   "q": "Hòa giải với gia đình bệnh nhân thì DBV có trả không?",
+   "a": "DBV bồi thường khoản hòa giải, thương lượng có chấp thuận bằng văn bản của DBV, hoặc theo bản án."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-16",
+   "q": "Phí tính thế nào? Có VAT không?",
+   "a": "Theo tổng hạn mức, hạn mức mỗi vụ, số người hành nghề và đánh giá rủi ro; phí đã gồm VAT 10%. Chuyên viên lập bản chào phí."
+  },
+  {
+   "sp": "TNNN khám chữa bệnh",
+   "ma": "FS-17",
+   "q": "Bệnh nhân bị nhiễm HIV, viêm gan khi điều trị?",
+   "a": "Không thuộc phạm vi theo quy tắc."
+  },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-001",
@@ -215,7 +1783,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-004",
    "q": "Ai là \"bên thứ ba\"? Người ngồi trên xe tôi có được tính là bên thứ ba không?",
-   "a": "Bên thứ ba là người bị thiệt hại về sức khỏe, tính mạng, tài sản do xe gây ra, trừ: người lái xe, người trên xe, hành khách trên chính xe đó, và chủ sở hữu xe — trừ trường hợp chủ sở hữu đã giao xe cho tổ chức, cá nhân khác chiếm hữu, sử dụng. Người ngồi trên xe bạn không phải bên thứ ba. Hành khách trên xe được bảo hiểm riêng về sức khỏe, tính mạng theo quy định."
+   "a": "Bên thứ ba là người bị thiệt hại về sức khỏe, tính mạng, tài sản do xe gây ra, không gồm: người lái xe, người trên xe, hành khách trên chính xe đó, và chủ sở hữu xe (trừ khi chủ sở hữu đã giao xe cho người khác chiếm hữu, sử dụng). Hành khách trên xe được TNDS bảo hiểm về sức khỏe, tính mạng. Trường hợp người nhà, người ngồi trên xe gia đình bị thương, tư vấn viên sẽ trao đổi cụ thể theo từng vụ."
   },
   {
    "sp": "TNDS ô tô",
@@ -227,13 +1795,13 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-006",
    "q": "Mức phạt của CSGT nếu không có hoặc quên mang bảo hiểm TNDS ô tô là bao nhiêu?",
-   "a": "Mức phạt do nghị định xử phạt vi phạm hành chính giao thông quy định. Tư vấn viên sẽ gửi anh/chị mức phạt chính xác theo văn bản hiện hành."
+   "a": "Người điều khiển ô tô không có giấy chứng nhận bảo hiểm TNDS bắt buộc còn hiệu lực có thể bị phạt 400.000 – 600.000 đồng. Khi lái xe anh/chị cần mang theo giấy chứng nhận còn hiệu lực: bản in, hoặc tích hợp vào VNeID nếu có."
   },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-007",
    "q": "Bảo hiểm hết hạn hôm qua, hôm nay mua lại thì có bị phạt nguội hay truy thu không?",
-   "a": "Bảo hiểm mới có hiệu lực từ thời điểm ghi trên giấy chứng nhận, không có hiệu lực ngược; tai nạn xảy ra trong khoảng thời gian không có bảo hiểm sẽ không được bảo hiểm bồi thường. Về việc xử phạt, tư vấn viên sẽ trả lời theo văn bản xử phạt hiện hành."
+   "a": "Bảo hiểm mới chỉ có hiệu lực từ thời điểm ghi trên giấy chứng nhận, không có hiệu lực ngược; tai nạn xảy ra trong khoảng thời gian không có bảo hiểm sẽ không được bảo hiểm bồi thường. Lái ô tô khi không có bảo hiểm TNDS còn hiệu lực có thể bị phạt 400.000 – 600.000 đồng."
   },
   {
    "sp": "TNDS ô tô",
@@ -299,13 +1867,13 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-018",
    "q": "Phí này là giá niêm yết của Nhà nước hay mỗi công ty thu một giá?",
-   "a": "Mức phí do Chính phủ quy định tại Phụ lục I Nghị định 67, áp dụng chung. Doanh nghiệp chỉ được chủ động tăng hoặc giảm tối đa 15% căn cứ lịch sử bồi thường của từng xe hoặc lịch sử gây tai nạn của chủ xe."
+   "a": "Mức phí do Chính phủ quy định tại Phụ lục I Nghị định 67, áp dụng chung. DBV áp dụng đúng biểu phí Nhà nước, không khuyến mại, không chiết khấu TNDS bắt buộc."
   },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-019",
    "q": "Bên em có chiết khấu, giảm giá gì so với giá trên ấn chỉ không?",
-   "a": "Phí TNDS theo mức Nhà nước quy định. Biên điều chỉnh tối đa 15% chỉ áp dụng theo lịch sử bồi thường, tai nạn của từng xe, không phải chương trình giảm giá."
+   "a": "Bảo hiểm TNDS bán theo biểu phí cố định do Nhà nước ban hành; theo luật, người bán bảo hiểm không được giảm giá, khuyến mãi, chiết khấu bảo hiểm TNDS bắt buộc."
   },
   {
    "sp": "TNDS ô tô",
@@ -317,7 +1885,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-021",
    "q": "Mua thời hạn 2 hoặc 3 năm liên tục có được chiết khấu thêm không?",
-   "a": "Với TNDS bắt buộc: không có quy định giảm phí riêng vì mua nhiều năm; phí tính bằng phí năm chia 365 nhân số ngày bảo hiểm, có thể điều chỉnh tăng, giảm tối đa 15% theo lịch sử bồi thường của xe hoặc lịch sử gây tai nạn của chủ xe. Với các sản phẩm tự nguyện mua kèm (TNDS tự nguyện, tai nạn người ngồi trên xe, vật chất xe), DBV có biểu phí dài hạn: 24 tháng bằng 190%, 36 tháng 280%, 48 tháng 370%, 60 tháng 460% phí năm."
+   "a": "Không có chiết khấu khi mua nhiều năm. Phí TNDS 2 hoặc 3 năm bằng phí năm nhân số năm; ví dụ xe 5 chỗ gia đình 3 năm: 1.311.000đ, VAT 131.100đ, tổng 1.442.100đ. Với các sản phẩm tự nguyện mua kèm (TNDS tự nguyện, tai nạn người ngồi trên xe, vật chất xe), DBV có biểu phí dài hạn: 24 tháng bằng 190%, 36 tháng 280%, 48 tháng 370%, 60 tháng 460% phí năm."
   },
   {
    "sp": "TNDS ô tô",
@@ -347,7 +1915,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-026",
    "q": "Tra cứu mã QR trên bảo hiểm điện tử khi CSGT yêu cầu thế nào?",
-   "a": "Giấy chứng nhận có mã số, mã vạch định danh doanh nghiệp và sản phẩm theo quy định. Tư vấn viên sẽ hướng dẫn cách tra cứu giấy chứng nhận DBV."
+   "a": "Với giấy chứng nhận của DBV, anh/chị tra cứu thời hạn, hiệu lực trên website dbvi.com.vn hoặc quét mã QR trên giấy chứng nhận."
   },
   {
    "sp": "TNDS ô tô",
@@ -365,7 +1933,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-029",
    "q": "Bán xe, hủy bảo hiểm giữa chừng có được hoàn phí những tháng chưa dùng không?",
-   "a": "Bán xe không tự động được hoàn phí. Khi chuyển quyền sở hữu xe trong thời hạn bảo hiểm, chủ xe cũ có quyền chấm dứt hợp đồng theo Điều 11. Điều 11 quy định hoàn phí tương ứng thời hạn còn lại khi xe bị thu hồi giấy đăng ký, biển số (hợp đồng chấm dứt từ thời điểm thu hồi)."
+   "a": "Được hoàn phí phần thời gian còn lại khi bán xe (chuyển quyền sở hữu) hoặc xe bị thu hồi giấy đăng ký, biển số; lỡ mua trùng hợp đồng cho cùng một xe thì hoàn 100% phí các hợp đồng sau. Chủ xe mới cần mua bảo hiểm mới cho mình. Tiền hoàn chỉ chuyển vào tài khoản của bên mua bảo hiểm hoặc người được ủy quyền bằng văn bản. Trường hợp khác, tư vấn viên sẽ hướng dẫn cụ thể."
   },
   {
    "sp": "TNDS ô tô",
@@ -377,7 +1945,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-031",
    "q": "Công ty bảo hiểm bên em có uy tín không? Tỷ lệ bồi thường thực tế có cao không?",
-   "a": "DBV đứng thứ 5 về doanh thu, lũy kế 6 tháng đầu năm 2026 (Hiệp hội Bảo hiểm Việt Nam). Với TNDS, thời hạn giải quyết theo quy định: hướng dẫn trong 1 giờ, giám định trong 24 giờ, tạm ứng về người trong 3 ngày làm việc (Nghị định 67); bồi thường trong 15 ngày từ khi đủ hồ sơ hợp lệ (quy trình bồi thường DBV)."
+   "a": "DBV đứng thứ 5 về doanh thu, lũy kế 6 tháng đầu năm 2026 (Hiệp hội Bảo hiểm Việt Nam). Với TNDS, DBV phải hướng dẫn trong 1 giờ, giám định trong 24 giờ và tạm ứng về người trong 3 ngày làm việc kể từ khi nhận thông báo (Nghị định 67). Thời hạn trả tiền bồi thường theo quy định pháp luật; chuyên viên bồi thường sẽ thông báo cụ thể."
   },
   {
    "sp": "TNDS ô tô",
@@ -407,7 +1975,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-036",
    "q": "Mức bồi thường tối đa cho thiệt hại về người là bao nhiêu một người/một vụ?",
-   "a": "Tối đa 150 triệu đồng cho một người trong một vụ tai nạn. Số tiền thực tế tính theo bảng Phụ lục VI, hoặc theo thỏa thuận hay quyết định Tòa án nhưng không vượt Phụ lục VI; nhiều xe gây tai nạn thì theo mức độ lỗi. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+   "a": "Tối đa 150 triệu đồng cho một người trong một vụ tai nạn. Đây là mức tối đa; số tiền cụ thể tính theo bảng của Nhà nước và mức độ lỗi, chuyên viên bồi thường sẽ thông báo theo từng vụ."
   },
   {
    "sp": "TNDS ô tô",
@@ -431,7 +1999,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-040",
    "q": "Va chạm lỗi hỗn hợp (cả hai cùng sai) thì bảo hiểm tính bồi thường thế nào?",
-   "a": "Bồi thường theo mức độ lỗi. Về người: nhiều xe gây tai nạn thì mỗi chủ xe chịu theo mức độ lỗi, tổng không vượt giới hạn. Về tài sản: theo thiệt hại thực tế và mức độ lỗi, không vượt 100 triệu/vụ. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+   "a": "Bồi thường theo mức độ lỗi của mỗi bên, trong giới hạn 150 triệu đồng/người/vụ về người và 100 triệu đồng/vụ về tài sản (tài sản tính theo thiệt hại thực tế). Trường hợp tranh chấp lỗi hoặc nhiều xe cùng gây tai nạn, chuyên viên bồi thường sẽ hướng dẫn theo từng vụ."
   },
   {
    "sp": "TNDS ô tô",
@@ -443,19 +2011,19 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-042",
    "q": "Tai nạn chết người, ngoài tiền bồi thường bảo hiểm có hỗ trợ mai táng hay tạm ứng trước không?",
-   "a": "Có tạm ứng: trong 3 ngày làm việc từ khi nhận thông báo, DBV tạm ứng 70% mức bồi thường ước tính với trường hợp tử vong đã xác định thuộc phạm vi (30% giới hạn trách nhiệm nếu chưa xác định). Nghị định 67 không quy định khoản hỗ trợ mai táng riêng; tiền bồi thường về người tính theo Phụ lục VI."
+   "a": "Có. DBV tạm ứng bồi thường về người trong 3 ngày làm việc kể từ khi nhận thông báo tai nạn; mức tạm ứng cụ thể do bộ phận bồi thường quyết định. Nghị định 67 không quy định khoản hỗ trợ mai táng riêng. Với vụ có người tử vong, chuyên viên bồi thường sẽ liên hệ hướng dẫn trực tiếp."
   },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-043",
    "q": "Chi phí y tế, thuốc men nằm viện của nạn nhân tính theo hóa đơn thực tế hay bảng tỷ lệ thương tật?",
-   "a": "Theo bảng Phụ lục VI: với tổn thương bộ phận, số tiền bồi thường = tỷ lệ tổn thương × giới hạn trách nhiệm (150 triệu). Có thể theo thỏa thuận giữa chủ xe và người bị thiệt hại (người thừa kế, người đại diện) hoặc quyết định của Tòa án nhưng không vượt mức Phụ lục VI. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+   "a": "Bồi thường về người tính theo bảng của Nhà nước (Phụ lục VI Nghị định 67) và mức độ lỗi, tối đa 150 triệu đồng/người/vụ. Số tiền cụ thể của từng vụ do chuyên viên bồi thường xác định."
   },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-044",
    "q": "Mức bồi thường cho người bị thương tật tính dựa trên căn cứ nào?",
-   "a": "Dựa trên bảng tỷ lệ tổn thương cơ thể tại Phụ lục VI Nghị định 67: số tiền = tỷ lệ tổn thương × 150 triệu đồng. Một số trường hợp nặng (như tổn thương não gây sống thực vật) được bồi thường 100% giới hạn."
+   "a": "Theo bảng tỷ lệ tổn thương của Nhà nước (Phụ lục VI Nghị định 67) và mức độ lỗi, tối đa 150 triệu đồng/người/vụ. Số tiền, tỷ lệ thương tật cụ thể của từng vụ do chuyên viên bồi thường xác định."
   },
   {
    "sp": "TNDS ô tô",
@@ -503,7 +2071,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-052",
    "q": "Xe đang đỗ ven đường, người khác tự đâm vào xe tôi và bị thương thì bảo hiểm của tôi có phải đền không?",
-   "a": "Xe đang dừng, đỗ có sự điều khiển của chủ xe hoặc lái xe vẫn được coi là xe hoạt động. Bảo hiểm chỉ chi trả khi chủ xe có trách nhiệm dân sự. Thiệt hại do chính người bị hại cố ý gây ra thì loại trừ. Nếu cơ quan có thẩm quyền xác định tai nạn do lỗi hoàn toàn của bên thứ ba (người bị thiệt hại), mức bồi thường về sức khỏe, tính mạng cho họ bằng 50% mức Phụ lục VI (hoặc theo thỏa thuận nhưng không vượt mức này)."
+   "a": "Xe đang dừng, đỗ có sự điều khiển của chủ xe hoặc lái xe vẫn được coi là xe hoạt động. Bảo hiểm chỉ chi trả khi chủ xe có trách nhiệm dân sự; thiệt hại do chính người bị hại cố ý gây ra thì loại trừ. Trường hợp có tranh chấp lỗi, chuyên viên bồi thường sẽ hướng dẫn theo từng vụ."
   },
   {
    "sp": "TNDS ô tô",
@@ -521,7 +2089,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-055",
    "q": "Từ lúc nộp đủ hồ sơ đến khi nhận tiền bồi thường mất bao lâu?",
-   "a": "DBV bồi thường trong 15 ngày kể từ khi nhận được đầy đủ hồ sơ hợp lệ. Về người có tạm ứng trong 3 ngày làm việc kể từ khi nhận thông báo tai nạn."
+   "a": "Anh/chị nộp hồ sơ trong vòng 1 năm kể từ ngày xảy ra tai nạn. DBV giải quyết bồi thường theo thời hạn pháp luật quy định; chuyên viên bồi thường sẽ thông báo cụ thể. Về người, DBV tạm ứng trong 3 ngày làm việc kể từ khi nhận thông báo tai nạn."
   },
   {
    "sp": "TNDS ô tô",
@@ -563,13 +2131,13 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-062",
    "q": "Độ đèn, thay lốp, cải tạo xe không đúng đăng kiểm thì có bị từ chối bồi thường không?",
-   "a": "Không được liệt kê là trường hợp loại trừ tại Điều 7.2. Tuy nhiên, nếu trong thời gian hợp đồng anh/chị thay đổi những yếu tố làm cơ sở tính phí dẫn đến tăng rủi ro mà không thông báo, và DBV phát hiện sau khi xảy ra tai nạn, DBV được giảm trừ tối đa 5% tiền bồi thường tài sản."
+   "a": "Không được liệt kê là trường hợp loại trừ tại Điều 7.2. Anh/chị cần báo DBV khi thay đổi những yếu tố liên quan đến phí (như mục đích sử dụng) để quyền lợi không bị ảnh hưởng; trường hợp cụ thể chuyên viên sẽ tư vấn."
   },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-063",
    "q": "Xe biển trắng nhưng thỉnh thoảng chạy dịch vụ, không may gây tai nạn thì bảo hiểm có đền không?",
-   "a": "Vẫn được xem xét bồi thường. Mục đích sử dụng là yếu tố tính phí: nếu trong thời gian hợp đồng chuyển sang chạy dịch vụ mà không thông báo, DBV được giảm trừ tối đa 5% tiền bồi thường tài sản. Hãy khai đúng mục đích sử dụng thực tế khi mua và báo DBV khi thay đổi."
+   "a": "Vẫn được xem xét bồi thường. Mục đích sử dụng (có kinh doanh vận tải hay không) là yếu tố tính phí, nên anh/chị cần khai đúng khi mua và báo DBV khi thay đổi để quyền lợi không bị ảnh hưởng. Trường hợp chưa rõ xe có tính là kinh doanh vận tải hay không, chuyên viên sẽ tư vấn."
   },
   {
    "sp": "TNDS ô tô",
@@ -611,7 +2179,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-070",
    "q": "Chậm thông báo tai nạn quá thời hạn thì có bị từ chối hoặc giảm trừ bồi thường không?",
-   "a": "Phải thông báo ngay qua đường dây nóng, và gửi thông báo bằng văn bản hoặc điện tử trong 5 ngày làm việc từ ngày tai nạn, trừ bất khả kháng hoặc trở ngại khách quan. Chậm thông báo không làm mất toàn bộ quyền lợi, nhưng DBV được giảm trừ tối đa 5% tiền bồi thường tài sản."
+   "a": "Phải báo ngay qua tổng đài 1900 96 96 90, và gửi thông báo bằng văn bản hoặc điện tử trong 5 ngày làm việc kể từ ngày tai nạn, trừ bất khả kháng hoặc trở ngại khách quan. Chậm thông báo có thể ảnh hưởng đến quyền lợi bồi thường; trường hợp cụ thể chuyên viên sẽ tư vấn."
   },
   {
    "sp": "TNDS ô tô",
@@ -623,7 +2191,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-072",
    "q": "Chở quá số người hoặc quá tải trọng khi gây tai nạn thì bị giảm trừ bao nhiêu phần trăm?",
-   "a": "Nghị định 67 không quy định tỷ lệ giảm trừ riêng cho chở quá người hoặc quá tải. Giảm trừ tối đa 5% tiền bồi thường tài sản chỉ áp dụng theo đúng điều kiện Điều 12.7 (không thông báo tai nạn theo quy định, hoặc không báo thay đổi yếu tố tính phí làm tăng rủi ro)."
+   "a": "Nghị định 67 không quy định tỷ lệ giảm trừ riêng cho chở quá người hoặc quá tải. Trường hợp cụ thể, chuyên viên bồi thường sẽ xem xét theo hồ sơ vụ việc."
   },
   {
    "sp": "TNDS ô tô",
@@ -737,13 +2305,13 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-091",
    "q": "Nhiều người nói \"mua dễ, đòi bồi thường khó như lên trời\", bên em cam kết quy trình minh bạch thế nào?",
-   "a": "Quy trình bồi thường TNDS có thời hạn rõ ràng: DBV hướng dẫn trong 1 giờ, giám định trong 24 giờ, tạm ứng về người trong 3 ngày làm việc (Nghị định 67); bồi thường trong 15 ngày từ khi đủ hồ sơ hợp lệ (quy trình bồi thường DBV). Hồ sơ cần những giấy tờ nào cũng được quy định rõ."
+   "a": "Quy trình bồi thường TNDS có thời hạn rõ ràng: DBV hướng dẫn trong 1 giờ, giám định trong 24 giờ, tạm ứng về người trong 3 ngày làm việc kể từ khi nhận thông báo (Nghị định 67). Hồ sơ cần những giấy tờ nào cũng được quy định rõ; thời hạn trả tiền theo quy định pháp luật, chuyên viên bồi thường sẽ thông báo cụ thể."
   },
   {
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-092",
    "q": "Sao nhiều chủ xe mua TNDS chỉ để đối phó công an, đến lúc va chạm toàn tự bỏ tiền túi đền cho nhanh?",
-   "a": "Nếu tự thỏa thuận bồi thường mà không báo DBV, việc chứng minh thiệt hại và mức bồi thường có thể khó khăn hơn, và DBV được giảm trừ tới 5% tiền bồi thường tài sản nếu không thông báo tai nạn theo quy định. Báo DBV ngay giúp anh/chị được hướng dẫn, được tạm ứng về người trong 3 ngày làm việc và được xem xét bồi thường trong giới hạn 150 triệu/người, 100 triệu tài sản/vụ."
+   "a": "Nếu tự thỏa thuận bồi thường mà không báo DBV, việc chứng minh thiệt hại và mức bồi thường có thể khó khăn hơn, quyền lợi bảo hiểm có thể bị ảnh hưởng. Báo DBV ngay giúp anh/chị được hướng dẫn, được tạm ứng về người trong 3 ngày làm việc và được xem xét bồi thường trong giới hạn 150 triệu đồng/người, 100 triệu đồng tài sản/vụ."
   },
   {
    "sp": "TNDS ô tô",
@@ -767,7 +2335,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-096",
    "q": "Có nên mua TNDS giá rẻ trôi nổi trên mạng, dọc đường không? Rủi ro là gì?",
-   "a": "Phí TNDS do Nhà nước quy định; doanh nghiệp chỉ điều chỉnh tăng, giảm tối đa 15% theo lịch sử bồi thường của từng xe hoặc lịch sử gây tai nạn của chủ xe. Giá thấp bất thường là dấu hiệu nên kiểm tra kỹ: xem giấy chứng nhận có đủ nội dung bắt buộc và gọi đường dây nóng của doanh nghiệp để xác minh."
+   "a": "Phí TNDS do Nhà nước quy định; theo luật không được khuyến mại, chiết khấu TNDS bắt buộc. Các nơi bán rẻ hơn có thể không bảo đảm được tính pháp lý và quyền lợi của bảo hiểm dân sự. Anh/chị nên kiểm tra giấy chứng nhận có đủ nội dung bắt buộc và gọi đường dây nóng của doanh nghiệp để xác minh; với giấy chứng nhận DBV, tra cứu trên dbvi.com.vn hoặc quét mã QR."
   },
   {
    "sp": "TNDS ô tô",
@@ -779,7 +2347,7 @@
    "sp": "TNDS ô tô",
    "ma": "TNDS-FAQ-098",
    "q": "Cả năm lái an toàn, không tai nạn thì năm sau tái tục có được giảm phí không?",
-   "a": "Nghị định 67 cho phép doanh nghiệp chủ động xem xét giảm phí tối đa 15% căn cứ lịch sử bồi thường của xe. Việc áp dụng cụ thể tùy chính sách DBV, không mặc nhiên được giảm."
+   "a": "Phí tái tục vẫn theo đúng biểu phí Nhà nước; DBV áp dụng đúng biểu phí, không khuyến mại, không chiết khấu TNDS bắt buộc."
   },
   {
    "sp": "TNDS ô tô",

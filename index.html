@@ -1576,7 +1576,9 @@ html.vpe-lock,html.vpe-lock body{overflow:hidden}
 <script>
 (function () {
   const entry = document.getElementById('vp-entry');
-  let skip = /[?&]web=1/.test(location.search) ||
+  // 14/12/2026: tạm ẩn màn chào chọn Văn phòng 3D. Mở lại: đổi true → false.
+  const TAM_AN_3D = true;
+  let skip = TAM_AN_3D || /[?&]web=1/.test(location.search) ||
     /bot|crawl|spider|lighthouse|slurp|bingpreview|facebookexternalhit|zalo/i.test(navigator.userAgent);
   try { skip = skip || sessionStorage.getItem('dbv_entry'); } catch (_) {}
   if (skip) { entry.remove(); return; }

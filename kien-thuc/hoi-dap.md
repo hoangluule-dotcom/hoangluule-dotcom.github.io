@@ -12,9 +12,6 @@ TNDS bắt buộc bồi thường cho người và tài sản của BÊN THỨ B
 ## Xảy ra sự cố thì báo ở đâu?
 Gọi hotline bồi thường 24/7: 1900 969 690. Khách cần thông báo sự cố trong vòng 24 giờ, giữ nguyên hiện trường nếu có thể và chụp ảnh thiệt hại.
 
-## Bồi thường mất bao lâu?
-Vật chất xe cơ giới: thường 5–7 ngày làm việc, cam kết thanh toán trong 30 ngày kể từ khi nhận đủ hồ sơ hợp lệ. Sức khỏe, tai nạn cá nhân: 5–15 ngày làm việc. Trường hợp cần xác minh thêm: tối đa 45 ngày.
-
 ## Phí TNDS ô tô có được giảm giá không?
 Phí TNDS bắt buộc theo biểu phí Nhà nước (Phụ lục I Nghị định 67/2023/NĐ-CP). Doanh nghiệp bảo hiểm chỉ được điều chỉnh tăng hoặc giảm tối đa 15% căn cứ lịch sử bồi thường hoặc lịch sử tai nạn của từng xe, không phải giảm giá đại trà. Lời chào "ai mua cũng rẻ" là dấu hiệu nên kiểm tra kỹ giấy chứng nhận.
 

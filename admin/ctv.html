@@ -82,12 +82,14 @@ tbody tr:hover{background:var(--gl)}
   <button class="btn" id="btnUnlock">Mở</button>
   <div class="loi" id="gateErr"></div>
 </div>
+<!-- Đã đăng nhập ở /quan-tri thì giấu ô khoá ngay, trước khi trình duyệt kịp vẽ. -->
+<script>try{ if(localStorage.getItem('dbv247_key')) document.getElementById('gate').style.display='none'; }catch(e){}</script>
 
 <div class="wrap" id="app" style="display:none">
   <div class="top">
     <div>
       <h1>Cộng tác viên &amp; hoa hồng</h1>
-      <p class="sub" id="cap-nhat">—</p>
+      <p class="sub" id="cap-nhat">Đang tải…</p>
     </div>
     <div style="display:flex;gap:8px">
       <a class="btn phu nho" href="/admin/don.html">Đơn hàng &amp; cấp giấy →</a>
@@ -102,7 +104,7 @@ tbody tr:hover{background:var(--gl)}
        biến lời hứa đó thành việc làm được. -->
   <div class="o-tra">
     <h2>Chi trả đến hạn</h2>
-    <div class="tong" id="tra-tong">0đ</div>
+    <div class="tong" id="tra-tong">…</div>
     <p class="nho" id="tra-mo">—</p>
     <div class="cuon" style="margin-top:10px"><table>
       <thead><tr><th>Mã</th><th>Họ tên</th><th>Ngân hàng</th><th>Số tài khoản</th>
@@ -121,7 +123,7 @@ tbody tr:hover{background:var(--gl)}
         <th class="phai">Doanh thu</th><th class="phai">HH khả dụng</th>
         <th class="phai">HH đã trả</th>
       </tr></thead>
-      <tbody id="tbody"></tbody>
+      <tbody id="tbody"><tr><td colspan="9" class="nho">Đang tải…</td></tr></tbody>
     </table></div>
     <div class="trong" id="trong" style="display:none">Chưa có cộng tác viên nào trong sổ cái.</div>
   </div>
@@ -158,7 +160,8 @@ tbody tr:hover{background:var(--gl)}
     return new Date(h.getFullYear(), h.getMonth()+1, 2);
   }
 
-  function baoGate(c){ var e=$('gateErr'); e.textContent=c; e.classList.add('show'); }
+  function hienApp(dangTai){ $('gate').style.display='none'; $('app').style.display='block'; $('app').inert=dangTai; }
+  function baoGate(c){ $('app').style.display='none'; $('gate').style.display='block'; var e=$('gateErr'); e.textContent=c; e.classList.add('show'); }
   $('btnUnlock').addEventListener('click', function(){
     var k = $('keyInput').value.trim();
     if(!k){ baoGate('Nhập khoá truy cập.'); return; }
@@ -180,8 +183,7 @@ tbody tr:hover{background:var(--gl)}
           return;
         }
         luu(KEY_LS, KHOA);
-        $('gate').style.display='none';
-        $('app').style.display='block';
+        hienApp(false);
         $('loi').classList.remove('show');
         CTV = res.j.ctv || [];
         DON_THEO = res.j.don_theo_ctv || {};
@@ -317,7 +319,7 @@ tbody tr:hover{background:var(--gl)}
   });
 
   var k0 = doc(KEY_LS);
-  if(k0){ KHOA = k0; tai(true); }
+  if(k0){ KHOA = k0; hienApp(true); tai(true); }
 })();
 </script>
 </body>

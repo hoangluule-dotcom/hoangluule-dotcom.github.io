@@ -57,12 +57,7 @@ Quy tắc và biểu phí đang áp dụng:
 - QĐ 418/2025/QĐ-DBV ngày 27/05/2025: Quy tắc bảo hiểm bưu gửi
 - Nghị định 67/2023/NĐ-CP: biểu phí TNDS bắt buộc (Phụ lục I)
 
-Thời gian bồi thường:
-- Vật chất xe cơ giới: 5–7 ngày làm việc, cam kết thanh toán trong 30 ngày kể từ
-  khi nhận đủ hồ sơ hợp lệ
-- Sức khỏe, tai nạn cá nhân: 5–15 ngày làm việc
-- Trường hợp cần xác minh thêm: tối đa 45 ngày
-- Khách phải thông báo sự cố trong vòng 24 giờ
+Thời gian bồi thường: DBV giải quyết theo thời hạn pháp luật quy định và hợp đồng; chuyên viên bồi thường thông báo cụ thể cho từng hồ sơ (không hứa số ngày — QD-261214-03).
 
 Nộp hồ sơ bồi thường sức khỏe: cổng điện tử ebhhk.vn hoặc trực tiếp tại văn phòng.
 

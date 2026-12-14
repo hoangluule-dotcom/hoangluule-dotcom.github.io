@@ -12,6 +12,7 @@ Chạy trên máy (KHÔNG chạy trên Netlify — Netlify không thấy thư m�
   python scripts/xuat_kho_academy.py            (trong netlify_upload; Academy ở ../DBV247 ACADEMY V1.0)
 """
 import os, re, csv, json, sys, datetime
+from doc_fs_dip import doc_fs_dip
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # netlify_upload
 AC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '..', 'DBV247 ACADEMY V1.0'))
@@ -51,6 +52,46 @@ SAN_PHAM = {
         'hoi_dap': r'^(?!.*(doanh nghiệp|DBVCare|DBV Care|nhân viên công ty)).*(sức khỏe|sức khoẻ|vui khỏe|viện phí|nằm viện|thai sản|nha khoa|ngoại trú)',
         'trang_chinh': '/bao-hiem-suc-khoe',
         'khong_ap_dung': ['doanh nghiep', 'dbvcare', 'dbv care', 'nhan vien cong ty', 'an tam song khoe', 'o to', 'xe may'],
+    },
+    # ── Fact Sheet DIP (khung 19 mục, cột "Khách") — anh Hoàng 14/12/2026, QD-261214-02/-03 ──
+    # Chỉ xuất dòng "Khách: Có" (xem doc_fs_dip.py). 'fs_dip' thay cho 'fact_sheet'.
+    'Tai nạn lái xe và người ngồi trên xe ô tô': {
+        'fs_dip': '06.01 DBV - Sản phẩm/01 Xe cơ giới/Tai nạn người ngồi trên xe/05_TaiLieuBanHang/02_FS-TAI-NAN-LAI-XE-NGUOI-NGOI-TREN-XE-OTO_v1.2_20261128.md',
+        'trang': [], 'hoi_dap': r'người ngồi trên xe|lái xe.*tai nạn|tai nạn.*lái xe', 'trang_chinh': '',
+        'khong_ap_dung': ['tai nan 24', 'suc khoe', 'hoc sinh', 'xe may'],
+    },
+    'Cháy, nổ bắt buộc': {
+        'fs_dip': '06.01 DBV - Sản phẩm/04 Tài sản/Cháy nổ bắt buộc/05_TaiLieuBanHang/02_FS-CHAY-NO-BAT-BUOC_v1.0_20261204.md',
+        'trang': [r'^bao-hiem-chay-no.*\.html$', r'^tin-tuc/.*chay-no.*\.html$', r'^tin-tuc/danh-muc-44-co-so.*\.html$',
+                  r'^tin-tuc/chung-cu-may-tang.*\.html$'],
+        'hoi_dap': r'cháy,? nổ', 'trang_chinh': '/bao-hiem-chay-no',
+        'khong_ap_dung': ['xay dung', 'lap dat', 'o to', 'xe may'],
+    },
+    'Mọi rủi ro tài sản': {
+        'fs_dip': '06.01 DBV - Sản phẩm/04 Tài sản/Mọi rủi ro tài sản/05_TaiLieuBanHang/02_FS-MOI-RUI-RO-TAI-SAN_v1.0_20261205.md',
+        'trang': [r'^tin-tuc/bao-hiem-moi-rui-ro-tai-san.*\.html$'], 'hoi_dap': r'mọi rủi ro tài sản|all risk',
+        'trang_chinh': '/tin-tuc/bao-hiem-moi-rui-ro-tai-san-la-gi',
+        'khong_ap_dung': ['xay dung', 'lap dat', 'cong trinh', 'o to', 'xe may'],
+    },
+    'Nhà ở toàn diện (gồm cháy nổ bắt buộc)': {
+        'fs_dip': '06.01 DBV - Sản phẩm/04 Tài sản/Nhà tư nhân/05_TaiLieuBanHang/02_FS-NHA-O-TOAN-DIEN-CNBB_v1.0_20261206.md',
+        'trang': [], 'hoi_dap': r'nhà ở toàn diện|nhà tư nhân', 'trang_chinh': '',
+        'khong_ap_dung': ['doanh nghiep', 'nha xuong', 'kho hang', 'cong trinh', 'o to', 'xe may'],
+    },
+    'Mọi rủi ro xây dựng': {
+        'fs_dip': '06.01 DBV - Sản phẩm/05 Kỹ thuật/Mọi rủi ro xây dựng/05_TaiLieuBanHang/02_FS-MOI-RUI-RO-XAY-DUNG_v1.1_20261206.md',
+        'trang': [r'^bao-hiem-xay-dung.*\.html$', r'^tin-tuc/.*(cong-trinh|xay-nha|xay-dung).*\.html$'],
+        'hoi_dap': r'công trình|xây dựng|lắp đặt|thi công|chạy thử|khấu trừ|thiết kế|Nắng Vàng',
+        'trang_chinh': '/bao-hiem-xay-dung', 'khong_ap_dung': ['o to', 'xe may'],
+    },
+    'Mọi rủi ro lắp đặt': {
+        'fs_dip': '06.01 DBV - Sản phẩm/05 Kỹ thuật/Mọi rủi ro lắp đặt/05_TaiLieuBanHang/02_FS-MOI-RUI-RO-LAP-DAT_v1.0_20261207.md',
+        'trang': [], 'hoi_dap': r'lắp đặt', 'trang_chinh': '', 'khong_ap_dung': ['o to', 'xe may'],
+    },
+    'TNNN khám chữa bệnh': {
+        'fs_dip': '06.01 DBV - Sản phẩm/08 Trách nhiệm/TNNN khám chữa bệnh/05_TaiLieuBanHang/02_FS-TNNN-KHAM-CHUA-BENH_v1.0_20261214.md',
+        'trang': [], 'hoi_dap': r'trách nhiệm nghề nghiệp|khám (bệnh|chữa)', 'trang_chinh': '',
+        'khong_ap_dung': ['vien phi', 'an tam', 'suc khoe ca nhan', 'o to', 'xe may'],
     },
 }
 FAQ = '09 EVALUATION - Kiểm tra@DBV/09.11@DBV Bộ câu hỏi chuẩn/09.11@DBV Bộ câu hỏi chuẩn.csv'
@@ -117,14 +158,30 @@ def kiem_phi_atvk():
     return sorted(ac - web), sorted(web - ac)
 
 
+def kiem_phi_chay_no():
+    """Tập tỷ lệ phí FS cháy nổ (mục 6.2, %/năm) phải trùng tập tỷ lệ trong công cụ assets/chay-no.js."""
+    fs = open(os.path.join(AC, SAN_PHAM['Cháy, nổ bắt buộc']['fs_dip']), encoding='utf-8').read()
+    vung = fs[fs.find('6.2.'):fs.find('6.3.')]
+    a = {float(x.replace(',', '.')) for x in re.findall(r'\|\s*([\d,]+)%\s*\|', vung)}
+    js = open(os.path.join(ROOT, 'assets', 'chay-no.js'), encoding='utf-8').read()
+    w = {float(x) for m in re.findall(r'"[rs]":\[([\d.,]+)\]', js) for x in m.split(',')}
+    # shortcut: so tập tỷ lệ, không so từng loại cơ sở — đủ bắt lỗi gõ số; so từng dòng khi web đổi mã PL VI
+    return sorted(a - w), sorted(w - a)
+
+
 def main():
     goi = {'built': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'san_pham': [], 'hoi_dap': []}
     for ten, cfg in SAN_PHAM.items():
-        fs = doc_fact_sheet(os.path.join(AC, cfg['fact_sheet']))
+        hoi_fs = []
+        if 'fs_dip' in cfg:
+            fs, hoi_fs = doc_fs_dip(os.path.join(AC, cfg['fs_dip']), ten)
+        else:
+            fs = doc_fact_sheet(os.path.join(AC, cfg['fact_sheet']))
         if fs is None:
             print('BỎ QUA', ten, '— Fact Sheet chưa khóa hoặc chưa "Được nói với khách"'); continue
         goi['san_pham'].append({'ten': ten, 'trang': cfg['trang'], 'hoi_dap': cfg['hoi_dap'],
                                 'trang_chinh': cfg['trang_chinh'], 'khong_ap_dung': cfg.get('khong_ap_dung', []), 'fact_sheet': fs})
+        goi['hoi_dap'] += [{'sp': ten, 'ma': 'FS-%02d' % (i + 1), 'q': q['q'], 'a': q['a']} for i, q in enumerate(hoi_fs)]
     da = {s['ten'] for s in goi['san_pham']}
     for r in csv.DictReader(open(os.path.join(AC, FAQ), encoding='utf-8-sig')):
         if r['duoc_noi_voi_khach'].strip() == DUOC and r['san_pham'] in da:
@@ -146,6 +203,11 @@ def main():
         if thieu or la:
             sys.exit('DỪNG: phí An Tâm Vui Khỏe lệch giữa Academy 11.01 và bao-hiem-suc-khoe.html — Academy có mà web thiếu: %s; web có mà Academy không có: %s' % (thieu, la))
         print('Phí An Tâm Vui Khỏe: Academy 11.01 khớp bảng phí trên web ✓ (chưa kiểm nhóm tuổi, +30% trẻ độc lập)')
+    if 'Cháy, nổ bắt buộc' in da:
+        thieu, la = kiem_phi_chay_no()
+        if thieu or la:
+            sys.exit('DỪNG: tỷ lệ phí cháy nổ lệch giữa FS (KB-02-37 mục 6.2) và assets/chay-no.js — FS có mà web thiếu: %s; web có mà FS không có: %s' % (thieu, la))
+        print('Phí cháy, nổ bắt buộc: FS mục 6.2 khớp công cụ tính phí trên web ✓')
     gt = os.path.join(AC, GIAO_TIEP)
     goi['giao_tiep'] = doc_giao_tiep(gt) if os.path.isfile(gt) else ''
     if len(goi['giao_tiep']) < 200:  # thiếu sổ tay thì bot mất giọng tư vấn viên → không cho xuất

@@ -285,6 +285,8 @@ textarea.ctrl{resize:vertical;min-height:78px;line-height:1.6}
     <div class="gate-error" id="gateErr"></div>
   </div>
 </div>
+<!-- Đã đăng nhập ở /quan-tri thì giấu ô khoá ngay, trước khi trình duyệt kịp vẽ. -->
+<script>try{ if(localStorage.getItem('dbv247_key') && localStorage.getItem('dbv247_who')) document.getElementById('gate').style.display='none'; }catch(e){}</script>
 
 <!-- ══ ỨNG DỤNG ══ -->
 <div id="app" style="display:none">
@@ -330,11 +332,11 @@ textarea.ctrl{resize:vertical;min-height:78px;line-height:1.6}
     <div class="views">
       <button class="vbtn on" id="vLead" onclick="setView('lead')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-        Lead đang xử lý <span class="vn" id="vnLead">0</span>
+        Lead đang xử lý <span class="vn" id="vnLead">…</span>
       </button>
       <button class="vbtn" id="vCus" onclick="setView('customer')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Khách hàng <span class="vn" id="vnCus">0</span>
+        Khách hàng <span class="vn" id="vnCus">…</span>
       </button>
     </div>
 
@@ -805,13 +807,23 @@ function doUnlock(){
   loadAll(true);
 }
 
-function enterApp(){
+function baoGate(c){
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('gate').style.display = 'flex';
+  var err = document.getElementById('gateErr');
+  err.textContent = c;
+  err.style.display = c ? 'block' : 'none';
+}
+
+/* dangTai: hiện khung ngay nhưng chưa cho bấm tới khi có dữ liệu. */
+function enterApp(dangTai){
   try{
     localStorage.setItem(KEY_LS, ACCESS_KEY);
     localStorage.setItem(WHO_LS, ME);
   }catch(e){}
   document.getElementById('gate').style.display = 'none';
   document.getElementById('app').style.display = 'block';
+  document.getElementById('app').inert = !!dangTai;
   document.getElementById('meName').textContent = ME;
   document.getElementById('meAv').textContent = initials(ME);
   document.getElementById('meSwitch').value = ME;
@@ -841,9 +853,7 @@ function loadAll(isFirst){
     var L = res[0], C = res[1];
     if(!L.ok){
       if(isFirst){
-        var err = document.getElementById('gateErr');
-        err.textContent = L.j.error || 'Không truy cập được dữ liệu.';
-        err.style.display = 'block';
+        baoGate(L.j.error || 'Không truy cập được dữ liệu.');
       } else {
         toast(L.j.error || 'Lỗi tải dữ liệu lead', true);
       }
@@ -860,9 +870,7 @@ function loadAll(isFirst){
     if(!isFirst) toast('Đã tải lại dữ liệu');
   }).catch(function(e){
     if(isFirst){
-      var err2 = document.getElementById('gateErr');
-      err2.textContent = 'Lỗi kết nối: ' + e;
-      err2.style.display = 'block';
+      baoGate('Lỗi kết nối: ' + e);
     } else {
       toast('Lỗi kết nối', true);
     }
@@ -1715,8 +1723,9 @@ fillStaffSelects();
     ME = w;
     document.getElementById('keyInput').value = k;
     document.getElementById('whoInput').value = w;
+    enterApp(true);
     loadAll(true);
-  }
+  } else baoGate('');
 })();
 </script>
 </body>
