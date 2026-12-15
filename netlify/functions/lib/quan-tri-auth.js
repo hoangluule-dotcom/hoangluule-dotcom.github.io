@@ -1,7 +1,7 @@
 /* DBV247 — Tài khoản nhân viên & phân quyền cho cổng quản trị /quan-tri
    ===========================================================================
    MỖI NHÂN VIÊN MỘT TÀI KHOẢN. Đăng nhập ở /quan-tri → nhận "vé phiên" (ký
-   HMAC, hạn 12 giờ). Mọi hàm quản trị cũ (leads, lead-status, gas-admin,
+   HMAC, hạn 30 ngày, tự gia hạn mỗi lần mở cổng). Mọi hàm quản trị cũ (leads, lead-status, gas-admin,
    ctv-admin, gia-thi-truong, zalo-mini-admin) gọi kiemQuyen() ở đây.
 
    Vé đi trong đúng header cũ `x-dashboard-key`, nên các trang quản trị cũ
@@ -30,7 +30,7 @@ const crypto = require('node:crypto');
 
 const TEN_KHO = 'dbv247-quantri';
 const SITE_ID = 'df7ffacd-8e52-4769-b95b-23c978b36e29';
-const HAN_VE_GIO = 12;
+const HAN_VE_GIO = 30 * 24; // khoá tài khoản / đổi mật khẩu vẫn huỷ vé ngay (trường phien)
 const SAI_TOI_DA = 5;
 const KHOA_PHUT = 15;
 

@@ -71,6 +71,7 @@ tbody tr:hover{background:var(--gl)}
 .tt.xong{background:var(--gl);color:var(--gp)}
 .rieng{background:var(--gl);border:1px solid #BBE3C6;border-radius:var(--r12);
   padding:11px 13px;font-size:13px;color:var(--gp);margin-top:14px}
+@media(max-width:640px){ /* 16px: dưới mức này iPhone tự phóng to trang khi chạm ô nhập */ input,select,textarea{font-size:16px!important} .wrap{padding:14px 12px 24px} .ct-hop{padding-left:16px;padding-right:16px} }
 </style>
 </head>
 <body>
@@ -216,7 +217,7 @@ tbody tr:hover{background:var(--gl)}
       h += '<tr>'
         + '<td class="ma">'+esc(c.ma_ctv)+'</td>'
         + '<td>'+esc(c.ho_ten||'—')+'</td>'
-        + '<td>'+esc(c.ngan_hang||'<span class="tt cho">chưa khai</span>')+'</td>'
+        + '<td>'+(c.ngan_hang ? esc(c.ngan_hang) : '<span class="tt cho">chưa khai</span>')+'</td>'
         + '<td>'+(thieu ? '<span class="tt cho">chưa khai</span>' : esc(c.so_tai_khoan))+'</td>'
         + '<td>'+esc(c.chu_tai_khoan||'—')+'</td>'
         + '<td class="phai"><b>'+tien(c.hoa_hong_cho_duyet)+'</b></td>'

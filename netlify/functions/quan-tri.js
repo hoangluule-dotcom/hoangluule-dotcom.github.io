@@ -10,7 +10,7 @@
                      Quên tên đăng nhập / mật khẩu: ma = biến môi trường
                      QUAN_TRI_MA_KHOI_PHUC (chỉ người có quyền vào Netlify đặt được).
                      Sai 5 lần → khoá 1 giờ. Mỗi lần dùng: ghi nhật ký + báo nhóm Zalo.
-   GET  toi                                          → hồ sơ của chính mình
+   GET  toi                                          → hồ sơ của chính mình + vé gia hạn
    POST doi-mat-khau {cu, moi}                       → vé mới (vé cũ hết hiệu lực)
 
    Chỉ quản lý:
@@ -166,7 +166,8 @@ exports.handler = async function (event) {
 
     if (viec === 'toi') {
       if (toi.khoaChung) return json(200, { ok: true, nv: { hoTen: 'Khoá chung', vaiTro: 'quan-ly', tenVaiTro: 'Quản lý', khoaChung: true } });
-      return json(200, { ok: true, nv: A.congKhai(await A.layNv(toi.ten)) });
+      const nv = await A.layNv(toi.ten);
+      return json(200, { ok: true, ve: A.kyVe(nv), nv: A.congKhai(nv) });
     }
 
     if (viec === 'doi-mat-khau' && event.httpMethod === 'POST') {

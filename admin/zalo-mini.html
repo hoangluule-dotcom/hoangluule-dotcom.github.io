@@ -124,6 +124,8 @@
     .tom .buoc{grid-column:1/-1}
     .tom .hanh{grid-column:1/-1;justify-content:flex-start}
     .dau,main{padding-left:14px;padding-right:14px}
+    .tab{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none} .tab button{flex-shrink:0;min-height:40px}
+    /* 16px: dưới mức này iPhone tự phóng to trang khi chạm ô nhập */ input,select,textarea{font-size:16px!important}
     .luoi{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:no-preference){ .menu,.hop{animation:hien .14s ease-out} @keyframes hien{from{opacity:0;transform:translateY(-4px)}} }

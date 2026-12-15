@@ -57,10 +57,11 @@ label.nhan{display:block;font-size:13.5px;font-weight:600;color:var(--c-heading)
 .toi .ten{font-weight:600;font-size:14px;color:var(--c-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toi .vt{font-size:12.5px;color:var(--c-text-muted)}
 .chinh{flex:1;min-width:0;display:flex;flex-direction:column}
-.dau{display:none;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--c-border)}
-.dau img{height:24px}
-.dau .tieu{font-weight:700;color:var(--c-heading);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nut-menu{width:40px;height:40px;border-radius:var(--radius-control);border:1px solid var(--c-border);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.duoi{display:none;background:#fff;border-top:1px solid var(--c-border)}
+.duoi a,.duoi button{flex:1;min-width:0;min-height:56px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:var(--c-text-muted);text-decoration:none;cursor:pointer}
+.duoi svg{width:22px;height:22px}
+.duoi .chon{color:var(--c-brand)}
+.duoi .dem{position:absolute;top:4px;left:calc(50% + 6px);background:var(--c-accent);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:0 5px;min-width:18px;text-align:center}
 .vung{flex:1;min-height:0;position:relative}
 .trang{position:absolute;inset:0;overflow:auto}
 .trang iframe{width:100%;height:100%;border:0;display:block;background:#fff}
@@ -103,7 +104,9 @@ a.the:hover{box-shadow:var(--shadow-card-hover);border-color:var(--c-brand)}
   .ben{position:fixed;inset:0 auto 0 0;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow-card-hover)}
   .ben.mo-ra{transform:none}
   .phu-mo{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:39}
-  .dau{display:flex}
+  .duoi{display:flex}
+  #ung-dung{height:100dvh}
+  /* 16px: dưới mức này iPhone tự phóng to trang khi chạm ô nhập */ input,select,textarea{font-size:16px!important}
   .noi-dung{padding:20px 16px 40px}
   .hang-form{grid-template-columns:1fr}
   .luoi{grid-template-columns:1fr 1fr;gap:10px}
@@ -185,12 +188,8 @@ a.the:hover{box-shadow:var(--shadow-card-hover);border-color:var(--c-brand)}
   </aside>
   <div class="phu-mo an" id="phu-mo"></div>
   <main class="chinh">
-    <div class="dau">
-      <button class="nut-menu" id="nut-menu" aria-label="Mở menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <div class="tieu" id="dau-tieu">Tổng quan</div>
-      <img src="/logo-dbv-mark.png" alt="">
-    </div>
     <div class="vung" id="vung"></div>
+    <nav class="duoi" id="duoi" aria-label="Mục hay dùng"></nav>
   </main>
 </div>
 
@@ -238,6 +237,7 @@ function phatVe(){
 /* ═════════ ICON ═════════ */
 var IC = {
   tq:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
+  ch:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   kh:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   don:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
   zl:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -269,6 +269,9 @@ var MUC = [
 /* Toàn quyền (16/11/2026): mọi tài khoản thấy đủ menu. */
 function duocXem(m){ return NV && (NV.toanQuyen || m.cho.indexOf(NV.vaiTro) >= 0); }
 
+/* Thanh dưới trên điện thoại: mục hay mở nhất, còn lại nằm trong nút Menu. [id, tên ngắn, icon khác menu] */
+var DUOI = [['tong-quan','Tổng quan'], ['khach-hang','Lead'], ['chat-truc','Chat','ch'], ['don-web','Đơn web']];
+
 function veMenu(){
   var h = '', nhom = null;
   MUC.filter(duocXem).forEach(function(m){
@@ -278,10 +281,16 @@ function veMenu(){
       : '<a href="#'+m.id+'" data-id="'+m.id+'">'+icon(m.ic)+'<span>'+esc(m.ten)+'</span><span class="dem an" id="dem-'+m.id+'"></span></a>';
   });
   $('menu').innerHTML = h;
+  $('duoi').innerHTML = DUOI.map(function(x){
+    var m = MUC.filter(function(y){ return y.id===x[0]; })[0];
+    return duocXem(m) ? '<a href="#'+m.id+'" data-id="'+m.id+'">'+icon(x[2]||m.ic)+x[1]+'<span class="dem an" data-dem="'+m.id+'"></span></a>' : '';
+  }).join('') + '<button type="button" id="nut-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>';
+  $('nut-menu').onclick = function(){ $('ben').classList.add('mo-ra'); $('phu-mo').classList.remove('an'); };
 }
 function datDem(id, n){
-  var e = $('dem-'+id); if(!e) return;
-  e.textContent = n > 99 ? '99+' : n; e.classList.toggle('an', !n);
+  [$('dem-'+id), document.querySelector('[data-dem="'+id+'"]')].forEach(function(e){
+    if(e){ e.textContent = n > 99 ? '99+' : n; e.classList.toggle('an', !n); }
+  });
 }
 
 /* ═════════ ĐIỀU HƯỚNG ═════════ */
@@ -303,13 +312,11 @@ function moTrang(){
     if(id==='nhan-vien') veNhanVien();
     if(id==='tai-khoan') veTaiKhoan();
   } else if(id==='tong-quan'){ veTongQuan(); }
-  [].forEach.call(document.querySelectorAll('.menu a[data-id]'), function(a){ a.classList.toggle('chon', a.dataset.id===id); });
-  $('dau-tieu').textContent = m.ten;
+  [].forEach.call(document.querySelectorAll('.menu a[data-id],.duoi a'), function(a){ a.classList.toggle('chon', a.dataset.id===id); });
   document.title = m.ten + ' · Quản trị DBV247';
   dongMenu();
 }
 function dongMenu(){ $('ben').classList.remove('mo-ra'); $('phu-mo').classList.add('an'); }
-$('nut-menu').onclick = function(){ $('ben').classList.add('mo-ra'); $('phu-mo').classList.remove('an'); };
 $('phu-mo').onclick = dongMenu;
 window.addEventListener('hashchange', moTrang);
 
@@ -618,19 +625,31 @@ function vaoUngDung(){
   veMenu(); moTrang();
 }
 
-/* Vé hết hạn giữa chừng (12 giờ): kiểm mỗi 10 phút và khi quay lại tab. */
-function kiemPhien(){ if(VE) goi('toi').then(function(j){ NV=j.nv; }).catch(function(){}); }
+/* Lấy hồ sơ + vé gia hạn. Chỉ ghi vé mới khi vé trong máy chưa đổi: tab khác có thể vừa đăng xuất / đổi người. */
+function layToi(){
+  var ve = VE;
+  return goi('toi').then(function(j){
+    if(VE !== ve) return j;
+    NV = j.nv;
+    if(j.ve && !NV.phaiDoiMatKhau && doc('dbv247_qt_ve') === ve){ VE = j.ve; phatVe(); }
+    return j;
+  });
+}
+/* Kiểm phiên mỗi 10 phút và khi quay lại tab. */
+function kiemPhien(){ if(VE) layToi().catch(function(){}); }
 setInterval(kiemPhien, 600000);
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) kiemPhien(); });
 
 /* Khởi động */
 VE = doc('dbv247_qt_ve');
 if(VE){
-  goi('toi').then(function(j){
-    NV=j.nv;
+  layToi().then(function(){
     if(NV.phaiDoiMatKhau){ hienVao(); cheDo('doi-mk'); return; }
     phatVe(); vaoUngDung();
-  }).catch(function(){ VE=''; hienVao(); });
+  }).catch(function(){
+    /* 401 thì goi() đã đưa về màn đăng nhập; còn lại là lỗi mạng/máy chủ — giữ nguyên vé. */
+    if(VE) hienVao('Chưa kết nối được máy chủ. Tải lại trang để vào tiếp, không cần đăng nhập lại.');
+  });
 } else hienVao();
 })();
 </script>

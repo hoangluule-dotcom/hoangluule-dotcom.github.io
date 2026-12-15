@@ -56,7 +56,23 @@ main{flex:1;display:flex;min-height:0}
 #chon .ds-nguoi{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:50vh;overflow:auto}
 #chon .ds-nguoi button{text-align:left;padding:10px 12px}
 .an{display:none!important}
-@media(max-width:760px){#ds{width:100%}main.mo #ds{display:none}main:not(.mo) #xem{display:none}}
+@media(max-width:760px){
+  /* 16px: dưới mức này iPhone tự phóng to trang khi chạm ô nhập */ input,select,textarea{font-size:16px!important}
+  #ds{width:100%}main.mo #ds{display:none}main:not(.mo) #xem{display:none}
+  /* đang mở một cuộc chat: nhường cả màn hình cho tin nhắn */
+  header:has(+ main.mo){display:none}
+  header{gap:8px 10px;padding:10px 12px}
+  .ai{margin-left:0}
+  button{min-height:40px}
+  .dong{padding:13px 14px}
+  #dau{padding:8px 12px;gap:8px}
+  #dau>span[style]{margin-left:0!important;flex-wrap:wrap;align-items:center}
+  #thu{padding:12px}
+  #claude-tt{display:none}
+  .tn{max-width:88%}
+  #goiy{margin:0 12px;max-height:35vh;overflow:auto}
+  #go{padding:8px 12px}
+}
 </style>
 </head>
 <body>

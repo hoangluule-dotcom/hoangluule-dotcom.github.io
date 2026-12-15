@@ -90,8 +90,26 @@ input:disabled{background:var(--bg);color:var(--ts)}
 .msg.ok{color:var(--gp)} .msg.bad{color:var(--do)}
 .canh{background:var(--caml);border:1px solid #FEDF89;border-radius:var(--r12);
   padding:11px 13px;font-size:13.5px;color:var(--cam);margin-top:12px}
-.nho{font-size:12px;color:var(--ts)}
-@media(max-width:640px){ .luoi{grid-template-columns:1fr} .wrap{padding:14px 12px 70px} }
+.nho:not(.btn){font-size:12px;color:var(--ts)}
+@media(max-width:640px){
+  /* 16px: dưới mức này iPhone tự phóng to trang khi chạm ô nhập */ input,select,textarea{font-size:16px!important}
+  .luoi{grid-template-columns:1fr} .wrap{padding:14px 12px 24px}
+  .cong-cu input[type=search]{min-width:100%}
+  .cong-cu select{flex:1;width:auto;min-width:0}
+  #dem{width:100%}
+  /* Mỗi đơn một thẻ: tên + phí, biển số + thanh toán, SĐT + giấy, rồi mã đơn, xe, ngày */
+  thead{display:none}
+  #tbody{display:block}
+  #tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 14px;border-bottom:1px solid var(--bd)}
+  #tbody td{padding:0;border:0;white-space:normal;overflow-wrap:anywhere}
+  #tbody td:nth-child(3){order:1;font-size:15px} #tbody td:nth-child(7){order:2;font-weight:700}
+  #tbody td:nth-child(5){order:3} #tbody td:nth-child(8){order:4;text-align:right}
+  #tbody td:nth-child(4){order:5} #tbody td:nth-child(9){order:6;text-align:right}
+  #tbody td:nth-child(2){order:7;font-size:12px} #tbody td:nth-child(1){order:8;text-align:right}
+  #tbody td:nth-child(6){order:9} #tbody td:nth-child(10){order:10;text-align:right;font-size:12px}
+  #tbody td[colspan]{grid-column:1/-1}
+  .ct-hop{padding-left:16px;padding-right:16px}
+}
 </style>
 </head>
 <body>
@@ -123,14 +141,14 @@ input:disabled{background:var(--bg);color:var(--ts)}
   <div class="cong-cu">
     <input id="tim" type="search" placeholder="Tìm mã đơn, biển số, tên khách, số điện thoại, mã CTV…">
     <select id="loc-tt">
-      <option value="">Mọi trạng thái thanh toán</option>
+      <option value="">Thanh toán: tất cả</option>
       <option value="PAYMENT_PENDING">Chờ tiền về</option>
       <option value="PAID">Đã nhận tiền</option>
       <option value="CANCELLED">Đã huỷ</option>
       <option value="REFUNDED">Đã hoàn phí</option>
     </select>
     <select id="loc-gcn">
-      <option value="">Mọi trạng thái giấy</option>
+      <option value="">Giấy: tất cả</option>
       <option value="__chua">Chưa cấp giấy</option>
       <option value="ISSUED">Đã cấp giấy</option>
     </select>
