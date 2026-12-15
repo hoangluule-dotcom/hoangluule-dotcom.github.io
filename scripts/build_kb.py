@@ -52,8 +52,9 @@ Quy mô: trên 18 năm hoạt động, hơn 2 triệu khách hàng, trên 20 s�
 98% tỷ lệ hồ sơ bồi thường giải quyết thành công, hơn 1.500 gara liên kết toàn quốc.
 
 Quy tắc và biểu phí đang áp dụng:
-- QĐ 905A/2025/QĐ-DBV: Quy tắc Bảo hiểm kết hợp xe ô tô
-- QĐ 219/2026/QĐ-DBV: Biểu phí bảo hiểm xe ô tô (gồm cả xe điện)
+- QĐ 596/2026/QĐ-DBV: Quy tắc Bảo hiểm kết hợp xe ô tô xăng, dầu (hiệu lực 18/09/2026, thay QĐ 905A/2025)
+- QĐ 597/2026/QĐ-DBV: Quy tắc bảo hiểm xe ô tô điện, hybrid (hiệu lực 18/09/2026)
+- QĐ 598/2026/QĐ-DBV: Biểu phí bảo hiểm xe ô tô, gồm cả xe điện (hiệu lực 18/09/2026, thay QĐ 219/2026)
 - QĐ 418/2025/QĐ-DBV ngày 27/05/2025: Quy tắc bảo hiểm bưu gửi
 - Nghị định 67/2023/NĐ-CP: biểu phí TNDS bắt buộc (Phụ lục I)
 
@@ -69,7 +70,7 @@ Biểu phí TNDS bắt buộc ô tô không kinh doanh vận tải (đã gồm V
 - Pickup/Minivan: 480.700 đồng/năm
 - Xe tập lái: 120% phí xe cùng loại
 
-Phí bảo hiểm vật chất ô tô: tính theo biểu phí QĐ 219/2026/QĐ-DBV, phụ thuộc giá trị
+Phí bảo hiểm vật chất ô tô: tính theo biểu phí QĐ 598/2026/QĐ-DBV, phụ thuộc giá trị
 xe, tuổi xe, mục đích sử dụng và các điều khoản bổ sung; phí tối thiểu 6.000.000đ/xe.
 Ước tính bằng công cụ tính phí; phí chính thức do tư vấn viên báo sau khi xem hồ sơ xe.
 """.strip()

@@ -79,8 +79,8 @@ const NHOM = [
       'Xe thường đi và sửa ở tỉnh/thành nào',
     ],
     noiBo: [
-      'Phí theo biểu phí QĐ 219/2026 (công cụ tính phí trên web, bot cũng tính được): tùy giá trị xe, tuổi xe, mục đích, điều khoản bổ sung. Xe cũ/giá trị thấp có tỷ lệ cao hơn hẳn. PHÍ TỐI THIỂU 6.000.000đ/xe (áp cả sau giảm).',
-      'Xe dưới khoảng 333–500 triệu sẽ chạm mức sàn 6 triệu → NÓI TRƯỚC với khách để giữ niềm tin, đừng để khách tự phát hiện lúc nhận báo phí.',
+      'Phí theo biểu phí QĐ 598/2026 (công cụ tính phí trên web, bot cũng tính được): tùy giá trị xe, tuổi xe, mục đích, điều khoản bổ sung. Xe cũ/giá trị thấp có tỷ lệ cao hơn hẳn. PHÍ TỐI THIỂU 6.000.000đ/xe (áp cả sau giảm).',
+      'Xe gia đình dưới khoảng 267 triệu (đời dưới 3 năm, tỷ lệ 2,25%) sẽ chạm mức sàn 6 triệu → NÓI TRƯỚC với khách để giữ niềm tin, đừng để khách tự phát hiện lúc nhận báo phí.',
       'Xe kinh doanh vận tải tỷ lệ cao hơn xe gia đình. Xe điện: pin nằm trong phạm vi bảo hiểm gốc.',
       'Báo phí chính xác cần ảnh đăng ký/đăng kiểm và có thể cần giám định xe — hẹn khách gửi qua Zalo 0869 656 561.',
     ],
