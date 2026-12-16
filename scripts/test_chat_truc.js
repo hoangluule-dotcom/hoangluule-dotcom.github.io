@@ -83,6 +83,28 @@ const g = async (viec, q, body) => { const r = await T({ httpMethod: body ? 'POS
   const s8 = 'quaylai800000000'; await gieo(s8, 8); assert.strictEqual(await NK.ghiLuot({ sid: s8, q: 'x', a: 'y' }), 0);       // quá 7 ngày → cuộc mới
   const s31 = 'quaylai310000000'; await gieo(s31, 1, { luot: [{ t: Date.now() - 31 * NGAY, q: 'rất cũ', a: '' }] });
   assert.strictEqual(await NK.ghiLuot({ sid: s31, q: 'x', a: 'y' }), 0); assert.ok(await kho.get('phien/' + lui(1) + '/' + s31));  // kéo dài quá 30 ngày → cuộc mới, bản cũ còn nguyên
-  const s2 = 'quaylai200000000'; await gieo(s2, 2); assert.ok(await NK.danhDauLead(s2)); assert.ok((await NK.docMotPhien(s2)).v.lead > 1); // quay lại chỉ để số
+  const s2 = 'quaylai200000000'; await gieo(s2, 2); global.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });        // không gửi đi đâu thật
+  const L = async (o) => (await require(F + 'chat-lead.js').handler({ httpMethod: 'POST', headers: {}, body: JSON.stringify(o) })).statusCode;
+  assert.strictEqual(await L({ phone: '0912345678', sid: s2, cau: 'số em 0912 345 678' }), 200);                  // quay lại chỉ để số
+  let v2 = (await NK.docMotPhien(s2)).v; assert.ok(v2.lead > 1); assert.strictEqual(v2.luot.length, 2);
+  // ── Tư vấn viên thấy đủ số; mọi đường ra khác vẫn che ──
+  [c, j] = await g('xem', { sid: s2 }); assert.strictEqual(j.phien.luot[1].q, 'số em 0912 345 678');
+  const s9 = 'hiendu0000000000'; assert.strictEqual(await L({ phone: '0987654321', sid: s9 }), 200);              // qua ô để số
+  assert.match((await NK.docMotPhien(s9)).v.luot[0].q, /0987654321/);
+  assert.strictEqual(await L({ phone: '0987654321', sid: s9, cau: 'x', quaChat: true }), 200); assert.strictEqual((await NK.docMotPhien(s9)).v.luot.length, 1); // chat.js ghi, không ghi đôi
+  await g('nhan', {}, { sid: s9, nguoi: 'Chị Lan' });
+  await C({ httpMethod: 'POST', headers: {}, body: JSON.stringify({ message: 'Gọi [đã gửi số] báo phí xe tải nhé', sdt: '0987.654.321', sid: s9 }) });
+  assert.strictEqual((await NK.docMotPhien(s9)).v.luot[1].q, 'Gọi 0987.654.321 báo phí xe tải nhé');
+  await g('tra', {}, { sid: s9, nguoi: 'Chị Lan' });
+  global.fetch = async () => { throw new Error('mất mạng'); };                                                  // Gemini lỗi → câu hỏi vẫn được ghi
+  r = await C({ httpMethod: 'POST', headers: {}, body: JSON.stringify({ message: 'Bot có đó không?', sid: s9, history: [{ role: 'user', text: 'x' }] }) });
+  assert.strictEqual(r.statusCode, 502); v2 = (await NK.docMotPhien(s9)).v.luot[2]; assert.strictEqual(v2.q, 'Bot có đó không?'); assert.match(v2.a, /đường truyền/);
+  const s7 = 'chekhac000000000';
+  await NK.ghiLuot({ sid: s7, q: 'CCCD 001234567890, stk 19012345678901, sđt +84 912 345 678, a.b@gmail.com, xe 450.000.000', a: 'x'.repeat(3000) });
+  v2 = (await NK.docMotPhien(s7)).v.luot[0]; assert.strictEqual(v2.q, 'CCCD [số đã ẩn], stk [số đã ẩn], sđt +84 912 345 678, a.b@gmail.com, xe 450.000.000'); assert.strictEqual(v2.a.length, 3000);
+  const RO = /0912 345 678|0987|912 345|a\.b@gmail/;
+  r = await T({ httpMethod: 'GET', headers: H, queryStringParameters: { viec: 'xuat', ngay: ngHn } }); assert.ok(!RO.test(r.body));
+  assert.ok(!RO.test(JSON.stringify(await NK.docPhien(7))));
+  await g('xin-goi-y', {}, { sid: s9, nguoi: 'Chị Lan' }); [c, j] = await may('viec-goi-y'); assert.ok(j.viec.some((x) => x.sid === s9)); assert.ok(!RO.test(JSON.stringify(j.viec)));
   console.log('Chat trực tuyến + Claude gợi ý + lịch sử + khách quay lại: đạt hết');
 })().catch((e) => { console.error('LỖI', e); process.exit(1); });

@@ -48,7 +48,7 @@
     flex-shrink: 0;
     transition: .18s;
   }
-  .dbv-btn-search:active { background: var(--gl, #e8f5e9); border-color: var(--g, #007437); }
+  .dbv-btn-search:active { background: var(--gl, #e8f5e9); border-color: var(--g, #00854A); }
   .dbv-btn-search svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
 
   .hdr-actions { gap: 8px; }
@@ -95,7 +95,7 @@
   outline: none;
   background: #fff;
 }
-.dbv-search-o:focus { border-color: var(--g, #007437); box-shadow: 0 0 0 3px rgba(0,116,55,.10); }
+.dbv-search-o:focus { border-color: var(--g, #00854A); box-shadow: 0 0 0 3px rgba(0,133,74,.10); }
 .dbv-search-o::placeholder { color: #a0aec0; }
 
 .dbv-search-dong {
@@ -133,7 +133,7 @@
   align-self: flex-start; margin-top: 2px;
 }
 .dbv-search-the.hot      { background: #FFEDD5; color: #C2410C; }
-.dbv-search-the.moi      { background: var(--gl, #e8f5e9); color: var(--g, #007437); }
+.dbv-search-the.moi      { background: var(--gl, #e8f5e9); color: var(--g, #00854A); }
 .dbv-search-the.batbuoc  { background: #E0E7FF; color: #3730A3; }
 
 .dbv-search-trong { padding: 32px 16px; text-align: center; color: var(--tm, #4a5568); font-size: 14px; line-height: 1.6; }
@@ -146,7 +146,7 @@
   border: 1.5px solid var(--bd, #E2E8F0); border-radius: var(--radius-pill);
   background: #fff; color: var(--tx, #1C1C1C); cursor: pointer;
 }
-.dbv-search-chip:active { background: var(--gl, #e8f5e9); border-color: var(--g, #007437); }
+.dbv-search-chip:active { background: var(--gl, #e8f5e9); border-color: var(--g, #00854A); }
 
 /* Khóa cuộn trang nền khi lớp phủ đang mở */
 body.dbv-khoa-cuon { overflow: hidden; }

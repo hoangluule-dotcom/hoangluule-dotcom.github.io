@@ -1,0 +1,93 @@
+/* Banner + header trang chủ theo phong cách dbvi.com.vn (đo 16/12/2026 ở 1707×811):
+   header trong suốt 2 tầng cao 127; banner tràn màn hình; tiêu đề 600; thanh lối tắt bo tròn cao 80. */
+.hp-home{--bn-w:1410px;--bn-h:clamp(640px,min(100svh,50vw),900px)}
+/* Mỗi nhóm khách hàng một ảnh nền. Ảnh Doanh nghiệp luôn nằm dưới, ảnh Cá nhân hiện dần hoặc mờ dần ở trên → chuyển êm, không lóe nền */
+.hp-nen i{position:absolute;inset:0;background:url(/assets/img/trang-chu/hero-dn-v2-1200.webp) center/cover no-repeat}
+.hp-nen i+i{background-image:url(/assets/img/trang-chu/hero-cn-v2-1200.webp);opacity:0;transition:opacity .8s ease-in-out}
+html[data-nhom=cn] .hp-nen i+i{opacity:1}
+@media(prefers-reduced-motion:reduce){.hp-nen i+i{transition:none}}
+@media(max-width:860px){.hp-home{--bn-h:680px}}
+@media(max-width:599px){.hp-home{--bn-h:clamp(540px,calc(100svh - 60px),780px)}}
+@media(min-width:641px){html{scroll-padding-top:140px}}
+.hp-home .hp-top>.hm-wrap,.hp-home main>section>.hm-wrap,.hp-home main>.hm-sec>.hm-wrap{max-width:calc(var(--bn-w) + 80px)}
+
+.hp-home .hp-top{padding:0;position:relative}
+.hp-home .hp-top>.hm-wrap{display:flex;flex-direction:column;position:relative;z-index:1;box-sizing:border-box}
+.hp-home .hp-ai{position:static;display:flex;flex:1;height:auto;padding:0;border:0;border-radius:0;overflow:visible;background:none}
+.hp-home .hp-ai::before{display:none}
+.hp-home .hp-ai-h1{font-weight:600;letter-spacing:0;color:#000}
+.hp-home .hp-ai-h1 small{font-weight:400;color:#111}
+.hp-home .hp-ai-ask{border:1.5px solid transparent;border-radius:999px;padding:6px 8px 6px 24px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#036A82,#00854A) border-box}
+.hp-home .hp-ai-ask button{background:linear-gradient(135deg,#00854A,#036A82);border-radius:50%}
+.hp-home .hp-ai-ask button:hover{background:var(--c-brand-hover)}
+
+@media(min-width:600px){
+ .hp-home .hp-top{background:linear-gradient(100deg,#fff 0,#E4F8EE 30%,#CFF3E4 62%,#D9F5F0 100%)}
+ .hp-home .hp-top{overflow:hidden}
+ /* Ảnh 5:3 neo mép phải, mờ dần sang trái và lên trên để chữ luôn trên nền sạch */
+ .hp-home .hp-nen{position:absolute;right:0;bottom:0;width:76vw;aspect-ratio:1200/719;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .hp-home .hp-top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,250,245,.75) 0,rgba(240,250,245,.45) 40%,rgba(240,250,245,0) 58%)}
+ .hp-home .hp-top>.hm-wrap{height:var(--bn-h);padding-top:136px;padding-bottom:24px}
+ .hp-home .hp-ai-in{width:min(600px,46%);gap:clamp(18px,3.2vh,30px)}
+ .hp-home .hp-ai-h1{font-size:clamp(2.3rem,3.9vw,4.2rem);line-height:1.12}
+ .hp-home .hp-ai-h1 small{margin-top:14px;font-size:clamp(1rem,1.2vw,1.25rem);line-height:1.5}
+}
+@media(min-width:1024px){
+ /* Đang chat: tiêu đề thu lên một dòng, khung kính mở ra giữa tiêu đề và ô nhập (kiểu VPBank) */
+ .hp-home:has(.hp-ai.dang-chat){--bn-h:clamp(680px,100svh,900px)}
+ .hp-home .hp-ai.dang-chat{height:auto;min-height:0;align-items:stretch}
+ .hp-home .hp-ai.dang-chat .hp-ai-in{width:min(672px,50%);gap:14px;min-height:0}
+ .hp-home .hp-ai.dang-chat .hp-ai-chat{position:static;width:auto;flex:1;min-height:0;padding-bottom:18px}
+ .hp-home .hp-ai.dang-chat :is(.hp-ai-bot,.hp-ai-live,small,br){display:none}
+ .hp-home .hp-ai.dang-chat .hp-ai-h1{display:flex;align-items:center;gap:0 .3em;font-size:clamp(1.6rem,2.3vw,2.2rem)}
+ .hp-home .hp-ai.dang-chat .hp-ai-h1::before{content:"";width:52px;height:52px;margin-right:4px;border-radius:50%;background:#fff url(/mascot-chat.webp) center/90% no-repeat}
+}
+@media(max-width:599px){
+ .hp-home .hp-top{background:linear-gradient(180deg,#D9F7F0 0,#EAFAF2 45%);overflow:hidden}
+ /* 120px = thanh sản phẩm, 244px = hết phần chữ; đầu nhân vật nằm ở 22% chiều cao ảnh → nhân vật luôn bắt đầu dưới chữ */
+ .hp-home .hp-nen{position:absolute;left:50%;bottom:120px;height:calc((var(--bn-h) - 364px)/.78);aspect-ratio:1200/719;min-width:100vw;transform:translateX(-54.5%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+ .hp-home .hdr:not(.scrolled){background:transparent;border-color:transparent}
+ /* Banner đã có ô hỏi: nút chat nổi chỉ hiện sau khi cuộn để không che thanh lối tắt */
+ .hp-home:has(.hdr:not(.scrolled)) #dbvchat-btn{opacity:0;pointer-events:none}
+ .hp-home .hp-top>.hm-wrap{height:var(--bn-h);padding:76px 0 0}
+ .hp-home .hp-ai{aspect-ratio:auto;min-height:0;padding:0 16px 14px}
+ .hp-home .hp-ai-h1{font-size:33px;line-height:1.15}
+ .hp-home .hp-ai-h1 small{font-size:15px;margin-top:8px}
+}
+/* Khi đang ở banner: ẩn lời chào, đưa cụm nút nổi lên trên thanh lối tắt */
+.hp-home:has(.hdr:not(.scrolled)) #dbvchat-hello{display:none}
+@media(min-width:600px){
+ .hp-home #dbvchat-btn,.hp-home .float-cta{transition:bottom .25s}
+ .hp-home:has(.hdr:not(.scrolled)) #dbvchat-btn{bottom:calc(max(0px,100svh - var(--bn-h)) + 124px)}
+ .hp-home:has(.hdr:not(.scrolled)) .float-cta{bottom:calc(max(0px,100svh - var(--bn-h)) + 194px)}
+}
+.hp-home:has(.hdr:not(.scrolled)):has(.hp-ai.dang-chat) .float-cta{display:none}
+
+/* Ô hỏi: nút chỉ còn mũi tên */
+.hp-home .hp-ai-ask button{width:44px;height:44px;padding:0;justify-content:center}
+.hp-home .hp-ai-ask button svg{display:block;width:22px;height:22px}
+
+/* Hai thẻ chọn nhóm nằm trên thanh lối tắt sản phẩm của nhóm đó */
+.hp-lt .hp-switch{display:flex;width:auto;gap:4px;margin:0 0 0 36px;padding:0;border:0;background:none}
+.hp-home .hp-lt .hp-sw-b{flex:0 0 auto;min-height:46px;padding:0 24px;border-radius:14px 14px 0 0;background:rgba(255,255,255,.72);color:#25443A;font-size:16px;font-weight:500;box-shadow:none}
+.hp-home .hp-lt .hp-sw-b svg{display:block;width:20px;height:20px}
+.hp-home .hp-lt .hp-sw-b[aria-pressed=true]{background:#fff;color:var(--c-brand);font-weight:600;box-shadow:inset 0 3px 0 var(--c-brand)}
+.hp-lt-o{display:flex;background:#fff;border-radius:32px;box-shadow:0 8px 24px rgba(3,106,130,.14);overflow:hidden}
+.hp-home .hp-lt-o .hp-tiles{display:flex;flex:1;gap:0;margin:0;min-width:0}
+.hp-home .hp-lt-o .hp-tile{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:84px;font-size:clamp(.9rem,1.15vw,1.15rem);font-weight:500;color:var(--c-brand);cursor:pointer;border-left:1px solid #DDE5E0;white-space:nowrap}
+.hp-home .hp-lt-o .hp-tile:first-child{border-left:0}
+.hp-home .hp-lt-o .hp-tile-ic{all:unset;display:flex}
+.hp-home .hp-lt-o .hp-tile-ic svg{width:28px;height:28px;stroke-width:1.6}
+.hp-home .hp-lt-o .hp-tile:hover{background:#F3FAF5}
+.hp-home .hp-lt :is(button,a):focus-visible{outline:3px solid var(--c-deco);outline-offset:-4px}
+@media(min-width:600px) and (max-width:1180px){
+ .hp-home .hp-lt-o .hp-tile{flex-direction:column;gap:5px;font-size:14px}
+}
+
+@media(max-width:599px){
+ .hp-lt .hp-switch{margin:0}
+ .hp-home .hp-lt .hp-sw-b{flex:1;font-size:14px;padding:0 6px;min-height:44px}
+ .hp-lt-o{border-radius:0}
+ .hp-home .hp-lt-o .hp-tile{flex-direction:column;gap:5px;min-width:0;height:76px;padding:0 3px;font-size:12px;line-height:1.25;white-space:normal;text-align:center}
+ .hp-home .hp-lt-o .hp-tile-ic svg{width:24px;height:24px}
+}

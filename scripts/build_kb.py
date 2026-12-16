@@ -161,7 +161,7 @@ so_ac = len(chunks)
 def la_san_pham(f):
     return bool(re.match(r'(bao-hiem-|tnds-|cap-don|tinh-phi|boi-thuong|san-pham|ve-dbv|cong-tac-vien|hop-tac)', f))
 
-files = sorted(glob.glob('*.html') + glob.glob('tin-tuc/*.html'))
+files = sorted(f.replace(os.sep, '/') for f in glob.glob('*.html') + glob.glob('tin-tuc/*.html'))  # Windows trả 'tin-tuc\\...'
 for f in files:
     name = os.path.basename(f)
     if name in SKIP or f.startswith(SKIP_DIRS):

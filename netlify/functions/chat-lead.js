@@ -106,8 +106,15 @@ exports.handler = async function (event) {
   /* Phiếu gọi lại do AI soạn (phieu-tu-van-background.js). Gọi TRƯỚC khi lưu
      Forms để biết hàm nền đã nhận việc chưa: nhận rồi thì telegram-notify bỏ qua
      bản tin thô (tránh báo hai lần); chưa nhận thì bản tin thô vẫn đi như cũ. */
-  // Đánh dấu phiên chat này đã để lại số (báo cáo tuần tính tỷ lệ chat → lead)
-  await require("./lib/nhat-ky.js").danhDauLead(String(p.sid || "")).catch(() => {});
+  // Ghi số vào cuộc chat cho tư vấn viên thấy và đánh dấu đã để số. quaChat: câu có số kèm câu hỏi
+  // đang được chat.js ghi — ghi thêm ở đây là hai hàm giành nhau một bản ghi.
+  if (p.quaChat !== true) {
+    await require("./lib/nhat-ky.js").ghiLuot({
+      sid: String(p.sid || ""), page: String(p.page || ""), nhom: "lead", lead: true,
+      q: String(p.cau || "").trim().slice(0, 600) || "Số điện thoại: " + phone,
+      a: "Em đã nhận số của anh/chị. Tư vấn viên sẽ gọi lại trong giờ làm việc — trong lúc chờ, anh/chị cứ hỏi tiếp em nhé.",   // như biến cam ở assets/dbv-chatbot.js
+    });
+  }
 
   const coPhieu = await goiPhieu({
     phone: phone, name: name, page: String(p.page || "").slice(0, 200),

@@ -141,7 +141,7 @@
       if (typeof window.closeCatDropdown === 'function') window.closeCatDropdown();
       if (window.DBV && typeof window.DBV.moTimKiem === 'function') { window.DBV.moTimKiem(); return; }
       if (!document.querySelector('link[href*="dbv-header.css"]')) {
-        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/dbv-header.css';
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/dbv-header.css?v=20261216';
         document.head.appendChild(l);
       }
       var sc = document.createElement('script'); sc.src = '/assets/dbv-menu-search.js';

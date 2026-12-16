@@ -8,8 +8,9 @@
    Khách quay lại trong 7 ngày (trình duyệt giữ mã phiên) → cả cuộc được DỜI sang ngày hôm nay
    (phienHomNay), nên một khách chỉ có một cuộc và luôn nằm ở ngày chat gần nhất.
 
-   Bảo vệ dữ liệu cá nhân (NĐ 13/2023): trước khi lưu, mọi dãy số dài từ 8 chữ số
-   (SĐT, CCCD, số tài khoản, biển số dạng số) đều bị che. Tự xoá sau 90 ngày kể từ ngày chat gần nhất.
+   Bảo vệ dữ liệu cá nhân (NĐ 13/2023): số điện thoại và email được LƯU để tư vấn viên đọc ở trang
+   Chat trực tuyến (anh Hoàng 16/12/2026); dãy số dài khác (CCCD, số tài khoản) che trước khi lưu.
+   Mọi đường ra khác — file huấn luyện, báo cáo tuần, Claude gợi ý, tin báo Zalo/Telegram — phải qua che(). Tự xoá sau 90 ngày kể từ ngày chat gần nhất.
    Ghi lỗi không bao giờ làm hỏng câu trả lời cho khách.
 */
 'use strict';
@@ -40,6 +41,11 @@ function che(s, max) {
     .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g, '[email đã ẩn]')
     .slice(0, max || 600);
 }
+
+/* Như che() nhưng giữ số điện thoại, email — CHỈ dùng khi ghi kho cho tư vấn viên đọc */
+const RE_LIEN_HE = /((?<!\d)(?:0(?:[\s.\-]?\d){9,10}|\+?84(?:[\s.\-]?\d){9})(?!\d)|\b[\w.+-]+@[\w-]+\.[\w.]+\b)/;
+const cheGiuLienHe = (s, max) => String(s || '').split(RE_LIEN_HE)
+  .map((x, i) => (i % 2 ? x : che(x, 1e4))).join('').slice(0, max);
 
 const sidHopLe = (sid) => /^[a-z0-9]{8,32}$/i.test(String(sid || ''));
 
@@ -79,10 +85,11 @@ async function ghiLuot(o) {
     const p = (await phienHomNay(k, o.sid)) || { sid: o.sid, ngay: ngayVN(), page: che(o.page, 200), luot: [] };
     if (p.luot.length >= TOI_DA_LUOT) return -1;
     p.luot.push({
-      t: Date.now(), q: che(o.q, 600), a: che(o.a, 1500), nhom: o.nhom || '',
+      t: Date.now(), q: cheGiuLienHe(o.q, 700), a: cheGiuLienHe(o.a, 6000), nhom: o.nhom || '',
       cc: (o.congCu || []).slice(0, 5), kb: KHONG_BIET.test(o.a || '') ? 1 : 0,
       ...(o.tv ? { tv: String(o.tv).slice(0, 60) } : {}),
     });
+    if (o.lead) p.lead = Date.now();
     await k.setJSON(key, p);
     return p.luot.length - 1;
   } catch (e) { console.error('nhat-ky ghi:', e.message); return -1; }
@@ -104,7 +111,6 @@ const danhGia = (sid, i, vote, lyDo) => capNhatPhien(sid, (p) => {
   l.vote = vote > 0 ? 1 : -1;
   if (lyDo) l.lyDo = che(lyDo, 300);
 });
-const danhDauLead = (sid) => capNhatPhien(sid, (p) => { p.lead = Date.now(); });
 
 /* Đọc các phiên trong n ngày gần nhất. Cuộc được dời ngày có cả câu cũ → bỏ câu và lượt để số
    trước kỳ, kẻo báo cáo tuần sau đếm lại của tuần trước (lead = 1 là bản ghi cũ, chưa có giờ). */
@@ -120,7 +126,11 @@ async function docPhien(soNgay) {
     }
   }
   const dau = Date.parse(ngayVN(Date.now() - (soNgay - 1) * 864e5) + 'T00:00:00+07:00');
-  out.forEach((p) => { p.luot = p.luot.filter((l) => l.t >= dau); if (p.lead > 1 && p.lead < dau) p.lead = 0; });
+  out.forEach((p) => {
+    p.luot = p.luot.filter((l) => l.t >= dau && l.nhom !== 'lead')     // 'lead' = lượt để số, không phải câu hỏi
+      .map((l) => ({ ...l, q: che(l.q, 600), a: che(l.a, 1500) }));
+    if (p.lead > 1 && p.lead < dau) p.lead = 0;
+  });
   return out;
 }
 
@@ -179,5 +189,5 @@ async function suaGoiY(sid, ngayPhien, ham) {
   return v;
 }
 
-module.exports = { TOI_DA_LUOT, ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe,
+module.exports = { TOI_DA_LUOT, ghiLuot, danhGia, docPhien, donCu, ngayVN, che, sidHopLe,
   kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT, docGoiY, suaGoiY, ngayHopLe };

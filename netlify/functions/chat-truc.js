@@ -51,12 +51,12 @@ async function docHet(k, tien) {
   return out;
 }
 
-/* Gộp câu khách, bot, cán bộ theo thời gian — đầu vào cho Claude */
+/* Gộp câu khách, bot, cán bộ theo thời gian — cho Claude và file huấn luyện nên che số điện thoại, email */
 function gopHoiThoai(p, tr) {
   const m = [];
   (p.luot || []).forEach((l) => {
-    if (l.q) m.push({ t: l.t, ai: 'khach', chu: l.q });
-    if (l.a) m.push({ t: l.t + 1, ai: 'bot', chu: l.a });
+    if (l.q) m.push({ t: l.t, ai: 'khach', chu: NK.che(l.q, 600) });
+    if (l.a) m.push({ t: l.t + 1, ai: 'bot', chu: NK.che(l.a, 1500) });
   });
   ((tr && tr.tin) || []).forEach((x) => { if (!x.loai) m.push({ t: x.t, ai: 'tvv', ten: x.ten, chu: x.chu }); });
   return m.sort((a, b) => a.t - b.t);
@@ -167,7 +167,7 @@ exports.handler = async function (event) {
       ds.forEach((x, i) => {
         dong.push('## Cuộc ' + (i + 1) + ' — ' + gioVN(x.hoi[0].t) + ' — trang ' + (x.p.page || '/') + (x.p.lead ? ' — khách đã để số' : ''), '');
         x.hoi.forEach((m) => dong.push('**' + (m.ai === 'tvv' ? 'Tư vấn viên ' + m.ten : NHAN[m.ai]) + '** (' + gioVN(m.t) + '): ' + String(m.chu).replace(/\s*\n\s*/g, ' / ')));
-        (x.p.luot || []).filter((l) => l.vote === -1).forEach((l) => dong.push('', '> Khách bấm 👎' + (l.lyDo ? ': ' + l.lyDo : '') + ' — câu: ' + l.q));
+        (x.p.luot || []).filter((l) => l.vote === -1).forEach((l) => dong.push('', '> Khách bấm 👎' + (l.lyDo ? ': ' + l.lyDo : '') + ' — câu: ' + NK.che(l.q, 600)));
         dong.push('');
       });
       return { statusCode: 200, headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store' }, body: dong.join('\n') };

@@ -20,7 +20,7 @@
 .nt-search input{width:100%;min-width:0;border:0;background:transparent;padding:10px 0;font:inherit;font-size:14px}
 .nt-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 20px;border:1px solid var(--c-brand);border-radius:var(--radius-control);background:#fff;color:var(--c-brand);font:inherit;font-size:14px;font-weight:700;line-height:1.5;cursor:pointer}
 .nt-btn:hover{background:var(--c-mint)}
-.nt-orange{color:#fff;background:var(--c-accent);border-color:var(--c-accent);white-space:nowrap}
+.nt-orange{color:#fff;background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));border-color:var(--c-accent);white-space:nowrap}
 .nt-orange:hover{background:var(--c-accent-hover);border-color:var(--c-accent-hover)}
 .nt .news-tabs{display:flex;gap:8px;margin:20px 0 32px;padding:4px 2px 8px;overflow:auto;scrollbar-width:none;scroll-padding-inline:2px}
 .nt .news-tabs::-webkit-scrollbar{display:none}

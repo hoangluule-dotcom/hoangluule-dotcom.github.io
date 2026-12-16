@@ -17,13 +17,13 @@
   --psh:var(--shadow-card);
   --psh-l:var(--shadow-card-hover);
   --pw:var(--container-page); /* v1.0: tối đa 1240px gồm lề 24px */
-  font-family:'Be Vietnam Pro',sans-serif;
+  font-family:'Bai Jamjuree',sans-serif;
   font-size:16px; line-height:1.55; color:var(--ptx);
   -webkit-font-smoothing:antialiased;
 }
 /* Trang dựng mới không mang CSS cũ nào: tự khai nền body.
    14px/22px trùng các trang sản phẩm khác để header/footer hiển thị y hệt. */
-body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro',sans-serif;font-size:14px;line-height:22px}
+body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Bai Jamjuree',sans-serif;font-size:14px;line-height:22px}
 /* Reset bọc trong :where() — độ ưu tiên 0, mọi lớp .plp-* bên dưới luôn thắng */
 :where(.plp) *,:where(.plp) *::before,:where(.plp) *::after{box-sizing:border-box}
 :where(.plp) :where(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0;padding:0}
@@ -55,7 +55,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp .plp-btn-ghost-inv:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .plp-btn-lg{min-height:54px;font-size:17px;padding:0 28px}
 .plp-btn-block{width:100%}
-.plp-btn:focus-visible,.plp-opt:focus-visible,.plp-acc summary:focus-visible{outline:3px solid rgba(0,116,55,.35);outline-offset:2px}
+.plp-btn:focus-visible,.plp-opt:focus-visible,.plp-acc summary:focus-visible{outline:3px solid rgba(0,133,74,.35);outline-offset:2px}
 .plp-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none}
 .plp-link:hover{text-decoration:underline}
 
@@ -147,7 +147,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
 .plp-split.plp-rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 .plp-split.plp-rev .plp-split-media{order:2}
-.plp-split-media{position:sticky;top:96px;padding:16px;background:#fff;border:1px solid var(--pline);border-radius:var(--radius-card);box-shadow:var(--psh)}
+.plp-split-media{position:sticky;top:143px;padding:16px;background:#fff;border:1px solid var(--pline);border-radius:var(--radius-card);box-shadow:var(--psh)}
 .plp-split-media img{border-radius:var(--radius-sm);width:100%}
 .plp-split-media figcaption{font-size:13px;color:var(--pmu);margin-top:12px;line-height:1.45}
 .plp-split-body{display:flex;flex-direction:column;gap:20px}
@@ -216,7 +216,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-tl-v .plp-step:last-child{padding-bottom:0}
 .plp-tl-v .plp-step>div{padding-top:9px}
 .plp-steps-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start}
-.plp-aside{position:sticky;top:96px;padding:24px;background:#fff;border:1px solid var(--pline);border-radius:var(--radius-card);box-shadow:var(--psh)}
+.plp-aside{position:sticky;top:143px;padding:24px;background:#fff;border:1px solid var(--pline);border-radius:var(--radius-card);box-shadow:var(--psh)}
 .plp-sec:nth-of-type(odd) .plp-aside{background:var(--pbg);box-shadow:none}
 .plp-aside-t{display:block;font-size:17px;font-weight:800;color:var(--pink);margin-bottom:14px}
 .plp-contact{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:10px;border-radius:var(--radius-control);background:#fff;border:1px solid var(--pline);text-decoration:none;color:var(--ptx)}
@@ -233,7 +233,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 
 /* ══ ACCORDION (exclusions, faq) ══ */
 .plp-2col{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:48px;align-items:start}
-.plp-2col .plp-head{position:sticky;top:96px;margin-bottom:0}
+.plp-2col .plp-head{position:sticky;top:143px;margin-bottom:0}
 .plp-accs{display:flex;flex-direction:column;gap:10px}
 .plp-acc{background:#fff;border:1px solid var(--pline);border-radius:var(--radius-control);transition:border-color .18s}
 .plp-acc[open]{border-color:#bfdcc8}
@@ -249,7 +249,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 /* ══ CHECKOUT (bọc công cụ cấp đơn dùng chung) ══ */
 .plp-s-checkout .plp-head{margin-bottom:24px}
 /* Đổi navy của công cụ sang xanh DBV cho đồng bộ thương hiệu trên trang này */
-.plp #cap-don{--navy:#005a2b;--navyd:#005a2b;scroll-margin-top:72px}
+.plp #cap-don{--navy:#006B3C;--navyd:#006B3C;scroll-margin-top:72px}
 .plp #cap-don .cd-band{display:none}
 /* Ô "vì sao" trong cột phải trùng với khối Lý do của trang và bị bóp 3 cột trong 330px */
 .plp #cap-don .why{display:none}
@@ -417,7 +417,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
   .plp-sticky{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:410;
     min-height:60px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--pline);
     box-shadow:0 -6px 24px rgba(15,37,21,.10);transform:translateY(110%);transition:transform .25s cubic-bezier(.16,1,.3,1);
-    font-family:'Be Vietnam Pro',sans-serif}
+    font-family:'Bai Jamjuree',sans-serif}
   .plp-sticky.show{transform:none}
   .plp-sticky-tv{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:4px 0;border:0;background:none;color:var(--pg);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
   .plp-sticky-tv span{color:#4b5563}
@@ -466,7 +466,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-lead-fields{display:flex;flex-direction:column;gap:10px}
 .plp-lead-in{width:100%;height:58px;padding:0 18px;border:1.5px solid #cfd8d3;border-radius:var(--radius-control);background:#fff;font:inherit;font-size:18px;font-weight:600;color:var(--pink);letter-spacing:.3px;transition:border-color .15s,box-shadow .15s}
 .plp-lead-in::placeholder{color:#8a948f;font-weight:500;letter-spacing:0}
-.plp-lead-in:focus{outline:none;border-color:var(--pg);box-shadow:0 0 0 4px rgba(0,116,55,.14)}
+.plp-lead-in:focus{outline:none;border-color:var(--pg);box-shadow:0 0 0 4px rgba(0,133,74,.14)}
 .plp-lead-in[aria-invalid="true"]{border-color:#c4320a;box-shadow:0 0 0 4px rgba(196,50,10,.12)}
 .plp .plp-lead-btn{height:58px;font-size:17px;font-weight:800;letter-spacing:.4px;width:100%}
 .plp-lead-btn[disabled]{opacity:.7;cursor:progress}
@@ -621,7 +621,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-pill{padding:3px 8px;border-radius:var(--radius-sm);background:var(--pg-50);color:var(--pg-d);font-size:12px;font-weight:600;border:1px solid var(--pg-100)}
 .plp-pi-t{font-size:26px;line-height:1.3;font-weight:700;color:var(--pink)}
 .plp-pi-sub{margin-top:6px;font-size:15px;color:var(--pmu)}
-.plp-pi-price{margin:16px 0 6px;padding:14px 18px;background:#FFF8E7;border-radius:var(--radius-card)}
+.plp-pi-price{margin:16px 0 6px;padding:14px 18px;background:#FEF8EF;border-radius:var(--radius-card)}
 .plp-pi-price>div{display:flex;align-items:baseline;gap:4px}
 .plp-pi-price b{font-size:34px;font-weight:800;color:var(--po-ink);letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.15}
 .plp-pi-price span{font-size:16px;color:var(--pmu);font-weight:600}
@@ -640,10 +640,10 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-var small{font-size:12px;color:var(--pmu)}
 .plp-var-p{font-size:13.5px;font-weight:700;color:var(--po-ink);font-variant-numeric:tabular-nums;margin-top:2px}
 .plp-var:hover{border-color:var(--po)}
-.plp-var.on{border-color:var(--po);background:#FFF8E7}
+.plp-var.on{border-color:var(--po);background:#FEF8EF}
 .plp-var.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:18px;height:18px;background:var(--po);border-radius:var(--radius-sm) 0 var(--radius-sm) 0;
   -webkit-mask:linear-gradient(#000 0 0);clip-path:polygon(100% 0,100% 100%,0 100%)}
-.plp-var:focus-visible{outline:3px solid rgba(232,146,10,.35);outline-offset:2px}
+.plp-var:focus-visible{outline:3px solid rgba(0,133,74,.35);outline-offset:2px}
 .plp-pi-buy{margin-top:10px;padding-top:18px;border-top:1px solid var(--pline)}
 
 /* Combo [Số điện thoại][Đăng ký mua] */
@@ -651,7 +651,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-lead-combo .plp-lead-fields{flex-direction:row;gap:0;border:2px solid var(--po);border-radius:var(--radius-control);overflow:hidden;background:#fff}
 .plp-lead-combo .plp-lead-in{flex:1;min-width:0;height:54px;border:0;border-radius:0;font-size:17px}
 .plp-lead-combo .plp-lead-in:focus{box-shadow:none;background:#fffdf8}
-.plp-lead-combo .plp-lead-fields:focus-within{box-shadow:0 0 0 4px rgba(232,146,10,.18)}
+.plp-lead-combo .plp-lead-fields:focus-within{box-shadow:0 0 0 4px rgba(0,133,74,.18)}
 .plp .plp-lead-combo .plp-lead-btn{width:auto;height:54px;border-radius:0;padding:0 26px;box-shadow:none;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
 .plp-lead-combo .plp-lead-in[aria-invalid="true"]{box-shadow:none;background:#fff5f3}
 .plp-lead-combo .plp-lead-after,.plp-lead-combo .plp-lead-legal{justify-content:flex-start;text-align:left}
@@ -878,7 +878,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-cat-it a:hover{border-color:var(--po);box-shadow:var(--psh);transform:translateY(-2px)}
 .plp-cat-img{display:block;aspect-ratio:4/3;background:#eef7f1}
 .plp-cat-img img{width:100%;height:100%;object-fit:cover;display:block}
-.plp-cat-b{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;flex:1}
+.plp-cat-b{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;flex:1;min-width:0}
 .plp-cat-t{font-size:16px;font-weight:700;color:var(--pink);line-height:1.3}
 .plp-cat-s{font-size:13px;color:var(--pmu);line-height:1.4}
 .plp-cat-p{margin-top:auto;padding-top:6px;font-size:13px;color:var(--pmu)}
@@ -894,7 +894,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
   .plp-intro-trust{font-size:13px;gap:6px 12px;margin-bottom:12px}
   .plp-intro-jump a{font-size:13px;padding:6px 11px}
   .plp-cat{gap:10px}
-  .plp-cat-lg{grid-template-columns:1fr}
+  .plp-cat-lg{grid-template-columns:minmax(0,1fr)}
   .plp-cat-lg .plp-cat-it a{flex-direction:row}
   .plp-cat-lg .plp-cat-img{flex:0 0 42%;aspect-ratio:4/3}
   .plp-cat-lg .plp-cat-b{padding:10px 12px}
@@ -939,7 +939,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 
 /* ══════════════════════════════════════════════════════════════════════════
    29/09/2026 — cam thương hiệu, chữ trắng trên nút, khối phí thấp hơn, tab thông tin
-   Cam dùng đúng --gold của site (#E8920A, màu thanh "Bảo hiểm trực tuyến" trên header).
+   Cam dùng đúng --gold của site (#00854A, màu thanh "Bảo hiểm trực tuyến" trên header).
    ══════════════════════════════════════════════════════════════════════════ */
 .plp .plp-btn-buy,.plp .plp-lead-btn{color:#fff;letter-spacing:.3px}
 .plp .plp-btn-buy{box-shadow:0 2px 0 rgba(160,95,0,.28)}
@@ -970,7 +970,7 @@ body.plp-page{margin:0;background:#fff;color:#1f2a24;font-family:'Be Vietnam Pro
 .plp-tab:hover{color:var(--pink)}
 .plp-tab.on{color:var(--pg-d)}
 .plp-tab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--pg)}
-.plp-tab:focus-visible{outline:3px solid rgba(0,116,55,.3);outline-offset:-3px;border-radius:8px}
+.plp-tab:focus-visible{outline:3px solid rgba(0,133,74,.3);outline-offset:-3px;border-radius:8px}
 .plp-tab-s{display:none}
 .plp-tabp[hidden]{display:none}
 .plp-tabp:focus{outline:none}

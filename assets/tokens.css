@@ -1,6 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════
    DBV247 — TOKEN THỊ GIÁC DÙNG CHUNG (nguồn duy nhất)
-   Chuẩn: "Hệ thống thị giác cố định v1.0" (project DBV247, 30/09/2026)
+   Chuẩn: nhận diện theo dbvi.com.vn (QD-261216-02, 16/12/2026),
+   thay "Hệ thống thị giác cố định v1.0" 30/09/2026.
+   Nguồn số đo: Academy 05.01 Nhận diện thương hiệu DBV
 
    • Mọi trang nạp file này TRƯỚC khối <style> của trang.
    • Không khai lại các biến dưới đây trong trang. Trang nào còn khai một biến
@@ -11,30 +13,33 @@
 
 :root{
   /* ── 1. Màu chuẩn v1.0 ── */
-  --c-brand:#007437;          /* nút xanh, tab chọn, liên kết, icon */
-  --c-brand-hover:#005A2B;
-  --c-heading:#084C38;        /* H1–H3, nội dung nhấn mạnh */
+  --c-brand:#00854A;          /* nút xanh, tab chọn, liên kết, icon */
+  --c-brand-hover:#006B3C;
+  --c-heading:#111111;        /* H1–H3, nội dung nhấn mạnh */
   --c-mint:#EFF8F2;           /* banner, khối tư vấn */
   --c-mint-2:#E1F1E7;         /* điểm cuối gradient nền */
   --c-green-soft:#E8F5E9;     /* badge, trạng thái chọn nhẹ */
-  --c-accent:#E8920A;         /* CTA ưu tiên — mỗi nhóm thao tác chỉ 1 nút cam */
-  --c-accent-hover:#C97D08;
-  --c-accent-soft:#FFF8E7;
+  --c-accent:#00854A;         /* CTA ưu tiên; nền nút dùng --grad-dbv */
+  --c-accent-hover:#006B3C;
+  --c-accent-soft:#FEF8EF;
   --c-bg:#FFFFFF;
   --c-bg-muted:#F8FAFB;
   --c-text:#1C1C1C;
   --c-text-muted:#4A5568;
   --c-border:#E2E8F0;
+  --c-petrol:#036A82;
+  --c-deco:#FAA41B;           /* vàng cam: CHỈ trang trí, không đặt chữ trắng lên (tương phản 2,02) */
+  --grad-dbv:linear-gradient(90deg,var(--c-brand),var(--c-petrol));
   --grad-mint:linear-gradient(135deg,var(--c-mint),var(--c-mint-2));
 
   /* ── 2. Chữ ── */
-  --font:"Be Vietnam Pro",sans-serif;
+  --font:"Bai Jamjuree",sans-serif;
 
   /* ── 3. Bo góc ── */
   --radius-sm:8px;            /* badge, ảnh nhỏ */
-  --radius-control:12px;      /* button, input, select, tab */
-  --radius-card:16px;         /* thẻ */
-  --radius-panel:24px;        /* banner, panel lớn (20px trên mobile) */
+  --radius-control:8px;       /* button, input, select, tab */
+  --radius-card:20px;         /* thẻ */
+  --radius-panel:20px;        /* banner, panel lớn (20px trên mobile) */
   --radius-circle:50%;
   --radius-pill:999px;        /* chỉ khi có yêu cầu riêng đã duyệt */
 
@@ -56,7 +61,7 @@
   --gd:var(--c-brand-hover);
   --gp:var(--c-brand-hover);
   --gl:var(--c-green-soft);
-  --g10:rgba(0,116,55,.10);
+  --g10:rgba(0,133,74,.10);
   --gold:var(--c-accent);
   --goldd:var(--c-accent-hover);
   --gold-bg:var(--c-accent-soft);
@@ -76,8 +81,21 @@
   /* ══ NGOÀI CHUẨN v1.0 — còn dùng, sẽ loại ở bước 2 ══ */
   --dk:#0f2515;               /* → --c-heading */
   --ts:#718096;               /* chữ phụ nhạt → --c-text-muted */
-  --navy:#1B3A5C;             /* v1.0 không dùng navy */
-  --navyd:#132d47;
+  --navy:#036A82;             /* = --c-petrol */
+  --navyd:#02566A;
 }
 @media(max-width:767px){:root{--radius-panel:20px;--gutter:16px}}
 @media(min-width:768px){:root{--gap-section:64px}}
+
+/* ══ NHẬN DIỆN DÙNG CHUNG ══ */
+h1,h2,h3{font-weight:600!important;letter-spacing:0!important}
+/* Icon minh họa hai màu: nét cuối của icon nhiều nét tô vàng cam; icon một nét giữ xanh.
+   Icon thao tác (menu, nút, mũi tên) không nằm trong danh sách này. */
+:is(.plp-card-ic,.why-icon,.feat-ic,.elig-icon,.card-icon,.ben-icon,.card-ic,.kr-ic,.risk-icon,.acc-icon,.xd-hd-ic,.xd-ib,.cn-ic,.price-factor-icon,.dt-icon,.dl-kcard,.dl-stat,.dl-pc-i,.tn-role-ic) svg[fill="none"]{stroke-width:1.6}
+:is(.plp-card-ic,.why-icon,.feat-ic,.elig-icon,.card-icon,.ben-icon,.card-ic,.kr-ic,.risk-icon,.acc-icon,.xd-hd-ic,.xd-ib,.cn-ic,.price-factor-icon,.dt-icon,.dl-kcard,.dl-stat,.dl-pc-i,.tn-role-ic) svg[fill="none"]>:last-child:not(:first-child),.ic-v{stroke:var(--c-deco)}
+/* Header 2 tầng cao hơn: chừa thêm chỗ khi nhảy tới một mục trong trang */
+@media(min-width:641px){html{scroll-padding-top:45px}}
+/* Bảng rộng trong bài viết: vuốt ngang trên điện thoại, không bị cắt cột */
+@media(max-width:640px){.art-body table{display:block;overflow-x:auto}}
+/* Bảng chưa có kiểu riêng: chừa khoảng cách giữa các cột. :where để kiểu riêng của bài luôn thắng */
+:where(.art-body table:not([class])) :is(th,td){padding:8px 16px 8px 0;border-bottom:1px solid var(--bd,#E2E8F0);text-align:left;vertical-align:top}

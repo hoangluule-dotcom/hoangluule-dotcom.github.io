@@ -6,9 +6,9 @@
    nếu thiếu thì các khai báo linear-gradient(var(--navy),var(--navyd))
    bị trình duyệt loại bỏ → hộp phí và nút bấm mất nền, chữ trắng trên nền trắng. */
 #cap-don{
-  --g:#007437;--gd:#005a2b;--gl:#e8f5e9;--g10:rgba(0,116,55,.10);
-  --gold:#E8920A;--goldd:#c97d08;--gold-bg:#FFF8E7;
-  --navy:#1B3A5C;--navyd:#132d47;
+  --g:#00854A;--gd:#006B3C;--gl:#e8f5e9;--g10:rgba(0,133,74,.10);
+  --gold:#00854A;--goldd:#006B3C;--gold-bg:#FEF8EF;
+  --navy:#036A82;--navyd:#02566A;
   --dk:#0f2515;--tx:#1C1C1C;--tm:#4a5568;--ts:#718096;
   --bd:#E2E8F0;--bg:#f8fafb;--zalo:#0068ff;
   --r8:8px;--r12:12px;--r16:16px;--r24:24px;
@@ -24,7 +24,7 @@
   font-size:16px;
 }
 @media(min-width:768px){ #cap-don{ --gap-section:64px } }
-#cap-don .cd-band{background:linear-gradient(135deg,#0f2515 0%,#005a2b 55%,#007437 100%);color:#fff;padding:38px 16px 96px;text-align:center;position:relative;overflow:hidden}
+#cap-don .cd-band{background:linear-gradient(135deg,#0f2515 0%,#006B3C 55%,#00854A 100%);color:#fff;padding:38px 16px 96px;text-align:center;position:relative;overflow:hidden}
 #cap-don .cd-band::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:var(--radius-circle);background:rgba(255,255,255,.05)}
 #cap-don .cd-band-in{position:relative;z-index:2;max-width:820px;margin:0 auto}
 #cap-don .cd-band .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:var(--radius-pill);font-size:.74rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px}
@@ -109,6 +109,7 @@
 #cap-don .fee-row b{color:#fff;font-weight:700}
 #cap-don .fee-note{font-size:.72rem;color:rgba(255,255,255,.6);margin-top:9px;line-height:1.5}
 #cap-don .fee.empty{background:var(--bg);border:1.5px dashed var(--bd);color:var(--ts);text-align:center;padding:26px 18px}
+#cap-don .fee.empty .fee-lbl{color:var(--ts)}
 #cap-don .fee.empty .fee-num{color:var(--ts);font-size:1.1rem}
 
 /* coverage strip */
@@ -120,8 +121,8 @@
 /* buttons */
 #cap-don .acts{display:flex;gap:10px;margin-top:24px}
 #cap-don .btn{flex:1;padding:14px 18px;border-radius:var(--radius-control);font-family:inherit;font-size:.95rem;font-weight:800;border:none;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-#cap-don .btn-p{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;box-shadow:0 4px 14px rgba(0,116,55,.3)}
-#cap-don .btn-p:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(0,116,55,.4)}
+#cap-don .btn-p{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;box-shadow:0 4px 14px rgba(0,133,74,.3)}
+#cap-don .btn-p:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(0,133,74,.4)}
 #cap-don .btn-p:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 #cap-don .btn-s{background:#fff;color:var(--tm);border:1.5px solid var(--bd);flex:0 0 auto;min-width:110px}
 #cap-don .btn-s:hover{border-color:var(--g);color:var(--g)}
@@ -129,7 +130,7 @@
 #cap-don .btn-z:hover{filter:brightness(1.08)}
 #cap-don .consult-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 #cap-don .consult-row a{flex:1;min-width:190px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:.88rem;padding:12px 16px;border-radius:var(--radius-control);transition:.2s}
-#cap-don .cr-zalo{background:var(--gold);color:#fff;box-shadow:0 4px 14px rgba(232,146,10,.3)}
+#cap-don .cr-zalo{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;box-shadow:0 4px 14px rgba(0,133,74,.3)}
 #cap-don .cr-zalo:hover{background:var(--goldd);transform:translateY(-2px)}
 #cap-don .cr-tel{background:#fff;border:1.5px solid var(--g);color:var(--g)}
 #cap-don .cr-tel:hover{background:var(--gl)}

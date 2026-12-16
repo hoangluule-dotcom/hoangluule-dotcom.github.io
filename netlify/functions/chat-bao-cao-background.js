@@ -16,7 +16,7 @@ const { guiZalo, chuThuong } = require('./lib/zalo.js');
 
 const TEN_NHOM = { 'tnds': 'TNDS', 'vat-chat-oto': 'Vật chất ô tô', 'tai-san': 'Cháy nổ/tài sản', 'hang-hoa': 'Hàng hóa',
   'cong-trinh': 'Xây dựng/lắp đặt', 'con-nguoi': 'Sức khỏe/tai nạn', 'du-lich': 'Du lịch', 'trach-nhiem': 'Trách nhiệm',
-  'tau': 'Tàu thủy', 'boi-thuong': 'Bồi thường', 'chung': 'Chưa rõ' };
+  'tau': 'Tàu thủy', 'boi-thuong': 'Bồi thường', 'chung': 'Chưa rõ', 'loi': 'Bot lỗi/hết lượt' };
 
 function hopLe(event) {
   const h = event.headers || {}, q = event.queryStringParameters || {};

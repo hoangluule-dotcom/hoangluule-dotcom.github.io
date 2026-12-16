@@ -369,7 +369,7 @@ var DBV_CAUHINH = {
     hop.id = 'dbv-cuu-ho';
     hop.setAttribute('role', 'alertdialog');
     hop.setAttribute('aria-label', 'Chưa gửi được thông tin');
-    hop.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Be Vietnam Pro",sans-serif';
+    hop.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Bai Jamjuree",sans-serif';
     hop.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)">'
       + '<div style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:8px">Chưa gửi được thông tin</div>'
       + '<div style="font-size:14px;color:#475569;line-height:1.6;margin-bottom:18px">Đường truyền đang gặp sự cố nên thông tin của anh/chị chưa tới được DBV247. Anh/chị liên hệ trực tiếp giúp, chuyên viên sẽ hỗ trợ ngay.</div>'
@@ -560,7 +560,7 @@ var DBV_CAUHINH = {
         '.dbv-dongy{font-size:11.5px;line-height:1.5;color:var(--c-text-muted,#4A5568);margin-top:8px;' +
         'text-align:center;max-width:460px;margin-left:auto;margin-right:auto;' +
         'flex-basis:100%;width:100%;order:99}' +   /* phòng khi rơi vào khung flex */
-        '.dbv-dongy a{color:#007437;text-decoration:underline}' +
+        '.dbv-dongy a{color:#00854A;text-decoration:underline}' +
         '.dbv-dongy-ngan a{color:inherit;text-decoration:underline}';
       document.head.appendChild(st);
     }

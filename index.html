@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap&text=An%20t%C3%A2mtr%C3%AAnm%E1%BB%8Dih%C3%A0nhtr%C3%ACnh%C4%90%E1%BB%93ngc%C3%B9ngb%E1%BA%A1n%E2%99%A1" rel="stylesheet">
 <script>
 /* Nhóm khách hàng: URL (?nhom=doanh-nghiep|ca-nhan hoặc #doanh-nghiep|#ca-nhan)
@@ -29,15 +29,14 @@ if(/^(dn|doanh-nghiep)$/.test(m))a='dn';else if(/^(cn|ca-nhan)$/.test(m))a='cn';
 if(!a){var l=localStorage.getItem('dbv_nhom');if(l==='dn'||l==='cn')a=l;}}catch(e){}
 if(!a)a=(window.matchMedia&&matchMedia('(min-width:1024px)').matches)?'dn':'cn';
 d.setAttribute('data-nhom',a);
-[['(max-width:599px)','m'],['(min-width:600px)','1600']].forEach(function(p){var k=document.createElement('link');
-k.rel='preload';k.as='image';k.media=p[0];k.href='/assets/img/trang-chu/hero-ai-'+p[1]+'.webp';k.setAttribute('fetchpriority','high');document.head.appendChild(k);});
+var k=document.createElement('link');k.rel='preload';k.as='image';k.href='/assets/img/trang-chu/hero-'+a+'-v2-1200.webp';k.setAttribute('fetchpriority','high');document.head.appendChild(k);
 })();
 </script>
-<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/tokens.css?v=20261216">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth}
-body{font-family:"Be Vietnam Pro",sans-serif;color:var(--tx);background:#fff;line-height:1.6;font-size:14px}
+body{font-family:"Bai Jamjuree",sans-serif;color:var(--tx);background:#fff;line-height:1.6;font-size:14px}
 /* Container chuẩn — dùng chung cho mọi section */
 .container{max-width:var(--container);margin:0 auto;padding:0 16px}
 @media(min-width:768px){ .container{padding:0 32px} }
@@ -54,7 +53,7 @@ body{font-family:"Be Vietnam Pro",sans-serif;color:var(--tx);background:#fff;lin
 /* Topbar cam thương hiệu (--gold, cùng màu nút "btn-orange") — chữ trắng in hoa.
    line-height 1.5, KHÔNG overflow:hidden: chữ in hoa tiếng Việt có dấu chồng
    (Ể, Ậ, Ự) cao vượt khung chữ; line-height:1 + overflow:hidden sẽ cắt mất dấu. */
-.hdr-topbar{background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px;padding:4px 16px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;text-align:center}
+.hdr-topbar{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px;padding:4px 16px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;text-align:center}
 .hdr-topbar-tx{display:block}
 .hdr-topbar-st{font-size:11px;flex-shrink:0}
 .hdr-inner{max-width:var(--container);margin:0 auto;padding:0 40px;display:flex;align-items:center;height:60px;gap:8px}
@@ -74,7 +73,7 @@ body{font-family:"Be Vietnam Pro",sans-serif;color:var(--tx);background:#fff;lin
 .btn-catalog-hdr:hover{border-color:var(--g);color:var(--g);background:var(--gl)}
 /* Nút Đăng nhập — nền trắng, viền và chữ xanh thương hiệu. */
 .btn-login{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--radius-control);border:1.5px solid var(--g);background:#fff;font-size:13px;font-weight:700;color:var(--g);text-decoration:none;transition:.18s;white-space:nowrap}
-.btn-login:hover{background:var(--gl);border-color:var(--gd);color:var(--gd);box-shadow:0 4px 12px rgba(0,116,55,.1)}
+.btn-login:hover{background:var(--gl);border-color:var(--gd);color:var(--gd);box-shadow:0 4px 12px rgba(0,133,74,.1)}
 /* Hotline dạng chữ, không phải nút — đứng cạnh nút xanh mà không tranh chỗ nhìn */
 .hdr-hotline{display:inline-flex;align-items:center;gap:7px;padding:6px 6px;font-size:14px;font-weight:700;color:var(--g);text-decoration:none;white-space:nowrap;transition:.18s;font-variant-numeric:tabular-nums}
 .hdr-hotline:hover{color:var(--gd)}
@@ -87,8 +86,8 @@ body{font-family:"Be Vietnam Pro",sans-serif;color:var(--tx);background:#fff;lin
    min-height 44px: vùng bấm bằng ngón tay, không phải chuột. */
 .cat-dd-item.cat-dd-dangnhap{color:var(--g);font-weight:700;min-height:44px}
 .cat-dd-item.cat-dd-dangnhap:hover{background:var(--gl);color:var(--gd)}
-.btn-consult-hdr{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--radius-control);background:var(--gold);color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:.18s;white-space:nowrap}
-.btn-consult-hdr:hover{background:var(--goldd);box-shadow:0 4px 16px rgba(232,146,10,.35)}
+.btn-consult-hdr{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--radius-control);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:.18s;white-space:nowrap}
+.btn-consult-hdr:hover{background:var(--goldd);box-shadow:0 4px 16px rgba(0,133,74,.35)}
 @media(max-width:1024px){.hdr-nav a:not(.active){display:none}.hdr-nav a.active{display:inline-flex}}
 @media(max-width:640px){
   .hdr-inner{padding:0 16px;height:60px;position:relative}
@@ -163,21 +162,21 @@ body{font-family:"Be Vietnam Pro",sans-serif;color:var(--tx);background:#fff;lin
 .hm-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,250,243,.92) 0%,rgba(240,250,243,.7) 38%,rgba(240,250,243,0) 62%);pointer-events:none}
 .hm-hero-in{position:relative;z-index:1;padding:40px 44px;max-width:780px;width:100%}
 .hm-hero-script{position:absolute;z-index:1;top:26px;right:36px;font-size:34px;transform:rotate(-7deg);text-align:right;text-shadow:0 2px 12px rgba(255,255,255,.9)}
-.hm-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,116,55,.15);color:var(--g);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px 6px 8px;border-radius:var(--radius-pill);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hm-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,133,74,.15);color:var(--g);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px 6px 8px;border-radius:var(--radius-pill);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .hm-eyebrow svg{width:16px;height:16px}
 .hm-eyebrow svg:first-child{background:var(--g);color:#fff;border-radius:var(--radius-circle);padding:2px}
 .hm-eyebrow svg:last-child{color:var(--g)}
 .hm-h1{font-size:clamp(1.75rem,3.3vw,2.9rem);font-weight:800;color:var(--gd);line-height:1.18;letter-spacing:-.5px;margin:16px 0 14px}
 .hm-h1 span{color:var(--gold)}
 .hm-hero-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;font-weight:600;color:var(--dk);margin-bottom:22px}
-.hm-hero-sub i{width:5px;height:5px;border-radius:var(--radius-circle);background:var(--gold)}
+.hm-hero-sub i{width:5px;height:5px;border-radius:var(--radius-circle);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
 .hm-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:var(--radius-control);padding:6px 6px 6px 18px;box-shadow:0 8px 28px rgba(0,60,30,.12);max-width:560px}
 .hm-search>svg{width:18px;height:18px;color:var(--ts);flex-shrink:0}
 .hm-search input{flex:1;min-width:0;border:none;outline:none;font:inherit;font-size:14px;background:transparent;color:var(--tx);height:40px}
-.hm-search button{height:42px;padding:0 26px;border:none;border-radius:var(--radius-control);background:var(--gold);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.18s}
+.hm-search button{height:42px;padding:0 26px;border:none;border-radius:var(--radius-control);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.18s}
 .hm-search button:hover{background:var(--goldd)}
 .hm-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.hm-quick a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid rgba(0,116,55,.14);border-radius:var(--radius-control);padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--dk);text-decoration:none;transition:.18s}
+.hm-quick a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid rgba(0,133,74,.14);border-radius:var(--radius-control);padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--dk);text-decoration:none;transition:.18s}
 .hm-quick a svg{width:14px;height:14px;color:var(--g)}
 .hm-quick a:hover{border-color:var(--g);color:var(--g)}
 .hm-side{background:linear-gradient(180deg,#f2faf4,#fff 60%);border:1px solid #dcefe0;border-radius:var(--radius-card);padding:20px 18px;display:flex;flex-direction:column;gap:12px}
@@ -189,10 +188,10 @@ body{font-family:"Be Vietnam Pro",sans-serif;color:var(--tx);background:#fff;lin
 .hf-field{position:relative;display:flex;align-items:center}
 .hf-field svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ts);fill:none;stroke-width:2;pointer-events:none}
 .hf-input,.hf-select{width:100%;height:42px;padding:0 12px 0 33px;border:1.5px solid var(--bd);border-radius:var(--radius-control);font-family:inherit;font-size:14px;color:var(--tx);background:#fff;outline:none;transition:.18s;-webkit-appearance:none;appearance:none}
-.hf-input:focus,.hf-select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,116,55,.1)}
+.hf-input:focus,.hf-select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,133,74,.1)}
 .hf-select{padding-right:30px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
-.hf-btn{height:44px;border:none;border-radius:var(--radius-control);background:var(--gold);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
-.hf-btn:hover{background:var(--goldd);box-shadow:0 4px 16px rgba(232,146,10,.35)}
+.hf-btn{height:44px;border:none;border-radius:var(--radius-control);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+.hf-btn:hover{background:var(--goldd);box-shadow:0 4px 16px rgba(0,133,74,.35)}
 .hf-btn:disabled{opacity:.6;cursor:not-allowed}
 .hf-btn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.5}
 .hf-note{display:none}
@@ -245,18 +244,18 @@ main#catalog{padding-bottom:56px}
 }
 .hm-go{width:32px;height:32px;border-radius:var(--radius-circle);background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.18s}
 .hm-go svg{width:15px;height:15px}
-.hm-fc:hover .hm-go{background:var(--gold)}
+.hm-fc:hover .hm-go{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
 /* Tìm bảo hiểm phù hợp: đối tượng → nhu cầu → danh sách */
 .hm-aud{display:inline-flex;gap:4px;padding:4px;background:#f1f6f2;border:1px solid #e0efe4;border-radius:var(--radius-pill);margin-bottom:16px;max-width:100%}
 .hm-aud-b{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border:none;border-radius:var(--radius-pill);background:none;font:inherit;font-size:14px;font-weight:700;color:var(--tm);cursor:pointer;white-space:nowrap;transition:.18s}
 .hm-aud-b svg{width:17px;height:17px}
 .hm-aud-b:hover{color:var(--g)}
-.hm-aud-b.on{background:var(--g);color:#fff;box-shadow:0 4px 14px rgba(0,116,55,.25)}
+.hm-aud-b.on{background:var(--g);color:#fff;box-shadow:0 4px 14px rgba(0,133,74,.25)}
 .hm-needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .hm-need{display:flex;align-items:center;gap:12px;padding:14px;text-align:left;background:#fff;border:1.5px solid #b7d3c0;box-shadow:0 2px 8px rgba(0,60,30,.06);border-radius:var(--radius-card);cursor:pointer;font:inherit;transition:.18s}
 .hm-need[hidden]{display:none}
 .hm-need:hover{border-color:var(--g);box-shadow:0 6px 16px rgba(0,60,30,.1)}
-.hm-need.on{border-color:var(--g);border-width:2px;background:#eaf6ee;box-shadow:0 0 0 3px rgba(0,116,55,.12)}
+.hm-need.on{border-color:var(--g);border-width:2px;background:#eaf6ee;box-shadow:0 0 0 3px rgba(0,133,74,.12)}
 .hm-need-ic{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hm-need-ic svg{width:24px;height:24px}
 .hm-need.on .hm-need-ic{background:var(--g);color:#fff}
@@ -272,7 +271,7 @@ main#catalog{padding-bottom:56px}
 /* Tất cả sản phẩm */
 .hm-head-all{flex-wrap:wrap}
 .hm-lsearch{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bd);border-radius:var(--radius-control);padding:0 16px;height:42px;min-width:280px;transition:.18s;background:#fff}
-.hm-lsearch:focus-within{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,116,55,.08)}
+.hm-lsearch:focus-within{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,133,74,.08)}
 .hm-lsearch svg{width:16px;height:16px;color:var(--ts)}
 .hm-lsearch input{border:none;outline:none;font:inherit;font-size:13.5px;flex:1;min-width:0;background:transparent}
 .hm-filter-note{font-size:13px;color:var(--tm);margin:-6px 0 14px}
@@ -312,14 +311,14 @@ main#catalog{padding-bottom:56px}
 .hm-cta-img{width:110px;height:110px}
 .hm-cta h2{font-size:1.35rem;font-weight:800;margin-bottom:4px}
 .hm-cta p{font-size:13.5px;color:rgba(255,255,255,.82);margin-bottom:14px}
-.hm-btn-o{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;font-weight:700;font-size:14px;padding:11px 22px;border-radius:var(--radius-control);text-decoration:none;transition:.18s}
+.hm-btn-o{display:inline-flex;align-items:center;gap:8px;background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-weight:700;font-size:14px;padding:11px 22px;border-radius:var(--radius-control);text-decoration:none;transition:.18s}
 .hm-btn-o svg{width:16px;height:16px}
 .hm-btn-o:hover{background:var(--goldd);box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .hm-cta-list{list-style:none;display:flex;flex-direction:column;gap:10px;padding-left:28px;border-left:1px solid rgba(255,255,255,.2)}
 .hm-cta-list li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
 .hm-cta-list svg{width:18px;height:18px;color:#fff}
 .hm-cta-hot{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;position:relative;z-index:1}
-.hm-cta-hot span{width:58px;height:58px;border-radius:var(--radius-circle);background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(232,146,10,.2)}
+.hm-cta-hot span{width:58px;height:58px;border-radius:var(--radius-circle);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,133,74,.2)}
 .hm-cta-hot span svg{width:26px;height:26px}
 .hm-cta-hot b{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
 .hm-cta-hot small{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,.8)}
@@ -408,7 +407,7 @@ main#catalog{padding-bottom:56px}
 /* Icon xanh thương hiệu; tab đang xem: icon + chữ màu cam, nền cam nhạt sau icon */
 .mob-bar .mob-tab svg{width:22px;height:22px;flex-shrink:0;color:var(--g);stroke:var(--g)}
 .mob-bar .mob-tab.on{color:var(--gold);font-weight:800}
-.mob-bar .mob-tab.on svg{color:var(--gold);stroke:var(--gold);background:#fff3e0;border-radius:var(--radius-sm);box-sizing:content-box;padding:3px 12px;margin:-3px 0}
+.mob-bar .mob-tab.on svg{color:var(--gold);stroke:var(--gold);background:#E8F5EE;border-radius:var(--radius-sm);box-sizing:content-box;padding:3px 12px;margin:-3px 0}
 .mob-bar .mob-tab:active{background:var(--gl)}
 .mob-sheet{position:fixed;inset:0;z-index:1200}
 .mob-sheet[hidden]{display:none}
@@ -428,7 +427,7 @@ main#catalog{padding-bottom:56px}
 .mob-sheet .mob-call>span{background:var(--g)}
 .mob-sheet .mob-zalo>span{background:#e8f1ff}
 .mob-sheet .mob-messenger>span{background:#0084FF}
-.mob-sheet .mob-sheet-cb>span{background:var(--gold)}
+.mob-sheet .mob-sheet-cb>span{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
 .mob-sheet .mob-call{border-color:var(--g);background:#f3faf5}
 
 /* ══ FLOATING CTA (DESKTOP ONLY) ══ */
@@ -437,7 +436,6 @@ main#catalog{padding-bottom:56px}
 .float-btn{width:54px;height:54px;border-radius:var(--radius-circle);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s;overflow:hidden;flex-shrink:0}
 .float-btn:hover{transform:scale(1.1) translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .float-btn-zalo{background:transparent;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-.float-btn-messenger{background:#0084FF}
 
 
 /* ══ FOOTER ══ */
@@ -459,7 +457,7 @@ main#catalog{padding-bottom:56px}
 .ftr-social a:hover{color:var(--g);border-color:var(--g);transform:translateY(-2px)}
 .ftr-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Banner tuyển Đại lý / CTV — nền cam thương hiệu, như khối "Seller program" */
-.ftr-ctv{background:linear-gradient(135deg,var(--gold) 0%,var(--goldd) 100%);color:#fff;border-radius:var(--radius-card);padding:26px 26px 24px;align-self:start;box-shadow:0 10px 30px rgba(232,146,10,.25)}
+.ftr-ctv{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;border-radius:var(--radius-card);padding:26px 26px 24px;align-self:start;box-shadow:0 10px 30px rgba(0,133,74,.25)}
 .ftr-ctv-eb{display:flex;align-items:center;gap:9px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;margin:0 0 12px}
 .ftr-ctv-eb svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .ftr-ctv-h{font-size:1.4rem;font-weight:800;line-height:1.3;color:#fff;margin:0 0 10px;letter-spacing:-.01em}
@@ -526,28 +524,28 @@ main#catalog{padding-bottom:56px}
 .bi-links h3{font-size:1rem;font-weight:800;color:var(--dk);margin-bottom:16px}
 .bi-links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .bi-link-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;background:#fff;border:1px solid var(--bd);border-radius:var(--radius-card);text-decoration:none;transition:.18s}
-.bi-link-card:hover{border-color:var(--g);box-shadow:0 6px 22px rgba(0,116,55,.10);transform:translateY(-2px)}
+.bi-link-card:hover{border-color:var(--g);box-shadow:0 6px 22px rgba(0,133,74,.10);transform:translateY(-2px)}
 .bi-link-tag{font-size:.66rem;font-weight:700;color:var(--g);background:var(--gl);padding:3px 9px;border-radius:var(--radius-sm);align-self:flex-start}
 .bi-link-card b{font-size:.92rem;font-weight:700;color:var(--dk);line-height:1.35}
 .bi-link-card span:last-child{font-size:.78rem;color:var(--tm);line-height:1.55}
 @media(max-width:900px){.bi-links-grid{grid-template-columns:1fr}}
 
 /* Mục header dành cho khách Hàn Quốc */
-.hdr-nav a.hdr-nav-kr{color:var(--g,#007437);font-weight:700;background:var(--gl,#E8F5E9);border:1px solid rgba(0,116,55,.22)}
-.hdr-nav a.hdr-nav-kr:hover{background:#dff0e2;border-color:rgba(0,116,55,.4)}
+.hdr-nav a.hdr-nav-kr{color:var(--g,#00854A);font-weight:700;background:var(--gl,#E8F5E9);border:1px solid rgba(0,133,74,.22)}
+.hdr-nav a.hdr-nav-kr:hover{background:#dff0e2;border-color:rgba(0,133,74,.4)}
 .hdr-nav a.hdr-nav-kr .kr-fl{font-size:14px;line-height:1}
 @media(max-width:1024px){.hdr-nav a.hdr-nav-kr{display:inline-flex!important}}
 @media(max-width:860px){.hdr-nav a.hdr-nav-kr{display:none!important}}
-.cat-dd-item.cat-dd-kr{color:var(--g,#007437);font-weight:700}
+.cat-dd-item.cat-dd-kr{color:var(--g,#00854A);font-weight:700}
 
 /* ── MENU NHIỀU CẤP (đồng bộ toàn site) ── */
 .hdr-nav-item{position:relative;display:inline-flex;align-items:center}
 .hdr-nav-top{display:inline-flex;align-items:center;gap:5px;color:#1C1C1C;font-family:inherit;font-size:14px;font-weight:500;padding:7px 13px;border:none;background:none;border-radius:var(--radius-sm);text-decoration:none;white-space:nowrap;cursor:pointer;transition:.18s}
-.hdr-nav-top:hover,.hdr-nav-item:hover>.hdr-nav-top{color:var(--g,#007437);background:var(--gl,#E8F5E9)}
-.hdr-nav-top.active{color:var(--g,#007437);font-weight:700}
+.hdr-nav-top:hover,.hdr-nav-item:hover>.hdr-nav-top{color:var(--g,#00854A);background:var(--gl,#E8F5E9)}
+.hdr-nav-top.active{color:var(--g,#00854A);font-weight:700}
 /* Trang dang xem nam trong menu con -> nut cha cung sang len */
-.hdr-nav-item:has(.hdr-drop .active)>.hdr-nav-top,.hdr-nav-item:has(.hdr-mega-list .active)>.hdr-nav-top{color:var(--g,#007437);font-weight:700}
-.hdr-nav .hdr-drop a.active,.hdr-nav .hdr-mega-list a.active{background:var(--gl,#E8F5E9);color:var(--g,#007437);font-weight:700}
+.hdr-nav-item:has(.hdr-drop .active)>.hdr-nav-top,.hdr-nav-item:has(.hdr-mega-list .active)>.hdr-nav-top{color:var(--g,#00854A);font-weight:700}
+.hdr-nav .hdr-drop a.active,.hdr-nav .hdr-mega-list a.active{background:var(--gl,#E8F5E9);color:var(--g,#00854A);font-weight:700}
 .hdr-chev{width:13px;height:13px;flex-shrink:0;transition:transform .18s}
 .hdr-nav-item:hover .hdr-chev{transform:rotate(180deg)}
 .hdr-mega,.hdr-drop{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--bd,#E2E8F0);border-radius:var(--radius-card);box-shadow:0 14px 44px rgba(0,0,0,.14);z-index:500;margin-top:6px}
@@ -557,24 +555,24 @@ main#catalog{padding-bottom:56px}
 .hdr-mega{width:min(700px,calc(100vw - 40px));grid-template-columns:246px 1fr;gap:4px;padding:10px}
 .hdr-mega-cats{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--bd,#E2E8F0);padding-right:8px}
 .hdr-mega-cat{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:none;background:none;border-radius:var(--radius-sm);font-family:inherit;font-size:13px;font-weight:600;color:var(--tm,#4a5568);text-align:left;cursor:pointer;transition:.15s}
-.hdr-mega-cat:hover{background:var(--gl,#E8F5E9);color:var(--g,#007437)}
-.hdr-mega-cat.on{background:var(--gl,#E8F5E9);color:var(--g,#007437)}
+.hdr-mega-cat:hover{background:var(--gl,#E8F5E9);color:var(--g,#00854A)}
+.hdr-mega-cat.on{background:var(--gl,#E8F5E9);color:var(--g,#00854A)}
 .hdr-mega-ic{display:flex;flex-shrink:0}
 .hdr-mega-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
 .hdr-mega-nm{flex:1;line-height:1.3}
 .hdr-mega-n{font-size:11px;font-weight:700;color:var(--ts,#718096);background:#f1f5f9;border-radius:var(--radius-sm);padding:1px 7px;flex-shrink:0}
-.hdr-mega-cat.on .hdr-mega-n{background:#fff;color:var(--g,#007437)}
+.hdr-mega-cat.on .hdr-mega-n{background:#fff;color:var(--g,#00854A)}
 .hdr-mega-prods{padding:2px}
 .hdr-mega-list{display:none;grid-template-columns:1fr 1fr;gap:2px;align-content:start}
 .hdr-mega-list.on{display:grid}
 .hdr-nav .hdr-mega-list a{display:block;padding:8px 10px;border-radius:var(--radius-control);font-size:12.5px;font-weight:500;color:var(--tm,#4a5568);line-height:1.4}
-.hdr-nav .hdr-mega-list a:hover{background:var(--gl,#E8F5E9);color:var(--g,#007437)}
-.hdr-nav .hdr-mega-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:10px;border-top:1px solid var(--bd,#E2E8F0);border-radius:0 0 var(--radius-control) var(--radius-control);font-size:13px;font-weight:700;color:var(--g,#007437)}
+.hdr-nav .hdr-mega-list a:hover{background:var(--gl,#E8F5E9);color:var(--g,#00854A)}
+.hdr-nav .hdr-mega-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:10px;border-top:1px solid var(--bd,#E2E8F0);border-radius:0 0 var(--radius-control) var(--radius-control);font-size:13px;font-weight:700;color:var(--g,#00854A)}
 .hdr-nav .hdr-mega-all:hover{background:var(--gl,#E8F5E9)}
 .hdr-mega-all svg{width:15px;height:15px}
 .hdr-drop{min-width:216px;padding:6px}
 .hdr-nav .hdr-drop a{display:block;padding:10px 12px;border-radius:var(--radius-control);font-size:13px;font-weight:500;color:var(--tm,#4a5568)}
-.hdr-nav .hdr-drop a:hover{background:var(--gl,#E8F5E9);color:var(--g,#007437)}
+.hdr-nav .hdr-drop a:hover{background:var(--gl,#E8F5E9);color:var(--g,#00854A)}
 /* Hamburger nhiều cấp */
 .cat-dd-more{justify-content:flex-start}
 .cat-dd-ic{display:flex;flex-shrink:0}
@@ -583,11 +581,11 @@ main#catalog{padding-bottom:56px}
 .cat-dd-n{font-size:10.5px;font-weight:700;color:var(--ts,#718096);background:#f1f5f9;border-radius:var(--radius-sm);padding:1px 6px}
 .cat-dd-chev{width:13px;height:13px;flex-shrink:0;transition:transform .2s}
 .cat-dd-more.open .cat-dd-chev{transform:rotate(180deg)}
-.cat-dd-more.open{color:var(--g,#007437);background:var(--gl,#E8F5E9)}
+.cat-dd-more.open{color:var(--g,#00854A);background:var(--gl,#E8F5E9)}
 .cat-dd-sub{display:none;padding-left:10px;margin:2px 0 4px;border-left:2px solid var(--gl,#E8F5E9)}
 .cat-dd-sub.open{display:block}
 .cat-dd-lv3{font-size:12px;padding-left:14px}
-.cat-dd-all{font-weight:700;color:var(--g,#007437)}
+.cat-dd-all{font-weight:700;color:var(--g,#00854A)}
 .cat-dd-sep{height:1px;background:var(--bd,#E2E8F0);margin:6px 4px}
 
 .cat-dd-item.cat-dd-kr:hover{background:var(--gl,#E8F5E9)}
@@ -637,7 +635,7 @@ main#catalog{padding-bottom:56px}
 .cat-dd-cta{display:flex;flex-direction:column;gap:6px;margin-top:22px;padding:18px;border-radius:var(--radius-control);background:linear-gradient(120deg,#0b6b37,#004d25);color:#fff}
 .cat-dd-cta b{font-size:15.5px}
 .cat-dd-cta span{font-size:12.5px;color:rgba(255,255,255,.82);line-height:1.5}
-.cat-dd-cta a{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:10px 18px;border-radius:var(--radius-control);background:var(--gold);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
+.cat-dd-cta a{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:10px 18px;border-radius:var(--radius-control);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
 .cat-dd-cta a svg{width:15px;height:15px;stroke:#fff}
 .cat-dd-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .cat-dd-foot a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border:1px solid #e6ece8;border-radius:var(--radius-control);font-size:12.5px;font-weight:700;color:var(--dk);text-decoration:none;white-space:nowrap}
@@ -717,7 +715,7 @@ main#catalog{padding-bottom:56px}
 }
 /* Nhãn trên ảnh "Sản phẩm nổi bật" (Mới / Bắt buộc / Cá nhân) — 27/09/2026 */
 .hm-badge{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;color:#fff;padding:3px 10px;border-radius:var(--radius-pill);box-shadow:0 2px 8px rgba(0,0,0,.15);line-height:1.4}
-.hm-badge-o{background:var(--gold)}
+.hm-badge-o{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
 .hm-badge-g{background:var(--g)}
 @media(max-width:640px){.hm-badge{font-size:10px;left:8px;top:8px;padding:2px 8px}}
 video.hm-why-img{display:block;object-fit:cover;background:#dfeee3}
@@ -756,7 +754,7 @@ video.hm-why-img{display:block;object-fit:cover;background:#dfeee3}
 .hm-pc-pr-q{font-size:12.5px;font-weight:700;color:var(--g);white-space:normal}
 .hm-pc-cta{position:relative;z-index:2;flex-shrink:0;max-width:100%;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:var(--radius-control);background:var(--g);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s}
 .hm-pc-cta svg{width:14px;height:14px}
-.hm-pc:hover .hm-pc-cta,.hm-pc-cta:focus-visible{background:var(--gold)}
+.hm-pc:hover .hm-pc-cta,.hm-pc-cta:focus-visible{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
 /* Thẻ lớn: ô tô điện */
 .hm-pc-big{grid-column:span 2;grid-row:span 2;border:2px solid var(--gold);background:linear-gradient(180deg,#fff,#fffaf1)}
 .hm-pc-big .hm-pc-ph{aspect-ratio:auto;flex:1;min-height:240px}
@@ -768,12 +766,12 @@ video.hm-why-img{display:block;object-fit:cover;background:#dfeee3}
 .hm-pc-big p{font-size:14px;white-space:normal}
 .hm-pc-big .hm-pc-ok{flex-direction:row;flex-wrap:wrap;gap:6px 16px}
 .hm-pc-big .hm-pc-ok li{font-size:13.5px;font-weight:600}
-.hm-pc-big .hm-pc-cta{padding:11px 20px;font-size:14px;background:var(--gold)}
+.hm-pc-big .hm-pc-cta{padding:11px 20px;font-size:14px;background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
 .hm-pc-big:hover .hm-pc-cta{background:var(--goldd)}
 /* Nhãn "Mới" nhấp nháy */
-.hm-pc-new{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 11px;border-radius:var(--radius-pill);background:var(--gold);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 0 0 0 rgba(232,146,10,.6);animation:hmNewPulse 1.6s ease-out infinite}
+.hm-pc-new{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 11px;border-radius:var(--radius-pill);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 0 0 0 rgba(0,133,74,.6);animation:hmNewPulse 1.6s ease-out infinite}
 .hm-pc-new i{width:8px;height:8px;border-radius:var(--radius-circle);background:#fff;animation:hmNewBlink 1s steps(2,start) infinite}
-@keyframes hmNewPulse{0%{box-shadow:0 0 0 0 rgba(232,146,10,.6)}70%{box-shadow:0 0 0 12px rgba(232,146,10,0)}100%{box-shadow:0 0 0 0 rgba(232,146,10,0)}}
+@keyframes hmNewPulse{0%{box-shadow:0 0 0 0 rgba(0,133,74,.6)}70%{box-shadow:0 0 0 12px rgba(0,133,74,0)}100%{box-shadow:0 0 0 0 rgba(0,133,74,0)}}
 @keyframes hmNewBlink{to{visibility:hidden}}
 /* Ô "Xem tất cả" */
 .hm-pc-all{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:20px;border-radius:var(--radius-card);border:1.5px dashed var(--g);background:linear-gradient(135deg,#eef8f1,#fff);color:var(--dk);text-decoration:none;transition:.2s}
@@ -859,9 +857,9 @@ video.hm-why-img{display:block;object-fit:cover;background:#dfeee3}
    hp- (không trùng CSS_PREFIX của scripts/sync_layout.py).
    ══════════════════════════════════════════════════════════════════════ */
 :root{
-  --hp-g:var(--g);            /* xanh thương hiệu #007437 — đang dùng toàn site */
-  --hp-dk:#084C38;            /* xanh đậm tiêu đề */
-  --hp-or:var(--gold);        /* cam hành động chính #E8920A — đang dùng toàn site */
+  --hp-g:var(--g);            /* xanh thương hiệu #00854A — đang dùng toàn site */
+  --hp-dk:#111111;            /* xanh đậm tiêu đề */
+  --hp-or:var(--gold);        /* cam hành động chính #00854A — đang dùng toàn site */
   --hp-or-d:var(--goldd);
   --hp-mint:#EFF8F2;          /* nền khối */
   --hp-bd:#E1EBE4;            /* viền nhẹ */
@@ -893,8 +891,8 @@ html:not([data-nhom="cn"]) .hp-cn{display:none!important}
 /* ── Nút dùng chung ─────────────────────────────────────────────── */
 .hp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:var(--radius-control);font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .18s,border-color .18s,box-shadow .18s,color .18s}
 .hp-btn svg{width:17px;height:17px;flex-shrink:0}
-.hp-btn-pri{background:var(--hp-or);color:#fff}
-.hp-btn-pri:hover{background:var(--hp-or-d);box-shadow:0 6px 18px rgba(232,146,10,.3)}
+.hp-btn-pri{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff}
+.hp-btn-pri:hover{background:var(--hp-or-d);box-shadow:0 6px 18px rgba(0,133,74,.3)}
 .hp-btn-sec{background:#fff;color:var(--hp-g);border-color:var(--hp-g)}
 .hp-btn-sec:hover{background:var(--hp-mint)}
 .hp-btn:focus-visible,.hp-tile:focus-visible,.hp-pick:focus-visible,.hp-card:focus-visible,.hp-sw-b:focus-visible,.hp-sup:focus-visible,.hp-faq summary:focus-visible{outline:3px solid var(--hp-or);outline-offset:2px}
@@ -904,7 +902,7 @@ html:not([data-nhom="cn"]) .hp-cn{display:none!important}
 .hp-switch{display:inline-flex;gap:4px;padding:4px;background:var(--hp-mint);border:1px solid var(--hp-bd);border-radius:var(--radius-card);margin-bottom:14px}
 .hp-sw-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 18px;border:0;border-radius:var(--radius-control);background:transparent;color:var(--hp-dk);font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer;transition:background .18s,color .18s}
 .hp-sw-b svg{width:17px;height:17px}
-.hp-sw-b[aria-pressed="true"]{background:var(--hp-g);color:#fff;box-shadow:0 3px 10px rgba(0,116,55,.25)}
+.hp-sw-b[aria-pressed="true"]{background:var(--hp-g);color:#fff;box-shadow:0 3px 10px rgba(0,133,74,.25)}
 .hp-sw-b[aria-pressed="false"]:hover{background:#fff}
 .hp-hero{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"tx art" "cta art";column-gap:24px;align-items:center;background:linear-gradient(120deg,#f6fbf7 0%,var(--hp-mint) 55%,#e3f3e8 100%);border:1px solid var(--hp-bd);border-radius:var(--radius-panel);overflow:hidden;min-height:400px}
 .hp-hero-tx{grid-area:tx;align-self:end;padding:40px 0 0 44px}
@@ -943,13 +941,13 @@ html:not([data-nhom="cn"]) .hp-cn{display:none!important}
 .hp-find-search{position:relative;width:min(340px,100%)}
 .hp-find-search svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--hp-tm);pointer-events:none}
 .hp-find-search input{width:100%;height:46px;padding:0 14px 0 40px;border:1.5px solid var(--hp-bd);border-radius:var(--radius-control);font-family:inherit;font-size:14px;color:var(--hp-tx);background:#fff}
-.hp-find-search input:focus{outline:none;border-color:var(--hp-g);box-shadow:0 0 0 3px rgba(0,116,55,.12)}
+.hp-find-search input:focus{outline:none;border-color:var(--hp-g);box-shadow:0 0 0 3px rgba(0,133,74,.12)}
 .hp-picks{display:grid;gap:16px}
 .hp-picks-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .hp-picks-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hp-pick{display:flex;flex-direction:column;padding:0;background:#fff;border:1.5px solid var(--hp-bd);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--hp-sh);cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:border-color .18s,box-shadow .18s,transform .18s}
 .hp-pick:hover{border-color:var(--hp-g);box-shadow:var(--hp-sh-h);transform:translateY(-2px)}
-.hp-pick[aria-pressed="true"]{border-color:var(--hp-g);box-shadow:0 0 0 3px rgba(0,116,55,.14)}
+.hp-pick[aria-pressed="true"]{border-color:var(--hp-g);box-shadow:0 0 0 3px rgba(0,133,74,.14)}
 .hp-pick-ph{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--hp-mint)}
 .hp-pick-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .hp-pick-bd{display:flex;align-items:center;gap:8px;padding:12px 14px 14px}
@@ -1136,7 +1134,7 @@ html:not([data-nhom="cn"]) .hp-cn{display:none!important}
 .hp-hsearch{position:relative;display:flex;align-items:center;gap:0;max-width:580px;flex-wrap:nowrap}
 .hp-hsearch>svg{position:absolute;left:62px;width:19px;height:19px;color:var(--hp-tm);pointer-events:none}
 .hp-hsearch input{flex:1;min-width:0;width:100%;height:54px;padding:0 128px 0 48px;border:1.5px solid var(--hp-bd);border-radius:var(--radius-control);background:#fff;font-family:inherit;font-size:15px;color:var(--hp-tx);box-shadow:0 8px 24px rgba(8,76,56,.1)}
-.hp-hsearch input:focus{outline:none;border-color:var(--hp-g);box-shadow:0 0 0 3px rgba(0,116,55,.14),0 8px 24px rgba(8,76,56,.1)}
+.hp-hsearch input:focus{outline:none;border-color:var(--hp-g);box-shadow:0 0 0 3px rgba(0,133,74,.14),0 8px 24px rgba(8,76,56,.1)}
 .hp-hsearch .hp-btn{position:absolute;right:5px;min-height:44px;padding:0 20px;border-radius:var(--radius-sm)}
 .hp-hero-art::before{content:"";position:absolute;inset:0 auto 0 0;width:38%;z-index:1;pointer-events:none;background:linear-gradient(90deg,#f1f8f3 0%,rgba(241,248,243,.85) 22%,rgba(241,248,243,.5) 50%,rgba(241,248,243,.18) 78%,rgba(241,248,243,0) 100%)}
 .hp-hero-art img{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 8%,rgba(0,0,0,.6) 18%,rgba(0,0,0,.88) 28%,#000 38%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 8%,rgba(0,0,0,.6) 18%,rgba(0,0,0,.88) 28%,#000 38%)}
@@ -1375,7 +1373,7 @@ html[data-nhom="cn"] .hp-fld-row{grid-template-columns:1fr}
         "name": "Mua bảo hiểm DBV ở đâu tại Hà Nội?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Bạn có thể mua bảo hiểm DBV trực tuyến qua DBV247 (dbv247.com.vn) và nhận giấy chứng nhận điện tử, hoặc đến trực tiếp Chi nhánh Thành Đô tại BT20-C37, TDP 20, Phường Thanh Xuân, Hà Nội. Hotline tư vấn miễn phí: 0869 656 561."
+          "text": "Bạn có thể mua bảo hiểm DBV trực tuyến qua DBV247 (dbv247.com.vn) và nhận giấy chứng nhận điện tử, hoặc đến trực tiếp Chi nhánh Thành Đô tại BT20-C37, TDP 20, Phường Thanh Xuân, Hà Nội. Hotline tư vấn miễn phí: 0869 65 65 61."
         }
       },
       {
@@ -1407,7 +1405,7 @@ html[data-nhom="cn"] .hp-fld-row{grid-template-columns:1fr}
 ]
 </script>
 <script src="/assets/dbv-tracking.js" defer></script>
-<link rel="stylesheet" href="/assets/dbv-header.css">
+<link rel="stylesheet" href="/assets/dbv-header.css?v=20261216">
 <script src="/assets/dbv-menu-search.js" defer></script>
 <style id="hp-ai-css">
 /* ── Banner AI trang chủ (08/10/2026) — thay .hp-hero cũ. Cao 400px như banner trước. ── */
@@ -1415,25 +1413,25 @@ html[data-nhom="cn"] .hp-fld-row{grid-template-columns:1fr}
 .hp-ai::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(239,248,242,.92) 0,rgba(239,248,242,.7) 34%,rgba(239,248,242,0) 56%)}
 .hp-ai-in{position:relative;z-index:1;width:min(560px,52%);display:flex;flex-direction:column;gap:18px}
 .hp-ai-top,.hp-ai-bot{display:flex;flex-direction:column;gap:16px}
-.hp-ai-live{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--hp-dk,#084C38)}
+.hp-ai-live{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--hp-dk,#111111)}
 .hp-ai-live i{width:9px;height:9px;border-radius:50%;background:#22C55E;flex-shrink:0;animation:hpAiPulse 2s infinite}
 @keyframes hpAiPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.hp-ai-h1{margin:0;font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.12;font-weight:800;letter-spacing:-.5px;color:var(--hp-dk,#084C38)}
-.hp-ai-h1 span{color:var(--hp-g,#007437)}
-.hp-ai-h1 small{display:block;margin-top:8px;font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.4;font-weight:600;letter-spacing:0;color:var(--hp-dk,#084C38)}
-.hp-ai-ask{display:flex;align-items:center;gap:10px;margin:0;background:#fff;border:2px solid var(--hp-g,#007437);border-radius:18px;padding:7px 7px 7px 20px;box-shadow:0 10px 28px rgba(8,76,56,.14)}
-.hp-ai-ask:focus-within{box-shadow:0 0 0 4px rgba(0,116,55,.16),0 10px 28px rgba(8,76,56,.14)}
+.hp-ai-h1{margin:0;font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.12;font-weight:800;letter-spacing:-.5px;color:var(--hp-dk,#111111)}
+.hp-ai-h1 span{color:var(--hp-g,#00854A)}
+.hp-ai-h1 small{display:block;margin-top:8px;font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.4;font-weight:600;letter-spacing:0;color:var(--hp-dk,#111111)}
+.hp-ai-ask{display:flex;align-items:center;gap:10px;margin:0;background:#fff;border:2px solid var(--hp-g,#00854A);border-radius:18px;padding:7px 7px 7px 20px;box-shadow:0 10px 28px rgba(8,76,56,.14)}
+.hp-ai-ask:focus-within{box-shadow:0 0 0 4px rgba(0,133,74,.16),0 10px 28px rgba(8,76,56,.14)}
 .hp-ai-ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:16px;color:var(--hp-tx,#1C2B24);padding:12px 0}
 .hp-ai-ask input::placeholder{color:#6B7A72}
-.hp-ai-ask button{flex-shrink:0;height:50px;display:flex;align-items:center;gap:8px;border:0;border-radius:13px;background:var(--hp-g,#007437);color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:0 22px;cursor:pointer}
-.hp-ai-ask button:hover{background:#005a2b}
+.hp-ai-ask button{flex-shrink:0;height:50px;display:flex;align-items:center;gap:8px;border:0;border-radius:13px;background:var(--hp-g,#00854A);color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:0 22px;cursor:pointer}
+.hp-ai-ask button:hover{background:#006B3C}
 .hp-ai-ask button svg{width:18px;height:18px}
 .hp-ai-chips{display:flex;flex-wrap:wrap;gap:8px}
-.hp-ai-chips button{font-family:inherit;font-size:14px;font-weight:600;color:var(--hp-g,#007437);background:#fff;border:1px solid #BFDCC9;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.hp-ai-chips button:hover,.hp-ai-chips button:focus-visible{background:var(--hp-g,#007437);color:#fff;border-color:var(--hp-g,#007437)}
-.hp-ai-more{display:flex;width:max-content;margin:12px auto 0;align-items:center;gap:6px;padding:8px;font-size:14px;font-weight:600;color:var(--hp-dk,#084C38);text-decoration:none}
+.hp-ai-chips button{font-family:inherit;font-size:14px;font-weight:600;color:var(--hp-g,#00854A);background:#fff;border:1px solid #BFDCC9;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.hp-ai-chips button:hover,.hp-ai-chips button:focus-visible{background:var(--hp-g,#00854A);color:#fff;border-color:var(--hp-g,#00854A)}
+.hp-ai-more{display:flex;width:max-content;margin:12px auto 0;align-items:center;gap:6px;padding:8px;font-size:14px;font-weight:600;color:var(--hp-dk,#111111);text-decoration:none}
 .hp-ai-more svg{width:18px;height:18px}
-.hp-ai-more:hover{color:var(--hp-g,#007437)}
+.hp-ai-more:hover{color:var(--hp-g,#00854A)}
 @media(max-width:1023px){.hp-ai{height:360px;padding:0 28px}.hp-ai-in{width:58%}}
 /* Đang chat trong banner (chỉ desktop ≥1024px): banner cao thêm cho đủ chỗ hội thoại,
    khung chat chiếm nửa phải (chỗ ảnh tư vấn viên). */
@@ -1463,14 +1461,75 @@ html[data-nhom="cn"] .hp-fld-row{grid-template-columns:1fr}
  .hp-ai-chips button{flex-shrink:0;min-height:44px;padding:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){.hp-ai-live i{animation:none}}
+/* ══ Nhận diện DBV trang chủ (16/12/2026) ══ */
+.hp-ai-h1 span{color:var(--c-brand)}
+.hp-h2,#hp-form-h{font-size:clamp(1.375rem,2.6vw,2.25rem)}
+.hp-tile-ic svg,.hm-why-it svg,.hp-sup-ic svg{stroke-width:1.35!important}
+.hp-home .hp-tile{background:#F9F9F9;border-color:transparent;box-shadow:none}
+.hp-home .hp-tile:hover,.hp-home .hp-tile[aria-pressed=true]{border-color:var(--c-brand);background:#fff}
+.hp-home .hp-tile-ic svg{width:44px;height:44px}
+.hm-why-it>span{background:none!important;border:0!important}
+.hm-why-it>span svg{width:36px!important;height:36px!important}
+.hp-sup-ic{background:none}
+.hp-sup-ic svg{width:38px;height:38px}
+@media(max-width:767px){.hp-home .hp-tile-ic svg{width:34px;height:34px}}
 </style>
+<style id="hdr-2-tang">
+@media(min-width:641px){
+ .hdr .hdr-cn{display:none}
+ /* Header 2 tầng theo phong cách dbvi.com.vn (16/12/2026), đồng bộ sang mọi trang */
+ .hdr .hdr-nav a.hdr-nav-top{display:inline-flex}
+ .hdr .hdr-topbar{background:none;max-width:1490px;margin:0 auto;padding:14px 40px 0;min-height:46px;box-sizing:border-box;justify-content:flex-start;gap:20px;color:var(--c-brand);font-size:16px;font-weight:600;letter-spacing:1.5px}
+ .hdr-topbar .hdr-hotline{margin-left:auto;font-size:21px;font-weight:600;letter-spacing:0;padding:0}
+ .hdr-topbar .hdr-hotline span{background:var(--grad-dbv);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .hdr-topbar .hdr-nav-kr{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--c-brand);font-size:15px;font-weight:600;letter-spacing:0;text-decoration:none;text-transform:none}
+ .hdr-topbar .hdr-nav-kr:hover{text-decoration:underline}
+ .hdr .hdr-inner{max-width:1490px;height:80px;box-sizing:border-box}
+ .hdr .hdr-logo{margin-right:40px}
+ .hdr .hdr-logo img{height:41px;width:auto}
+ .hdr .hdr-nav{gap:10px}
+ .hdr .hdr-nav-top,.hdr .hdr-nav-top:hover,.hdr .hdr-nav-item:hover>.hdr-nav-top{font-size:17px;background:none}
+ .hdr .hdr-nav-top{color:#000}
+ .hdr .hdr-m-tim{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;border-radius:50%;color:var(--c-brand);cursor:pointer}
+ .hdr .hdr-m-tim:hover{background:rgba(0,133,74,.1)}
+ .hdr .hdr-m-tim svg{width:25px;height:25px}
+ .hdr .btn-login{background:var(--c-brand);border-color:var(--c-brand);color:#fff;font-size:16px;font-weight:600;min-width:150px;min-height:42px;box-sizing:border-box;justify-content:center}
+ .hdr .btn-login:hover{background:var(--c-brand-hover);color:#fff}
+}
+@media(min-width:641px) and (max-width:860px){
+ .hdr .hdr-td{display:none}
+ .hdr .hdr-nav .hdr-nav-top{font-size:14px;padding:7px 6px}
+ .hdr .hdr-topbar,.hdr .hdr-inner{padding-left:24px;padding-right:24px}
+ .hdr .hdr-topbar{font-size:13px;letter-spacing:.8px}
+ .hdr .hdr-logo{position:static;transform:none;flex-shrink:0}
+ .hdr .hdr-logo img{height:25px}
+ .hdr .hdr-actions{order:0;margin-left:auto;gap:4px}
+ .hdr .hdr-nav{display:flex}
+ .hdr .btn-login{display:inline-flex;font-size:14px;padding:9px 12px}
+ .hdr .btn-login svg{display:none}
+}
+@media(min-width:641px) and (max-width:1180px){
+ .hdr .hdr-logo{margin-right:16px}
+ .hdr .hdr-inner .hdr-logo img{max-height:32px}
+ .hdr .hdr-nav{gap:0}
+ .hdr .hdr-nav-top{font-size:15px}
+ .hdr .btn-login{min-width:0}
+}
+
+@media(max-width:640px){
+ .hdr .hdr-logo{flex-direction:column;align-items:flex-start;gap:3px}
+ .hdr .hdr-logo img{height:26px;width:auto}
+ .hdr .hdr-logo{text-decoration:none}.hdr .hdr-cn{font-size:11px;line-height:1.2;font-weight:600;color:var(--c-brand);white-space:nowrap}
+}
+</style>
+<link rel="stylesheet" href="/assets/trang-chu-banner.css?v=20261216">
 </head>
 <body class="hp-home">
 <!-- VP-ENTRY: màn chào chọn trải nghiệm (website / văn phòng 3D), hiện một lần mỗi phiên. ?web=1 vào thẳng trang chủ. -->
 <div id="vp-entry" role="dialog" aria-modal="true" aria-labelledby="vpe-t" aria-describedby="vpe-intro" tabindex="-1">
 <style>
 #vp-entry{position:fixed;inset:0;z-index:2147483000;overflow:auto;overscroll-behavior:contain;background:#fff;color:#0d3b2c;
-  font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;text-align:left;display:flex;flex-direction:column;border-top:6px solid #F08A12}
+  font-family:"Bai Jamjuree","Segoe UI",Arial,sans-serif;text-align:left;display:flex;flex-direction:column;border-top:6px solid #00854A}
 #vp-entry,#vp-entry *{box-sizing:border-box}
 #vp-entry :where(h1,h2,p){margin:0}
 #vp-entry:focus{outline:none}
@@ -1493,7 +1552,7 @@ html.vpe-lock,html.vpe-lock body{overflow:hidden}
 #vpe-t{font-size:clamp(32px,4.2vw,70px);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:#0a3426}
 #vpe-t span{display:block}
 #vpe-t span:first-child{white-space:nowrap}
-#vpe-t .vpe-brandname{color:#F08A12}
+#vpe-t .vpe-brandname{color:#00854A}
 .vpe-intro{margin-top:clamp(10px,2vh,22px);font-size:clamp(17px,1.7vw,28px);color:#3d4a45}
 .vpe-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px)}
 .vpe-card{position:relative;overflow:hidden;display:flex;align-items:center;min-height:clamp(190px,29vh,280px);border:1px solid #e3e8e5;border-radius:24px;
@@ -1508,7 +1567,7 @@ html.vpe-lock,html.vpe-lock body{overflow:hidden}
 .vpe-ct .vpe-h{display:block;font-size:clamp(22px,2.2vw,36px);font-weight:800;letter-spacing:-.025em;color:#0a3426}
 .vpe-ct .vpe-p{display:block;margin-top:8px;font-size:clamp(14px,1.2vw,19px);line-height:1.45;color:#3d4a45}
 .vpe-btn{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(14px,2.2vh,24px);height:clamp(44px,5.6vh,54px);padding:0 clamp(18px,1.8vw,30px);border-radius:14px;
-  font-weight:700;font-size:clamp(15px,1.25vw,20px);color:#fff;background:#F08A12;white-space:nowrap}
+  font-weight:700;font-size:clamp(15px,1.25vw,20px);color:#fff;background:#00854A;white-space:nowrap}
 .vpe-3d .vpe-btn{background:#0b5a3a}
 .vpe-btn svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .vpe-card:hover .vpe-btn svg{transform:translateX(3px)}
@@ -1795,10 +1854,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hdr" role="banner">
   <!-- Topbar cam: dải thông điệp thương hiệu trên cùng. Nằm TRONG header để
        script sync mang sang mọi trang và dính cùng header khi cuộn. -->
-  <div class="hdr-topbar"><span class="hdr-topbar-st" aria-hidden="true">★</span><span class="hdr-topbar-tx">Bảo hiểm trực tuyến Tập đoàn Bảo hiểm DBV</span><span class="hdr-topbar-st" aria-hidden="true">★</span></div>
+  <div class="hdr-topbar"><span class="hdr-topbar-tx"><span class="hdr-td">Tập đoàn Bảo hiểm DBV - </span>Chi nhánh Thành Đô · DBV247</span><a href="tel:0869656561" class="hdr-hotline" aria-label="Gọi hotline 0869 65 65 61">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        <span>0869 65 65 61</span>
+      </a><a href="/bao-hiem-doanh-nghiep-han-quoc" class="hdr-nav-kr" lang="ko" title="Khách hàng Hàn Quốc — 한국 고객"><span class="kr-fl" aria-hidden="true">🇰🇷</span>한국 고객</a></div>
   <!-- Main nav -->
   <div class="hdr-inner">
-    <a href="/" class="hdr-logo"><img src="/logo-dbv247.png" alt="DBV247 – Trang chủ" width="auto" height="48"></a>
+    <a href="/" class="hdr-logo"><img src="/logo-dbv-ngang.svg" alt="DBV Insurance – Trang chủ" width="250" height="41"><span class="hdr-cn">DBV247 · Chi nhánh Thành Đô</span></a>
     <nav class="hdr-nav">
       <div class="hdr-nav-item" data-menu="sp">
         <a href="/san-pham" class="hdr-nav-top" aria-haspopup="true" aria-expanded="false">Sản phẩm <svg class="hdr-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -1866,12 +1928,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/tin-tuc">Tin tức &amp; Kinh nghiệm</a>
         </div>
       </div>
-      <a href="/bao-hiem-doanh-nghiep-han-quoc" class="hdr-nav-kr" lang="ko" title="Khách hàng Hàn Quốc — 한국 고객"><span class="kr-fl" aria-hidden="true">🇰🇷</span>한국 고객</a>
+      
     </nav>
     <div class="hdr-actions">
       
-      <button type="button" class="hdr-m-btn" onclick="dbvTimKiem()" aria-label="Tìm sản phẩm bảo hiểm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-      <a href="tel:0869656561" class="hdr-m-btn" aria-label="Gọi 0869 656 561"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <button type="button" class="hdr-m-btn hdr-m-tim" onclick="dbvTimKiem()" aria-label="Tìm sản phẩm bảo hiểm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <a href="tel:0869656561" class="hdr-m-btn" aria-label="Gọi 0869 65 65 61"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
       <div class="hdr-cat-wrap">
         <button class="btn-catalog-hdr" onclick="toggleCatDropdown(event)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -1879,7 +1941,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </button>
         <div class="cat-dropdown" id="cat-dropdown" role="dialog" aria-label="Menu">
           <div class="cat-dd-top">
-            <a href="/" class="cat-dd-logo" onclick="closeCatDropdown()"><img src="/logo-dbv247.png" alt="DBV247 – Trang chủ" width="auto" height="40"></a>
+            <a href="/" class="cat-dd-logo" onclick="closeCatDropdown()"><img src="/logo-dbv-ngang.svg" alt="DBV Insurance – Trang chủ" width="171" height="28"></a>
             <button type="button" class="cat-dd-x" onclick="dbvTimKiem()" aria-label="Tìm sản phẩm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
             <button type="button" class="cat-dd-x" onclick="closeCatDropdown()" aria-label="Đóng menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           </div>
@@ -1957,7 +2019,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="/tu-van" onclick="closeCatDropdown()">Nhận tư vấn miễn phí <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="cat-dd-foot">
-            <a href="tel:0869656561"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0869 656 561</a>
+            <a href="tel:0869656561"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0869 65 65 61</a>
             <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener"><img src="/icon-zalo.webp" alt="" width="18" height="18">Zalo</a>
             <a href="https://m.me/bhdbv247" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Messenger</a>
           </div>
@@ -1972,10 +2034,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Hotline: chữ + icon, KHÔNG phải nút — để nút Đăng nhập là hành động
            nổi bật duy nhất trong header. Ẩn trên mobile vì thanh CTA dưới cùng
            đã có nút "Gọi ngay". -->
-      <a href="tel:0869656561" class="hdr-hotline" aria-label="Gọi hotline 0869 656 561">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-        <span>0869 656 561</span>
-      </a>
+      
       <a href="/ctv" class="btn-login" id="hdr-dangnhap">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="btn-login-tx">Đăng nhập</span>
@@ -1989,12 +2048,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ══ TRANG CHỦ 2 NHÓM — BANNER ══ -->
 <section class="hp-top" aria-labelledby="hp-h1">
+ <div class="hp-nen" aria-hidden="true"><i></i><i></i></div>
  <div class="hm-wrap">
-  <div class="hp-switch" role="group" aria-label="Chọn nhóm khách hàng">
-   <button type="button" class="hp-sw-b" data-nhom="dn" aria-pressed="true" onclick="hpNhom('dn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>Doanh nghiệp</button>
-   <button type="button" class="hp-sw-b" data-nhom="cn" aria-pressed="false" onclick="hpNhom('cn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Cá nhân &amp; Gia đình</button>
-  </div>
-  <!-- Banner AI (08/10/2026): ô hỏi mở khung chat dbv-chatbot.js. Ảnh nền: assets/img/trang-chu/hero-ai-*.webp -->
+  
+  <!-- Banner AI (08/10/2026): ô hỏi mở khung chat dbv-chatbot.js. Ảnh nền: hero-dn-v2, hero-cn-v2 (assets/trang-chu-banner.css) -->
   <div class="hp-ai">
    <div class="hp-ai-in">
     <div class="hp-ai-top">
@@ -2005,39 +2062,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <form class="hp-ai-ask" data-khong-dong-y onsubmit="hpAiHoi(event)">
       <label class="sr-only" for="hp-ai-q">Hỏi Trợ lý DBV247</label>
       <input id="hp-ai-q" type="text" autocomplete="off" maxlength="600" enterkeyhint="send" placeholder="Hỏi về bảo hiểm...">
-      <button type="submit">Hỏi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-     </form>
-     <div class="hp-ai-chips hp-dn">
-      <button type="button" data-hoi="Cơ sở kinh doanh của tôi có phải mua bảo hiểm cháy nổ bắt buộc không?">Cháy nổ</button>
-      <button type="button" data-hoi="Bảo hiểm hàng hóa vận chuyển tính phí thế nào?">Hàng hóa</button>
-      <button type="button" data-hoi="Công trình xây dựng cần mua bảo hiểm gì?">Xây dựng</button>
-      <button type="button" data-hoi="Bảo hiểm sức khỏe cho nhân viên công ty gồm những gì?">Nhân viên</button>
-      <button type="button" data-hoi="Công ty có nhiều xe thì mua bảo hiểm thế nào?">Đội xe</button>
-     </div>
-     <div class="hp-ai-chips hp-cn">
-      <button type="button" data-hoi="Bảo hiểm ô tô gồm những loại nào?">Ô tô</button>
-      <button type="button" data-hoi="Phí bảo hiểm TNDS xe máy bao nhiêu?">Xe máy</button>
-      <button type="button" data-hoi="Nhà tôi có phải mua bảo hiểm cháy nổ không?">Nhà ở</button>
-      <button type="button" data-hoi="Bảo hiểm sức khỏe cho gia đình tôi gồm những gì?">Sức khỏe</button>
-      <button type="button" data-hoi="Đi du lịch nước ngoài cần mua bảo hiểm gì?">Du lịch</button>
-     </div>
-    </div>
+      <button type="submit" aria-label="Gửi câu hỏi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+     </form></div>
+    <!-- Desktop: khung hội thoại mở ra ngay tại ô hỏi (dbv-chatbot.js gắn vào đây) -->
+    <div class="hp-ai-chat" id="hp-ai-chat"></div>
    </div>
-   <!-- Desktop: khung hội thoại hiện ngay trong banner (dbv-chatbot.js gắn vào đây) -->
-   <div class="hp-ai-chat" id="hp-ai-chat"></div>
-  </div>
-  <a class="hp-ai-more" href="#catalog">Hoặc tự xem sản phẩm<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div><div class="hp-lt"><div class="hp-switch" role="group" aria-label="Chọn nhóm khách hàng">
+   <button type="button" class="hp-sw-b" data-nhom="dn" aria-pressed="true" onclick="hpNhom('dn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>Doanh nghiệp</button>
+   <button type="button" class="hp-sw-b" data-nhom="cn" aria-pressed="false" onclick="hpNhom('cn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Cá nhân &amp; Gia đình</button>
+  </div><div class="hp-lt-o"><div class="hp-tiles hp-tiles-6 hp-dn"><button type="button" class="hp-tile" data-need="dn-taisan" data-ten="Cháy nổ &amp; tài sản" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/><path class="ic-v" d="M12 18.6c1.5 0 2.6-1 2.6-2.4 0-.9-.5-1.6-1.1-2.2"/></svg></span>Tài sản</button><button type="button" class="hp-tile" data-need="dn-hanghoa" data-ten="Hàng hóa" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.3.8 4.4 2 6"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path class="ic-v" d="M12 10v4M12 2v3"/></svg></span>Hàng hóa</button><button type="button" class="hp-tile" data-need="dn-congtrinh" data-ten="Công trình, xây dựng" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V3l12 4H6"/><path class="ic-v" d="M14 7v5"/><rect class="ic-v" x="12" y="12" width="4" height="3"/><path d="M10 21v-5h-4"/></svg></span>Xây dựng</button><button type="button" class="hp-tile" data-need="dn-nhanvien" data-ten="Nhân viên" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path class="ic-v" d="M22 21v-2a4 4 0 0 0-3-3.9"/><path class="ic-v" d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Nhân viên</button><button type="button" class="hp-tile" data-need="dn-xe" data-ten="Xe cơ giới" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 10 16 6.5c-.3-.4-.8-.5-1.2-.5H9.2c-.5 0-.9.2-1.2.5L5.6 10 3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle class="ic-v" cx="7" cy="17" r="2"/><circle class="ic-v" cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></span>Xe cơ giới</button><button type="button" class="hp-tile" data-need="dn-trachnhiem" data-ten="Trách nhiệm" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-v" d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>Trách nhiệm</button></div><div class="hp-tiles hp-tiles-4 hp-cn"><button type="button" class="hp-tile" data-need="cn-xe" data-ten="Ô tô &amp; xe máy" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 10 16 6.5c-.3-.4-.8-.5-1.2-.5H9.2c-.5 0-.9.2-1.2.5L5.6 10 3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle class="ic-v" cx="7" cy="17" r="2"/><circle class="ic-v" cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></span>Ô tô</button><button type="button" class="hp-tile" data-need="cn-suckhoe" data-ten="Sức khỏe &amp; tai nạn" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.4 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.1 3 5.5l7 7z"/><path class="ic-v" d="M3.2 12H9l.5-1 2 4.5 2-7 1.5 3.5h5.8"/></svg></span>Sức khỏe</button><button type="button" class="hp-tile" data-need="cn-nha" data-ten="Nhà ở" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path class="ic-v" d="M9 21v-6h6v6"/></svg></span>Nhà ở</button><button type="button" class="hp-tile" data-need="cn-dulich" data-ten="Du lịch" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/><circle class="ic-v" cx="8" cy="3" r="1.6"/></svg></span>Du lịch</button></div></div></div>
+  
  </div>
 </section>
 <main id="catalog">
-
-<section class="hp-sec hp-sec-need" aria-labelledby="hp-need-h">
- <div class="hm-wrap">
-  <div class="hp-head"><h2 class="hp-h2" id="hp-need-h">Bạn cần bảo vệ điều gì?</h2></div>
-  <div class="hp-tiles hp-tiles-6 hp-dn"><button type="button" class="hp-tile" data-need="dn-taisan" data-ten="Cháy nổ &amp; tài sản" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>Tài sản</button><button type="button" class="hp-tile" data-need="dn-hanghoa" data-ten="Hàng hóa" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.3.8 4.4 2 6"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4M12 2v3"/></svg></span>Hàng hóa</button><button type="button" class="hp-tile" data-need="dn-congtrinh" data-ten="Công trình, xây dựng" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V3l12 4H6"/><path d="M14 7v5"/><rect x="12" y="12" width="4" height="3"/><path d="M10 21v-5h-4"/></svg></span>Xây dựng</button><button type="button" class="hp-tile" data-need="dn-nhanvien" data-ten="Nhân viên" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Nhân viên</button><button type="button" class="hp-tile" data-need="dn-xe" data-ten="Xe cơ giới" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 10 16 6.5c-.3-.4-.8-.5-1.2-.5H9.2c-.5 0-.9.2-1.2.5L5.6 10 3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></span>Xe cơ giới</button><button type="button" class="hp-tile" data-need="dn-trachnhiem" data-ten="Trách nhiệm" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>Trách nhiệm</button></div>
-  <div class="hp-tiles hp-tiles-4 hp-cn"><button type="button" class="hp-tile" data-need="cn-xe" data-ten="Ô tô &amp; xe máy" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 10 16 6.5c-.3-.4-.8-.5-1.2-.5H9.2c-.5 0-.9.2-1.2.5L5.6 10 3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></span>Ô tô</button><button type="button" class="hp-tile" data-need="cn-suckhoe" data-ten="Sức khỏe &amp; tai nạn" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.4 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.1 3 5.5l7 7z"/><path d="M3.2 12H9l.5-1 2 4.5 2-7 1.5 3.5h5.8"/></svg></span>Sức khỏe</button><button type="button" class="hp-tile" data-need="cn-nha" data-ten="Nhà ở" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Nhà ở</button><button type="button" class="hp-tile" data-need="cn-dulich" data-ten="Du lịch" onclick="hpChon(this,true)"><span class="hp-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Du lịch</button></div>
- </div>
-</section>
 
 <section class="hp-sec hp-sec-feat hp-dn" aria-labelledby="hp-feat-dn-h">
  <div class="hm-wrap">
@@ -2076,7 +2113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <div class="hm-why-main">
     <div class="hm-head hm-head-sm"><span class="hm-head-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/></svg></span><div class="hm-head-tx"><h2 class="hm-h2">Vì sao chọn DBV247?</h2><p>Chúng tôi cam kết mang đến cho bạn trải nghiệm bảo hiểm minh bạch, nhanh chóng và an toàn.</p></div></div>
     <div class="hm-why-grid">
-     <div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><div><b>Đa dạng sản phẩm</b><p>Hơn 25 sản phẩm phi nhân thọ thuộc 5 nhóm, từ xe cộ đến doanh nghiệp</p></div></div><div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><div><b>Thủ tục đơn giản</b><p>Đăng ký online, cấp giấy chứng nhận điện tử, tiết kiệm thời gian</p></div></div><div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><div><b>Hỗ trợ bồi thường 24/7</b><p>Tổng đài 1900 96 96 90 tiếp nhận sự cố mọi lúc</p></div></div><div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></span><div><b>Bảo mật thông tin</b><p>Thông tin khách hàng được bảo vệ theo chính sách bảo mật</p></div></div>
+     <div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path class="ic-v" d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><div><b>Đa dạng sản phẩm</b><p>Hơn 25 sản phẩm phi nhân thọ thuộc 5 nhóm, từ xe cộ đến doanh nghiệp</p></div></div><div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6"/><path class="ic-v" d="M9 15l2 2 4-4"/></svg></span><div><b>Thủ tục đơn giản</b><p>Đăng ký online, cấp giấy chứng nhận điện tử, tiết kiệm thời gian</p></div></div><div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/><path class="ic-v" d="M19 21a3 3 0 0 1-3 2h-3"/></svg></span><div><b>Hỗ trợ bồi thường 24/7</b><p>Tổng đài 1900 96 96 90 tiếp nhận sự cố mọi lúc</p></div></div><div class="hm-why-it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle class="ic-v" cx="12" cy="16" r="1"/></svg></span><div><b>Bảo mật thông tin</b><p>Thông tin khách hàng được bảo vệ theo chính sách bảo mật</p></div></div>
     </div>
    </div>
    <div class="hm-why-art">
@@ -2110,7 +2147,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <div class="hp-form-intro">
     <h2 id="hp-form-h">Cần tư vấn thêm?</h2>
     <p>Đội ngũ DBV247 sẵn sàng lắng nghe và tư vấn giải pháp phù hợp cho <span class="hp-dn">doanh nghiệp của</span> bạn, miễn phí.</p>
-    <a class="hp-hot" href="tel:0869656561"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><b>0869 656 561<small>Tư vấn miễn phí</small></b></a>
+    <a class="hp-hot" href="tel:0869656561"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><b>0869 65 65 61<small>Tư vấn miễn phí</small></b></a>
    </div>
    <div class="hero-form-wrap">
     <form class="hero-form hp-form" id="hero-form" name="hero-form" data-netlify="true" data-netlify-honeypot="hf-bot" onsubmit="submitHero(event)" novalidate>
@@ -2173,8 +2210,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="hm-wrap">
   <div class="hp-head"><h2 class="hp-h2" id="hp-sup-h">Hỗ trợ khách hàng</h2></div>
   <div class="hp-sups">
-   <a class="hp-sup" href="/boi-thuong"><span class="hp-sup-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span><b>Hướng dẫn bồi thường</b><small>Quy trình, hồ sơ cần thiết và tổng đài 1900 96 96 90.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-   <a class="hp-sup" href="/servicemap"><span class="hp-sup-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>Mạng lưới dịch vụ</b><small>Tìm điểm hỗ trợ và garage liên kết gần bạn.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+   <a class="hp-sup" href="/boi-thuong"><span class="hp-sup-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6"/><path class="ic-v" d="M9 13h6M9 17h6"/></svg></span><span><b>Hướng dẫn bồi thường</b><small>Quy trình, hồ sơ cần thiết và tổng đài 1900 96 96 90.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+   <a class="hp-sup" href="/servicemap"><span class="hp-sup-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle class="ic-v" cx="12" cy="10" r="3"/></svg></span><span><b>Mạng lưới dịch vụ</b><small>Tìm điểm hỗ trợ và garage liên kết gần bạn.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
   </div>
  </div>
 </section>
@@ -2204,7 +2241,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Mua ở đâu?</h3>
         <ul>
           <li><strong>Trực tuyến qua DBV247:</strong> chọn sản phẩm tại <a href="/san-pham">trang danh mục sản phẩm</a>, nhận báo phí và giấy chứng nhận điện tử — thường trong vòng 5 phút với các sản phẩm đơn giản như TNDS xe máy.</li>
-          <li><strong>Qua Zalo hoặc hotline:</strong> gọi <a href="tel:0869656561">0869 656 561</a> hoặc <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener">nhắn Zalo</a> để được tư vấn 1-1 miễn phí.</li>
+          <li><strong>Qua Zalo hoặc hotline:</strong> gọi <a href="tel:0869656561">0869 65 65 61</a> hoặc <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener">nhắn Zalo</a> để được tư vấn 1-1 miễn phí.</li>
           <li><strong>Trực tiếp tại chi nhánh:</strong> BT20-C37, TDP 20, Phường Thanh Xuân, Hà Nội.</li>
           <li><strong>Tra cứu mạng lưới toàn quốc:</strong> xem <a href="/servicemap">mạng lưới dịch vụ và garage liên kết</a> trên toàn quốc.</li>
         </ul>
@@ -2232,7 +2269,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="bi-faq">
           <h3>Câu hỏi thường gặp về Bảo hiểm DBV</h3>
-          <div class="bi-faq-item"><div class="bi-faq-q">Bảo hiểm DBV là công ty nào?</div><div class="bi-faq-a">Bảo hiểm DBV là thương hiệu của Công ty Cổ phần Tập đoàn Bảo hiểm DBV, tiền thân là Tổng Công ty Cổ phần Bảo hiểm Hàng không (VNI), thành lập năm 2008. Doanh nghiệp đổi tên thành Tập đoàn Bảo hiểm DBV theo Quyết định số 49/GPDC43/KDBH ngày 06/05/2025 của Bộ Tài chính, sau khi DB Insurance (Hàn Quốc) trở thành cổ đông chiến lược nắm 75% vốn điều lệ từ năm 2024. Mã chứng khoán: AIC.</div></div><div class="bi-faq-item"><div class="bi-faq-q">DBV247 có phải là Bảo hiểm DBV không?</div><div class="bi-faq-a">DBV247 là kênh tư vấn và mua bảo hiểm trực tuyến của Chi nhánh Thành Đô thuộc Tập đoàn Bảo hiểm DBV. Mọi hợp đồng bán qua DBV247 đều do Tập đoàn Bảo hiểm DBV - CN Thành Đô cấp và chịu trách nhiệm bồi thường. Mã số thuế chi nhánh: 0102737963-059.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Mua bảo hiểm DBV ở đâu tại Hà Nội?</div><div class="bi-faq-a">Bạn có thể mua bảo hiểm DBV trực tuyến qua DBV247 (dbv247.com.vn) và nhận giấy chứng nhận điện tử, hoặc đến trực tiếp Chi nhánh Thành Đô tại BT20-C37, TDP 20, Phường Thanh Xuân, Hà Nội. Hotline tư vấn miễn phí: 0869 656 561.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Bảo hiểm DBV bán những sản phẩm gì?</div><div class="bi-faq-a">Bảo hiểm DBV là doanh nghiệp bảo hiểm phi nhân thọ, cung cấp bảo hiểm xe cơ giới (TNDS bắt buộc, vật chất xe, ô tô điện), bảo hiểm sức khỏe và tai nạn, bảo hiểm du lịch trong nước và quốc tế, bảo hiểm cháy nổ và tài sản, bảo hiểm hàng hải và hàng hóa, bảo hiểm trách nhiệm dân sự và trách nhiệm nghề nghiệp. DBV247 hiện phân phối 23 sản phẩm.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Giấy chứng nhận bảo hiểm DBV mua qua DBV247 có giá trị pháp lý không?</div><div class="bi-faq-a">Có. Giấy chứng nhận bảo hiểm do Tập đoàn Bảo hiểm DBV - CN Thành Đô cấp, bao gồm bản điện tử, có giá trị pháp lý đầy đủ theo Nghị định 67/2023/NĐ-CP và Luật Kinh doanh bảo hiểm số 08/2022/QH15. Bản điện tử được chấp nhận khi Cảnh sát giao thông kiểm tra.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Bảo hiểm DBV bồi thường trong bao lâu?</div><div class="bi-faq-a">Theo Luật Kinh doanh bảo hiểm, doanh nghiệp bảo hiểm phải trả tiền bồi thường trong thời hạn thỏa thuận tại hợp đồng; nếu không có thỏa thuận thì trong vòng 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ. Với bảo hiểm vật chất xe, DBV247 hỗ trợ hoàn tất hồ sơ trong vòng 30 ngày kể từ khi nhận đủ giấy tờ.</div></div>
+          <div class="bi-faq-item"><div class="bi-faq-q">Bảo hiểm DBV là công ty nào?</div><div class="bi-faq-a">Bảo hiểm DBV là thương hiệu của Công ty Cổ phần Tập đoàn Bảo hiểm DBV, tiền thân là Tổng Công ty Cổ phần Bảo hiểm Hàng không (VNI), thành lập năm 2008. Doanh nghiệp đổi tên thành Tập đoàn Bảo hiểm DBV theo Quyết định số 49/GPDC43/KDBH ngày 06/05/2025 của Bộ Tài chính, sau khi DB Insurance (Hàn Quốc) trở thành cổ đông chiến lược nắm 75% vốn điều lệ từ năm 2024. Mã chứng khoán: AIC.</div></div><div class="bi-faq-item"><div class="bi-faq-q">DBV247 có phải là Bảo hiểm DBV không?</div><div class="bi-faq-a">DBV247 là kênh tư vấn và mua bảo hiểm trực tuyến của Chi nhánh Thành Đô thuộc Tập đoàn Bảo hiểm DBV. Mọi hợp đồng bán qua DBV247 đều do Tập đoàn Bảo hiểm DBV - CN Thành Đô cấp và chịu trách nhiệm bồi thường. Mã số thuế chi nhánh: 0102737963-059.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Mua bảo hiểm DBV ở đâu tại Hà Nội?</div><div class="bi-faq-a">Bạn có thể mua bảo hiểm DBV trực tuyến qua DBV247 (dbv247.com.vn) và nhận giấy chứng nhận điện tử, hoặc đến trực tiếp Chi nhánh Thành Đô tại BT20-C37, TDP 20, Phường Thanh Xuân, Hà Nội. Hotline tư vấn miễn phí: 0869 65 65 61.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Bảo hiểm DBV bán những sản phẩm gì?</div><div class="bi-faq-a">Bảo hiểm DBV là doanh nghiệp bảo hiểm phi nhân thọ, cung cấp bảo hiểm xe cơ giới (TNDS bắt buộc, vật chất xe, ô tô điện), bảo hiểm sức khỏe và tai nạn, bảo hiểm du lịch trong nước và quốc tế, bảo hiểm cháy nổ và tài sản, bảo hiểm hàng hải và hàng hóa, bảo hiểm trách nhiệm dân sự và trách nhiệm nghề nghiệp. DBV247 hiện phân phối 23 sản phẩm.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Giấy chứng nhận bảo hiểm DBV mua qua DBV247 có giá trị pháp lý không?</div><div class="bi-faq-a">Có. Giấy chứng nhận bảo hiểm do Tập đoàn Bảo hiểm DBV - CN Thành Đô cấp, bao gồm bản điện tử, có giá trị pháp lý đầy đủ theo Nghị định 67/2023/NĐ-CP và Luật Kinh doanh bảo hiểm số 08/2022/QH15. Bản điện tử được chấp nhận khi Cảnh sát giao thông kiểm tra.</div></div><div class="bi-faq-item"><div class="bi-faq-q">Bảo hiểm DBV bồi thường trong bao lâu?</div><div class="bi-faq-a">Theo Luật Kinh doanh bảo hiểm, doanh nghiệp bảo hiểm phải trả tiền bồi thường trong thời hạn thỏa thuận tại hợp đồng; nếu không có thỏa thuận thì trong vòng 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ. Với bảo hiểm vật chất xe, DBV247 hỗ trợ hoàn tất hồ sơ trong vòng 30 ngày kể từ khi nhận đủ giấy tờ.</div></div>
         </div>
 
       </div>
@@ -2249,7 +2286,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="bi-fact"><span>Lĩnh vực</span><b>Bảo hiểm phi nhân thọ</b></div>
         <div class="bi-fact"><span>Chi nhánh</span><b>Thành Đô – Hà Nội</b></div>
         <div class="bi-fact"><span>MST chi nhánh</span><b>0102737963-059</b></div>
-        <div class="bi-fact"><span>Hotline</span><b><a href="tel:0869656561">0869 656 561</a></b></div>
+        <div class="bi-fact"><span>Hotline</span><b><a href="tel:0869656561">0869 65 65 61</a></b></div>
         <p class="bi-note">Số liệu cập nhật đến tháng 3/2026 theo công bố của doanh nghiệp và báo cáo tài chính công khai. Xem thêm tại <a href="/ve-dbv">trang Về DBV247</a> hoặc website chính thức của Tập đoàn: <a href="https://dbvi.com.vn" target="_blank" rel="noopener">dbvi.com.vn</a>.</p>
       </aside>
     </div>
@@ -2287,11 +2324,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="https://zalo.me/1283738895804393564" class="float-btn float-btn-zalo" target="_blank" rel="noopener" aria-label="Nhắn tin Zalo">
     <img src="icon-zalo.webp" alt="Zalo" width="36" height="36">
   </a>
-  <a href="https://m.me/bhdbv247" class="float-btn float-btn-messenger" target="_blank" rel="noopener" aria-label="Nhắn tin Facebook Messenger">
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M15 2C7.82 2 2 7.43 2 14.1c0 3.95 1.97 7.46 5.03 9.78V28l4.55-2.51c1.22.34 2.5.51 3.87.51 7.18 0 13-5.43 13-12.1S22.18 2 15 2zm1.28 16.28-3.27-3.5-6.38 3.5 7.02-7.46 3.35 3.5 6.3-3.5-7.02 7.46z" fill="#fff"/>
-    </svg>
-  </a>
 </div>
 
 <!-- STICKY MOBILE BAR -->
@@ -2307,7 +2339,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button type="button" class="mob-sheet-x" onclick="dbvDongTuVan()" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       <b class="mob-sheet-h" id="mob-sheet-h">Tư vấn miễn phí</b>
       <span class="mob-sheet-sub">Chọn cách liên hệ tiện nhất với bạn</span>
-      <a href="tel:0869656561" class="mob-sheet-it mob-call"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><b>Gọi ngay 0869 656 561<small>Chuyên viên tư vấn 1:1</small></b></a>
+      <a href="tel:0869656561" class="mob-sheet-it mob-call"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><b>Gọi ngay 0869 65 65 61<small>Chuyên viên tư vấn 1:1</small></b></a>
       <a href="https://zalo.me/1283738895804393564" class="mob-sheet-it mob-zalo" target="_blank" rel="noopener"><span><img src="/icon-zalo.webp" alt="" width="22" height="22"></span><b>Nhắn Zalo<small>Gửi ảnh cà vẹt, giấy tờ để báo phí nhanh</small></b></a>
       <a href="https://m.me/bhdbv247" class="mob-sheet-it mob-messenger" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><b>Chat Messenger<small>Nhắn qua Facebook</small></b></a>
       <a href="/tu-van" class="mob-sheet-it mob-sheet-cb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M14 2v6h6M20 2l-6 6"/></svg></span><b>Để lại số, chúng tôi gọi lại<small>Điền form 30 giây</small></b></a>
@@ -2469,7 +2501,7 @@ function submitHero(e) {
   }).catch(function(){
     btn.innerHTML = original;
     btn.disabled = false;
-    msg.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi 0869 656 561.';
+    msg.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi 0869 65 65 61.';
   });
 }
 
@@ -2520,7 +2552,7 @@ function hmAbout(force){
     <!-- Cột 1: Brand -->
     <div class="ftr-brand">
       <img height="204" width="372" src="/logo-dbv247.png" alt="DBV247" class="ftr-logo">
-      <p class="ftr-brand-desc">DBV247 - Kênh tư vấn và mua bảo hiểm trực tuyến của Tập đoàn Bảo hiểm DBV - chi nhánh DBV Thành Đô</p>
+      <p class="ftr-brand-desc">DBV247 - Kênh tư vấn và mua bảo hiểm trực tuyến của Chi nhánh DBV Thành Đô, trực thuộc Công ty cổ phần Tập đoàn Bảo hiểm DBV</p>
       <div class="ftr-info">
         <a href="#">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -2528,7 +2560,7 @@ function hmAbout(force){
         </a>
         <a href="tel:0869656561">
           <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-          0869 656 561
+          0869 65 65 61
         </a>
         <a href="mailto:dbvi247@gmail.com">
           <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -2662,9 +2694,6 @@ function hmAbout(force){
     else { (window.__dbvChatCho=window.__dbvChatCho||[]).push({cau:cau,o:tuyChon}); } // khung chat chưa tải xong → hỏi ngay khi tải
   }
   window.hpAiHoi=function(e){ e.preventDefault(); if(!o) return; var v=o.value; o.value=''; if(v.trim()) gui(v,'o-hoi'); else o.focus(); };
-  [].forEach.call(document.querySelectorAll('.hp-ai-chips button'),function(b){
-    b.addEventListener('click',function(){ gui(b.getAttribute('data-hoi')||b.textContent,'goi-y:'+b.textContent.trim()); });
-  });
   // Thu cửa sổ xuống dưới cỡ desktop khi đang chat trong banner → trả khung chat về chỗ cũ
   window.addEventListener('resize',function(){
     if(document.querySelector('.hp-ai.dang-chat') && !matchMedia('(min-width:1024px)').matches && window.dbvChat && window.dbvChat.close) window.dbvChat.close();

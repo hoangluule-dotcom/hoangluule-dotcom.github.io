@@ -12,7 +12,7 @@
      website + kien-thuc/hoi-dap.md, Netlify dựng lại mỗi lần deploy).
    - Báo phí tham khảo: lib/tinh-phi.js — Gemini gọi hàm tính phí dùng chính biểu
      phí của các công cụ trên web; AI không tự tính.
-   - Nhật ký + đánh giá: lib/nhat-ky.js (che số điện thoại/CCCD, giữ 90 ngày).
+   - Nhật ký + đánh giá: lib/nhat-ky.js (che CCCD/số tài khoản, giữ 90 ngày).
 
    Vì sao phải chặt chẽ: đây là site bảo hiểm. Nếu chatbot khẳng định sai phạm vi
    bảo hiểm hoặc mức phí, khách tin theo rồi mua nhầm — lúc xảy ra chuyện mới biết
@@ -382,6 +382,14 @@ exports.handler = async function (event) {
   const page = String(payload.page || "").slice(0, 200);
   const sid = String(payload.sid || "").slice(0, 32);
   const daCoSo = payload.daCoSo === true;
+  // Khung chat thay số điện thoại bằng "[đã gửi số]" để không đưa cho Gemini; nhật ký thì ghi lại số thật cho tư vấn viên
+  const sdt = String(payload.sdt || "").replace(/[^\d+ .\-]/g, "").slice(0, 20);
+  const cauGoc = sdt ? question.replace("[đã gửi số]", () => sdt) : question;
+  // Bot không trả lời được thì vẫn ghi câu hỏi, để tư vấn viên thấy mà vào chat
+  const traLoi = async (ma, loi) => {
+    await ghiLuot({ sid: sid, page: page, q: cauGoc, a: loi, nhom: "loi", lead: !!sdt });
+    return json(ma, { error: loi });
+  };
 
   /* Cán bộ đang trong cuộc chat (chat trực tuyến, QD-261210-01) → bot im, chỉ ghi câu khách
      để cán bộ đọc. Trước chặn lạm dụng: không tính vào trần lượt Gemini. Lỗi kho → bot trả lời như thường. */
@@ -389,7 +397,7 @@ exports.handler = async function (event) {
     const tr = await docTruc(sid);
     const ng = dangTruc(tr && tr.v);
     if (ng) {
-      const luot = await ghiLuot({ sid: sid, page: page, q: question, a: "", nhom: "truc", tv: ng.ten });
+      const luot = await ghiLuot({ sid: sid, page: page, q: cauGoc, a: "", nhom: "truc", tv: ng.ten, lead: !!sdt });
       return json(200, { reply: "", truc: { ten: ng.ten }, luot: luot });
     }
   } catch (e) { console.warn("chat.js: khong doc duoc trang thai chat truc:", e.message); }
@@ -401,13 +409,11 @@ exports.handler = async function (event) {
 
   const rate = await checkRate(ip);
   if (!rate.ok) {
-    return json(429, {
-      error: rate.daily
+    return traLoi(429, rate.daily
         ? "Trợ lý hôm nay đã phục vụ hết lượt. Anh/chị gọi 0869 656 561 hoặc nhắn Zalo " +
           "để tư vấn viên hỗ trợ trực tiếp — nhanh hơn cả chat ạ."
         : "Anh/chị đã hỏi khá nhiều trong 1 giờ qua. Vui lòng thử lại sau " +
-          rate.minutes + " phút, hoặc gọi trực tiếp 0869 656 561 để được hỗ trợ ngay.",
-    });
+          rate.minutes + " phút, hoặc gọi trực tiếp 0869 656 561 để được hỗ trợ ngay.");
   }
 
   // quayLai: khách mở lại cuộc chat cũ sau hơn 1 giờ (assets/dbv-chatbot.js) — vẫn báo, kẻo sót khách
@@ -439,7 +445,7 @@ exports.handler = async function (event) {
     }
     const kq = await hoiGemini(systemPrompt, history, question,
       { hetHan: batDau + 23000, choChinh: 9000, nghi: "minimal", congCu: congCuWeb });
-    const luot = await ghiLuot({ sid: sid, page: page, q: question, a: kq.text, nhom: nhom.ma, congCu: kq.congCu });
+    const luot = await ghiLuot({ sid: sid, page: page, q: cauGoc, a: kq.text, nhom: nhom.ma, congCu: kq.congCu, lead: !!sdt });
     await baoMoi;
 
     return json(200, {
@@ -465,10 +471,8 @@ exports.handler = async function (event) {
     }
 
     if (err && (err.name === "TimeoutError" || err.name === "AbortError")) console.warn("chat.js: het gio cho Gemini (" + (Date.now() - batDau) + "ms)");
-    return json(502, {
-      error:
-        "Em xin lỗi, đường truyền đang chậm. Anh/chị để số điện thoại ở ô bên dưới, tư vấn viên gọi lại báo phí ngay ạ — hoặc gọi 0869 656 561.",
-    });
+    return traLoi(502,
+      "Em xin lỗi, đường truyền đang chậm. Anh/chị để số điện thoại ở ô bên dưới, tư vấn viên gọi lại báo phí ngay ạ — hoặc gọi 0869 656 561.");
   }
 };
 

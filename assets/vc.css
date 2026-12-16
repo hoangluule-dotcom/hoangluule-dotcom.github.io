@@ -1,7 +1,7 @@
 /* DBV247 — Trang bảo hiểm hàng hóa vận chuyển nội địa (/bao-hiem-van-chuyen).
    Phạm vi .vc — không ảnh hưởng header/footer. Màu, bo góc lấy từ assets/tokens.css. */
-.vc{--g:var(--c-brand,#007437);--h:var(--c-heading,#084C38);--m:var(--c-mint,#EFF8F2);--o:var(--c-accent,#E8920A);--oh:var(--c-accent-hover,#C97D08);--b:#DCEBE1;--t:#4A5568;--mu:#6A7D72;
-  color:var(--t);font:400 14px/1.65 'Be Vietnam Pro',sans-serif;padding-bottom:56px}
+.vc{--g:var(--c-brand,#00854A);--h:var(--c-heading,#111111);--m:var(--c-mint,#EFF8F2);--o:var(--c-accent,#00854A);--oh:var(--c-accent-hover,#006B3C);--b:#DCEBE1;--t:#4A5568;--mu:#6A7D72;
+  color:var(--t);font:400 14px/1.65 'Bai Jamjuree',sans-serif;padding-bottom:56px}
 .vc *,.vc *::before,.vc *::after{box-sizing:border-box}
 .vc [hidden]{display:none!important}
 .vc-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -25,7 +25,7 @@
 .vc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border:1.5px solid var(--g);border-radius:var(--radius-control,12px);background:#fff;color:var(--g)!important;font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .vc-btn:hover{background:#E7F4EC}
 .vc-btn svg{width:18px;height:18px}
-.vc-primary{background:var(--o);border-color:var(--o);color:#fff!important;box-shadow:0 6px 16px rgba(232,146,10,.22)}
+.vc-primary{background:var(--o);border-color:var(--o);color:#fff!important;box-shadow:0 6px 16px rgba(0,133,74,.22)}
 .vc-primary:hover{background:var(--oh);border-color:var(--oh)}
 .vc-btn:disabled{opacity:.65;cursor:wait}
 
@@ -60,14 +60,14 @@
 .vc-calc-form{background:#fff;border:1px solid var(--b);border-radius:var(--radius-card,16px);padding:20px}
 .vc-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#F1F7F3;border-radius:var(--radius-control,12px);margin-bottom:18px}
 .vc-tabs button{border:0;background:none;padding:10px 8px;border-radius:9px;font-weight:600;color:var(--t);cursor:pointer}
-.vc-tabs [aria-selected=true]{background:var(--g);color:#fff;box-shadow:0 3px 10px rgba(0,116,55,.25)}
+.vc-tabs [aria-selected=true]{background:var(--g);color:#fff;box-shadow:0 3px 10px rgba(0,133,74,.25)}
 .vc-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .vc-f{display:flex;flex-direction:column;gap:6px;min-width:0}
 .vc-f label,.vc-f legend{font-size:13px;font-weight:600;color:#2D3B33}
 .vc-f label i{color:#D14343;font-style:normal}.vc-f label small{color:var(--mu);font-weight:400}
 .vc-f input,.vc-f select,.vc-f textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #CFDDD4;border-radius:var(--radius-control,12px);background:#fff;color:#1C1C1C;transition:border-color .15s}
 .vc-f select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007437' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;text-overflow:ellipsis}
-.vc-f input:focus,.vc-f select:focus,.vc-f textarea:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(0,116,55,.12)}
+.vc-f input:focus,.vc-f select:focus,.vc-f textarea:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(0,133,74,.12)}
 .vc-f .is-bad{border-color:#D14343!important}
 .vc-money{position:relative}
 .vc-money input{padding-right:34px;font-weight:700;font-size:16px}
@@ -88,7 +88,7 @@
 .vc-checks input{width:17px;height:17px;margin-top:1px;accent-color:var(--g);flex-shrink:0}
 .vc-checks em{color:var(--mu);white-space:nowrap}
 
-.vc-res{position:sticky;top:92px;background:#fff;border:1px solid var(--b);border-radius:var(--radius-card,16px);padding:22px;box-shadow:0 10px 28px rgba(8,76,56,.08)}
+.vc-res{position:sticky;top:143px;background:#fff;border:1px solid var(--b);border-radius:var(--radius-card,16px);padding:22px;box-shadow:0 10px 28px rgba(8,76,56,.08)}
 .vc-res-top{display:flex;gap:14px;align-items:flex-start}
 .vc-res-ico svg{width:30px;height:30px;color:var(--g);padding:9px;background:var(--m);border-radius:12px;box-sizing:content-box}
 .vc-res h3{font-size:15px}
@@ -102,13 +102,13 @@
 .vc-res-break .tot{font-weight:800;color:var(--h);border-top:1px solid var(--b);padding-top:6px}
 .vc-res-notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .vc-res-notes li{display:flex;gap:8px;font-size:12.5px;line-height:1.5;padding:9px 11px;border-radius:10px;background:#F3F9F5;color:#2D3B33}
-.vc-res-notes li.warn{background:#FFF8E7;color:#7A4E00}
+.vc-res-notes li.warn{background:#FEF8EF;color:#7A4E00}
 .vc-res-notes svg{width:16px;height:16px;margin-top:2px;color:var(--g)}
 .vc-res-notes li.warn svg{color:var(--o)}
 .vc-res-lead{margin-top:16px}
 .vc-res-lead form{display:grid;gap:10px}
 .vc-res-lead input{width:100%;min-height:48px;padding:10px 14px;border:1px solid #CFDDD4;border-radius:var(--radius-control,12px);font-size:15px}
-.vc-res-lead input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(0,116,55,.12)}
+.vc-res-lead input:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px rgba(0,133,74,.12)}
 .vc-res-lead .vc-btn{width:100%}
 .vc-legal{font-size:11.5px;color:var(--mu);margin-top:8px!important;line-height:1.5}
 .vc-res-foot{font-size:11.5px;color:var(--mu);margin-top:14px!important;padding-top:12px;border-top:1px solid var(--b);line-height:1.55}
