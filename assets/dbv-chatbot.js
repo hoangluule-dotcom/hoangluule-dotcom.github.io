@@ -19,18 +19,22 @@
   var API_VOTE = "/.netlify/functions/chat-danh-gia";
   var API_TRUC = "/.netlify/functions/chat-truc";   // cán bộ vào chat thay bot (QD-261210-01)
 
-  /* Mã phiên chat (ngẫu nhiên, chỉ sống trong tab này) — để ghép các câu của cùng
-     một cuộc chat trong nhật ký và gắn đánh giá 👍/👎. Không chứa thông tin cá nhân. */
-  var SID = (function () {
-    var k = "dbvchat-sid", v = "";
-    try { v = sessionStorage.getItem(k) || ""; } catch (e) {}
-    if (!/^[a-z0-9]{16}$/.test(v)) {
-      v = "";
-      for (var i = 0; i < 16; i++) v += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random() * 36));
-      try { sessionStorage.setItem(k, v); } catch (e) {}
-    }
+  /* Cuộc chat được nhớ trên trình duyệt của khách 7 ngày kể từ câu cuối, để quay lại
+     là nối tiếp chứ không mở cuộc mới. Mã phiên ngẫu nhiên, số điện thoại bị che trước khi lưu. */
+  var K_NHO = "dbvchat-phien", NHO_MS = 7 * 864e5, QUAY_LAI_MS = 3600e3;
+  function maMoi() {
+    var v = "";
+    for (var i = 0; i < 16; i++) v += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random() * 36));
     return v;
-  })();
+  }
+  function docNho() {
+    try {
+      var p = JSON.parse(localStorage.getItem(K_NHO));
+      if (p && /^[a-z0-9]{16}$/.test(p.sid) && Array.isArray(p.tin) && Date.now() - p.t < NHO_MS) return p;
+    } catch (e) {}
+    return null;
+  }
+  var SID = maMoi();
 
   /* Mã cộng tác viên do /r/<MÃ> đặt vào cookie ở cấp tên miền. */
   function maCtvTuCookie() {
@@ -46,12 +50,60 @@
   var history = [];      // [{role:'user'|'bot', text}]
   var busy = false;
   var leadSent = false;
+  var duoiSo = "";       // 3 số cuối của số đã gửi — khách cho số KHÁC thì vẫn phải nhận
   var leadAn = false;    // khách bấm "để sau" → thanh xin số ẩn tới khi bot mời lại
   var opened = false;
 
-  var GREETING =
-    "Chào anh/chị! Anh/chị cần bảo hiểm cho gì ạ — xe, nhà/tài sản, hàng hóa hay sức khỏe? " +
-    "Cho em biết sơ qua (vd \"VinFast VF6 2025\"), em báo phí tham khảo ngay.";
+  /* Trang sản phẩm / landing page → câu chào nêu đúng sản phẩm của trang (anh Hoàng 16/12/2026).
+     Thêm trang mới: thêm một dòng "đường-dẫn": "tên sản phẩm" (viết thường như trong câu nói). */
+  var SAN_PHAM = {
+    "bao-hiem-tnds-oto": "bảo hiểm TNDS bắt buộc ô tô",
+    "bao-hiem-tnds-xemay": "bảo hiểm TNDS bắt buộc xe máy",
+    "cap-don-tnds": "bảo hiểm TNDS bắt buộc ô tô, xe máy",
+    "tnds-xe-5-cho": "bảo hiểm TNDS ô tô 5 chỗ",
+    "tnds-xe-7-cho": "bảo hiểm TNDS ô tô 7 chỗ",
+    "tnds-xe-9-16-cho": "bảo hiểm TNDS xe 9–16 chỗ",
+    "tnds-xe-ban-tai": "bảo hiểm TNDS xe bán tải",
+    "tnds-xe-chuyen-dung": "bảo hiểm TNDS xe chuyên dùng",
+    "tnds-xe-dau-keo": "bảo hiểm TNDS xe đầu kéo",
+    "tnds-xe-khach": "bảo hiểm TNDS xe khách",
+    "tnds-xe-tai": "bảo hiểm TNDS xe tải",
+    "bao-hiem-vat-chat-oto": "bảo hiểm vật chất ô tô",
+    "tinh-phi-vat-chat-oto": "bảo hiểm vật chất ô tô",
+    "bao-hiem-oto-dien": "bảo hiểm vật chất ô tô điện",
+    "bao-hiem-doi-xe-doanh-nghiep": "bảo hiểm đội xe doanh nghiệp",
+    "bao-hiem-xnk": "bảo hiểm hàng hóa xuất nhập khẩu",
+    "bao-hiem-van-chuyen": "bảo hiểm hàng hóa vận chuyển nội địa",
+    "bao-hiem-buu-gui": "bảo hiểm bưu gửi",
+    "bao-hiem-than-tau-noi-dia": "bảo hiểm thân tàu thủy nội địa",
+    "bao-hiem-chay-no": "bảo hiểm cháy nổ bắt buộc",
+    "bao-hiem-chay-no-hkd": "bảo hiểm cháy nổ hộ kinh doanh",
+    "bao-hiem-chay-no-chung-cu": "bảo hiểm cháy nổ căn hộ chung cư",
+    "bao-hiem-chay-no-kho-hang": "bảo hiểm cháy nổ bắt buộc kho hàng",
+    "bao-hiem-chay-no-nha-xuong": "bảo hiểm cháy nổ bắt buộc nhà xưởng",
+    "bao-hiem-chay-no-toa-nha": "bảo hiểm cháy nổ bắt buộc tòa nhà",
+    "bao-hiem-hoa-hoan": "bảo hiểm hỏa hoạn và rủi ro đặc biệt",
+    "bao-hiem-moi-rui-ro": "bảo hiểm mọi rủi ro tài sản",
+    "bao-hiem-xay-dung": "bảo hiểm xây dựng và lắp đặt",
+    "bao-hiem-xay-dung-nha-dan-sinh": "bảo hiểm xây dựng nhà dân sinh",
+    "bao-hiem-tnc": "bảo hiểm trách nhiệm nghề nghiệp chung",
+    "bao-hiem-tncc": "bảo hiểm trách nhiệm công cộng",
+    "bao-hiem-tnn-kcb": "bảo hiểm trách nhiệm nghề nghiệp khám chữa bệnh",
+    "bao-hiem-tnn-ls": "bảo hiểm trách nhiệm nghề nghiệp luật sư, công chứng",
+    "bao-hiem-tnn-tvtk": "bảo hiểm trách nhiệm nghề nghiệp tư vấn thiết kế",
+    "bao-hiem-du-lich-noi-dia": "bảo hiểm du lịch trong nước",
+    "bao-hiem-du-lich-quoc-te": "bảo hiểm du lịch quốc tế",
+    "bao-hiem-suc-khoe": "bảo hiểm sức khỏe cá nhân và gia đình",
+    "bao-hiem-cham-soc-suc-khoe-dbvcare": "bảo hiểm chăm sóc sức khỏe DBVCare",
+    "bao-hiem-tai-nan": "bảo hiểm tai nạn con người 24/24",
+    "bao-hiem-benh-nhiet-doi": "bảo hiểm bệnh nhiệt đới",
+    "bao-hiem-doanh-nghiep-han-quoc": "bảo hiểm cho doanh nghiệp Hàn Quốc"
+  };
+  var TEN_SP = SAN_PHAM[location.pathname.toLowerCase().replace(/^\/+|\/+$/g, "").replace(/\.html$/, "")] || "";
+  var GREETING = TEN_SP
+    ? "Anh/chị cần em tư vấn gì thêm về sản phẩm " + TEN_SP + " ạ?"
+    : "Chào anh/chị! Anh/chị cần bảo hiểm cho gì ạ — xe, nhà/tài sản, hàng hóa hay sức khỏe? " +
+      "Cho em biết sơ qua (vd \"VinFast VF6 2025\"), em báo phí tham khảo ngay.";
 
   var SUGGESTS = [
     "Bảo hiểm vật chất ô tô gồm những gì?",
@@ -114,9 +166,10 @@
     "#dbvchat-head b{font-size:.92rem;display:block;line-height:1.3}",
     "#dbvchat-head span{font-size:.72rem;opacity:.85;display:flex;align-items:center;gap:5px}",
     "#dbvchat-head i{width:7px;height:7px;border-radius:var(--radius-circle,50%);background:#4ade80;display:inline-block}",
-    "#dbvchat-min{margin-left:auto;background:none;border:none;color:#fff;cursor:pointer;padding:4px;",
+    "#dbvchat-moi{margin-left:auto}",
+    "#dbvchat-min,#dbvchat-moi{background:none;border:none;color:#fff;cursor:pointer;padding:4px;",
       "border-radius:6px;line-height:0;opacity:.9}",
-    "#dbvchat-min:hover{background:rgba(255,255,255,.15)}",
+    "#dbvchat-min:hover,#dbvchat-moi:hover{background:rgba(255,255,255,.15)}",
 
     "#dbvchat-body{flex:1;overflow-y:auto;padding:14px;background:#f7faf8;",
       "display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}",
@@ -230,6 +283,9 @@
           '<img src="/mascot-chat.webp" alt="" width="34" height="34" aria-hidden="true">' +
         '</div>' +
         '<div><b>Trợ lý DBV247</b><span><i></i>Thường trả lời ngay</span></div>' +
+        '<button id="dbvchat-moi" type="button" aria-label="Bắt đầu cuộc chat mới" title="Bắt đầu cuộc chat mới">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+        '</button>' +
         '<button id="dbvchat-min" type="button" aria-label="Thu nhỏ khung chat">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 12h12"/></svg>' +
         '</button>' +
@@ -384,6 +440,18 @@
     body.appendChild(d);
     body.scrollTop = body.scrollHeight;
   }
+  function addTvv(ten, chu) {
+    var d = add("bot", chu), n = document.createElement("small");
+    n.className = "dbvc-tv";
+    n.textContent = "Tư vấn viên " + ten;
+    d.insertBefore(n, d.firstChild);
+  }
+  // Khung chat đang đóng (khách vừa sang trang khác) → báo ở bong bóng cạnh nút chat
+  function baoTin(ten) {
+    hello.childNodes[0].textContent = "Có tin nhắn mới";
+    hello.childNodes[1].nodeValue = "Tư vấn viên " + ten + " vừa nhắn anh/chị.";
+    hello.classList.add("show");
+  }
   function doiTruc(ten) {
     if (ten === trucTen) return;
     if (ten) ghiChu("Tư vấn viên " + ten + " đang trò chuyện cùng anh/chị.");
@@ -398,18 +466,17 @@
   function hoiTruc() {
     trucHen = null;
     if (document.hidden) { henTruc(); return; }
-    fetch(API_TRUC + "?sid=" + SID + "&tu=" + trucTu)
+    var sid = SID;
+    fetch(API_TRUC + "?sid=" + sid + "&tu=" + trucTu + (lanCuoi ? "&ngay=" + new Date(lanCuoi + 7 * 3600e3).toISOString().slice(0, 10) : ""))
       .then(function (r) { return r.json(); })
       .then(function (j) {
+        if (sid !== SID) return;      // khách vừa bấm "cuộc chat mới"
         if (j.nguoi) doiTruc(j.nguoi);
         (j.tin || []).forEach(function (m) {
           trucTu = Math.max(trucTu, m.t);
-          var d = add("bot", m.chu);
-          var n = document.createElement("small");
-          n.className = "dbvc-tv";
-          n.textContent = "Tư vấn viên " + m.ten;
-          d.insertBefore(n, d.firstChild);
-          history.push({ role: "bot", text: m.chu });
+          addTvv(m.ten, m.chu);
+          ghi({ role: "bot", text: m.chu, ten: m.ten });
+          if (!panel.classList.contains("show")) baoTin(m.ten);
         });
         if (!j.nguoi) doiTruc("");
       })
@@ -418,10 +485,47 @@
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && lanCuoi) henTruc(true); });
 
+  /* ── Nhớ cuộc chat ────────────────────────────────────────────────────── */
+
+  function ghi(m) { history.push(m); luuNho(); }
+  function luuNho() {
+    if (!lanCuoi && !leadSent) return;      // mới chào, khách chưa nói gì thì chưa lưu
+    if (!lanCuoi) lanCuoi = Date.now();
+    try {
+      localStorage.setItem(K_NHO, JSON.stringify({
+        sid: SID, t: lanCuoi, trucTu: trucTu, daCoSo: leadSent, duoiSo: duoiSo,
+        tin: history.slice(-60).map(function (m) {
+          return { role: m.role, ten: m.ten, text: m.role === "user" ? m.text.replace(RE_SDT_HET, "[số điện thoại]") : m.text };
+        }),
+      }));
+    } catch (e) {}                          // trình duyệt chặn lưu → chat vẫn chạy, chỉ là không nhớ
+  }
+  function napNho() {
+    var p = docNho();
+    SID = p ? p.sid : maMoi();
+    history = p ? p.tin : [];
+    leadSent = !!(p && p.daCoSo); duoiSo = (p && p.duoiSo) || "";
+    trucTu = (p && p.trucTu) || 0; lanCuoi = p ? p.t : 0;
+    trucTen = ""; leadAn = false;
+    body.innerHTML = ""; sug.innerHTML = "";
+    leadBox.classList.remove("show", "mo");
+    if (!p) {
+      ghi({ role: "bot", text: GREETING });
+      add("bot", GREETING);
+      showSuggests(SUGGESTS);
+      return;
+    }
+    history.forEach(function (m) { if (m.ten) addTvv(m.ten, m.text); else add(m.role, m.text); });
+    if (Date.now() - lanCuoi > QUAY_LAI_MS) ghiChu("Cuộc trò chuyện trước của anh/chị. Anh/chị cứ hỏi tiếp ạ.");
+  }
+  // Khách chat ở tab khác → tab này theo cùng, không ghi đè cuộc mới bằng bản cũ
+  window.addEventListener("storage", function (e) { if (e.key === K_NHO && !busy) napNho(); });
+
   /* ── Gửi câu hỏi ──────────────────────────────────────────────────────── */
 
   /* Khách gõ số điện thoại thẳng vào ô chat → gửi làm lead luôn, không cần ô riêng */
   var RE_SDT = /(?:\+?84|0)(?:[\s.\-]?\d){9}\b/;
+  var RE_SDT_HET = new RegExp(RE_SDT.source, "g");
   function laSoDienThoai(t) {
     var m = String(t).match(RE_SDT);
     return m ? m[0] : "";
@@ -431,10 +535,13 @@
     text = String(text || "").trim().slice(0, MAX_LEN);
     if (!text || busy) return;
 
-    var sdt = !leadSent && laSoDienThoai(text);
+    var quayLai = !!lanCuoi && Date.now() - lanCuoi > QUAY_LAI_MS;
+    var sdt = laSoDienThoai(text);
+    if (leadSent && sdt.slice(-3) === duoiSo) sdt = "";
     if (sdt) {
+      lanCuoi = Date.now();
       add("user", text);
-      history.push({ role: "user", text: text });
+      ghi({ role: "user", text: text });
       sug.innerHTML = "";
       guiSo(sdt, null);
       // Tin nhắn chỉ có số (± vài chữ như "sđt của tôi") thì không cần hỏi AI
@@ -449,8 +556,8 @@
     typing(true);
 
     lanCuoi = Date.now();
-    var payload = { message: text, history: history.slice(-10), page: location.pathname, sid: SID, daCoSo: leadSent };
-    if (!sdt) history.push({ role: "user", text: text });
+    var payload = { message: text, history: history.slice(-10), page: location.pathname, sid: SID, daCoSo: leadSent, quayLai: quayLai };
+    if (!sdt) ghi({ role: "user", text: text });
 
     fetch(API_CHAT, {
       method: "POST",
@@ -471,7 +578,7 @@
           return;
         }
         add("bot", res.j.reply);
-        history.push({ role: "bot", text: res.j.reply });
+        ghi({ role: "bot", text: res.j.reply });
         if (typeof res.j.luot === "number" && res.j.luot >= 0) nutDanhGia(res.j.luot);
 
         // Thanh xin số chỉ là 1 dòng mảnh. Hiện sau 2 lượt, hoặc khi bot vừa mời để lại số
@@ -557,11 +664,11 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok || res.j.error) throw new Error(res.j.error || "");
-        leadSent = true;
+        leadSent = true; duoiSo = phone.replace(/\D/g, "").slice(-3);
         leadBox.classList.remove("show", "mo");
         var cam = "Em đã nhận số của anh/chị. Tư vấn viên sẽ gọi lại trong giờ làm việc — trong lúc chờ, anh/chị cứ hỏi tiếp em nhé.";
         add("bot", cam);
-        history.push({ role: "bot", text: cam });
+        ghi({ role: "bot", text: cam });
         if (window.dataLayer) window.dataLayer.push({ event: "generate_lead", lead_source: "chatbot" });
       })
       .catch(function (e) {
@@ -628,17 +735,24 @@
       hideHello();
       if (!opened) {
         opened = true;
-        add("bot", GREETING);
-        history.push({ role: "bot", text: GREETING });
-        showSuggests(SUGGESTS);
+        // khách quay lại sau vài giờ, vài ngày: lấy tin tư vấn viên nhắn lúc khách đã rời trang
+        if (lanCuoi) hoiTruc();
         if (window.dataLayer) window.dataLayer.push({ event: "chatbot_open" });
       }
+      body.scrollTop = body.scrollHeight;      // tin cũ được dựng lúc khung còn ẩn
       setTimeout(function () { input.focus(); }, 120);
     }
   }
 
   btn.onclick = function () { toggle(); };
   $("dbvchat-min").onclick = function () { toggle(false); };
+  $("dbvchat-moi").onclick = function () {
+    if (busy || !lanCuoi) return;
+    if (!confirm("Bắt đầu cuộc chat mới? Tin nhắn cũ sẽ không còn hiện trên máy này.")) return;
+    try { localStorage.removeItem(K_NHO); } catch (e) {}
+    napNho();
+    input.focus();
+  };
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && panel.classList.contains("show")) toggle(false);
@@ -676,6 +790,8 @@
       if (lan < 40) setTimeout(function () { thu(lan + 1); }, 250);
     })(0);
   }
+  napNho();
+  if (lanCuoi) henTruc(true);      // vừa sang trang khác giữa cuộc chat → nhận tiếp tin tư vấn viên
   window.dbvChat = { open: function () { toggle(true); }, ask: hoiTuNgoai, close: function () { toggle(false); } };
   // Câu khách bấm trên banner trước khi tệp này kịp tải
   if (window.__dbvChatCho && window.__dbvChatCho.length) {

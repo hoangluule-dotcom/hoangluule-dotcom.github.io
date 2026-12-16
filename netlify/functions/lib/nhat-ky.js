@@ -5,9 +5,11 @@
 
    Khoá: "phien/<ngày VN>/<mã phiên>" → { sid, ngay, page, lead, luot:[{t,q,a,nhom,cc,kb,vote}] }
    Một phiên chỉ do một trình duyệt ghi tuần tự nên không tranh ghi.
+   Khách quay lại trong 7 ngày (trình duyệt giữ mã phiên) → cả cuộc được DỜI sang ngày hôm nay
+   (phienHomNay), nên một khách chỉ có một cuộc và luôn nằm ở ngày chat gần nhất.
 
    Bảo vệ dữ liệu cá nhân (NĐ 13/2023): trước khi lưu, mọi dãy số dài từ 8 chữ số
-   (SĐT, CCCD, số tài khoản, biển số dạng số) đều bị che. Tự xoá sau 90 ngày.
+   (SĐT, CCCD, số tài khoản, biển số dạng số) đều bị che. Tự xoá sau 90 ngày kể từ ngày chat gần nhất.
    Ghi lỗi không bao giờ làm hỏng câu trả lời cho khách.
 */
 'use strict';
@@ -44,13 +46,38 @@ const sidHopLe = (sid) => /^[a-z0-9]{8,32}$/i.test(String(sid || ''));
 /* Dấu hiệu bot không trả lời được — để báo cáo tuần gom lại */
 const KHONG_BIET = /(chưa có thông tin|không có thông tin|chưa có dữ liệu|em chưa nắm|chưa thể trả lời|không thể trả lời|ngoài phạm vi)/i;
 
+const NHO_NGAY = 7;      // khách quay lại trong 7 ngày → nối tiếp cuộc cũ (khớp NHO_MS ở assets/dbv-chatbot.js)
+const DAI_NGAY = 30;     // cuộc đã kéo dài quá 30 ngày → mở cuộc mới, để dữ liệu cũ còn tới hạn xoá
+const TOI_DA_LUOT = 200;
+
+/* Phiên của hôm nay; nếu cuộc chat nằm ở ngày trước thì dời cả phien/, truc/, goiy/ sang hôm nay.
+   Chép xong mới xoá bản cũ: lỗi giữa chừng thì thừa bản chứ không mất.
+   shortcut: cán bộ gửi tin đúng lúc đang dời (câu đầu của ngày mới) có thể bị sót tin; gặp thật thì ghi có kiểm etag */
+async function phienHomNay(k, sid) {
+  const nay = ngayVN(), doc = (tien, ng) => k.get(tien + ng + '/' + sid, { type: 'json' });
+  const co = await doc('phien/', nay);
+  if (co) return co;
+  const ngay = Array.from({ length: NHO_NGAY }, (_, i) => ngayVN(Date.now() - (i + 1) * 864e5));
+  const cu = await Promise.all(ngay.map((ng) => doc('phien/', ng)));
+  const i = cu.findIndex(Boolean);
+  if (i < 0) return null;
+  const p = cu[i], dau = (p.luot[0] || {}).t || Date.now();
+  if (Date.now() - dau > DAI_NGAY * 864e5) return null;
+  p.ngay = nay;
+  const chuyen = [['phien/', p]];
+  for (const tien of ['truc/', 'goiy/']) { const v = await doc(tien, ngay[i]); if (v) chuyen.push([tien, v]); }
+  for (const [tien, v] of chuyen) await k.setJSON(tien + nay + '/' + sid, v);
+  for (const [tien] of chuyen) await k.delete(tien + ngay[i] + '/' + sid).catch((e) => console.error('nhat-ky doi ngay:', e.message));
+  return p;
+}
+
 async function ghiLuot(o) {
   if (!sidHopLe(o.sid)) return -1;
   const k = kho(); if (!k) return -1;
   try {
     const key = 'phien/' + ngayVN() + '/' + o.sid;
-    const p = (await k.get(key, { type: 'json' })) || { sid: o.sid, ngay: ngayVN(), page: che(o.page, 200), luot: [] };
-    if (p.luot.length >= 60) return -1;
+    const p = (await phienHomNay(k, o.sid)) || { sid: o.sid, ngay: ngayVN(), page: che(o.page, 200), luot: [] };
+    if (p.luot.length >= TOI_DA_LUOT) return -1;
     p.luot.push({
       t: Date.now(), q: che(o.q, 600), a: che(o.a, 1500), nhom: o.nhom || '',
       cc: (o.congCu || []).slice(0, 5), kb: KHONG_BIET.test(o.a || '') ? 1 : 0,
@@ -64,18 +91,12 @@ async function ghiLuot(o) {
 async function capNhatPhien(sid, ham) {
   if (!sidHopLe(sid)) return false;
   const k = kho(); if (!k) return false;
-  // phiên có thể bắt đầu hôm qua (chat qua nửa đêm): thử hôm nay rồi hôm qua
-  for (const ng of [ngayVN(), ngayVN(Date.now() - 864e5)]) {
-    const key = 'phien/' + ng + '/' + sid;
-    try {
-      const p = await k.get(key, { type: 'json' });
-      if (!p) continue;
-      if (ham(p) === false) return false;
-      await k.setJSON(key, p);
-      return true;
-    } catch (e) { console.error('nhat-ky cap nhat:', e.message); return false; }
-  }
-  return false;
+  try {
+    const p = await phienHomNay(k, sid);
+    if (!p || ham(p) === false) return false;
+    await k.setJSON('phien/' + ngayVN() + '/' + sid, p);
+    return true;
+  } catch (e) { console.error('nhat-ky cap nhat:', e.message); return false; }
 }
 
 const danhGia = (sid, i, vote, lyDo) => capNhatPhien(sid, (p) => {
@@ -83,9 +104,10 @@ const danhGia = (sid, i, vote, lyDo) => capNhatPhien(sid, (p) => {
   l.vote = vote > 0 ? 1 : -1;
   if (lyDo) l.lyDo = che(lyDo, 300);
 });
-const danhDauLead = (sid) => capNhatPhien(sid, (p) => { p.lead = 1; });
+const danhDauLead = (sid) => capNhatPhien(sid, (p) => { p.lead = Date.now(); });
 
-/* Đọc các phiên trong n ngày gần nhất */
+/* Đọc các phiên trong n ngày gần nhất. Cuộc được dời ngày có cả câu cũ → bỏ câu và lượt để số
+   trước kỳ, kẻo báo cáo tuần sau đếm lại của tuần trước (lead = 1 là bản ghi cũ, chưa có giờ). */
 async function docPhien(soNgay) {
   const k = kho(); if (!k) return [];
   const out = [];
@@ -97,6 +119,8 @@ async function docPhien(soNgay) {
       lo.forEach((p) => p && out.push(p));
     }
   }
+  const dau = Date.parse(ngayVN(Date.now() - (soNgay - 1) * 864e5) + 'T00:00:00+07:00');
+  out.forEach((p) => { p.luot = p.luot.filter((l) => l.t >= dau); if (p.lead > 1 && p.lead < dau) p.lead = 0; });
   return out;
 }
 
@@ -118,10 +142,10 @@ async function donCu(giuNgay) {
 const HET_PHUT = 15;   // cán bộ im quá 15 phút → bot tự trả lời lại, khách không bị bỏ rơi
 
 const ngayHopLe = (ng) => /^\d{4}-\d{2}-\d{2}$/.test(String(ng || ''));
-/* Tìm theo ngày được chỉ định (xem lịch sử), không có thì hôm nay rồi hôm qua */
+/* Tìm theo ngày được chỉ định trước (cuộc có thể vừa được dời sang hôm nay), rồi hôm nay, hôm qua */
 async function timKhoa(tien, sid, ngay) {
   const k = kho(); if (!k || !sidHopLe(sid)) return null;
-  for (const ng of ngayHopLe(ngay) ? [ngay] : [ngayVN(), ngayVN(Date.now() - 864e5)]) {
+  for (const ng of new Set([...(ngayHopLe(ngay) ? [ngay] : []), ngayVN(), ngayVN(Date.now() - 864e5)])) {
     const v = await k.get(tien + ng + '/' + sid, { type: 'json' });
     if (v) return { ngay: ng, v };
   }
@@ -155,5 +179,5 @@ async function suaGoiY(sid, ngayPhien, ham) {
   return v;
 }
 
-module.exports = { ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe,
+module.exports = { TOI_DA_LUOT, ghiLuot, danhGia, danhDauLead, docPhien, donCu, ngayVN, che, sidHopLe,
   kho, docMotPhien, docTruc, dangTruc, suaTruc, HET_PHUT, docGoiY, suaGoiY, ngayHopLe };

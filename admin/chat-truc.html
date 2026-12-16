@@ -198,9 +198,12 @@ function veThu(cuon){
     m.sort(function(a,b){ return a.t-b.t; });
     var thu = $('thu');
     DUOI = thu.scrollHeight - thu.scrollTop - thu.clientHeight < 60;
+    var ngTruoc = new Date().toDateString();   // khách quay lại: ghi rõ đoạn nào của ngày nào
     thu.innerHTML = m.map(function(x){
-      return x.lop==='he' ? '<div class="he">'+esc(x.chu)+'</div>'
-        : '<div class="tn '+x.lop+'"><small>'+esc(x.ten)+' · '+gio(x.t)+'</small>'+esc(x.chu)+'</div>';
+      var d = new Date(x.t), moc = d.toDateString()!==ngTruoc ? '<div class="he">Ngày '+d.getDate()+'/'+(d.getMonth()+1)+'</div>' : '';
+      ngTruoc = d.toDateString();
+      return moc + (x.lop==='he' ? '<div class="he">'+esc(x.chu)+'</div>'
+        : '<div class="tn '+x.lop+'"><small>'+esc(x.ten)+' · '+gio(x.t)+'</small>'+esc(x.chu)+'</div>');
     }).join('') || '<div class="he">Chưa có tin nhắn</div>';
     if(cuon || DUOI) thu.scrollTop = thu.scrollHeight;
     TRUC = j.truc;

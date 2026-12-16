@@ -3,7 +3,7 @@
    /.netlify/functions/chat-truc
 
    Khung chat của khách (công khai — mã phiên 16 ký tự ngẫu nhiên là "chìa"):
-     GET  ?sid=&tu=<ms>                → { nguoi: tên cán bộ | null, tin:[{t,ten,chu}] mới hơn tu }
+     GET  ?sid=&tu=<ms>[&ngay=]        → { nguoi: tên cán bộ | null, tin:[{t,ten,chu}] mới hơn tu }
 
    Cổng quản trị (header x-dashboard-key, mọi tài khoản):
      GET  ?viec=ds[&ngay=YYYY-MM-DD]   → các phiên chat trong ngày (mặc định hôm nay), mới nhất trên
@@ -86,7 +86,7 @@ exports.handler = async function (event) {
   if (!q.viec) {
     if (event.httpMethod !== 'GET' || !NK.sidHopLe(q.sid)) return json(400, { error: 'Thiếu mã phiên' });
     const tu = Number(q.tu) || 0;
-    const tr = await NK.docTruc(q.sid).catch(() => null);
+    const tr = await NK.docTruc(q.sid, q.ngay).catch(() => null);
     const v = tr && tr.v;
     const ng = NK.dangTruc(v);
     return json(200, {
@@ -157,7 +157,8 @@ exports.handler = async function (event) {
       if (!NK.ngayHopLe(q.ngay)) return json(400, { error: 'Thiếu ngày' });
       const k = NK.kho(); if (!k) return json(503, { error: 'Kho nhật ký chưa sẵn sàng' });
       const [ph, tr] = await Promise.all([docHet(k, 'phien/' + q.ngay + '/'), docHet(k, 'truc/' + q.ngay + '/')]);
-      const gioVN = (t) => new Date(t + 7 * 3600e3).toISOString().slice(11, 16);
+      const gioVN = (t) => { const s = new Date(t + 7 * 3600e3).toISOString(), ng = s.slice(0, 10);   // câu của ngày trước thì ghi kèm ngày
+        return (ng === q.ngay ? '' : ng.slice(8) + '/' + ng.slice(5, 7) + ' ') + s.slice(11, 16); };
       const NHAN = { khach: 'Khách', bot: 'Bot (Gemini)' };
       const ds = Object.values(ph).map((p) => ({ p, hoi: gopHoiThoai(p, tr[p.sid]) }))
         .filter((x) => x.hoi.length).sort((a, b) => a.hoi[0].t - b.hoi[0].t);

@@ -98,6 +98,7 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
     "== XIN SỐ ĐIỆN THOẠI: TƯ VẤN TỐT ĐỂ KHÁCH TIN TƯỞNG ĐỂ LẠI SỐ (anh Hoàng 10/12/2026) ==",
     "- Mục tiêu cuộc trò chuyện: tư vấn ban đầu đúng nhu cầu, khai thác đủ thông tin, để khách tin tưởng để lại số cho tư vấn viên liên hệ.",
     "- Mời để số MỘT lần, chỉ khi đủ cả ba: (1) đã xác định được sản phẩm khách cần; (2) đã tư vấn có giá trị ít nhất một lượt — KHÔNG mời ở câu trả lời đầu tiên; (3) có lý do cụ thể có lợi cho khách: cần báo phí chính thức hoặc thiết kế gói theo thông tin riêng (tuổi từng người, giá trị xe, tài sản…), sản phẩm cần thẩm định, câu hỏi cần xem hồ sơ, hoặc khách muốn mua.",
+    "- NGOẠI LỆ: khách hỏi tra cứu bảo hiểm đã mua (còn hạn không, mất giấy, kiểm tra đơn) → xin biển số xe và số điện thoại NGAY ở câu trả lời đầu tiên để chuyên viên tra cứu và liên hệ lại (sổ tay mục 4.2). Không tự khẳng định khách có hay không có bảo hiểm.",
     "- Lời mời nói rõ tư vấn viên sẽ giúp khách điều gì, liên hệ qua điện thoại hoặc Zalo, và không bắt buộc. Cách nói theo mục \"Mời để lại số\" của sổ tay giao tiếp.",
     "- Dấu hiệu khách đã đồng ý mua: nói \"ok/được, làm cho anh\", \"lấy gói này\", \"đặt mua\", \"mua luôn\", hỏi cách thanh toán/chuyển khoản, hoặc tự gửi thông tin xe để làm đơn.",
     daCoSo
@@ -123,11 +124,11 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
 /* Khách vừa gửi câu đầu tiên → báo nhóm Zalo + Telegram vận hành để cán bộ vào theo dõi (anh Hoàng 10/12/2026).
    Chạy song song với Gemini, tối đa 4 giây, lỗi thì bỏ qua — không bao giờ làm chậm hay hỏng câu trả lời cho khách.
    Thông tin đăng nhập KHÔNG viết trong code: muốn kèm thì đặt biến môi trường CHAT_TRUC_GHI_CHU trên Netlify. */
-function baoKhachMoi(page, cau) {
+function baoKhachMoi(page, cau, quayLai) {
   const web = process.env.URL || "https://dbv247.com.vn";
-  const text = "💬 Khách mới đang chat trên website\n" +
+  const text = (quayLai ? "💬 Khách cũ quay lại chat trên website\n" : "💬 Khách mới đang chat trên website\n") +
     "Trang: " + (page || "/") + "\n" +
-    "Câu đầu: " + che(cau, 200).replace(/[*_`]/g, "").replace(/\[/g, "(").replace(/\]/g, ")") + "\n" +
+    (quayLai ? "Vừa hỏi: " : "Câu đầu: ") + che(cau, 200).replace(/[*_`]/g, "").replace(/\[/g, "(").replace(/\]/g, ")") + "\n" +
     "Theo dõi / vào chat: " + web + "/quan-tri#chat-truc" +
     (process.env.CHAT_TRUC_GHI_CHU ? "\n" + process.env.CHAT_TRUC_GHI_CHU : "");
   return Promise.race([guiTin(text), new Promise((ok) => setTimeout(ok, 4000))])
@@ -409,7 +410,9 @@ exports.handler = async function (event) {
     });
   }
 
-  const baoMoi = history.some((m) => m.role !== "bot") ? null : baoKhachMoi(page, question);
+  // quayLai: khách mở lại cuộc chat cũ sau hơn 1 giờ (assets/dbv-chatbot.js) — vẫn báo, kẻo sót khách
+  const quayLai = payload.quayLai === true;
+  const baoMoi = history.some((m) => m.role !== "bot") && !quayLai ? null : baoKhachMoi(page, question, quayLai);
 
   try {
     // Nhận diện nhóm sản phẩm từ lời khách (không lấy lời bot, kẻo bot tự dắt sai)

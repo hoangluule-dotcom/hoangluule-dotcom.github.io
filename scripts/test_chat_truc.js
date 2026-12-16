@@ -68,5 +68,21 @@ const g = async (viec, q, body) => { const r = await T({ httpMethod: body ? 'POS
   assert.strictEqual(r.statusCode, 200); assert.match(r.body, /\*\*Khách\*\*/); assert.match(r.body, /\*\*Bot \(Gemini\)\*\*/); assert.match(r.body, /\*\*Tư vấn viên Chị Lan\*\*/);
   r = await T({ httpMethod: 'GET', headers: H, queryStringParameters: { viec: 'xuat', ngay: 'sai' } }); assert.strictEqual(r.statusCode, 400);
   assert.strictEqual(await NK.donCu(90), 0);
-  console.log('Chat trực tuyến + Claude gợi ý + lịch sử: 40 kiểm tra đạt');
+  // ── Khách quay lại ngày khác → nối tiếp cuộc cũ, dời sang hôm nay ──
+  const kho = gia.getStore('dbv247-chat-log'), NGAY = 864e5, lui = (n) => NK.ngayVN(Date.now() - n * NGAY);
+  const gieo = async (s, n, them) => { await kho.setJSON('phien/' + lui(n) + '/' + s, Object.assign({ sid: s, ngay: lui(n), page: '/cu', lead: 0, luot: [{ t: Date.now() - n * NGAY, q: 'Câu cũ', a: 'Đáp cũ' }] }, them)); };
+  const s3 = 'quaylai300000000';
+  await gieo(s3, 3, { lead: Date.now() - 3 * NGAY });
+  await kho.setJSON('truc/' + lui(3) + '/' + s3, { sid: s3, nguoi: null, tin: [{ t: Date.now() - 3 * NGAY + 9, ten: 'Chị Lan', chu: 'Em gửi báo giá ạ' }] });
+  [c, j] = await g('', { sid: s3, tu: '0', ngay: lui(3) }); assert.strictEqual(j.tin.length, 1);                // tin nhắn lúc khách đã rời trang vẫn lấy được
+  assert.strictEqual(await NK.ghiLuot({ sid: s3, page: '/moi', q: 'Câu mới', a: 'Đáp mới' }), 1);             // câu thứ hai của CÙNG cuộc
+  assert.strictEqual(await kho.get('phien/' + lui(3) + '/' + s3), null); assert.strictEqual(await kho.get('truc/' + lui(3) + '/' + s3), null);
+  [c, j] = await g('ds'); let d3 = j.ds.filter((x) => x.sid === s3); assert.strictEqual(d3.length, 1); assert.strictEqual(d3[0].soLuot, 2); assert.ok(d3[0].lead && d3[0].coCanBo);
+  [c, j] = await g('xem', { sid: s3, ngay: lui(3) }); assert.strictEqual(c, 200); assert.strictEqual(j.tin.length, 1);   // đang mở ngày cũ vẫn xem được
+  let bc = (await NK.docPhien(1)).find((p) => p.sid === s3); assert.strictEqual(bc.luot.length, 1); assert.strictEqual(bc.lead, 0); // báo cáo không đếm lại câu cũ
+  const s8 = 'quaylai800000000'; await gieo(s8, 8); assert.strictEqual(await NK.ghiLuot({ sid: s8, q: 'x', a: 'y' }), 0);       // quá 7 ngày → cuộc mới
+  const s31 = 'quaylai310000000'; await gieo(s31, 1, { luot: [{ t: Date.now() - 31 * NGAY, q: 'rất cũ', a: '' }] });
+  assert.strictEqual(await NK.ghiLuot({ sid: s31, q: 'x', a: 'y' }), 0); assert.ok(await kho.get('phien/' + lui(1) + '/' + s31));  // kéo dài quá 30 ngày → cuộc mới, bản cũ còn nguyên
+  const s2 = 'quaylai200000000'; await gieo(s2, 2); assert.ok(await NK.danhDauLead(s2)); assert.ok((await NK.docMotPhien(s2)).v.lead > 1); // quay lại chỉ để số
+  console.log('Chat trực tuyến + Claude gợi ý + lịch sử + khách quay lại: đạt hết');
 })().catch((e) => { console.error('LỖI', e); process.exit(1); });
