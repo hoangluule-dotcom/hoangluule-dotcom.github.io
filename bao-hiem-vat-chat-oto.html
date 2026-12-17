@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-53NZ4XR4');</script>
 <!-- End Google Tag Manager -->
 <title>Bảo hiểm vật chất ô tô DBV — Phí từ 1,1%/năm, 1.500 gara liên kết</title>
-<meta name="description" content="Bảo hiểm vật chất ô tô DBV: phí từ 1,1%/năm (xe đời dưới 3 năm, đủ 3 quyền lợi bổ sung, đã gồm VAT), 1.500 gara liên kết toàn quốc, tổng đài bồi thường 24/7. Báo phí miễn phí 0869 656 561."/>
+<meta name="description" content="Bảo hiểm vật chất ô tô DBV: phí từ 1,1% đến 2,25%/năm (xe đời dưới 3 năm, đủ 3 quyền lợi bổ sung, đã gồm VAT), 1.500 gara liên kết toàn quốc, tổng đài bồi thường 24/7. Báo phí miễn phí 0869 656 561."/>
 <meta name="keywords" content="bảo hiểm vật chất ô tô, bảo hiểm thân vỏ ô tô, phí bảo hiểm vật chất ô tô, bảo hiểm vật chất xe DBV, bảo hiểm thân vỏ xe giá bao nhiêu, bảo hiểm ô tô DBV">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="geo.region" content="VN-HN">
@@ -25,551 +25,386 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/assets/tokens.css?v=20261216">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --sh:0 4px 24px rgba(0,0,0,.08);--sh2:0 8px 40px rgba(0,0,0,.13);
-}
 html{overflow-x:clip;scroll-behavior:smooth}
-body{font-family:'Bai Jamjuree',sans-serif;color:var(--tx);background:var(--white);line-height:1.6;overflow-x:clip}
+body{font-family:var(--font);color:var(--c-text);background:var(--c-bg);line-height:1.6;overflow-x:clip}
+img{max-width:100%}
 
-/* HEADER */
+/* ══ Bố cục ev- dùng chung với trang bao-hiem-oto-dien.html (17/12/2026); tiền tố ev- để không đụng header/footer ══ */
+.ev{font-size:16px}
+.ev [id]{scroll-margin-top:84px}
+.ev-wrap{max-width:var(--container-page);margin:0 auto;padding:0 var(--gutter)}
+.ev-sec{padding:var(--space-7) 0}
+.ev-sec-alt{background:var(--c-bg-muted)}
+.ev-head{margin-bottom:var(--space-5)}
+.ev h2,.ev-h2{font-size:24px;font-weight:800;color:var(--c-heading);line-height:1.3;text-wrap:balance}
+.ev-head p,.ev-sub{color:var(--c-text-muted);font-size:15px;margin-top:4px;text-wrap:pretty}
+.ev h3{font-size:16px;font-weight:700;color:var(--c-heading);line-height:1.35}
+.ev p,.ev li{text-wrap:pretty}
+.ev svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ev span.nw{white-space:nowrap;display:inline!important}
+.ev :where(a){color:var(--c-brand)}
 
+/* Nút */
+.ev-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--radius-control);font-family:inherit;font-size:15px;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s;text-align:center}
+.ev-btn svg.i{width:18px;height:18px}
+.ev-btn-or{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;box-shadow:0 4px 14px rgba(0,133,74,.28)}
+.ev-btn-or:hover{background:var(--c-accent-hover)}
+.ev-btn-ol{background:#fff;color:var(--c-brand);border-color:var(--c-brand)}
+.ev-btn-ol:hover{background:var(--c-mint)}
+.ev-btn-block{width:100%}
+.ev-btn:focus-visible,.ev-seg button:focus-visible,.ev summary:focus-visible,.ev-tabs button:focus-visible{outline:3px solid rgba(0,133,74,.35);outline-offset:2px}
+.ev-btn img{width:22px;height:22px;border-radius:6px}
+.ev-btn:disabled{opacity:.7;cursor:wait}
 
+/* Ảnh: khi chưa có file, khung hiện nền mint + icon thay vì ảnh vỡ */
+.ev-img{position:relative;overflow:hidden;background:var(--grad-mint);display:block}
+.ev-img img{display:block;width:100%;height:100%;object-fit:cover}
+.ev-img .ev-img-ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--c-brand);opacity:.55}
+.ev-img .ev-img-ph svg{width:44px;height:44px}
+.ev-img.noimg .ev-img-ph{display:flex}
 
+/* ══ HERO ══ */
+.ev-hero{background:linear-gradient(135deg,var(--c-mint) 0%,#fff 55%,var(--c-mint-2) 100%);padding:var(--space-6) 0 var(--space-6)}
+.ev-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--space-6);align-items:center;grid-template-areas:"txt img" "btn img" "chip img"}
+.ev-hero-txt{grid-area:txt;align-self:end}
+.ev-hero-btns{grid-area:btn;display:flex;flex-wrap:wrap;gap:12px}
+.ev-hero-chips{grid-area:chip;align-self:start}
+.ev-hero-img{grid-area:img;border-radius:var(--radius-panel);aspect-ratio:2.1/1;box-shadow:var(--shadow-card-hover)}
+.ev-eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-brand);margin-bottom:8px}
+.ev-h1{font-size:38px;font-weight:800;color:var(--c-heading);line-height:1.25;letter-spacing:-.3px;margin-bottom:12px;text-wrap:balance}
+.ev-hero-sub{font-size:16px;color:var(--c-text-muted);max-width:520px}
+.ev-hero-sub strong{color:var(--c-text);font-weight:600}
+.ev-hero-chips{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.ev-hero-chips li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-control);padding:8px 10px;font-size:13px;font-weight:600;color:var(--c-heading);line-height:1.3;box-shadow:var(--shadow-card)}
+.ev-hero-chips li .ic{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--radius-sm);background:var(--c-green-soft);color:var(--c-brand);flex-shrink:0}
+.ev-hero-chips li .ic svg.i{width:17px;height:17px}
+.ev-hero-chips small{display:block;font-size:11px;font-weight:700;color:var(--c-text-muted)}
 
+/* Thanh mục trang */
+.ev-subnav{background:#fff;border-bottom:1px solid var(--c-border)}
+.ev-subnav .ev-wrap{display:flex;justify-content:center;gap:var(--space-2)}
+.ev-subnav a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;font-size:14px;font-weight:600;color:var(--c-text-muted);text-decoration:none;border-bottom:2px solid transparent}
+.ev-subnav a svg.i{width:17px;height:17px;color:var(--c-brand)}
+.ev-subnav a:hover{color:var(--c-brand);border-bottom-color:var(--c-brand)}
 
+/* Thẻ chung */
+.ev-card{background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 
+/* ══ TÍNH PHÍ ══ */
+.ev-calc{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--space-5);align-items:stretch}
+.ev-calc-in{padding:var(--space-5)}
+.ev-field{margin-bottom:var(--space-4)}
+.ev-field>label,.ev-lbl{display:block;font-size:14px;font-weight:600;color:var(--c-text);margin-bottom:8px}
+.ev-row{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px}
+.ev-row .ev-lbl{margin:0}
+.ev-range{display:flex;align-items:flex-start;gap:16px}
+.ev-range-track{flex:1;padding-top:8px}
+.ev-range-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--c-text-muted);margin-top:2px}
+.ev-num{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--c-text-muted)}
+.ev input[type=number],.ev input[type=text],.ev input[type=tel],.ev input[type=date],.ev select{font-family:inherit;font-size:16px;color:var(--c-text);background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-control);min-height:46px;padding:10px 12px;width:100%;outline:none}
+.ev input:focus,.ev select:focus{border-color:var(--c-brand);box-shadow:0 0 0 3px rgba(0,133,74,.12)}
+.ev input.invalid{border-color:#c2410c;box-shadow:0 0 0 3px rgba(194,65,12,.12)}
+.ev-num input{width:96px;text-align:right;font-weight:700}
+.ev input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;accent-color:var(--c-brand)}
+.ev input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c-brand) var(--fill,50%),var(--c-border) var(--fill,50%))}
+.ev input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--c-brand);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
+.ev input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--c-border)}
+.ev input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--c-brand)}
+.ev input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--c-brand)}
+.ev-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ev-seg.ev-seg-2{grid-template-columns:repeat(2,1fr)}
+.ev-seg button{position:relative;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--c-border);background:#fff;border-radius:var(--radius-control);font-family:inherit;font-size:14px;font-weight:600;color:var(--c-text-muted);cursor:pointer;text-align:left;line-height:1.3}
+.ev-seg button::before{content:"";flex-shrink:0;width:16px;height:16px;border-radius:50%;border:1.5px solid #A0AEC0;background:#fff}
+.ev-seg button[aria-checked=true]{border-color:var(--c-brand);background:var(--c-mint);color:var(--c-heading)}
+.ev-seg button[aria-checked=true]::before{border:5px solid var(--c-brand)}
+.ev-seg.ev-seg-4{grid-template-columns:repeat(4,1fr)}
+.ev-chk.dis{opacity:.5;cursor:not-allowed;text-decoration:line-through}
+.ev-hero .ev-fine{margin-top:var(--space-4);font-size:12px}
+.ev-fee-ul{padding-left:18px;display:grid;gap:6px;font-size:13px;color:var(--c-text-muted)}
+.ev-more{border:1px solid var(--c-border);border-radius:var(--radius-control);background:var(--c-bg-muted);margin-bottom:var(--space-3)}
+.ev-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--c-heading);cursor:pointer;list-style:none}
+.ev-more summary::-webkit-details-marker{display:none}
+.ev-more summary small{font-weight:400;color:var(--c-text-muted)}
+.ev-more summary svg.i{transition:transform .2s;color:var(--c-brand)}
+.ev-more[open] summary svg.i{transform:rotate(180deg)}
+.ev-more-in{padding:0 14px 14px}
+.ev-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev-more-grid .ev-field{margin:0}
+.ev-more-grid label{font-size:13px;font-weight:600;color:var(--c-text-muted);display:block;margin-bottom:6px}
+.ev-hint{font-size:13px;color:var(--c-text-muted);margin-top:10px}
+.ev-hint b{color:var(--c-heading)}
+.ev-cond{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--c-text-muted)}
+.ev-cond svg.i{width:16px;height:16px;color:var(--c-brand);margin-top:2px}
+.ev-calc-res{padding:var(--space-5);display:flex;flex-direction:column}
+.ev-calc-res>div{display:flex;flex-direction:column;flex:1}
+.ev-calc-res [hidden]{display:none!important}
+.ev-res-lbl{font-size:14px;color:var(--c-text-muted);font-weight:600}
+.ev-res-big{font-size:40px;font-weight:800;color:var(--c-heading);line-height:1.15;margin:6px 0 2px;letter-spacing:-.5px}
+.ev-res-big.sm{font-size:24px}
+.ev-res-vat{font-size:13px;color:var(--c-text-muted)}
+.ev-codes{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.ev-codes li,.ev-code{display:inline-block;font-size:12px;font-weight:700;color:var(--c-brand);background:var(--c-green-soft);border:1px solid rgba(0,133,74,.18);border-radius:var(--radius-sm);padding:3px 8px;line-height:1.4}
+.ev-res-note{font-size:13px;color:var(--c-text-muted);margin:4px 0 0}
+.ev-calc-res .ev-btn{margin-top:auto}
+.ev-calc-res #k-result .ev-btn{margin-top:16px}
+.ev-res-disc{font-size:12px;color:var(--c-text-muted);margin-top:8px}
+.ev-res-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ev-res-alt{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;background:var(--c-mint);border-radius:var(--radius-control);text-decoration:none;font-size:13px;color:var(--c-text-muted);line-height:1.4}
+.ev-res-alt .ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c-brand);flex-shrink:0}
+.ev-res-alt b{display:block;color:var(--c-brand);font-size:14px}
 
-/* USP BAR */
-.usp-bar{background:linear-gradient(90deg,#edf7f1,#f0faf4);border-bottom:1px solid rgba(0,133,74,.15);padding:12px 0}
-.usp-inner{max-width:var(--container-page);margin:0 auto;padding:0 24px;display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
-.usp-item{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--c-heading)}
-.usp-dot{width:6px;height:6px;border-radius:var(--radius-circle);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));flex-shrink:0}
+/* ══ RỦI RO ĐẶC THÙ ══ */
+.ev-risk{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5)}
+.ev-risk-card{overflow:hidden;display:flex;flex-direction:column}
+.ev-risk-card .ev-img{aspect-ratio:2/1;border-radius:0}
+.ev-risk-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev-risk-body p{font-size:14px;color:var(--c-text-muted);line-height:1.5}
+.ev-risk-body .ev-codes{margin:auto 0 0;padding-top:6px}
+.ev-fine{font-size:13px;color:var(--c-text-muted);margin-top:var(--space-4)}
 
-/* HERO */
-.hero{background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 50%,#fafffe 100%);min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;opacity:.07}
-.hero-inner{max-width:var(--container-page);margin:0 auto;padding:64px 24px 56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;position:relative;z-index:1;width:100%}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--gl);border:1px solid rgba(0,133,74,.25);color:var(--g);font-size:12px;font-weight:600;padding:6px 14px;border-radius:var(--radius-sm);margin-bottom:20px;letter-spacing:.5px}
-.hero-h1{font-size: clamp(28px,1.23vw + 23.2px,38px);font-weight:800;color:var(--c-heading);line-height:1.18;margin-bottom:20px;letter-spacing:-.5px}
-.hero-h1 em{color:var(--gold);font-style:normal}
-.hero-sub{color:var(--tm);font-size:15px;line-height:1.8;margin-bottom:28px}
-.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
-.hero-stat{padding-right:24px;border-right:1px solid var(--bd)}
-.hero-stat:last-child{border-right:none}
-.hero-stat-num{font-size:1.8rem;font-weight:800;color:var(--g);line-height:1}
-.hero-stat-lbl{font-size:11px;color:var(--tm);margin-top:3px}
-.form-card{background:#fff;border-radius:var(--radius-card);padding:32px;box-shadow: var(--shadow-card-hover)}
-.form-card-title{font-size:1.1rem;font-weight:800;color:var(--c-heading);margin-bottom:4px}
-.form-card-sub{font-size:13px;color:var(--tm);margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
-.fg{margin-bottom:14px}
-.fg label{display:block;font-size:12px;font-weight:600;color:var(--tx);margin-bottom:5px;letter-spacing:.3px}
-.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:var(--radius-control);font-family:'Bai Jamjuree',sans-serif;font-size:13px;color:var(--tx);background:#fff;outline:none;transition:.2s;appearance:none}
-.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23718096' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,133,74,.1)}
-.btn-primary{width:100%;background:var(--g);color:#fff;font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:14px;padding:14px;border:none;border-radius:var(--radius-control);cursor:pointer;transition:.2s;margin-top:2px;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary:hover{background:var(--gp);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,133,74,.3)}
-.form-disc{font-size:10px;color:var(--c-text-muted);text-align:center;margin-top:8px;line-height:1.5}
-.form-succ{text-align:center;display:none;padding:18px;background:var(--gl);border-radius:var(--radius-card);font-weight:600;color:var(--g);font-size:14px;margin-top:8px}
+/* ══ QUYỀN LỢI ══ */
+.ev-core{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);padding:10px 16px;margin-bottom:var(--space-5)}
+.ev-core li{list-style:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--c-heading);padding:4px 6px}
+.ev-core li svg.i{color:var(--c-brand)}
+.ev-core li small{font-weight:400;color:var(--c-text-muted)}
+.ev-feat{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);margin-bottom:var(--space-6)}
+.ev-feat-card{overflow:hidden;display:flex;flex-direction:column}
+.ev-feat-card .ev-img{aspect-ratio:2.1/1;border-radius:0}
+.ev-tag-m{display:none}
+.ev-tag{position:absolute;top:12px;right:12px;z-index:2;background:var(--c-brand);color:#fff;font-size:12px;font-weight:700;border-radius:var(--radius-sm);padding:4px 10px}
+.ev-feat-body{padding:16px 20px 18px}
+.ev-feat-body .ev-code{margin-bottom:6px}
+.ev-feat-body h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.ev-feat-body>p{font-size:14px;color:var(--c-text-muted)}
+.ev-det summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;font-size:14px;font-weight:700;color:var(--c-brand);cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}
+.ev-det summary::-webkit-details-marker{display:none}
+.ev-det summary::after{content:"+";font-size:18px;line-height:1;text-decoration:none}
+.ev-det[open] summary::after{content:"−"}
+.ev-det-in{font-size:14px;color:var(--c-text-muted);display:grid;gap:6px;padding-top:4px}
+.ev-det-in b{color:var(--c-text)}
+.ev-sub-h{font-size:16px!important;margin:0 0 var(--space-3)}
+.ev-acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);align-items:start;margin-bottom:var(--space-5)}
+.ev-acc{background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.ev-acc>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:64px}
+.ev-acc>summary::-webkit-details-marker{display:none}
+.ev-acc .ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-control);background:var(--c-green-soft);color:var(--c-brand);flex-shrink:0}
+.ev-acc .ic svg.i{width:22px;height:22px}
+.ev-acc .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.ev-acc .t small{font-size:12px;font-weight:700;color:var(--c-text-muted)}
+.ev-acc .t b{font-size:15px;color:var(--c-heading)}
+.ev-acc .t span{font-size:13px;color:var(--c-text-muted)}
+.ev-acc>summary>svg.i{color:var(--c-brand);transition:transform .2s}
+.ev-acc[open]>summary>svg.i{transform:rotate(180deg)}
+.ev-acc-in{padding:0 16px 16px;font-size:14px;color:var(--c-text-muted);display:grid;gap:6px;border-top:1px dashed var(--c-border);padding-top:12px;margin:0 16px;padding-left:0;padding-right:0}
+.ev-acc-in b{color:var(--c-text)}
+.ev-acc-in ul{padding-left:18px;display:grid;gap:6px}
 
-/* SECTION BASE */
-.sec-inner{max-width:var(--container-page);margin:0 auto;padding:0 24px}
-.sec-tag{display:inline-block;background:var(--gl);color:var(--g);font-size:11px;font-weight:700;padding:4px 12px;border-radius:var(--radius-sm);letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px}
-.sec-h2{font-size: clamp(22px,.25vw + 21px,24px);font-weight:800;color:var(--c-heading);line-height:1.2;margin-bottom:12px}
-.sec-sub{font-size:15px;color:var(--tm);max-width:720px;line-height:1.75}
+/* ══ BẢNG PHÍ ══ */
+.ev-tabs{display:none}
+.ev-fee{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.ev-fee-card{padding:var(--space-5)}
+.ev-fee-card h3{font-size:18px;margin-bottom:12px}
+.ev-fee table{width:100%;border-collapse:collapse;font-size:15px}
+.ev-fee th{font-size:13px;font-weight:600;color:var(--c-text-muted);text-align:left;background:var(--c-bg-muted);padding:10px 14px}
+.ev-fee th:last-child,.ev-fee td:last-child{text-align:right}
+.ev-fee td{padding:12px 14px;border-top:1px solid var(--c-border)}
+.ev-fee td:last-child{font-weight:800;color:var(--c-heading)}
+.ev-fee-ex{font-size:13px;color:var(--c-text-muted);background:var(--c-accent-soft);border-radius:var(--radius-sm);padding:8px 12px;margin-top:12px}
+.ev-fee-ex b{color:var(--c-text)}
+.ev-fee-foot{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:var(--space-4)}
+.ev-fee-foot .ev-more{flex:1 1 520px;margin:0;background:#fff}
+.ev-fee-min{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--c-text-muted);min-height:46px}
+.ev-fee-min svg.i{width:16px;height:16px;color:var(--c-brand)}
+.ev-fee-min b{color:var(--c-text)}
+.ev-more-in p{font-size:13px;color:var(--c-text-muted)}
 
-/* SECTION 2: AUDIENCE */
-.aud-sec{background:#f8fafb;padding:72px 0}
-.aud-intro{text-align:center;margin-bottom:40px}
-.aud-intro .sec-sub{margin:0 auto}
-.aud-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.aud-card{position:relative;background:#fff;border-radius:var(--radius-card);border:1.5px solid var(--bd);padding:22px 18px;text-decoration:none;display:block;transition:.3s}
-.aud-card:hover{border-color:var(--g);box-shadow: var(--shadow-card-hover);transform:translateY(-3px)}
-.aud-card.star{border-color:rgba(0,133,74,.55);background:linear-gradient(180deg,#fffdf6,#fff)}
-.aud-ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:var(--radius-sm);white-space:nowrap;letter-spacing:.4px}
-.aud-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--gl);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:var(--g)}
-.aud-title{font-size:14px;font-weight:700;color:var(--c-heading);margin-bottom:6px}
-.aud-body{font-size:12.5px;color:var(--tm);line-height:1.6}
-.aud-note{font-size:11px;color:var(--c-text-muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);line-height:1.55}
-.aud-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--g);margin-top:10px}
+/* ══ KHỐI GẬP TRÊN ĐIỆN THOẠI ══ */
+.ev-fold>summary{list-style:none;pointer-events:none}
+.ev-fold>summary::-webkit-details-marker{display:none}
+.ev-fold>summary .chev{display:none}
+.ev-fold>summary{margin-bottom:var(--space-5)}
 
-/* SECTION 3: RISK */
-.risk-sec{background:#fff;padding:72px 0}
-.risk-intro{text-align:center;margin-bottom:40px}
-.risk-intro .sec-sub{margin:0 auto}
-.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.risk-card{background:#fff;border-radius:var(--radius-card);border:1.5px solid rgba(192,57,43,.25);padding:26px 22px;text-align:center;transition:.3s}
-.risk-card:hover{box-shadow: var(--shadow-card-hover);transform:translateY(-3px)}
-.risk-num{font-size:2rem;font-weight:800;color:#c0392b;line-height:1.1}
-.risk-lbl{font-size:13px;font-weight:700;color:var(--c-heading);margin-top:8px}
-.risk-body{font-size:12.5px;color:var(--tm);line-height:1.6;margin-top:6px}
-.risk-close{margin-top:28px;background:linear-gradient(135deg,var(--gl),#f0faf4);border:1px solid rgba(0,133,74,.2);border-radius:var(--radius-sm);padding:18px 24px;text-align:center;font-size:14.5px;color:var(--c-heading);font-weight:600}
-.risk-close strong{color:var(--g)}
+/* ══ CHUYÊN VIÊN ══ */
+.ev-adv{display:grid;grid-template-columns:.6fr 1.4fr;gap:var(--space-6);align-items:center}
+.ev-adv-img{border-radius:var(--radius-panel);aspect-ratio:255/477;height:460px;width:auto;max-width:100%;justify-self:center}
+.ev-adv-img img{object-position:top}
+.ev-adv-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:var(--space-4) 0 var(--space-5)}
+.ev-tile{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);padding:14px;box-shadow:var(--shadow-card)}
+.ev-tile .ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-control);background:var(--c-green-soft);color:var(--c-brand);flex-shrink:0}
+.ev-tile b{display:block;font-size:15px;color:var(--c-heading);line-height:1.35}
+.ev-tile span{display:block;font-size:13px;color:var(--c-text-muted);line-height:1.5}
+.ev-btn-row{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
 
-/* SECTION 4: PLANS TABLE */
-.plan-sec{background:#f7f9fc;padding:72px 0}
-.plan-intro{text-align:center;margin-bottom:36px}
-.plan-intro .sec-sub{margin:0 auto}
-.tbl-scroll{overflow-x:auto;border-radius:var(--radius-card);box-shadow: var(--shadow-card);background:#fff}
-.plan-table{width:100%;min-width:860px;border-collapse:collapse;background:#fff}
-.plan-table th{background:var(--c-brand-hover,#006B3C);color:#fff;padding:13px 12px;font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap}
-.plan-table th:first-child{text-align:left;min-width:220px}
-.plan-table th.star-col{background:var(--g);position:relative}
-.plan-table th.star-col .rb{display:block;font-size:9.5px;font-weight:700;color:#ffe9c4;letter-spacing:.3px}
-.plan-table td{padding:11px 12px;font-size:12.5px;border-bottom:1px solid var(--bd);color:var(--tx);text-align:center}
-.plan-table td:first-child{text-align:left;font-weight:600;color:var(--c-heading)}
-.plan-table tr:last-child td{border-bottom:none}
-.plan-table tr:nth-child(even) td{background:#f8fafb}
-.plan-table td.star-td{background:#f2fbf5!important;font-weight:700;color:var(--g)}
-.td-x{color:#c0392b;font-weight:600}
-.td-v{color:var(--g);font-weight:700}
-.plan-note{font-size:12px;color:var(--c-text-muted);margin-top:14px;font-style:italic;text-align:center;line-height:1.6}
-.fit-row td{font-size:11.5px;color:var(--tm);line-height:1.5;vertical-align:top;background:#fffdf6!important}
-.fit-row td:first-child{color:var(--c-heading)}
+/* ══ THƯƠNG HIỆU ══ */
+.ev-brand{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-6);align-items:center}
+.ev-brand-items{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:var(--space-4) 0}
+.ev-brand-items .ev-tile{flex-direction:column;gap:8px}
+.ev-brand-facts{list-style:none;display:grid;gap:8px;margin-bottom:var(--space-4)}
+.ev-brand-facts li{display:flex;gap:10px;font-size:14px;color:var(--c-text-muted)}
+.ev-brand-facts li svg.i{width:18px;height:18px;color:var(--c-brand);margin-top:2px}
+.ev-brand-facts b{color:var(--c-text)}
+.ev-brand-img{border-radius:var(--radius-panel);aspect-ratio:16/10}
+.ev-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:700;color:var(--c-brand);text-decoration:underline;text-underline-offset:3px}
+.ev-foot{font-size:12px;color:var(--c-text-muted)}
 
-/* SECTION 5: CALCULATOR */
-.calc-sec{background: var(--grad-mint);padding:72px 0;color:var(--c-heading)}
-.calc-head{text-align:center;margin-bottom:36px}
-.calc-head .sec-tag{background: var(--c-mint);color: var(--c-brand)}
-.calc-head .sec-h2{color: var(--c-heading)}
-.calc-head .sec-sub{color: var(--c-text-muted);margin:0 auto}
-.calc-card{background: var(--c-mint);border:1px solid var(--c-border);border-radius:var(--radius-card);padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
-.calc-form .fg label{color:rgba(255,255,255,.85)}
-.calc-form .fg input,.calc-form .fg select{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
-.calc-form .fg select option{background: #fff;color: var(--c-text)}
-.calc-result{background:#fff;border-radius:var(--radius-card);padding:26px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.calc-fee-lbl{font-size:12px;font-weight:700;color:var(--tm);letter-spacing:.6px;text-transform:uppercase}
-.calc-fee{font-size:2.2rem;font-weight:800;color:var(--g);line-height:1.15;margin:8px 0 2px}
-.calc-perday{font-size:12.5px;color:var(--tm)}
-.calc-save{font-size:12px;color:var(--c-heading);background:var(--gl);border-radius:var(--radius-control);padding:10px 12px;margin-top:14px;line-height:1.55}
-.calc-cta{margin-top:14px;background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:13.5px;padding:13px;border:none;border-radius:var(--radius-control);cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.calc-cta:hover{background:var(--goldd);transform:translateY(-1px)}
-.calc-note{font-size:11px;color:rgba(255,255,255,.6);margin-top:16px;text-align:center;line-height:1.6}
+/* ══ 4 BƯỚC ══ */
+.ev-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);counter-reset:st}
+.ev-steps li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);padding:16px;box-shadow:var(--shadow-card)}
+.ev-steps li .n{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--c-brand);color:#fff;font-weight:800;flex-shrink:0}
+.ev-steps b{display:block;font-size:15px;color:var(--c-heading);line-height:1.35;margin-bottom:2px}
+.ev-steps span{display:block;font-size:13px;color:var(--c-text-muted);line-height:1.5}
+.ev-steps li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:10px;border-top:2px solid var(--c-brand);border-right:2px solid var(--c-brand);transform:translateY(-50%) rotate(45deg);opacity:.5}
+.ev-hotline{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 48px;margin-top:var(--space-4);background:var(--c-mint);border-radius:var(--radius-card);padding:14px 20px}
+.ev-hotline a{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--c-heading);text-decoration:none;min-height:44px}
+.ev-hotline a svg.i{color:var(--c-brand)}
+.ev-hotline a b{color:var(--c-brand)}
 
-/* SECTION 6: SCHENGEN */
-.sch-sec{background:#fff;padding:72px 0}
-.sch-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-.sch-check{display:flex;flex-direction:column;gap:12px;margin-top:20px}
-.sch-item{display:flex;gap:12px;align-items:flex-start;background:#f8fafb;border:1.5px solid var(--bd);border-radius:var(--radius-card);padding:14px 16px}
-.sch-item:hover{border-color:var(--g)}
-.sch-ck{width:24px;height:24px;border-radius:var(--radius-circle);background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;margin-top:2px}
-.sch-t{font-size:13.5px;font-weight:700;color:var(--c-heading)}
-.sch-b{font-size:12.5px;color:var(--tm);line-height:1.6}
-.sch-box{background:linear-gradient(180deg,#f2fbf5,#fff);border:1.5px solid rgba(0,133,74,.3);border-radius:var(--radius-card);padding:28px;box-shadow: var(--shadow-card)}
-.sch-box-badge{display:inline-block;background:var(--g);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:var(--radius-sm);margin-bottom:14px}
-.sch-box-big{font-size:1.5rem;font-weight:800;color:var(--c-heading);line-height:1.3;margin-bottom:10px}
-.sch-box-big em{color:var(--gold);font-style:normal}
-.sch-box p{font-size:13px;color:var(--tm);line-height:1.7}
-.sch-tip{margin-top:16px;background:#fffbf0;border-left:3px solid var(--gold);border-radius:0 var(--radius-control) var(--radius-control) 0;padding:12px 14px;font-size:12.5px;color:var(--tm);line-height:1.6}
-.sch-mini-cta{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font-weight:700;font-size:13.5px;padding:12px 24px;border-radius:var(--radius-control);text-decoration:none;margin-top:18px;transition:.2s}
-.sch-mini-cta:hover{background:var(--gp)}
+/* ══ LƯU Ý & FAQ ══ */
+.ev-note{display:grid;grid-template-columns:1fr 300px;gap:var(--space-5);align-items:start}
+.ev-acc-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.ev-acc-2 .ev-acc>summary{min-height:54px;padding:12px 16px}
+.ev-acc-2 .ev-acc .t b{font-size:14px}
+.ev-warn{display:flex;gap:12px;background:var(--c-accent-soft);border:1px solid #f5d9a8;border-radius:var(--radius-card);padding:16px;font-size:14px;color:#7c4a03}
+.ev-warn svg.i{color:#8A5A00;width:24px;height:24px}
+.ev-warn b{display:block;color:#7c4a03;margin-bottom:4px}
+.ev-warn a{font-weight:700;color:var(--c-brand);display:inline-flex;min-height:40px;align-items:center}
+.ev-faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.ev-faq .ev-acc>summary{min-height:52px;padding:12px 16px}
+.ev-faq .ev-acc .t b{font-size:14px;font-weight:600}
+.ev-faq .ev-acc>summary>svg.i{transform:rotate(-90deg)}
+.ev-faq .ev-acc[open]>summary>svg.i{transform:rotate(0)}
 
-/* SECTION 7: PROCESS + EMERGENCY */
-.process-sec{background:#f8fafb;padding:72px 0}
-.steps-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
-.step-card{background:#fff;border-radius:var(--radius-card);border:1.5px solid var(--bd);padding:28px 20px;text-align:center;transition:.3s;position:relative}
-.step-card:hover{border-color:var(--g);box-shadow: var(--shadow-card-hover)}
-.step-num{width:48px;height:48px;border-radius:var(--radius-circle);background:var(--g);color:#fff;font-size:1.2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 0 0 4px rgba(0,133,74,.15)}
-.step-h4{font-size:14px;font-weight:700;color:var(--c-heading);margin-bottom:8px}
-.step-body{font-size:12.5px;color:var(--tm);line-height:1.65}
-.emg-card{margin-top:36px;background: var(--grad-mint);border-radius:var(--radius-card);padding:28px 32px;color: var(--c-heading);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
-.emg-t{font-size:1.15rem;font-weight:800;margin-bottom:8px}
-.emg-list{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
-.emg-item{font-size:12px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px}
-.emg-item::before{content:'✓';color:var(--gold);font-weight:700}
-.emg-lines{display:flex;flex-direction:column;gap:10px}
-.emg-line{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-card);padding:12px 16px}
-.emg-line-lbl{font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.4px;text-transform:uppercase;font-weight:700}
-.emg-line-num{font-size:1.1rem;font-weight:800;color:#ffd9a0}
-.emg-line-num a{color:#ffd9a0;text-decoration:none}
+/* ══ FORM CUỐI ══ */
+.ev-final{padding:var(--space-7) 0}
+.ev-final-box{position:relative;display:grid;grid-template-columns:260px 1fr;gap:var(--space-5);align-items:end;background:var(--grad-mint);border-radius:var(--radius-panel);padding:var(--space-6) var(--space-6) var(--space-6) 0;overflow:hidden}
+.ev-final-img{align-self:end;aspect-ratio:243/420;width:100%;background:transparent;margin-bottom:calc(-1 * var(--space-6))}
+.ev-final-img img{object-fit:cover;object-position:top}
+.ev-final-in h2{margin-bottom:4px}
+.ev-form{margin-top:var(--space-4);display:grid;grid-template-columns:1.1fr 1fr 1fr .9fr 190px;gap:12px 12px;align-items:end;grid-template-areas:"ph mo na yr act" "need need need need act" "quote quote quote quote quote" "cons cons cons cons cons" "msg msg msg msg msg"}
+.ev-f-phone{grid-area:ph}.ev-f-model{grid-area:mo}.ev-f-name{grid-area:na}.ev-f-year{grid-area:yr}.ev-form-act{grid-area:act;align-self:start;margin-top:22px}.ev-form-row2{grid-area:need}.ev-form>.ev-more{grid-area:quote}.ev-consent{grid-area:cons}.ev-msg{grid-area:msg}
+.ev-form .ev-field{margin:0}
+.ev-form .ev-field>label{font-size:13px;font-weight:600;color:var(--c-text);margin-bottom:6px;display:block}
+.ev-form label .opt{font-weight:400;color:var(--c-text-muted)}
+.ev-form .err{display:none;font-size:12px;color:#c2410c;margin-top:4px}
+.ev-form .has-err .err{display:block}
+.ev-form-act{display:flex;flex-direction:column;gap:8px}
+.ev-form-act .ev-btn{min-height:46px;white-space:nowrap}
+.ev-form-row2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.ev-chk-l{font-size:13px;font-weight:600;color:var(--c-text)}
+.ev-chks{display:flex;flex-wrap:wrap;gap:8px}
+.ev-chk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--c-border);border-radius:var(--radius-control);background:#fff;font-size:14px;cursor:pointer}
+.ev-chk input{width:16px;height:16px;accent-color:var(--c-brand)}
+.ev-chk:has(input:checked){border-color:var(--c-brand);background:var(--c-mint);color:var(--c-heading);font-weight:600}
+.ev-form .ev-more{background:#fff;margin:0}
+.ev-quote{font-size:14px;color:var(--c-text)}
+.ev-consent{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:400;color:var(--c-text-muted);cursor:pointer}
+.ev-consent input{width:18px;height:18px;margin-top:1px;accent-color:var(--c-brand);flex-shrink:0}
+.ev-consent.has-err{color:#c2410c}
+.ev-msg{display:none;border-radius:var(--radius-control);padding:12px 14px;font-size:14px}
+.ev-msg.ok{display:block;background:var(--c-green-soft);border:1px solid rgba(0,133,74,.3);color:var(--c-heading)}
+.ev-msg.fail{display:block;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}
+.ev-msg a{font-weight:700;white-space:nowrap}
+.ev-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ev-legal{max-width:var(--container-page);margin:0 auto;padding:0 var(--gutter) var(--space-5);font-size:12px;color:var(--c-text-muted);line-height:1.6}
 
-/* SECTION 8: SEGMENTS */
-.seg-sec{background:#fff;padding:72px 0}
-.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-.sol-card{background:#fff;border-radius:var(--radius-card);border:1.5px solid var(--bd);padding:30px 24px;position:relative;overflow:hidden;transition:.3s}
-.sol-card:hover{box-shadow: var(--shadow-card-hover);transform:translateY(-3px)}
-.sol-deco{position:absolute;top:0;left:0;right:0;height:4px;background:var(--g)}
-.sol-icon{width:50px;height:50px;border-radius:var(--radius-sm);background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.sol-title{font-size:1rem;font-weight:800;color:var(--c-heading);margin-bottom:10px}
-.sol-list{display:flex;flex-direction:column;gap:8px}
-.sol-item{font-size:13px;color:var(--tx);display:flex;align-items:flex-start;gap:7px;line-height:1.55}
-.sol-item::before{content:'✓';color:var(--g);font-weight:800;flex-shrink:0}
-.sol-warn{font-size:11.5px;color:var(--c-text-muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd);line-height:1.55}
-
-/* SECTION 9: COMMITMENTS */
-.why-sec{background:#f7f9fc;padding:72px 0}
-.benefit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
-.benefit-card{background:#fff;border-radius:var(--radius-card);border:1.5px solid var(--bd);padding:24px;display:flex;gap:16px;align-items:flex-start;transition:.3s}
-.benefit-card:hover{border-color:var(--g);box-shadow: var(--shadow-card-hover)}
-.bc-icon{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--gl);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--g)}
-.bc-title{font-size:14.5px;font-weight:800;color:var(--c-heading);margin-bottom:6px}
-.bc-body{font-size:13px;color:var(--tm);line-height:1.65}
-
-/* SECTION 10 + 11: ACCORDIONS */
-.faq-sec{padding:72px 0;background:#f8fafb}
-.note-sec{padding:72px 0;background:#fff}
-.faq-list{margin-top:36px;display:flex;flex-direction:column;gap:8px;max-width:800px;margin-left:auto;margin-right:auto}
-.faq-item{background:#fff;border-radius:var(--radius-control);border:1.5px solid var(--bd);overflow:hidden}
-.note-sec .faq-item{background:#fdfdf7;border-color:rgba(0,133,74,.35)}
-.faq-q{width:100%;text-align:left;background:none;border:none;padding:16px 20px;font-family:'Bai Jamjuree',sans-serif;font-size:14px;font-weight:600;color:var(--c-heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.2s}
-.faq-q:hover{color:var(--g)}
-.arr{font-size:12px;color:var(--c-text-muted);transition:.3s;flex-shrink:0}
-.faq-item.open .arr{transform:rotate(180deg)}
-.faq-a{padding:0 20px;font-size:13.5px;color:var(--tm);line-height:1.75;max-height:0;overflow:hidden;transition:.35s ease}
-.faq-item.open .faq-a{max-height:450px;padding:0 20px 16px}
-
-/* SECTION 12: CTA FINAL */
-.cta-final{background: var(--grad-mint);padding:80px 0;color:var(--c-heading)}
-.cta-final-inner{max-width:800px;margin:0 auto;padding:0 24px}
-.cta-final h2{font-size: clamp(22px,.25vw + 21px,24px);font-weight:800;color: var(--c-heading);margin-bottom:12px;line-height:1.2;text-align:center}
-.cta-final p{font-size:15px;color: var(--c-text-muted);margin-bottom:32px;line-height:1.75;text-align:center}
-.cta-form{background: var(--c-mint);border:1px solid var(--c-border);border-radius:var(--radius-card);padding:32px}
-.cta-form .fg label{color: var(--c-heading)}
-.cta-form .fg input,.cta-form .fg select,.cta-form .fg textarea{background: #fff;border-color:var(--c-border);color: var(--c-text)}
-.cta-form .fg input::placeholder,.cta-form .fg textarea::placeholder{color: var(--c-text-muted)}
-.cta-form .fg input:focus,.cta-form .fg select:focus,.cta-form .fg textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(0,133,74,.2)}
-.cta-form .fg select option{background: #fff;color: var(--c-text)}
-.cta-form .btn-primary{background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82))}
-.cta-form .btn-primary:hover{background:var(--goldd)}
-.cta-prom{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.cta-prom-item{font-size:12px;color: var(--c-text-muted);display:flex;align-items:center;gap:6px}
-.cta-prom-item::before{content:'✓';color: var(--c-brand);font-weight:700}
-
-/* FOOTER */
-.footer{background:#fff;padding:48px 0 24px;color:var(--tm);border-top:1px solid var(--bd)}
-.footer-inner{max-width:1200px;margin:0 auto;padding:0 24px}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
-.f-desc{font-size:13px;line-height:1.65;margin-bottom:14px;color:var(--tm)}
-.f-tel{color:var(--g);font-weight:700;font-size:18px;text-decoration:none;display:block;margin-bottom:5px}
-.f-email{color:var(--c-text-muted);font-size:13px;text-decoration:none}
-.f-h4{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
-.f-links{list-style:none;display:flex;flex-direction:column;gap:8px}
-.f-links a{color:var(--tm);font-size:13px;text-decoration:none;transition:.2s}
-.f-links a:hover{color:var(--g)}
-.f-links li{font-size:13px;line-height:1.6}
-.f-bottom{border-top:1px solid var(--bd);padding-top:20px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
-.f-copy{font-size:12px;color:var(--c-text-muted)}
-.f-disc{font-size:11px;color:#a0aec0;max-width:640px;line-height:1.5}
-
-.mob-sec-hdr{display:none}
-/* RESPONSIVE */
-@media(max-width:1024px){
-  .hero-inner{grid-template-columns:1fr}
-  .aud-grid{grid-template-columns:repeat(2,1fr)}
-  .risk-grid{grid-template-columns:1fr}
-  .calc-card{grid-template-columns:1fr}
-  .sch-grid{grid-template-columns:1fr}
-  .steps-wrap{grid-template-columns:repeat(2,1fr)}
-  .emg-card{grid-template-columns:1fr}
-  .solution-grid{grid-template-columns:1fr}
-  .benefit-grid{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr 1fr}
+/* ══ MÀN HÌNH VỪA ══ */
+@media(max-width:1100px){
+  .ev-hero-chips{grid-template-columns:repeat(2,1fr)}
+  .ev-risk{grid-template-columns:repeat(2,1fr)}
+  .ev-acc-grid{grid-template-columns:1fr 1fr}
+  .ev-form{grid-template-columns:1fr 1fr;grid-template-areas:"ph mo" "na yr" "need need" "quote quote" "cons cons" "act act" "msg msg"}
+  .ev-form-act{flex-direction:row;margin-top:4px}
+  .ev-form-act .ev-btn{flex:1}
+  .ev-note{grid-template-columns:1fr}
+  .ev-steps{grid-template-columns:1fr 1fr}
+  .ev-steps li::after{display:none}
+  .ev-brand-items{grid-template-columns:1fr}
+  .ev-brand-items .ev-tile{flex-direction:row}
 }
-@media(max-width:640px){
-  .hdr-nav{display:none}
-  .hdr-inner{gap:8px;padding:0 12px}
-  .usp-inner{gap:12px}
-  .aud-grid{grid-template-columns:1fr}
-  .steps-wrap{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr}
-}
-
-/* ===== BỔ SUNG CHO TRANG VCX ===== */
-.trust-band{background:#fff;padding:36px 0;border-bottom:1px solid var(--bd)}
-.trust-grid{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.trust-item{text-align:center;padding:14px 8px;border-radius:var(--radius-card);background:#f8fbf9;border:1px solid rgba(0,133,74,.12)}
-.trust-num{font-size:22px;font-weight:800;color:var(--g)}
-.trust-lbl{font-size:12px;color:var(--tm);line-height:1.5;margin-top:4px}
-.calc-form2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.bs-row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
-.bs-chip{display:flex;align-items:flex-start;gap:8px;background: var(--c-mint);border:1.5px solid var(--c-border);border-radius:var(--radius-sm);padding:9px 12px;cursor:pointer;flex:1 1 180px}
-.bs-chip input{margin-top:3px;accent-color:var(--gold)}
-.bs-chip.dis{opacity:.45;cursor:not-allowed}
-.bs-chip b{display:block;font-size:12.5px;color: var(--c-heading)}
-.bs-chip span{font-size:11px;color: var(--c-text-muted)}
-.calc-brk{margin:10px 0 4px;font-size:12.5px;color: var(--c-text-muted);line-height:1.9;text-align:left}
-.calc-brk b{color:#ffd9a0}
-.calc-lead{margin-top:14px;background: var(--c-mint);border:1px dashed var(--c-border);border-radius:var(--radius-card);padding:14px}
-.calc-lead .fg input{background:#fff}
-.dkbs-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:var(--radius-card);overflow:hidden;box-shadow: var(--shadow-card)}
-.dkbs-table th{background:var(--g);color:#fff;text-align:left;padding:12px 14px;font-size:12.5px;letter-spacing:.4px}
-.dkbs-table td{padding:12px 14px;border-top:1px solid var(--bd);vertical-align:top;color:var(--tm)}
-.dkbs-table td:first-child{font-weight:800;color:var(--g);white-space:nowrap}
-.dkbs-table td:nth-child(2){font-weight:600;color:var(--tx)}
-.tl{list-style:none;margin:28px 0 0;padding:0}
-.tl li{position:relative;padding:0 0 26px 56px}
-.tl li::before{content:attr(data-step);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:var(--radius-circle);background:var(--g);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-.tl li::after{content:"";position:absolute;left:18px;top:42px;bottom:2px;width:2px;background:rgba(0,133,74,.25)}
-.tl li:last-child::after{display:none}
-.tl b{display:block;font-size:15px;color:var(--c-heading);margin-bottom:4px}
-.tl p{font-size:13.5px;color:var(--tm);line-height:1.7}
-.hl-box{background:var(--gl);border:1.5px solid rgba(0,133,74,.3);border-radius:var(--radius-card);padding:16px 18px;font-size:13.5px;color:var(--c-heading);line-height:1.75;margin-top:20px}
-.hl-box.amber{background:#fdf6ea;border-color:rgba(0,133,74,.4);color:#7a5008}
-.exc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.exc-card{background:#fff;border:1.5px solid var(--bd);border-left:4px solid var(--gold);border-radius:var(--radius-card);padding:14px 16px;font-size:13.5px;color:var(--tm);line-height:1.7}
-.exc-card b{color:var(--tx)}
-.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.case-card{background:#fff;border-radius:var(--radius-card);box-shadow: var(--shadow-card);padding:22px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--g)}
-.case-tag{display:inline-block;background:var(--gl);color:var(--g);font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--radius-sm);width:fit-content}
-.case-num{font-size:26px;font-weight:800;color:var(--c-heading)}
-.case-card p{font-size:13px;color:var(--tm);line-height:1.75}
-.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.promo-card{background:#fff;border-radius:var(--radius-card);box-shadow: var(--shadow-card);padding:18px;display:flex;gap:12px;align-items:flex-start}
-.promo-ic{font-size:22px;line-height:1}
-.promo-card b{display:block;font-size:14px;color:var(--c-heading);margin-bottom:4px}
-.promo-card p{font-size:13px;color:var(--tm);line-height:1.7}
-.sec-pad{padding:72px 0}
-.sec-alt{background:#f6faf7}
-@media(max-width:920px){.trust-grid{grid-template-columns:repeat(2,1fr)}.case-grid{grid-template-columns:1fr}.exc-grid,.promo-grid{grid-template-columns:1fr}.calc-form2{grid-template-columns:1fr}}
-
-.calc-result .calc-brk{color:var(--tm);text-align:center;font-size:12px;line-height:1.7;margin:6px 0 2px}
-.calc-result .calc-brk b{color:var(--g)}
-
-.qlc-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.qlc-card .qlc-ic{font-size:30px}
-@media(max-width:920px){.qlc-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){
-  
-  .hero-eyebrow{display:none!important}
-  .hero{min-height:auto}
-  .hero-inner{padding:32px 16px 40px;gap:28px}
-  .hero-stats{gap:14px}
-  .hero-stat{padding-right:14px}
-  .hero-stat-num{font-size:1.35rem}
-  .sec-inner{padding:0 16px}
-
-  
-  .calc-sec{padding:48px 0}
-  .calc-card{padding:18px 14px;gap:18px;border-radius:var(--radius-card)}
-  .calc-form2{grid-template-columns:1fr;gap:0}
-  .calc-head{margin-bottom:24px}
-  .fg label{font-size:11px}
-  .calc-form .fg input,.calc-form .fg select{padding:10px 12px;font-size:14px}
-  .bs-row{flex-direction:column;gap:8px;margin:4px 0 12px}
-  .bs-chip{flex:1 1 auto;width:100%;padding:10px 12px;align-items:center}
-  .bs-chip b{font-size:12.5px}
-  .bs-chip span{font-size:10.5px;line-height:1.4}
-  .calc-result{padding:18px 14px}
-  .calc-fee{font-size:1.65rem}
-  .calc-lead{padding:12px}
-
-  /* 3. Quyền lợi chính: bỏ icon, tiêu đề trên - nội dung dưới, 1 cột dọc */
-  .qlc-grid{grid-template-columns:1fr!important;gap:10px!important}
-  .qlc-card{text-align:left!important;padding:14px 16px!important;border-radius:var(--radius-card)!important;
-            box-shadow: var(--shadow-card)}
-  .qlc-card .qlc-ic{display:none!important}
-  .qlc-card{display:block!important}
-  .qlc-card .qlc-t{display:block;width:100%;font-size:14.5px!important;
-       margin:0 0 6px!important;white-space:normal;line-height:1.35}
-  .qlc-card .qlc-b{display:block;width:100%;font-size:13px!important;line-height:1.6}
-
-  
-  .dkbs-table,.dkbs-table tbody,.dkbs-table tr,.dkbs-table td{display:block;width:100%}
-  .dkbs-table{box-shadow:none;background:transparent;border-radius:0}
-  .dkbs-table thead{display:none}
-  .dkbs-table tr{background:#fff;border:1.5px solid var(--bd);border-left:4px solid var(--g);
-                 border-radius:var(--radius-control);padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  .dkbs-table td{border:none;padding:0}
-  .dkbs-table td[data-label="Mã"]{display:inline-block;width:auto;background:var(--g);color:#fff!important;
-      font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:var(--radius-card);margin-bottom:8px}
-  .dkbs-table td[data-label="Quyền lợi"]{font-size:14.5px;font-weight:800;color:var(--c-heading)!important;margin-bottom:5px;line-height:1.4}
-  .dkbs-table td[data-label="Vì sao nên cân nhắc"]{font-size:13px;color:var(--tm);line-height:1.7}
+@media(max-width:900px){
+  .ev-calc{grid-template-columns:1fr}
+  .ev-adv,.ev-brand{grid-template-columns:1fr}
+  .ev-adv-img{display:none}
+  .ev-final-box{grid-template-columns:1fr;padding:var(--space-5)}
+  .ev-final-img{display:none}
 }
 
-@media(max-width:640px){
-  /* Ẩn các dòng ghi chú/miễn trừ dài */
-  .m-hide,.form-disc{display:none!important}
-
-  /* USP bar: 1 dòng, cuộn ngang, bỏ xuống dòng bậc thang */
-  .usp-bar{padding:9px 0}
-  .usp-inner{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
-             gap:0;padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .usp-inner::-webkit-scrollbar{display:none}
-  .usp-item{flex:0 0 auto;font-size:11.5px;white-space:nowrap;padding:0 12px;
-            border-right:1px solid rgba(0,133,74,.2)}
-  .usp-item:last-child{border-right:none}
-  .usp-dot{display:none}
-
-  /* Hero stats: bỏ mô tả, 3 số liệu trên cùng 1 hàng */
-  .hero-stats{display:flex;flex-wrap:nowrap;gap:0;width:100%;align-items:stretch}
-  .hero-stat{flex:1 1 0;min-width:0;padding:0 7px;text-align:center;border-right:1px solid var(--bd)}
-  .hero-stat:first-child{padding-left:0}
-  .hero-stat:last-child{padding-right:0}
-  .hero-stat-num{font-size:.95rem;line-height:1.25;white-space:normal}
-  .hero-stat-lbl{font-size:9.5px;line-height:1.35;margin-top:4px}
-  .hero-stat-lbl br{display:none}
-
-  /* 2 nút CTA hero nằm cùng 1 dòng */
-  .hero-cta-row{flex-wrap:nowrap!important;gap:8px!important;margin-top:24px!important}
-  .hero-cta-row a{flex:1 1 0;min-width:0;justify-content:center;
-                  padding:12px 6px!important;font-size:12px!important;
-                  white-space:nowrap;overflow:hidden;gap:6px!important;
-                  border-radius:var(--radius-control)!important;line-height:1.2}
-  .hero-cta-row a svg{flex-shrink:0;width:15px;height:15px}
-  .cta-extra{display:none}
-
-  /* Timeline bồi thường: chỉ hiện tiêu đề bước, GIỮ đường nối */
-  .tl li{padding:0 0 18px 48px;min-height:44px}
-  .tl li p{display:none!important}
-  .tl li::before{width:32px;height:32px;font-size:13.5px}
-  .tl li::after{content:"";display:block;left:15px;top:34px;bottom:-2px;width:2px;
-                background:rgba(0,133,74,.3)}
-  .tl li:last-child::after{display:none}
-  .tl b{font-size:14.5px;margin-bottom:0;line-height:1.35}
+/* ══ ĐIỆN THOẠI (< 768px) ══ */
+@media(max-width:767px){
+  :root{--gutter:16px}
+  .ev-sec{padding:var(--space-6) 0}
+  .ev h2,.ev-h2{font-size:22px}
+  .ev-hero{padding:var(--space-5) 0}
+  .ev-hero-grid{grid-template-columns:1fr;grid-template-areas:"txt" "img" "btn" "chip";gap:var(--space-4)}
+  .ev-h1{font-size:28px}
+  .ev-hero-sub{font-size:15px}
+  .ev-hero-img{border-radius:20px}
+  .ev-hero-btns{display:grid;grid-template-columns:1fr;gap:10px}
+  .ev-hero-chips{grid-template-columns:repeat(4,1fr);gap:6px}
+  .ev-hero-chips li{flex-direction:column;text-align:center;gap:4px;padding:8px 4px;font-size:12px}
+  .ev-subnav .ev-wrap{gap:0;justify-content:space-between}
+  .ev-subnav a{flex-direction:column;gap:2px;padding:8px 4px;font-size:12px;flex:1;justify-content:center}
+  .ev-calc-in,.ev-calc-res{padding:var(--space-4)}
+  .ev-row{grid-template-columns:1fr;gap:8px}
+  .ev-seg button{padding:8px;font-size:13px;gap:6px}
+  .ev-seg button::before{width:14px;height:14px}
+  .ev-seg.ev-seg-4{grid-template-columns:1fr 1fr}
+  .ev-res-big{font-size:34px}
+  .ev-risk{gap:12px}
+  .ev-risk-body{padding:10px 12px 12px}
+  .ev-risk-body h3{font-size:15px}
+  .ev-risk-body p{font-size:13px}
+  .ev-core{justify-content:space-around;padding:8px}
+  .ev-core li{flex-direction:column;font-size:11px;gap:4px;text-align:center;padding:4px 2px;flex:1;min-width:56px}
+  .ev-core li small{display:none}
+  .ev-feat{grid-template-columns:1fr;gap:10px;margin-bottom:var(--space-5)}
+  .ev-feat-card{flex-direction:row;align-items:stretch}
+  .ev-feat-card .ev-img{width:96px;aspect-ratio:auto;flex-shrink:0}
+  .ev-feat-card .ev-img .ev-tag{display:none}
+  .ev-feat-card .ev-tag-m{display:inline-block;position:static;align-self:flex-start;margin-bottom:6px;font-size:11px;padding:2px 8px}
+  .ev-feat-body{padding:12px 14px;display:flex;flex-direction:column}
+  .ev-feat-body h3{font-size:15px}
+  .ev-feat-body>p{font-size:13px}
+  .ev-acc-grid{grid-template-columns:1fr;gap:10px}
+  .ev-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .ev-tabs button{min-height:44px;border:1px solid var(--c-border);background:#fff;border-radius:var(--radius-control);font-family:inherit;font-size:14px;font-weight:700;color:var(--c-brand);cursor:pointer}
+  .ev-tabs button[aria-selected=true]{background:var(--c-brand);border-color:var(--c-brand);color:#fff}
+  .ev-fee{grid-template-columns:1fr}
+  .ev-fee-card{padding:var(--space-4)}
+  .ev-fee-card h3{display:none}
+  .ev-fee-card.off{display:none}
+  .ev-fee-min{min-height:0}
+  /* Các khối gập */
+  .ev-fold-sec{padding:6px 0}
+  .ev-fold-sec+.ev-fold-sec{padding-top:0}
+  .ev-fold{background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+  .ev-fold>summary{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;min-height:56px}
+  .ev-fold>summary h2{font-size:16px}
+  .ev-fold>summary .chev{display:block;color:var(--c-brand);transition:transform .2s}
+  .ev-fold[open]>summary .chev{transform:rotate(180deg)}
+  .ev-fold-body{padding:0 16px 16px}
+  .ev-fold .ev-head{margin-bottom:12px}
+  .ev-adv-img,.ev-brand-img{display:none}
+  .ev-adv-tiles{grid-template-columns:1fr}
+  .ev-btn-row{grid-template-columns:1fr}
+  .ev-steps{grid-template-columns:1fr}
+  .ev-hotline{flex-direction:column;align-items:flex-start;gap:4px}
+  .ev-acc-2,.ev-faq{grid-template-columns:1fr}
+  .ev-final{padding:var(--space-5) 0 var(--space-6)}
+  .ev-final-box{border-radius:20px;padding:var(--space-4)}
+  .ev-form-act{flex-direction:column}
+  .ev-fold-sec,.ev-fold-sec.ev-sec-alt{background:transparent}
+  .ev-fold>summary{margin-bottom:0}
+  .ev-seg button{justify-content:center;text-align:center}
+  .ev-seg button::before{display:none}
+  .ev-feat-body .ev-code{align-self:flex-start}
 }
-
-@media(max-width:640px){
-  .fg select{
-    -webkit-appearance:none;appearance:none;
-    font-size:16px;                 /* tránh iOS auto-zoom */
-    min-height:46px;
-    background-color:rgba(255,255,255,.12);
-    position:relative;z-index:2;
-    cursor:pointer;pointer-events:auto;
-    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
-  }
-  .calc-form .fg select option{background: #fff;color: var(--c-text);font-size:16px}
-  .fg input{font-size:16px;min-height:46px}
-  /* đảm bảo không phần tử nào phủ lên form tính phí */
-  .calc-card>div:first-child{position:relative;z-index:2}
-  .calc-result{position:relative;z-index:1}
+@media(max-width:380px){
+  .ev-h1{font-size:25px}
+  .ev-hero-chips li{font-size:11px}
+  .ev-form{grid-template-columns:1fr;grid-template-areas:"ph" "mo" "na" "yr" "need" "quote" "cons" "act" "msg"}
 }
-
-.hl-acc .hl-head{display:flex;align-items:baseline;gap:6px;background:none;border:none;
-    padding:0;font-family:'Bai Jamjuree',sans-serif;font-size:inherit;color:inherit;
-    text-align:left;cursor:default;width:100%}
-.hl-acc .hl-title{font-weight:800}
-.hl-acc .hl-plus{display:none}
-.hl-acc .hl-body{display:block;margin-top:2px}
-@media(max-width:640px){
-  .hl-box.hl-acc{padding:0;margin-top:12px;overflow:hidden}
-  .hl-acc .hl-head{display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;
-      background:none;border:none;padding:14px 14px;cursor:pointer;text-align:left;
-      font-family:'Bai Jamjuree',sans-serif;color:inherit}
-  .hl-acc .hl-ic{font-size:18px;line-height:1;flex-shrink:0;margin:0}
-  .hl-acc .hl-title{flex:1;font-size:13.5px;font-weight:800;color:inherit;line-height:1.4}
-  .hl-acc .hl-plus{display:block;position:relative;width:22px;height:22px;flex-shrink:0;
-      border-radius:var(--radius-circle);background:rgba(0,133,74,.12);transition:transform .3s}
-  .hl-box.amber .hl-plus{background:rgba(0,133,74,.18)}
-  .hl-acc .hl-plus::before,.hl-acc .hl-plus::after{content:"";position:absolute;
-      top:50%;left:50%;background:currentColor;border-radius:2px;transform-origin:center}
-  .hl-acc .hl-plus::before{width:11px;height:2px;transform:translate(-50%,-50%)}
-  .hl-acc .hl-plus::after{width:2px;height:11px;transform:translate(-50%,-50%)}
-  .hl-acc.open .hl-plus{transform:rotate(135deg)}
-  .hl-acc .hl-body{max-height:0;overflow:hidden;padding:0 14px;
-      font-size:13px;line-height:1.7;transition:max-height .35s ease,padding .35s ease}
-  .hl-acc.open .hl-body{max-height:600px;padding:0 14px 14px}
-}
-
-/* ══ HEADER SYNC ══ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.btn-consult-hdr{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--radius-control);background:var(--grad-dbv,linear-gradient(90deg,#00854A,#036A82));color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:.18s;white-space:nowrap}
-.btn-consult-hdr:hover{background:var(--goldd);box-shadow:0 4px 16px rgba(0,133,74,.35)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media(max-width:640px){
-  
-  
-  
-  
-  .btn-consult-hdr{display:none}
-  
-  
-  
-}
-/* ══ END HEADER SYNC ══ */
-
-/* ══ FOOTER SYNC ══ */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ══ END FOOTER SYNC ══ */
-
-
-.float-zalo{background: var(--c-brand);width:44px;height:44px;border-radius:var(--radius-circle);box-shadow:0 4px 16px rgba(44,74,124,.4);display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;transition:.2s}
-.float-zalo:hover{transform:scale(1.1)}
-@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(46,125,50,.4)}
-50%{box-shadow:0 4px 30px rgba(46,125,50,.7)}}
-
-@media(max-width:640px){
-/* Form fixes */
-.form-card{padding:18px 16px}
-.calc-lead{background:rgba(0,133,74,.06)!important;border:1px dashed rgba(0,133,74,.3)!important}
-#cta-form-grid{grid-template-columns:1fr!important}
-
-section.mob-sec{padding:0!important;margin:12px 16px!important;background:#fff!important;border:1.5px solid var(--bd);border-radius:var(--radius-card);box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden;transition:border-color .25s,box-shadow .25s}
-section.mob-sec.open{border-color:var(--g);box-shadow:0 6px 22px rgba(0,133,74,.14)}
-.mob-sec-hdr{display:flex!important;width:100%;align-items:center;gap:11px;padding:15px 14px;font-family:'Bai Jamjuree',sans-serif;font-size:14.5px;font-weight:700;color:var(--c-heading);background:linear-gradient(90deg,rgba(0,133,74,.055),rgba(0,133,74,0) 65%);border:none;cursor:pointer;text-align:left;line-height:1.35;-webkit-tap-highlight-color:transparent}
-.mob-sec-hdr::before{content:"";width:4px;height:22px;border-radius:3px;background:var(--g);flex-shrink:0}
-.mob-sec-hdr:active{background:rgba(0,133,74,.09)}
-section.mob-sec.open .mob-sec-hdr{border-bottom:1px solid var(--bd)}
-.mob-arr{margin-left:auto;width:26px;height:26px;border-radius:var(--radius-circle);background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;transition:transform .3s,background .25s,color .25s;flex-shrink:0}
-section.mob-sec.open .mob-arr{transform:rotate(180deg);background:var(--g);color:#fff}
-section.mob-sec .sec-inner{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0!important}
-section.mob-sec.open .sec-inner{max-height:5000px;padding:18px 14px 24px!important}
-section.mob-sec .sec-hdr-block{display:none!important}
-/* Quyen loi chinh: hien full, khong accordion */
-#quyen-loi{padding:26px 0 30px!important}
-}
-
-/* ══ STICKY MOBILE BAR ══ */
-
-
-
-
-
-
-/* ══ FLOATING CTA (DESKTOP ONLY) ══ */
-
-
-
-
-
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ev *{transition:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -579,23 +414,23 @@ section.mob-sec .sec-hdr-block{display:none!important}
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Xe tôi 8 năm tuổi còn mua được bảo hiểm vật chất không? ▼",
+      "name": "Xe tôi 8 năm tuổi còn mua được bảo hiểm vật chất không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Được. DBV nhận bảo hiểm vật chất cho xe đến dưới 15 năm sử dụng theo phân cấp chuẩn (xe từ 15 năm được xem xét phê duyệt riêng). Mức phí áp dụng theo nhóm tuổi xe trong biểu phí."
+        "text": "Được. Xe gia đình dưới 15 năm sử dụng mua được theo biểu phí, phí theo nhóm tuổi xe. Xe từ 15 năm; xe kinh doanh đến 9 chỗ, taxi, xe khách liên tỉnh, xe thuê tự lái từ 10 năm; số tiền bảo hiểm trên 10 tỷ: DBV xem xét riêng."
       }
     },
     {
       "@type": "Question",
-      "name": "Phí xe 700 triệu, 2 năm tuổi khoảng bao nhiêu? ▼",
+      "name": "Phí xe 700 triệu, 2 năm tuổi khoảng bao nhiêu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Xe gia đình 700 triệu, đăng ký dưới 3 năm, tham gia lần đầu, đủ BS01, BS02, BS06: tỷ lệ 1,5%/năm → 10.500.000đ/năm (đã gồm VAT). Xe đời cũ hơn có tỷ lệ khác. Dùng công cụ phía trên để tính chính xác cho xe của bạn."
+        "text": "Xe gia đình 700 triệu, đăng ký dưới 3 năm, tham gia lần đầu, đủ BS01, BS02, BS06: tỷ lệ 1,5%/năm → 10.500.000đ/năm (đã gồm VAT). Xe đời cũ hơn có tỷ lệ khác. Dùng công cụ trên trang để tính chính xác cho xe của bạn."
       }
     },
     {
       "@type": "Question",
-      "name": "Xe ngập nước có được bồi thường không? ▼",
+      "name": "Xe ngập nước có được bồi thường không?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Lũ lụt thuộc nhóm rủi ro thiên tai. Hư hỏng hệ thống điện, điện tử, động cơ do nước (thủy kích) chỉ được bảo hiểm khi mua BS06 — khấu trừ 20%, tối thiểu 1.000.000đ/vụ. Xe bị ngập: hạng mục nào được bồi thường do giám định xác định theo quy tắc; gọi ngay 1900 96 96 90 để được hướng dẫn."
@@ -603,7 +438,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
     },
     {
       "@type": "Question",
-      "name": "Bao lâu tôi nhận được tiền bồi thường? ▼",
+      "name": "Bao lâu tôi nhận được tiền bồi thường?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do."
@@ -611,7 +446,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
     },
     {
       "@type": "Question",
-      "name": "Tôi có được sửa xe ở hãng không? ▼",
+      "name": "Tôi có được sửa xe ở hãng không?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Có, khi tham gia ĐKBS BS02 — Lựa chọn cơ sở sửa chữa: bạn được chọn cơ sở sửa chữa ủy quyền của hãng; với một số tuổi xe, BS02 cần DBV duyệt riêng."
@@ -619,7 +454,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
     },
     {
       "@type": "Question",
-      "name": "Mức khấu trừ là gì? ▼",
+      "name": "Mức khấu trừ là gì?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Là phần bạn tự chịu mỗi vụ tổn thất bộ phận, 500.000đ/vụ, áp cho cả quyền lợi chính và điều khoản bổ sung (trừ điều khoản có khấu trừ riêng). Nâng mức khấu trừ giúp giảm tỷ lệ phí."
@@ -627,7 +462,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
     },
     {
       "@type": "Question",
-      "name": "Thay phụ tùng mới có bị trừ khấu hao không? ▼",
+      "name": "Thay phụ tùng mới có bị trừ khấu hao không?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Xe dưới 3 năm: không. Xe từ 3 năm: trừ 15–35% (xe không kinh doanh) hoặc 25–45% (xe kinh doanh) theo tuổi xe, trừ khi bạn tham gia ĐKBS BS01 (thay thế mới). Vật tư tiêu hao khấu hao 30% hoặc 50%; kính chắn gió, mặt gương không khấu hao."
@@ -635,7 +470,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
     },
     {
       "@type": "Question",
-      "name": "Bán xe giữa chừng thì hợp đồng thế nào? ▼",
+      "name": "Bán xe giữa chừng thì hợp đồng thế nào?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Hợp đồng mặc nhiên có hiệu lực với chủ xe mới, trừ khi chủ xe cũ yêu cầu chấm dứt (hoàn 70% phí tương ứng thời gian còn lại nếu xe chưa phát sinh bồi thường; DBV hoàn trong 15 ngày)."
@@ -649,7 +484,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dbv247.com.vn/bao-hiem-vat-chat-oto">
 <meta property="og:title" content="Bảo Hiểm Vật Chất Xe Ô Tô DBV — 1.500 Gara Liên Kết, Tổng Đài Bồi Thường 24/7">
-<meta property="og:description" content="Bảo hiểm vật chất xe ô tô DBV: bồi thường đâm va, cháy nổ, thiên tai, mất cắp. Phí từ 1,1%/năm (xe gia đình đời dưới 3 năm, đủ 3 quyền lợi bổ sung). 1.500 gara liên kết, bảo lãnh thanh toán tại gara liên kết.">
+<meta property="og:description" content="Bảo hiểm vật chất xe ô tô DBV: bồi thường đâm va, cháy nổ, thiên tai, mất cắp. Phí từ 1,1% đến 2,25%/năm (xe gia đình đời dưới 3 năm, đủ 3 quyền lợi bổ sung). 1.500 gara liên kết, bảo lãnh thanh toán tại gara liên kết.">
 <meta property="og:image" content="https://dbv247.com.vn/assets/img/bh-vat-chat-oto-v2.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -659,7 +494,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bảo Hiểm Vật Chất Xe Ô Tô DBV — 1.500 Gara Liên Kết, Tổng Đài Bồi Thường 24/7">
-<meta name="twitter:description" content="Bảo hiểm vật chất xe ô tô DBV: bồi thường đâm va, cháy nổ, thiên tai, mất cắp. Phí từ 1,1%/năm (xe gia đình đời dưới 3 năm, đủ 3 quyền lợi bổ sung). 1.500 gara liên kết, bảo lãnh thanh toán tại gara liên kết.">
+<meta name="twitter:description" content="Bảo hiểm vật chất xe ô tô DBV: bồi thường đâm va, cháy nổ, thiên tai, mất cắp. Phí từ 1,1% đến 2,25%/năm (xe gia đình đời dưới 3 năm, đủ 3 quyền lợi bổ sung). 1.500 gara liên kết, bảo lãnh thanh toán tại gara liên kết.">
 <meta name="twitter:image" content="https://dbv247.com.vn/assets/img/bh-vat-chat-oto-v2.webp">
 
 <script type="application/ld+json">
@@ -669,7 +504,7 @@ section.mob-sec .sec-hdr-block{display:none!important}
     "@type": "Service",
     "@id": "https://dbv247.com.vn/bao-hiem-vat-chat-oto#service",
     "name": "Bảo hiểm vật chất ô tô DBV — Phí từ 1,1%/năm, 1.500 gara liên kết",
-    "description": "Bảo hiểm vật chất ô tô DBV: phí từ 1,1%/năm (xe đời dưới 3 năm, đủ 3 quyền lợi bổ sung, đã gồm VAT), 1.500 gara liên kết toàn quốc, tổng đài bồi thường 24/7. Báo phí miễn phí 0869 656 561.",
+    "description": "Bảo hiểm vật chất ô tô DBV: phí từ 1,1% đến 2,25%/năm (xe đời dưới 3 năm, đủ 3 quyền lợi bổ sung, đã gồm VAT), 1.500 gara liên kết toàn quốc, tổng đài bồi thường 24/7. Báo phí miễn phí 0869 656 561.",
     "url": "https://dbv247.com.vn/bao-hiem-vat-chat-oto",
     "provider": {
       "@type": "Organization",
@@ -687,15 +522,14 @@ section.mob-sec .sec-hdr-block{display:none!important}
       "priceCurrency": "VND",
       "price": "6000000",
       "availability": "https://schema.org/InStock",
-      "priceValidUntil": "2026-12-31",
       "url": "https://dbv247.com.vn/bao-hiem-vat-chat-oto",
       "priceSpecification": {
         "@type": "PriceSpecification",
         "priceCurrency": "VND",
         "minPrice": "6000000",
-        "description": "Phí bằng số tiền bảo hiểm nhân tỷ lệ phí từ 1,1%/năm (đã gồm VAT). Phí tối thiểu 6.000.000đ/xe/năm (gồm VAT và 3 điều khoản BS01, BS02, BS06)."
+        "description": "Phí bằng số tiền bảo hiểm nhân tỷ lệ phí từ 1,1% đến 2,25%/năm tùy giá trị xe (đã gồm VAT). Phí tối thiểu 6.000.000đ/xe/năm (gồm VAT và 3 điều khoản BS01, BS02, BS06)."
       },
-      "description": "Phí tính theo số tiền bảo hiểm, tỷ lệ từ 1,1%/năm, phí tối thiểu 6.000.000đ/xe/năm."
+      "description": "Phí tính theo số tiền bảo hiểm, tỷ lệ từ 1,1% đến 2,25%/năm tùy giá trị xe, phí tối thiểu 6.000.000đ/xe/năm."
     },
     "additionalProperty": [
       {
@@ -1200,350 +1034,368 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 
-<!-- SECTION 1: HERO -->
-<section class="hero" id="top">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Bảo hiểm Vật chất xe ô tô · Quy tắc QĐ 596/2026/QĐ-DBV
-      </div>
-      <h1 class="hero-h1">Bảo hiểm vật chất ô tô DBV — <em>một vụ va chạm nhỏ, chi phí sửa chữa không hề nhỏ</em></h1>
-      <p class="hero-sub">Bồi thường thiệt hại do <strong>đâm va, lật đổ, cháy nổ, thiên tai, mất cắp, mất cướp toàn bộ xe</strong>. Bảo lãnh thanh toán tại <strong>1.500 gara liên kết</strong>, tùy chọn sửa tại cơ sở ủy quyền của hãng (BS02), chi phí hạn chế tổn thất, cứu hộ về nơi sửa chữa gần nhất (tối đa 10% số tiền bảo hiểm).</p>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-num">từ 1,1%/năm*</div>
-          <div class="hero-stat-lbl">đã gồm 3 quyền lợi bổ sung<br/>— xe gia đình đời dưới 3 năm</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">24/7</div>
-          <div class="hero-stat-lbl">tổng đài bồi thường<br/>1900 96 96 90</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">1.500</div>
-          <div class="hero-stat-lbl">gara liên kết<br/>toàn quốc</div>
-        </div>
-      </div>
-      <div class="hero-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
-        <a href="#tinh-phi" style="display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font-weight:700;font-size:14px;padding:14px 28px;border-radius:var(--radius-control);text-decoration:none;box-shadow:0 4px 20px rgba(0,133,74,.35);transition:.2s;font-family:'Bai Jamjuree',sans-serif" onmouseover="this.style.background='var(--gp)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='var(--g)';this.style.transform='translateY(0)'">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
-          Tính phí xe của bạn<span class="cta-extra"> — 30 giây</span>
-        </a>
-        <a href="tel:0869656561" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--c-heading);font-weight:700;font-size:14px;padding:14px 28px;border-radius:var(--radius-control);text-decoration:none;border:2px solid var(--g);transition:.2s;font-family:'Bai Jamjuree',sans-serif" onmouseover="this.style.background='var(--gl)'" onmouseout="this.style.background='transparent'">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          0869 656 561
-        </a>
-      </div>
-      <div class="m-hide" style="font-size:11.5px;color:var(--c-text-muted);margin-top:14px">*Xe gia đình đến 9 chỗ, tham gia lần đầu, đăng ký dưới 3 năm, đủ BS01, BS02, BS06: từ 1,1% (xe từ 2 tỷ) đến 2,25% (xe dưới 400 triệu), đã gồm VAT; phí tối thiểu 6.000.000đ/xe/năm. Sản phẩm theo Quy tắc Bảo hiểm kết hợp xe ô tô (xe động cơ đốt trong) — QĐ 596/2026/QĐ-DBV, hiệu lực 18/09/2026.</div>
+<main class="ev" id="ev-main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7 6.3 9.2a7.5 7.5 0 1 0 11.4 0z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.5 1.3 2.8 2.5 2.8z"/></symbol>
+  <symbol id="i-storm" viewBox="0 0 24 24"><path d="M6 16.3A5 5 0 0 1 7 6.6a6.5 6.5 0 0 1 12.4 2A4.5 4.5 0 0 1 18 17"/><path d="m13 12-3 5h4l-3 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-tow" viewBox="0 0 24 24"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.3a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-search-car" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 12.5h6M8.5 12.5l1-2.5h3l1 2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/></symbol>
+  <symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+</svg>
+
+<!-- ══ HERO ══ -->
+<section class="ev-hero" id="top">
+  <div class="ev-wrap ev-hero-grid">
+    <div class="ev-hero-txt">
+      <p class="ev-eyebrow">Bảo hiểm vật chất ô tô DBV · xe xăng, dầu</p>
+      <h1 class="ev-h1">Bảo hiểm vật chất ô tô: một vụ va chạm nhỏ, chi phí sửa chữa không hề nhỏ</h1>
+      <p class="ev-hero-sub">Bồi thường khi xe bị <strong>đâm va, lật đổ, cháy nổ, thiên tai, mất cắp, mất cướp toàn bộ xe</strong>. Phí từ <strong>1,1%/năm*</strong>, bảo lãnh thanh toán tại <strong>1.500 gara liên kết</strong>.</p>
     </div>
-    <div id="hero-form">
-      <div class="form-card">
-        <div class="form-card-title">Nhận Báo Giá Chính Xác Miễn Phí</div>
-        <div class="form-card-sub m-hide">Chuyên viên DBV247 gọi lại trong 15 phút (giờ làm việc) — tư vấn đúng nhu cầu, không ép mua</div>
-        <div class="fg">
-          <label>HỌ VÀ TÊN</label>
-          <input type="text" id="f-name" placeholder="Nhập họ và tên..." autocomplete="name" aria-label="Họ và tên"/>
-        </div>
-        <div class="fg">
-          <label>SỐ ĐIỆN THOẠI *</label>
-          <input type="tel" id="f-phone" placeholder="09xx xxx xxx" autocomplete="tel" inputmode="tel" maxlength="15" aria-label="Số điện thoại"/>
-        </div>
-        <div class="fg">
-          <label>DÒNG XE &amp; NĂM SẢN XUẤT</label>
-          <input type="text" id="f-car" placeholder="VD: VinFast VF8 2024, Mazda CX-5 2021..." aria-label="VD: VinFast VF8 2024, Mazda CX-5 2021..."/>
-        </div>
-        <div class="fg">
-          <label>NHU CẦU *</label>
-          <select id="f-need">
-            <option value="">— Chọn nhu cầu —</option>
-            <option value="Mua mới bảo hiểm vật chất">Mua mới bảo hiểm vật chất</option>
-            <option value="Tái tục / so giá với hãng khác">Tái tục / so giá với hãng đang tham gia</option>
-            <option value="Hỏi về quyền lợi, bồi thường">Hỏi về quyền lợi, bồi thường</option>
-            <option value="Xe mua trả góp qua ngân hàng">Xe mua trả góp qua ngân hàng</option>
-          </select>
-        </div>
-        <button class="btn-primary" onclick="submitHeroForm()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Nhận báo giá miễn phí
-        </button>
-        <div class="form-succ" id="f-succ">✓ Đã nhận thông tin! Chuyên viên DBV247 sẽ gọi lại trong 15 phút (giờ làm việc).</div>
-        <div class="form-disc">Thông tin chỉ dùng để tư vấn bảo hiểm, xử lý theo Chính sách bảo vệ dữ liệu cá nhân.</div>
-      </div>
+    <figure class="ev-img ev-hero-img"><img src="/assets/img/tin-tuc/auto-family-v1.webp" alt="Tư vấn viên DBV247 tư vấn bảo hiểm vật chất ô tô cho một gia đình bên chiếc xe" width="960" height="640" fetchpriority="high" decoding="async"></figure>
+    <div class="ev-hero-btns">
+      <a href="#tinh-phi" class="ev-btn ev-btn-or" data-cta="hero_calc">Tính phí cho xe của tôi <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a href="#dang-ky" class="ev-btn ev-btn-ol" data-cta="hero_consult">Nhận tư vấn 1‑1</a>
     </div>
+    <ul class="ev-hero-chips" aria-label="Quyền lợi nổi bật">
+      <li><span class="ic"><svg class="i"><use href="#i-car"/></svg></span><span>Va chạm<small>Quyền lợi chính</small></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span>Thay mới<small>BS01 · mua thêm</small></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-wrench"/></svg></span><span>Sửa tại hãng<small>BS02 · mua thêm</small></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-drop"/></svg></span><span>Thủy kích<small>BS06 · mua thêm</small></span></li>
+    </ul>
   </div>
+  <div class="ev-wrap"><p class="ev-fine">* Xe gia đình đến 9 chỗ, tham gia lần đầu, đăng ký dưới 3 năm, đủ BS01, BS02, BS06: từ 1,1% (xe từ 2 tỷ) đến 2,25% (xe dưới 400 triệu), đã gồm VAT; phí tối thiểu 6.000.000đ/xe/năm.</p></div>
 </section>
 
-<!-- SECTION 2: TRUST BAND -->
-<div class="trust-band">
-  <div class="trust-grid">
-    <div class="trust-item"><div class="trust-num">Top 1</div><div class="trust-lbl">doanh thu bảo hiểm<br/>xe cơ giới 2026</div></div>
-    <div class="trust-item"><div class="trust-num">1.500</div><div class="trust-lbl">gara liên kết<br/>toàn quốc</div></div>
-    <div class="trust-item"><div class="trust-num">Đứng thứ 5</div><div class="trust-lbl">về doanh thu, lũy kế 6 tháng đầu năm 2026<br/>(Hiệp hội Bảo hiểm Việt Nam)</div></div>
-    <div class="trust-item"><div class="trust-num">24/7</div><div class="trust-lbl">tổng đài bồi thường<br/>1900 96 96 90</div></div>
+<nav class="ev-subnav" aria-label="Mục trên trang">
+  <div class="ev-wrap">
+    <a href="#tinh-phi"><svg class="i"><use href="#i-calc"/></svg>Tính phí</a>
+    <a href="#quyen-loi"><svg class="i"><use href="#i-shield"/></svg>Quyền lợi</a>
+    <a href="#bang-phi"><svg class="i"><use href="#i-table"/></svg>Bảng phí</a>
+    <a href="#boi-thuong"><svg class="i"><use href="#i-file"/></svg>Bồi thường</a>
   </div>
-</div>
+</nav>
 
-<!-- SECTION 3: CALCULATOR -->
-<section class="calc-sec" id="tinh-phi">
-  <div class="sec-inner">
-    <div class="calc-head">
-      <span class="sec-tag">Minh bạch trước khi quyết định</span>
-      <h2 class="sec-h2">Biết Ngay Mức Phí Cho Chính Chiếc Xe Của Bạn</h2>
-      <p class="sec-sub">Tính theo đúng Biểu phí QĐ 598/2026/QĐ-DBV — chọn thông tin xe, biết phí tham khảo trong 5 giây.</p>
-      <p style="font-size:12.5px;margin-top:8px"><a href="/tinh-phi-vat-chat-oto" style="color:var(--c-brand);text-decoration:underline">Mở công cụ tính phí ở trang riêng (tự động tra giá xe qua Google) →</a></p>
-    </div>
-    <div class="calc-card">
-      <div>
-        <div class="calc-form2">
-          <div class="fg">
-            <label>MỤC ĐÍCH SỬ DỤNG</label>
-            <select id="c-cat" onchange="calcFee()">
-              <option value="nkd" selected>Xe gia đình (không kinh doanh, đến 9 chỗ)</option>
-              <option value="kd">Xe kinh doanh vận tải đến 9 chỗ / taxi công nghệ</option>
-              <option value="pv">Xe bán tải (pickup) / xe van</option>
-            </select>
-          </div>
-          <div class="fg">
-            <label>GIÁ TRỊ XE HIỆN TẠI (VNĐ)</label>
-            <input type="text" id="c-value" value="700.000.000" inputmode="numeric" oninput="fmtVal(this);calcFee()"/>
-          </div>
-          <div class="fg">
-            <label>NĂM ĐĂNG KÝ LẦN ĐẦU</label>
-            <select id="c-year" onchange="calcFee()"></select>
+<!-- ══ TÍNH PHÍ ══ -->
+<section class="ev-sec" id="tinh-phi">
+  <div class="ev-wrap">
+    <div class="ev-head"><h2>Tính phí nhanh cho xe của bạn</h2><p>Chọn thông tin xe để xem phí tham khảo theo Biểu phí QĐ 598/2026/QĐ-DBV. Chưa rõ giá xe? <a href="/tinh-phi-vat-chat-oto">Mở công cụ có tra giá xe</a></p></div>
+    <div class="ev-calc">
+      <div class="ev-card ev-calc-in">
+        <div class="ev-field ev-row"><span class="ev-lbl" id="k-cat-l">Loại xe</span>
+          <div class="ev-seg" role="radiogroup" aria-labelledby="k-cat-l" id="k-cat"><button type="button" role="radio" data-v="nkd" aria-checked="true">Xe gia đình đến 9 chỗ</button><button type="button" role="radio" data-v="kd" aria-checked="false">Xe kinh doanh đến 9 chỗ, taxi công nghệ</button><button type="button" role="radio" data-v="pv" aria-checked="false">Xe bán tải, xe van</button></div></div>
+        <div class="ev-field"><label for="k-value-num">Giá trị xe hiện tại (triệu đồng)</label>
+          <div class="ev-range">
+            <div class="ev-range-track"><input type="range" id="k-value" min="200" max="3000" step="10" value="700" aria-label="Kéo chọn giá trị xe"/><div class="ev-range-lbl"><span>200 triệu</span><span>3 tỷ</span></div></div>
+            <div class="ev-num"><input type="number" id="k-value-num" inputmode="numeric" min="50" max="10000" step="10" value="700"/><span>triệu</span></div>
           </div>
         </div>
-        <label style="font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--c-text-muted)">QUYỀN LỢI BỔ SUNG (ĐKBS)</label>
-        <div class="bs-row">
-          <label class="bs-chip" id="chip01"><input type="checkbox" id="c-bs01" checked onchange="calcFee()"/><span><b>BS01 — Thay mới không khấu hao</b><span>Phụ tùng thay mới không trừ khấu hao</span></span></label>
-          <label class="bs-chip" id="chip02"><input type="checkbox" id="c-bs02" checked onchange="calcFee()"/><span><b>BS02 — Chọn garage chính hãng</b><span>Sửa tại cơ sở ủy quyền của hãng</span></span></label>
-          <label class="bs-chip" id="chip06"><input type="checkbox" id="c-bs06" checked onchange="calcFee()"/><span><b>BS06 — Thủy kích</b><span>Hệ thống điện, điện tử, động cơ</span></span></label>
+        <div class="ev-field ev-row"><span class="ev-lbl" id="k-age-l">Tuổi xe</span>
+          <div class="ev-seg ev-seg-4" role="radiogroup" aria-labelledby="k-age-l" id="k-age"><button type="button" role="radio" data-v="0" aria-checked="true">Dưới 3 năm</button><button type="button" role="radio" data-v="1" aria-checked="false">3 – dưới 6</button><button type="button" role="radio" data-v="2" aria-checked="false">6 – dưới 10</button><button type="button" role="radio" data-v="3" aria-checked="false">10 – dưới 15</button></div></div>
+        <div class="ev-field ev-row"><span class="ev-lbl" id="k-bs-l">Quyền lợi bổ sung</span>
+          <div class="ev-chks" role="group" aria-labelledby="k-bs-l">
+            <label class="ev-chk"><input type="checkbox" id="k-bs01" checked/>BS01 Thay mới</label>
+            <label class="ev-chk"><input type="checkbox" id="k-bs02" checked/>BS02 Sửa tại hãng</label>
+            <label class="ev-chk"><input type="checkbox" id="k-bs06" checked/>BS06 Thủy kích</label>
+          </div></div>
+        <p class="ev-cond"><svg class="i"><use href="#i-check"/></svg><span>Tuổi xe tính từ tháng đăng ký lần đầu tại Việt Nam. Xe từ 15 năm: DBV xem xét riêng.</span></p>
+      </div>
+
+      <div class="ev-card ev-calc-res" aria-live="polite">
+        <div id="k-result">
+          <p class="ev-res-lbl">Phí tham khảo / năm</p>
+          <p class="ev-res-big" id="k-out">—</p>
+          <p class="ev-res-vat">Đã gồm VAT · <span id="k-rate"></span></p>
+          <ul class="ev-codes" id="k-codes" aria-label="Quyền lợi bổ sung đã chọn"></ul>
+          <p class="ev-res-note" id="k-note"></p>
+          <a href="#dang-ky" class="ev-btn ev-btn-or ev-btn-block" id="k-send" data-cta="calc_send">Gửi mức phí này cho tôi <svg class="i"><use href="#i-arrow"/></svg></a>
+          <p class="ev-res-disc">Báo phí chính thức do nhân viên tính và gửi. Giả định tham gia lần đầu, số tiền bảo hiểm bằng giá trị xe, khấu trừ 500.000đ/vụ.</p>
         </div>
-        <div style="font-size:11.5px;color:var(--c-text-muted);line-height:1.7">Cần thêm BS03 (thuê xe khi sửa chữa), BS08 (mất bộ phận do trộm cướp), BS10 (thiết bị lắp thêm), BS13 (cứu hộ sự cố kỹ thuật)? Chuyên viên sẽ cấu hình khi báo giá chính thức.</div>
-      </div>
-      <div class="calc-result">
-        <div class="calc-fee-lbl">Phí tham khảo (đã gồm VAT)</div>
-        <div class="calc-fee" id="c-fee">—</div>
-        <div class="calc-brk" id="c-brk">Nhập giá trị xe để tính phí.</div>
-        <div class="calc-lead" style="margin-top: 0px;">
-          <div class="fg"><input type="text" id="cl-name" placeholder="Họ và tên" autocomplete="name" aria-label="Họ và tên"/></div>
-          <div class="fg"><input type="tel" id="cl-phone" placeholder="Số điện thoại *" autocomplete="tel" inputmode="tel" maxlength="15" aria-label="Số điện thoại"/></div>
-          <button class="btn-primary" style="width:100%" onclick="submitCalcLead()">Gọi lại cho tôi trong 15 phút</button>
-          <div class="form-succ" id="cl-succ" style="padding:10px;font-size:12.5px">✓ Đã gửi! Chuyên viên DBV247 sẽ gọi lại kèm mức phí bạn vừa tính.</div>
+        <div id="k-consult" hidden>
+          <p class="ev-res-lbl">Kết quả</p>
+          <p class="ev-res-big sm">Xe của bạn cần báo giá riêng</p>
+          <p class="ev-res-note" id="k-consult-why"></p>
+          <div class="ev-res-btns">
+            <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener" class="ev-btn ev-btn-ol" data-cta="calc_consult_zalo"><img src="/icon-zalo.webp" alt="" width="22" height="22"/>Chat Zalo</a>
+            <a href="#dang-ky" class="ev-btn ev-btn-or" id="k-send2" data-cta="calc_consult_form">Nhận báo giá</a>
+          </div>
         </div>
+        <a href="#dang-ky" class="ev-res-alt" id="k-alt" data-cta="calc_other"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><span>Xe từ 15 năm hoặc loại xe khác?<b>Nhận báo giá riêng →</b></span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SECTION 4: QUYỀN LỢI CHÍNH -->
-<section class="sec-pad" id="quyen-loi">
-  <div class="sec-inner">
-    <div style="text-align:center">
-      <span class="sec-tag">Quyền lợi bảo hiểm chính — Điều 11 Quy tắc</span>
-      <h2 class="sec-h2">DBV Bồi Thường Khi Xe Của Bạn Gặp Rủi Ro Nào?</h2>
-      <p class="sec-sub m-hide">Thiệt hại vật chất của xe do thiên tai, tai nạn bất ngờ, không lường trước được:</p>
+<!-- ══ TÌNH HUỐNG HAY GẶP ══ -->
+<section class="ev-sec ev-sec-alt" id="rui-ro">
+  <div class="ev-wrap">
+    <div class="ev-head"><h2>Bạn đang lo điều gì cho chiếc xe?</h2><p>Mỗi tình huống dưới đây ứng với quyền lợi chính hoặc một điều khoản bổ sung mua thêm (mã BS).</p></div>
+    <div class="ev-risk">
+      <article class="ev-card ev-risk-card">
+        <figure class="ev-img"><img src="/assets/img/bh-xcg-tnds-oto.webp" alt="Hai ô tô va chạm nhẹ trên đường phố" width="800" height="600" loading="lazy" decoding="async"></figure>
+        <div class="ev-risk-body"><h3>Va quẹt trên đường</h3><p>Đâm, va, lật, đổ hoặc bị vật thể bên ngoài rơi vào xe.</p><ul class="ev-codes"><li>Quyền lợi chính</li></ul></div>
+      </article>
+      <article class="ev-card ev-risk-card">
+        <figure class="ev-img"><img src="/assets/img/xe-dien/rui-ro-ngap.webp" alt="Ô tô đi qua đoạn đường ngập nước" width="522" height="215" loading="lazy" decoding="async"></figure>
+        <div class="ev-risk-body"><h3>Ngập nước, thủy kích</h3><p>Hư hỏng động cơ, hệ thống điện khi xe hoạt động trong vùng ngập cần điều khoản riêng.</p><ul class="ev-codes"><li>BS06</li></ul></div>
+      </article>
+      <article class="ev-card ev-risk-card">
+        <figure class="ev-img"><img src="/assets/img/chay-no-hkd-v2/08-showroom-gara.webp" alt="Tư vấn viên DBV247 trao đổi với thợ sửa xe tại gara" width="960" height="640" loading="lazy" decoding="async"></figure>
+        <div class="ev-risk-body"><h3>Phụ tùng thay mới bị trừ tiền</h3><p>Xe gia đình từ 3 năm tuổi bị trừ khấu hao 15–35% khi thay phụ tùng.</p><ul class="ev-codes"><li>BS01</li></ul></div>
+      </article>
+      <article class="ev-card ev-risk-card">
+        <figure class="ev-img"><img src="/than-vo-oto.webp" alt="Chủ xe đứng cạnh ô tô bị hư hỏng phần đầu" width="800" height="450" loading="lazy" decoding="async"></figure>
+        <div class="ev-risk-body"><h3>Xe hư hỏng quá nặng</h3><p>Chi phí sửa trên 75% giá trị xe: bồi thường theo giá thị trường ngay trước tổn thất, không vượt số tiền bảo hiểm.</p><ul class="ev-codes"><li>Quyền lợi chính</li></ul></div>
+      </article>
     </div>
-    <div class="benefit-grid qlc-grid" style="gap:16px;margin-top:32px">
-      <div class="benefit-card qlc-card" style="background:#fff;border-radius:var(--radius-card);box-shadow:var(--sh);padding:22px;text-align:center">
-        <div class="qlc-ic" style="font-size:30px">🚧</div>
-        <div class="qlc-t" style="font-weight:800;color:var(--c-heading);font-size:14.5px;margin:10px 0 6px">Đâm, va, lật, đổ, chìm, rơi</div>
-        <div class="qlc-b" style="font-size:12.5px;color:var(--tm);line-height:1.7">Kể cả bị vật thể khác từ bên ngoài rơi vào, va chạm vào</div>
-      </div>
-      <div class="benefit-card qlc-card" style="background:#fff;border-radius:var(--radius-card);box-shadow:var(--sh);padding:22px;text-align:center">
-        <div class="qlc-ic" style="font-size:30px">🔥</div>
-        <div class="qlc-t" style="font-weight:800;color:var(--c-heading);font-size:14.5px;margin:10px 0 6px">Hỏa hoạn, cháy, nổ</div>
-        <div class="qlc-b" style="font-size:12.5px;color:var(--tm);line-height:1.7">Bồi thường thiệt hại vật chất thuộc phạm vi bảo hiểm</div>
-      </div>
-      <div class="benefit-card qlc-card" style="background:#fff;border-radius:var(--radius-card);box-shadow:var(--sh);padding:22px;text-align:center">
-        <div class="qlc-ic" style="font-size:30px">🌪</div>
-        <div class="qlc-t" style="font-weight:800;color:var(--c-heading);font-size:14.5px;margin:10px 0 6px">Thiên tai bất khả kháng</div>
-        <div class="qlc-b" style="font-size:12.5px;color:var(--tm);line-height:1.7">Bão, lũ, sét, động đất…</div>
-      </div>
-      <div class="benefit-card qlc-card" style="background:#fff;border-radius:var(--radius-card);box-shadow:var(--sh);padding:22px;text-align:center">
-        <div class="qlc-ic" style="font-size:30px">🚨</div>
-        <div class="qlc-t" style="font-weight:800;color:var(--c-heading);font-size:14.5px;margin:10px 0 6px">Mất toàn bộ xe do trộm, cướp</div>
-        <div class="qlc-b" style="font-size:12.5px;color:var(--tm);line-height:1.7">Bồi thường theo giá thị trường ngay trước tổn thất, khi có kết luận hoặc quyết định đình chỉ điều tra của công an</div>
-      </div>
-    </div>
-    <div class="hl-box hl-acc"><button class="hl-head" type="button" onclick="toggleHl(this)" aria-expanded="false"><span class="hl-ic">💰</span><span class="hl-title">Ngoài ra DBV còn chi trả:</span><span class="hl-plus" aria-hidden="true"></span></button><div class="hl-body">chi phí ngăn ngừa hạn chế tổn thất phát sinh thêm và chi phí cứu hộ, vận chuyển xe bị thiệt hại tới nơi sửa chữa gần nhất (tổng không vượt quá 10% số tiền bảo hiểm).</div></div>
-    <div class="hl-box amber hl-acc"><button class="hl-head" type="button" onclick="toggleHl(this)" aria-expanded="false"><span class="hl-ic">⭐</span><span class="hl-title">Điểm cộng ít ai nói với bạn:</span><span class="hl-plus" aria-hidden="true"></span></button><div class="hl-body">Xe sử dụng <b>dưới 3 năm — khấu hao thay thế bộ phận = 0%</b>, thay mới không trừ khấu hao ngay cả khi chưa mua BS01 (riêng vật tư tiêu hao vẫn khấu hao: 30% với xe dưới 1 năm, 50% với xe từ 1 năm). Kính chắn gió, mặt gương chiếu hậu: <b>không áp dụng khấu hao</b> với mọi độ tuổi xe.</div></div>
+    <p class="ev-fine">Trang này dành cho ô tô chỉ dùng động cơ đốt trong (xăng, dầu, LPG, CNG). Xe điện, hybrid: xem <a href="/bao-hiem-oto-dien">bảo hiểm vật chất ô tô điện</a>.</p>
   </div>
 </section>
 
-<!-- SECTION 5: ĐKBS -->
-<section class="sec-pad sec-alt mob-sec" id="dkbs">
-  <button class="mob-sec-hdr" onclick="toggleMobSec(this)">Quyền lợi bảo hiểm bổ sung<span class="mob-arr">▼</span></button>
-  <div class="sec-inner">
-    <div class="sec-hdr-block" style="text-align:center">
-      <span class="sec-tag">"May đo" theo nhu cầu thực tế</span>
-      <h2 class="sec-h2">Chọn Thêm Quyền Lợi Đúng Nỗi Lo Của Bạn</h2>
-    </div>
-    <div style="overflow-x:auto;margin-top:30px">
-      <table class="dkbs-table">
-        <thead><tr><th>Mã</th><th>Quyền lợi</th><th>Vì sao nên cân nhắc</th></tr></thead><tbody>
-        <tr><td data-label="Mã">BS01</td><td data-label="Quyền lợi">Thay thế mới — không khấu hao</td><td data-label="Vì sao nên cân nhắc">Xe từ 3 năm tuổi: phụ tùng thay mới không bị trừ khấu hao theo tuổi xe (15–35% với xe không kinh doanh, 25–45% với xe kinh doanh). Không áp cho vật tư tiêu hao.</td></tr>
-        <tr><td data-label="Mã">BS02</td><td data-label="Quyền lợi">Lựa chọn cơ sở sửa chữa</td><td data-label="Vì sao nên cân nhắc">Sửa tại cơ sở sửa chữa được hãng ủy quyền; chi phí hợp lý theo mặt bằng thị trường. Với một số tuổi xe, BS02 cần DBV duyệt riêng.</td></tr>
-        <tr><td data-label="Mã">BS06</td><td data-label="Quyền lợi">Thủy kích</td><td data-label="Vì sao nên cân nhắc">Đi vùng hay ngập: bồi thường tổn thất hệ thống điện, điện tử, động cơ do thủy kích (khấu trừ 20%, tối thiểu 1.000.000đ/vụ).</td></tr>
-        <tr><td data-label="Mã">BS03</td><td data-label="Quyền lợi">Thuê xe trong thời gian sửa chữa</td><td data-label="Vì sao nên cân nhắc">Chi phí thuê xe đến 500.000đ/ngày (chưa VAT), tối đa 30 ngày, khấu trừ 4 ngày — phí 600.000đ/năm.</td></tr>
-        <tr><td data-label="Mã">BS08</td><td data-label="Quyền lợi">Mất bộ phận do trộm, cướp</td><td data-label="Vì sao nên cân nhắc">Gương, logo, camera... bị trộm, cướp: 1 lần/bộ phận, tối đa 2 vụ/năm; khấu trừ 20%, tối thiểu 1.000.000đ; không gồm chìa khóa (BS16).</td></tr>
-        <tr><td data-label="Mã">BS10</td><td data-label="Quyền lợi">Thiết bị lắp thêm</td><td data-label="Vì sao nên cân nhắc">Bảo vệ camera hành trình, màn hình, bạt phủ... lắp thêm ngoài trang bị của nhà sản xuất.</td></tr>
-        <tr><td data-label="Mã">BS13</td><td data-label="Quyền lợi">Cứu hộ sự cố kỹ thuật</td><td data-label="Vì sao nên cân nhắc">Xe hỏng kỹ thuật (không do tai nạn): kéo xe tối đa 50 km. Không áp khi hết nhiên liệu, chạy thử khi sửa, bị truy đuổi, đi đường cấm.</td></tr>
-      </tbody></table>
-    </div>
-    <div class="m-hide" style="font-size:12px;color:var(--c-text-muted);margin-top:12px">Một số ĐKBS có điều kiện về thời gian sử dụng xe theo quy định phân cấp. Chuyên viên DBV sẽ tư vấn cấu hình phù hợp khi báo giá chính thức.</div>
-  </div>
-</section>
+<!-- ══ QUYỀN LỢI ══ -->
+<section class="ev-sec" id="quyen-loi">
+  <div class="ev-wrap">
+    <div class="ev-head"><h2>Quyền lợi nào có trong phương án của bạn?</h2><p>Quyền lợi chính bồi thường thiệt hại vật chất của xe do thiên tai, tai nạn bất ngờ, không lường trước được.</p></div>
+    <ul class="ev-core" aria-label="Quyền lợi chính">
+      <li><svg class="i"><use href="#i-car"/></svg><span>Va chạm <small>· đâm, va, lật, đổ, chìm, rơi</small></span></li>
+      <li><svg class="i"><use href="#i-fire"/></svg><span>Cháy nổ</span></li>
+      <li><svg class="i"><use href="#i-storm"/></svg><span>Thiên tai</span></li>
+      <li><svg class="i"><use href="#i-lock"/></svg><span>Mất toàn bộ xe <small>· trộm, cướp</small></span></li>
+      <li><svg class="i"><use href="#i-tow"/></svg><span>Cứu hộ sau tai nạn <small>· tối đa 10% số tiền bảo hiểm</small></span></li>
+    </ul>
 
-<!-- SECTION 6: QUY TRÌNH BỒI THƯỜNG -->
-<section class="sec-pad mob-sec" id="boi-thuong">
-  <button class="mob-sec-hdr" onclick="toggleMobSec(this)">Quy trình bồi thường<span class="mob-arr">▼</span></button>
-  <div class="sec-inner">
-    <div class="sec-hdr-block" style="text-align:center">
-      <span class="sec-tag">Trả lời thẳng nỗi lo "mua dễ, đòi khó"</span>
-      <h2 class="sec-h2">Quy Trình Bồi Thường Rõ Ràng Theo Quy Tắc</h2>
-    </div>
-    <ol class="tl">
-      <li data-step="1"><b>Gọi ngay tổng đài 1900 96 96 90</b><p>Hoạt động 24/7, ghi trên giấy chứng nhận bảo hiểm. Báo công an nơi xảy ra tai nạn; cứu chữa, hạn chế thiệt hại, giữ nguyên hiện trường.</p></li>
-      <li data-step="2"><b>DBV giám định thiệt hại cùng chủ xe</b><p>DBV giám định với sự có mặt của chủ xe hoặc lái xe và chịu phí giám định.</p></li>
-      <li data-step="3"><b>Thống nhất phương án sửa chữa / thay thế</b><p>DBV bảo lãnh thanh toán tại 1.500 gara liên kết toàn quốc; muốn sửa tại cơ sở ủy quyền của hãng thì tham gia BS02.</p></li>
-      <li data-step="4"><b>Sửa chữa &amp; hoàn thiện hồ sơ</b><p>Gửi thông báo tổn thất bằng văn bản trong 5 ngày; nộp hồ sơ bồi thường trong 1 năm kể từ ngày xảy ra tổn thất. DBV hướng dẫn chứng từ cần có.</p></li>
-      <li data-step="5"><b>Nhận bồi thường</b><p>DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do. Anh/chị thanh toán phần không thuộc trách nhiệm bảo hiểm (khấu trừ, khấu hao nếu có, khoản giảm trừ theo quy tắc).</p></li>
-    </ol>
-    <div class="hl-box amber hl-acc"><button class="hl-head" type="button" onclick="toggleHl(this)" aria-expanded="false"><span class="hl-ic">📌</span><span class="hl-title">Lưu ý vàng để bồi thường suôn sẻ:</span><span class="hl-plus" aria-hidden="true"></span></button><div class="hl-body">gửi thông báo tổn thất bằng văn bản cho DBV <b>trong 05 ngày</b> kể từ ngày xảy ra; không tự ý di chuyển, tháo gỡ, sửa chữa xe khi chưa có ý kiến của DBV (trừ trường hợp đảm bảo an toàn hoặc theo yêu cầu của cơ quan có thẩm quyền).</div></div>
-  </div>
-</section>
-
-<!-- SECTION 7: LOẠI TRỪ MINH BẠCH -->
-<section class="sec-pad sec-alt mob-sec" id="loai-tru">
-  <button class="mob-sec-hdr" onclick="toggleMobSec(this)">Loại trừ bảo hiểm<span class="mob-arr">▼</span></button>
-  <div class="sec-inner">
-    <div class="sec-hdr-block" style="text-align:center">
-      <span class="sec-tag">Minh bạch điều khoản</span>
-      <h2 class="sec-h2">DBV Nói Rõ Trước Khi Bạn Mua — Không Để Bất Ngờ Khi Bồi Thường</h2>
-      <p class="sec-sub m-hide">Những trường hợp loại trừ khách cá nhân hay gặp nhất (Điều 10 &amp; Điều 13 Quy tắc):</p>
-    </div>
-    <div class="exc-grid">
-      <div class="exc-card"><b>Vi phạm nồng độ cồn, ma túy, GPLX:</b> lái xe có nồng độ cồn trên 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở, sử dụng ma túy, hoặc không có Giấy phép lái xe hợp lệ.</div>
-      <div class="exc-card"><b>Vi phạm luật giao thông nghiêm trọng:</b> đi vào đường cấm, đi ngược chiều, vượt đèn đỏ; chạy vượt quá 50% tốc độ cho phép.</div>
-      <div class="exc-card"><b>Hao mòn tự nhiên:</b> hỏng hóc do khuyết tật vốn có của xe; giảm giá trị thương mại sau sửa chữa.</div>
-      <div class="exc-card"><b>Thủy kích:</b> tổn thất hệ thống điện, động cơ khi xe hoạt động trong vùng ngập — <b>trừ khi tham gia BS06</b>.</div>
-      <div class="exc-card"><b>Mất bộ phận do trộm cắp:</b> gương, logo, phụ kiện... — <b>trừ khi tham gia BS08</b>.</div>
-      <div class="exc-card"><b>Xe không có kiểm định hợp lệ</b> (trừ xe đang làm đăng ký lần đầu, tối đa 30 ngày).</div>
-      <div class="exc-card"><b>Chở quá tải</b> hoặc quá số người trên 50% (không tính trẻ em dưới 7 tuổi).</div>
-    </div>
-    <div class="m-hide" style="text-align:center;margin-top:28px">
-      <a href="https://zalo.me/0869656561" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font-weight:700;font-size:13.5px;padding:12px 24px;border-radius:var(--radius-control);text-decoration:none">💬 Chưa chắc tình huống của mình có được bồi thường? Chat Zalo — gửi ảnh đăng kiểm, chuyên viên trả lời ngay</a>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 8: ƯU ĐÃI & TÁI TỤC -->
-<section class="sec-pad mob-sec" id="uu-dai">
-  <button class="mob-sec-hdr" onclick="toggleMobSec(this)">Ưu đãi &amp; Chính sách tái tục<span class="mob-arr">▼</span></button>
-  <div class="sec-inner">
-    <div class="sec-hdr-block" style="text-align:center">
-      <span class="sec-tag">Yếu tố làm thay đổi phí</span>
-      <h2 class="sec-h2">Phí Tái Tục, Hợp Đồng Dài Hạn &amp; Mức Khấu Trừ</h2>
-    </div>
-    <div class="promo-grid">
-      <div class="promo-card"><div class="promo-ic">📉</div><div><b>Tái tục theo lịch sử bồi thường</b><p>Năm trước ít bồi thường, phí tái tục có thể được giảm; bồi thường nhiều thì có thể tăng. Nhân viên báo phí cụ thể khi tái tục.</p></div></div>
-      <div class="promo-card"><div class="promo-ic">📆</div><div><b>Mua nhiều năm một lần</b><p>2 năm = 190%, 3 năm = 280%, 4 năm = 370%, 5 năm = 460% phí một năm.</p></div></div>
-      <div class="promo-card"><div class="promo-ic">🔧</div><div><b>Nâng mức khấu trừ — giảm 0,1–0,3 điểm % tỷ lệ phí</b><p>Xe gia đình đến 9 chỗ giá trị dưới 800 triệu: chọn khấu trừ 1.000.000đ/vụ (dưới 400 triệu giảm 0,3 điểm %, 400–dưới 800 triệu giảm 0,1 điểm %).</p></div></div>
-    </div>
-    <div class="m-hide" style="font-size:12px;color:var(--c-text-muted);margin-top:14px;text-align:center">Phí tối thiểu 6.000.000đ/xe/năm với mức khấu trừ 500.000đ/vụ (gồm VAT và BS01, BS02, BS06); mức khấu trừ khác, nhân viên báo phí tối thiểu cụ thể. Báo phí chính thức do nhân viên tính và gửi.</div>
-    <div class="hl-box hl-acc"><button class="hl-head" type="button" onclick="toggleHl(this)" aria-expanded="false"><span class="hl-ic">🤝</span><span class="hl-title">Lời khuyên trung thực:</span><span class="hl-plus" aria-hidden="true"></span></button><div class="hl-body">tham gia bảo hiểm <b>đúng giá trị xe</b> để được bồi thường đầy đủ. Nếu số tiền bảo hiểm thấp hơn giá thị trường, bồi thường sẽ tính theo tỷ lệ — chuyên viên DBV hỗ trợ định giá xe chuẩn xác, minh bạch ngay từ đầu.</div></div>
-  </div>
-</section>
-
-
-<!-- SECTION 10: FAQ -->
-<section class="faq-sec sec-pad mob-sec" id="faq">
-  <button class="mob-sec-hdr" onclick="toggleMobSec(this)">Câu hỏi thường gặp<span class="mob-arr">▼</span></button>
-  <div class="sec-inner">
-    <div class="sec-hdr-block" style="text-align:center">
-      <span class="sec-tag">Giải đáp nhanh</span>
-      <h2 class="sec-h2">Câu Hỏi Thường Gặp</h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Xe tôi 8 năm tuổi còn mua được bảo hiểm vật chất không? <span class="arr">▼</span></button>
-        <div class="faq-a">Được. Xe gia đình dưới 15 năm sử dụng mua được theo biểu phí, phí theo nhóm tuổi xe. Xe từ 15 năm; xe kinh doanh đến 9 chỗ, taxi, xe khách liên tỉnh, xe thuê tự lái từ 10 năm; số tiền bảo hiểm trên 10 tỷ: DBV xem xét riêng.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Phí xe 700 triệu, 2 năm tuổi khoảng bao nhiêu? <span class="arr">▼</span></button>
-        <div class="faq-a">Xe gia đình 700 triệu, đăng ký dưới 3 năm, tham gia lần đầu, đủ BS01, BS02, BS06: tỷ lệ 1,5%/năm → <strong>10.500.000đ/năm</strong> (đã gồm VAT). Xe đời cũ hơn có tỷ lệ khác. Dùng công cụ phía trên để tính chính xác cho xe của bạn.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Xe ngập nước có được bồi thường không? <span class="arr">▼</span></button>
-        <div class="faq-a">Lũ lụt thuộc nhóm rủi ro thiên tai. Hư hỏng hệ thống điện, điện tử, động cơ do nước (thủy kích) chỉ được bảo hiểm khi mua BS06 — khấu trừ 20%, tối thiểu 1.000.000đ/vụ. Xe bị ngập: hạng mục nào được bồi thường do giám định xác định theo quy tắc; gọi ngay 1900 96 96 90 để được hướng dẫn.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Bao lâu tôi nhận được tiền bồi thường? <span class="arr">▼</span></button>
-        <div class="faq-a">DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Tôi có được sửa xe ở hãng không? <span class="arr">▼</span></button>
-        <div class="faq-a">Có, khi tham gia ĐKBS <strong>BS02 — Lựa chọn cơ sở sửa chữa</strong>: bạn được chọn cơ sở sửa chữa ủy quyền của hãng; với một số tuổi xe, BS02 cần DBV duyệt riêng.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Mức khấu trừ là gì? <span class="arr">▼</span></button>
-        <div class="faq-a">Là phần bạn tự chịu mỗi vụ tổn thất bộ phận, <strong>500.000đ/vụ</strong>, áp cho cả quyền lợi chính và điều khoản bổ sung (trừ điều khoản có khấu trừ riêng). Nâng mức khấu trừ giúp giảm tỷ lệ phí.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Thay phụ tùng mới có bị trừ khấu hao không? <span class="arr">▼</span></button>
-        <div class="faq-a">Xe dưới 3 năm: <strong>không</strong>. Xe từ 3 năm: trừ 15–35% (xe không kinh doanh) hoặc 25–45% (xe kinh doanh) theo tuổi xe, <strong>trừ khi</strong> bạn tham gia ĐKBS <strong>BS01 (thay thế mới)</strong>. Vật tư tiêu hao khấu hao 30% hoặc 50%; kính chắn gió, mặt gương không khấu hao.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleAcc(this)">Bán xe giữa chừng thì hợp đồng thế nào? <span class="arr">▼</span></button>
-        <div class="faq-a">Hợp đồng <strong>mặc nhiên có hiệu lực với chủ xe mới</strong>, trừ khi chủ xe cũ yêu cầu chấm dứt (hoàn 70% phí tương ứng thời gian còn lại nếu xe chưa phát sinh bồi thường; DBV hoàn trong 15 ngày).</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 11: CTA FINAL -->
-<section class="cta-final" id="cta-form">
-  <div class="cta-final-inner">
-    <h2>Nhận Tư Vấn Miễn Phí Trong Ngày</h2>
-    <p>Báo giá chính xác theo xe của bạn · Kiểm tra miễn phí điều khoản hợp đồng cũ trước khi tái tục</p>
-    <div class="cta-form">
-      <div id="cta-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
-        <div class="fg">
-          <label>HỌ VÀ TÊN</label>
-          <input type="text" id="cta-name" placeholder="Nhập họ và tên..." autocomplete="name" aria-label="Họ và tên"/>
+    <div class="ev-feat">
+      <article class="ev-card ev-feat-card" data-code="BS01">
+        <div class="ev-img"><span class="ev-tag">Nên cân nhắc từ 3 năm tuổi</span><img src="/assets/img/bh-vat-chat-oto-v2.webp" alt="Ô tô đang được thay phụ tùng trong xưởng sửa chữa" width="1024" height="640" loading="lazy" decoding="async"></div>
+        <div class="ev-feat-body">
+          <span class="ev-tag ev-tag-m">Nên cân nhắc từ 3 năm tuổi</span>
+          <span class="ev-code">BS01</span>
+          <h3>Thay phụ tùng mới, không trừ khấu hao</h3>
+          <p>Phụ tùng thay mới thuộc phạm vi bảo hiểm không bị trừ tiền theo tuổi xe. Xe dưới 3 năm: không thu phụ phí.</p>
+          <details class="ev-det"><summary>Chi tiết điều khoản</summary><div class="ev-det-in">
+            <p><b>Nếu không có BS01:</b> xe dưới 3 năm không trừ khấu hao. Xe không kinh doanh trừ 15% (3 – dưới 6 năm), 25% (6 – dưới 10 năm), 35% (10 – dưới 15 năm). Xe kinh doanh trừ 25%, 35%, 45%.</p>
+            <p><b>Không áp dụng:</b> vật tư tiêu hao, vẫn khấu hao 30% (xe dưới 1 năm) hoặc 50%.</p>
+            <p><b>Kính chắn gió, mặt gương:</b> không khấu hao với mọi độ tuổi xe.</p>
+            <p><b>Phụ phí:</b> 0% (dưới 3 năm) · 0,1% (3 – dưới 10 năm) · 0,2% (10 – dưới 15 năm) số tiền bảo hiểm.</p>
+          </div></details>
         </div>
-        <div class="fg">
-          <label>SỐ ĐIỆN THOẠI *</label>
-          <input type="tel" id="cta-phone" placeholder="09xx xxx xxx" autocomplete="tel" inputmode="tel" maxlength="15" aria-label="Số điện thoại"/>
+      </article>
+      <article class="ev-card ev-feat-card" data-code="BS02">
+        <div class="ev-img"><span class="ev-tag">Nên cân nhắc khi xe còn mới</span><img src="/assets/img/xe-dien/thuong-hieu-dbv.webp" alt="Khách hàng giao xe tại trung tâm dịch vụ sửa chữa ô tô" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="ev-feat-body">
+          <span class="ev-tag ev-tag-m">Nên cân nhắc khi xe còn mới</span>
+          <span class="ev-code">BS02</span>
+          <h3>Sửa tại cơ sở ủy quyền của hãng</h3>
+          <p>Bạn được chọn cơ sở sửa chữa do hãng xe ủy quyền, chi phí hợp lý theo mặt bằng thị trường.</p>
+          <details class="ev-det"><summary>Chi tiết điều khoản</summary><div class="ev-det-in">
+            <p><b>Nếu không có BS02:</b> DBV bảo lãnh thanh toán tại 1.500 gara liên kết toàn quốc.</p>
+            <p><b>Điều kiện:</b> với một số tuổi xe, BS02 cần DBV duyệt riêng.</p>
+            <p><b>Phụ phí:</b> 0,2% (dưới 3 năm) · 0,3% (3 – dưới 6 năm) số tiền bảo hiểm; xe từ 6 năm tùy giá trị xe, nhân viên báo cụ thể.</p>
+          </div></details>
         </div>
-        <div class="fg">
-          <label>DÒNG XE &amp; NĂM SẢN XUẤT</label>
-          <input type="text" id="cta-car" placeholder="VD: Toyota Cross 2023..." aria-label="VD: Toyota Cross 2023..."/>
-        </div>
-        <div class="fg">
-          <label>NHU CẦU *</label>
-          <select id="cta-need">
-            <option value="">— Chọn nhu cầu —</option>
-            <option value="Mua mới">Mua mới bảo hiểm vật chất</option>
-            <option value="Tái tục">Tái tục / so giá</option>
-            <option value="Hỏi bồi thường">Hỏi về quyền lợi, bồi thường</option>
-            <option value="Xe trả góp ngân hàng">Xe mua trả góp qua ngân hàng</option>
-          </select>
+      </article>
+    </div>
+
+    <h3 class="ev-sub-h">Bổ sung theo nhu cầu</h3>
+    <div class="ev-acc-grid">
+      <details class="ev-acc" data-code="BS06"><summary><span class="ic"><svg class="i"><use href="#i-drop"/></svg></span><span class="t"><small>BS06</small><b>Thủy kích</b><span>Khấu trừ 20%, tối thiểu 1 triệu/vụ</span></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p><b>Quyền lợi:</b> bồi thường tổn thất hệ thống điện, điện tử, động cơ do thủy kích.</p><p><b>Khấu trừ:</b> 20%, tối thiểu 1.000.000đ/vụ. <b>Phụ phí:</b> 0,1% số tiền bảo hiểm.</p></div></details>
+      <details class="ev-acc" data-code="BS08"><summary><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><span class="t"><small>BS08</small><b>Mất bộ phận do trộm, cướp</b><span>Gương, logo, camera...</span></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p><b>Giới hạn:</b> 1 lần/bộ phận, tối đa 2 vụ/năm; không gồm chìa khóa (BS16).</p><p><b>Khấu trừ:</b> 20%, tối thiểu 1.000.000đ. <b>Phụ phí:</b> 0,1% số tiền bảo hiểm.</p></div></details>
+      <details class="ev-acc" data-code="BS13"><summary><span class="ic"><svg class="i"><use href="#i-tow"/></svg></span><span class="t"><small>BS13</small><b>Cứu hộ sự cố kỹ thuật</b><span>Kéo xe tối đa 50 km</span></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p><b>Quyền lợi:</b> kéo xe khi hỏng kỹ thuật không do tai nạn.</p><p><b>Không áp dụng:</b> hết nhiên liệu, chạy thử khi sửa, bị truy đuổi, đi đường cấm.</p></div></details>
+      <details class="ev-acc" data-code="BS03"><summary><span class="ic"><svg class="i"><use href="#i-car"/></svg></span><span class="t"><small>BS03</small><b>Thuê xe khi đang sửa</b><span>Đến 500.000đ/ngày, tối đa 30 ngày</span></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p><b>Quyền lợi:</b> chi phí thuê xe đến 500.000đ/ngày (chưa VAT), tối đa 30 ngày, khấu trừ 4 ngày.</p><p><b>Phí:</b> 600.000đ/năm. Điều khoản này cần DBV duyệt riêng.</p></div></details>
+      <details class="ev-acc" data-code="BS10"><summary><span class="ic"><svg class="i"><use href="#i-search-car"/></svg></span><span class="t"><small>BS10</small><b>Thiết bị lắp thêm</b><span>Camera hành trình, màn hình...</span></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p><b>Quyền lợi:</b> bảo vệ camera hành trình, màn hình, bạt phủ... lắp thêm ngoài trang bị của nhà sản xuất.</p><p><b>Phí:</b> tính theo số tiền bảo hiểm của thiết bị.</p></div></details>
+      <details class="ev-acc" data-code="BS17"><summary><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><span class="t"><small>BS17</small><b>Thay xe mới khi tổn thất toàn bộ</b><span>Xe không quá 1 năm tuổi</span></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p><b>Quyền lợi:</b> thay xe cùng năm, hãng, mẫu, thông số; không vượt số tiền bảo hiểm.</p><p><b>Phụ phí:</b> 0,1% số tiền bảo hiểm.</p></div></details>
+    </div>
+    <p class="ev-fine">Khấu trừ 500.000đ/vụ tổn thất bộ phận, áp cho cả quyền lợi chính và điều khoản bổ sung; điều khoản có khấu trừ riêng thì theo mức riêng. Một số điều khoản cần DBV duyệt riêng hoặc có điều kiện về loại xe, tuổi xe; chuyên viên tư vấn khi báo giá.</p>
+  </div>
+</section>
+
+<!-- ══ BẢNG PHÍ (số trong bảng được scripts/check_bieu_phi.js đối chiếu với TARIFF) ══ -->
+<section class="ev-sec ev-sec-alt" id="bang-phi">
+  <div class="ev-wrap">
+    <div class="ev-head"><h2>Bảng phí tham khảo theo giá trị &amp; tuổi xe</h2><p>Xe gia đình đến 9 chỗ, tham gia lần đầu. Đã gồm VAT và 3 quyền lợi BS01, BS02, BS06.</p></div>
+    <div class="ev-tabs" role="tablist" aria-label="Tuổi xe">
+      <button type="button" role="tab" id="fee-t1" aria-controls="fee-1" aria-selected="true">Dưới 3 năm</button>
+      <button type="button" role="tab" id="fee-t2" aria-controls="fee-2" aria-selected="false" tabindex="-1">3 – dưới 6 năm</button>
+    </div>
+    <div class="ev-fee">
+      <div class="ev-card ev-fee-card" id="fee-1" role="tabpanel" aria-labelledby="fee-t1"><h3>Xe dưới 3 năm</h3><table data-tuoi="0"><thead><tr><th scope="col">Giá trị xe</th><th scope="col">Tỷ lệ phí/năm</th></tr></thead><tbody><tr><td>Dưới 400 triệu</td><td>2,25%</td></tr><tr><td>400 – dưới 600 triệu</td><td>1,80%</td></tr><tr><td>600 – dưới 800 triệu</td><td>1,50%</td></tr><tr><td>800 triệu – dưới 1 tỷ</td><td>1,20%</td></tr><tr><td>1 – dưới 2 tỷ</td><td>1,15%</td></tr><tr><td>Từ 2 tỷ</td><td>1,10%</td></tr></tbody></table><p class="ev-fee-ex">Ví dụ xe 700 triệu, 2 năm: <b>10.500.000đ/năm</b></p></div>
+      <div class="ev-card ev-fee-card off" id="fee-2" role="tabpanel" aria-labelledby="fee-t2"><h3>Xe từ 3 – dưới 6 năm</h3><table data-tuoi="1"><thead><tr><th scope="col">Giá trị xe</th><th scope="col">Tỷ lệ phí/năm</th></tr></thead><tbody><tr><td>Dưới 400 triệu</td><td>2,40%</td></tr><tr><td>400 – dưới 600 triệu</td><td>1,90%</td></tr><tr><td>600 – dưới 800 triệu</td><td>1,65%</td></tr><tr><td>800 triệu – dưới 1 tỷ</td><td>1,30%</td></tr><tr><td>1 – dưới 2 tỷ</td><td>1,25%</td></tr><tr><td>Từ 2 tỷ</td><td>1,20%</td></tr></tbody></table><p class="ev-fee-ex">Ví dụ xe 450 triệu, 4 năm: <b>8.550.000đ/năm</b></p></div>
+    </div>
+    <div class="ev-fee-foot">
+      <details class="ev-more">
+        <summary><span>Điều gì làm phí tăng hoặc giảm?</span><svg class="i"><use href="#i-chev"/></svg></summary>
+        <div class="ev-more-in"><ul class="ev-fee-ul">
+          <li><b>Xe và cách dùng:</b> loại xe, mục đích sử dụng, giá trị, số năm sử dụng, điều khoản bổ sung.</li>
+          <li><b>Tái tục:</b> năm trước ít bồi thường, phí có thể được giảm; bồi thường nhiều thì có thể tăng.</li>
+          <li><b>Mua nhiều năm:</b> 2 năm = 190%, 3 năm = 280%, 4 năm = 370%, 5 năm = 460% phí một năm.</li>
+          <li><b>Nâng mức khấu trừ lên 1.000.000đ/vụ:</b> xe gia đình đến 9 chỗ dưới 400 triệu giảm 0,3 điểm %, từ 400 đến dưới 800 triệu giảm 0,1 điểm % tỷ lệ phí. Phí tối thiểu khi đó do nhân viên báo cụ thể.</li>
+        </ul></div>
+      </details>
+      <p class="ev-fee-min"><svg class="i"><use href="#i-alert"/></svg><span>Phí tối thiểu <b>6.000.000đ/xe/năm</b> (khấu trừ 500.000đ/vụ, gồm VAT và 3 quyền lợi). Xe từ 6 năm: dùng <a href="#tinh-phi">công cụ tính phí</a>.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHUYÊN VIÊN ══ -->
+<section class="ev-sec ev-fold-sec" id="tu-van-vien">
+  <div class="ev-wrap">
+    <details class="ev-fold" open>
+      <summary><h2>Có chuyên viên đồng hành cùng bạn</h2><svg class="i chev"><use href="#i-chev"/></svg></summary>
+      <div class="ev-fold-body ev-adv">
+        <figure class="ev-img ev-adv-img"><img src="/assets/img/xe-dien/tu-van-vien.webp" alt="Chuyên viên tư vấn DBV247 cầm máy tính bảng" width="255" height="477" loading="lazy" decoding="async"></figure>
+        <div>
+          <p class="ev-sub">So giá chỉ cho bạn một con số. Chuyên viên giúp bạn hiểu con số đó bảo vệ những gì, từ lúc chọn gói đến khi hỗ trợ bồi thường.</p>
+          <div class="ev-adv-tiles">
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-search-car"/></svg></span><div><b>Hiểu chiếc xe</b><span>Dòng xe, giá trị, tuổi xe, nơi bạn hay đi.</span></div></div>
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-book"/></svg></span><div><b>Giải thích điều khoản</b><span>Điều khoản nào cần, điều khoản nào không.</span></div></div>
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div><b>Báo giá minh bạch</b><span>Nêu rõ khấu trừ, khấu hao và loại trừ trước khi mua.</span></div></div>
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-life"/></svg></span><div><b>Hỗ trợ khi có sự cố</b><span>Hướng dẫn báo tổn thất, giám định, hồ sơ bồi thường.</span></div></div>
+          </div>
+          <div class="ev-btn-row">
+            <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener" class="ev-btn ev-btn-ol" data-cta="advisor_zalo"><img src="/icon-zalo.webp" alt="" width="22" height="22"/>Chat Zalo</a>
+            <a href="#dang-ky" class="ev-btn ev-btn-or" data-cta="advisor_form">Nhận tư vấn 1‑1 <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
-      <button class="btn-primary" onclick="submitCtaForm()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        Đăng ký tư vấn miễn phí
-      </button>
-      <div class="form-succ" id="cta-succ">✓ Đã nhận thông tin! Chuyên viên DBV247 sẽ gọi lại trong 15 phút (giờ làm việc).</div>
-      <div class="cta-prom">
-        <div class="cta-prom-item">📞 Hotline: <a href="tel:0869656561" style="color:inherit;font-weight:800">0869 656 561</a> (T2–T6, 08:00–18:00) · Tổng đài bồi thường 24/7: <a href="tel:1900969690" style="color:inherit;font-weight:800">1900 96 96 90</a></div>
-        <div class="cta-prom-item">💬 <a href="https://zalo.me/0869656561" target="_blank" rel="noopener" style="color:inherit;font-weight:800">Chat Zalo — gửi ảnh đăng kiểm nhận báo giá</a></div>
-        <div class="cta-prom-item">✉️ <a href="mailto:dbvi247@gmail.com" style="color:inherit;font-weight:800">dbvi247@gmail.com</a></div>
+    </details>
+  </div>
+</section>
+
+<!-- ══ THƯƠNG HIỆU ══ -->
+<section class="ev-sec ev-sec-alt ev-fold-sec" id="uy-tin">
+  <div class="ev-wrap">
+    <details class="ev-fold" open>
+      <summary><h2>Thương hiệu đứng sau mỗi hợp đồng</h2><svg class="i chev"><use href="#i-chev"/></svg></summary>
+      <div class="ev-fold-body ev-brand">
+        <div>
+          <div class="ev-brand-items">
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Top 1</b><span>doanh thu bảo hiểm xe cơ giới 2026.</span></div></div>
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-garage"/></svg></span><div><b>1.500 gara liên kết</b><span>trên toàn quốc, có bảo lãnh thanh toán.</span></div></div>
+            <div class="ev-tile"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>Tổng đài 24/7</b><span>Tiếp nhận bồi thường qua số <span class="nw">1900 96 96 90</span>.</span></div></div>
+          </div>
+          <ul class="ev-brand-facts">
+            <li><svg class="i"><use href="#i-bank"/></svg><span><b>DBV đứng thứ 5 về doanh thu</b>, lũy kế 6 tháng đầu năm 2026 (Hiệp hội Bảo hiểm Việt Nam).</span></li>
+          </ul>
+          <a href="/ve-dbv" class="ev-link">Tìm hiểu về DBV <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure class="ev-img ev-brand-img"><img src="/assets/img/tin-tuc/claims-v1.webp" alt="Nhân viên DBV hướng dẫn khách hàng làm hồ sơ" width="960" height="640" loading="lazy" decoding="async"></figure>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ══ BỒI THƯỜNG ══ -->
+<section class="ev-sec ev-fold-sec" id="boi-thuong">
+  <div class="ev-wrap">
+    <details class="ev-fold" open>
+      <summary><h2>Khi xe gặp sự cố, hãy làm theo 4 bước</h2><svg class="i chev"><use href="#i-chev"/></svg></summary>
+      <div class="ev-fold-body">
+        <ol class="ev-steps">
+          <li><span class="n">1</span><div><b>Báo ngay</b><span>Gọi <span class="nw">1900 96 96 90</span> (24/7) và công an nơi xảy ra tai nạn.</span></div></li>
+          <li><span class="n">2</span><div><b>Giữ hiện trường an toàn</b><span>Cứu chữa, hạn chế thiệt hại; không tự di chuyển, tháo gỡ, sửa xe khi DBV chưa đồng ý.</span></div></li>
+          <li><span class="n">3</span><div><b>Phối hợp giám định</b><span>Gửi thông báo tổn thất bằng văn bản trong 5 ngày kể từ ngày xảy ra. DBV giám định cùng chủ xe hoặc lái xe và chịu phí giám định.</span></div></li>
+          <li><span class="n">4</span><div><b>Sửa chữa &amp; bồi thường</b><span>Thống nhất phương án sửa, nộp hồ sơ. DBV giải quyết theo thời hạn trong quy tắc bảo hiểm. Bạn thanh toán phần không thuộc trách nhiệm bảo hiểm (khấu trừ, khấu hao nếu có, khoản giảm trừ theo quy tắc).</span></div></li>
+        </ol>
+        <div class="ev-hotline">
+          <a href="tel:1900969690" data-cta="claim_hotline"><svg class="i"><use href="#i-phone"/></svg>Tổng đài DBV 24/7: <b>1900 96 96 90</b></a>
+          <a href="tel:0869656561" data-cta="claim_dbv247"><svg class="i"><use href="#i-phone"/></svg>DBV247: <b>0869 656 561</b> (T2–T6, 08:00–18:00)</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ══ LƯU Ý ══ -->
+<section class="ev-sec ev-sec-alt ev-fold-sec" id="luu-y">
+  <div class="ev-wrap">
+    <details class="ev-fold" open>
+      <summary><h2>Những điều cần biết trước khi mua</h2><svg class="i chev"><use href="#i-chev"/></svg></summary>
+      <div class="ev-fold-body ev-note">
+        <div class="ev-acc-2">
+          <details class="ev-acc"><summary><span class="t"><b>Loại trừ liên quan đến lái xe</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><ul><li>Nồng độ cồn trên 50 mg/100 ml máu hoặc 0,25 mg/lít khí thở; sử dụng ma túy.</li><li>Lái xe không đủ tuổi, không có Giấy phép lái xe hoặc giấy phép không hợp lệ.</li><li>Đi vào đường cấm, ngược chiều, vượt đèn đỏ, dừng đỗ nơi cấm, đua xe, chở hàng cấm.</li><li>Chạy quá tốc độ cho phép từ 50% trở lên.</li><li>Cố ý gây thiệt hại.</li></ul></div></details>
+          <details class="ev-acc"><summary><span class="t"><b>Loại trừ liên quan đến xe</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><ul><li>Xe không có kiểm định hợp lệ (trừ xe đang làm đăng ký lần đầu, tối đa 30 ngày).</li><li>Chở quá tải hoặc quá số người trên 50% (không tính trẻ em dưới 7 tuổi).</li><li>Hao mòn tự nhiên, khuyết tật vốn có; giảm giá trị thương mại.</li><li>Thiết bị điện hỏng do quá tải, đoản mạch.</li><li>Mất toàn bộ xe do lừa đảo, tranh chấp hoặc không rõ nguyên nhân. Mất xe do trộm, cướp được giải quyết khi có kết luận hoặc quyết định đình chỉ điều tra của công an.</li><li>Thủy kích, nếu không có BS06; mất bộ phận, nếu không có BS08; mất hoặc hỏng chìa khóa, nếu không có BS16; thiết bị lắp thêm, nếu không có BS10.</li><li>Tổn thất ngoài lãnh thổ Việt Nam, nếu không có BS05.</li><li>Đây là các trường hợp thường gặp; danh sách đầy đủ tại Điều 10 và Điều 13 Quy tắc.</li></ul></div></details>
+          <details class="ev-acc"><summary><span class="t"><b>Nghĩa vụ chủ xe khi xảy ra sự cố</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><ul><li>Gọi ngay tổng đài <span class="nw">1900 96 96 90</span> và báo công an nơi xảy ra tai nạn.</li><li>Không tự di chuyển, tháo gỡ, sửa xe khi chưa có ý kiến của DBV, trừ khi cần bảo đảm an toàn hoặc theo yêu cầu của cơ quan có thẩm quyền.</li><li>Gửi thông báo tổn thất bằng văn bản trong 5 ngày kể từ ngày xảy ra, trừ trường hợp bất khả kháng.</li><li>Vi phạm nghĩa vụ có thể bị giảm trừ tiền bồi thường.</li></ul></div></details>
+          <details class="ev-acc"><summary><span class="t"><b>Thời hạn hồ sơ, khiếu nại, hoàn phí</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><ul><li>Nộp hồ sơ bồi thường trong 1 năm kể từ ngày xảy ra tổn thất.</li><li>Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do.</li><li>Khiếu nại trong 90 ngày kể từ khi nhận thông báo bồi thường.</li><li>Hủy trước hạn khi xe chưa phát sinh bồi thường: DBV hoàn 70% phí phần thời gian còn lại, trong 15 ngày.</li></ul></div></details>
+        </div>
+        <div class="ev-warn"><svg class="i"><use href="#i-alert"/></svg><div><b>Nên mua đúng giá trị xe.</b>Nếu số tiền bảo hiểm thấp hơn giá thị trường, tiền bồi thường tính theo tỷ lệ tương ứng, trừ khi có BS12. Xe đã được bồi thường toàn bộ thuộc về DBV; muốn giữ xe thì số tiền được trừ giá trị thu hồi.<br/><a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener" data-cta="rules_zalo">Hỏi về trường hợp của bạn →</a></div></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="ev-sec ev-fold-sec" id="faq">
+  <div class="ev-wrap">
+    <details class="ev-fold" open>
+      <summary><h2>Câu hỏi thường gặp</h2><svg class="i chev"><use href="#i-chev"/></svg></summary>
+      <div class="ev-fold-body ev-faq" id="ev-faq-list">
+        <details class="ev-acc"><summary><span class="t"><b>Xe tôi 8 năm tuổi còn mua được bảo hiểm vật chất không?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Được. Xe gia đình dưới 15 năm sử dụng mua được theo biểu phí, phí theo nhóm tuổi xe. Xe từ 15 năm; xe kinh doanh đến 9 chỗ, taxi, xe khách liên tỉnh, xe thuê tự lái từ 10 năm; số tiền bảo hiểm trên 10 tỷ: DBV xem xét riêng.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Phí xe 700 triệu, 2 năm tuổi khoảng bao nhiêu?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Xe gia đình 700 triệu, đăng ký dưới 3 năm, tham gia lần đầu, đủ BS01, BS02, BS06: tỷ lệ 1,5%/năm → <strong>10.500.000đ/năm</strong> (đã gồm VAT). Xe đời cũ hơn có tỷ lệ khác. Dùng công cụ trên trang để tính chính xác cho xe của bạn.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Xe ngập nước có được bồi thường không?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Lũ lụt thuộc nhóm rủi ro thiên tai. Hư hỏng hệ thống điện, điện tử, động cơ do nước (thủy kích) chỉ được bảo hiểm khi mua BS06 — khấu trừ 20%, tối thiểu 1.000.000đ/vụ. Xe bị ngập: hạng mục nào được bồi thường do giám định xác định theo quy tắc; gọi ngay 1900 96 96 90 để được hướng dẫn.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Bao lâu tôi nhận được tiền bồi thường?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>DBV giải quyết bồi thường theo thời hạn quy định trong quy tắc bảo hiểm; chuyên viên bồi thường sẽ thông báo cụ thể. Trường hợp từ chối, DBV thông báo bằng văn bản và nêu rõ lý do.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Tôi có được sửa xe ở hãng không?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Có, khi tham gia ĐKBS <strong>BS02 — Lựa chọn cơ sở sửa chữa</strong>: bạn được chọn cơ sở sửa chữa ủy quyền của hãng; với một số tuổi xe, BS02 cần DBV duyệt riêng.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Mức khấu trừ là gì?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Là phần bạn tự chịu mỗi vụ tổn thất bộ phận, <strong>500.000đ/vụ</strong>, áp cho cả quyền lợi chính và điều khoản bổ sung (trừ điều khoản có khấu trừ riêng). Nâng mức khấu trừ giúp giảm tỷ lệ phí.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Thay phụ tùng mới có bị trừ khấu hao không?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Xe dưới 3 năm: <strong>không</strong>. Xe từ 3 năm: trừ 15–35% (xe không kinh doanh) hoặc 25–45% (xe kinh doanh) theo tuổi xe, <strong>trừ khi</strong> bạn tham gia ĐKBS <strong>BS01 (thay thế mới)</strong>. Vật tư tiêu hao khấu hao 30% hoặc 50%; kính chắn gió, mặt gương không khấu hao.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Bán xe giữa chừng thì hợp đồng thế nào?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Hợp đồng <strong>mặc nhiên có hiệu lực với chủ xe mới</strong>, trừ khi chủ xe cũ yêu cầu chấm dứt (hoàn 70% phí tương ứng thời gian còn lại nếu xe chưa phát sinh bồi thường; DBV hoàn trong 15 ngày).</p></div></details>
+      </div>
+    </details>
+  </div>
+</section>
+<!-- ══ FORM CUỐI ══ -->
+<section class="ev-final" id="dang-ky">
+  <div class="ev-wrap">
+    <div class="ev-final-box">
+      <figure class="ev-img ev-final-img"><img src="/assets/img/xe-dien/cta-tu-van-vien.webp" alt="Chuyên viên DBV247 sẵn sàng tư vấn" width="600" height="600" loading="lazy" decoding="async"></figure>
+      <div class="ev-final-in">
+        <h2>Nhận phương án cho đúng chiếc xe của bạn</h2>
+        <p class="ev-sub">Để lại thông tin, chuyên viên DBV247 sẽ tư vấn phương án phù hợp — miễn phí, không ép mua.</p>
+        <form class="ev-form" id="ev-form" novalidate>
+            <div class="ev-field ev-f-phone"><label for="c-phone">Số điện thoại Zalo *</label><input type="tel" id="c-phone" name="dien-thoai" autocomplete="tel" inputmode="tel" placeholder="Nhập số điện thoại" maxlength="18"/><p class="err">Số điện thoại chưa đúng (VD: 0912 345 678).</p></div>
+            <div class="ev-field ev-f-model"><label for="c-model">Dòng xe <span class="opt">(không bắt buộc)</span></label><input type="text" id="c-model" placeholder="VD: Toyota Cross, Mazda CX-5" maxlength="80"/></div>
+            <div class="ev-field ev-f-name"><label for="c-name">Họ tên <span class="opt">(không bắt buộc)</span></label><input type="text" id="c-name" autocomplete="name" placeholder="Nhập họ tên" maxlength="80"/></div>
+            <div class="ev-field ev-f-year"><label for="c-year">Năm sản xuất</label><select id="c-year"><option value="">Chọn năm</option></select></div>
+            <div class="ev-form-act">
+              <button type="submit" class="ev-btn ev-btn-or" id="c-btn">Nhận tư vấn 1‑1 <svg class="i"><use href="#i-arrow"/></svg></button>
+              <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener" class="ev-btn ev-btn-ol" data-cta="final_zalo"><img src="/icon-zalo.webp" alt="" width="22" height="22"/>Chat Zalo</a>
+            </div>
+          <div class="ev-form-row2">
+            <span class="ev-chk-l" id="c-need-l">Bạn cần gì?</span>
+            <div class="ev-chks" id="c-need" role="group" aria-labelledby="c-need-l"><label class="ev-chk"><input type="checkbox" value="Mua mới"/>Mua mới</label><label class="ev-chk"><input type="checkbox" value="Tái tục / so giá"/>Tái tục, so giá</label><label class="ev-chk"><input type="checkbox" value="Hỏi về quyền lợi, bồi thường"/>Hỏi quyền lợi, bồi thường</label><label class="ev-chk"><input type="checkbox" value="Xe trả góp ngân hàng"/>Xe trả góp ngân hàng</label>
+            </div>
+          </div>
+          <details class="ev-more" id="c-quote-box">
+            <summary><span>Thông tin và mức phí đã tính</span><svg class="i"><use href="#i-chev"/></svg></summary>
+            <div class="ev-more-in"><p class="ev-quote" id="c-quote">Bạn chưa tính phí. <a href="#tinh-phi">Tính phí tham khảo →</a></p></div>
+          </details>
+          <label class="ev-consent" id="c-consent-l"><input type="checkbox" id="c-consent"/><span>Tôi đồng ý để DBV247 liên hệ tư vấn và xử lý dữ liệu theo <a href="/chinh-sach-bao-mat">Chính sách bảo vệ dữ liệu cá nhân</a>.</span></label>
+          <div class="ev-hp" aria-hidden="true"><label for="c-hp">Không điền mục này</label><input type="text" id="c-hp" tabindex="-1" autocomplete="off"/></div>
+          <div class="ev-msg" id="c-msg" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </div>
 </section>
+<p class="ev-legal">Nội dung tham khảo. Quyền lợi, điều kiện, điểm loại trừ và mức phí cụ thể theo Giấy chứng nhận bảo hiểm và Quy tắc Bảo hiểm kết hợp xe ô tô (xe động cơ đốt trong) ban hành kèm Quyết định số 596/2026/QĐ-DBV, hiệu lực từ ngày 18/09/2026.</p>
+</main>
 
 
 <!-- CẨM NANG LIÊN QUAN (internal link SEO) -->
@@ -1643,14 +1495,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <script>
-function _show(id){var e=document.getElementById(id);if(e)e.style.display='block';}
-function _hide(sel){var e=document.querySelector(sel);if(e)e.style.display='none';}
-
-function fv(id){var e=document.getElementById(id);if(!e)return'';
- if(e.tagName==='SELECT')return e.selectedIndex>0?(e.options[e.selectedIndex].text||'').replace(/\s+/g,' ').trim():'';
- if(e.type==='checkbox'||e.type==='radio')return e.checked?'Có':'';
- return (e.value||'').trim();}
-
+/* ══ Trang Bảo hiểm vật chất ô tô xăng, dầu — bố cục theo trang ô tô điện (17/12/2026) ══ */
 /* ============================================================
    BIỂU PHÍ VẬT CHẤT XE Ô TÔ — QĐ 598/2026/QĐ-DBV (Phụ lục 01, hiệu lực 18/09/2026)
    band.thuan (nếu có) thay cat.thuan — PL01 ghi phí thuần riêng cho xe từ 1 tỷ
@@ -1688,136 +1533,136 @@ var TARIFF={
   ]}
 };
 var MIN_FEE=6000000;
-var lastCalc='';
+(function(){
+'use strict';
+function el(i){return document.getElementById(i);}
+window.dataLayer=window.dataLayer||[];
+function track(ev,p){try{var o={event:ev};p=p||{};for(var k in p){o[k]=p[k];}window.dataLayer.push(o);}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ev [data-cta]');if(a)track('click_cta',{position:a.getAttribute('data-cta')});});
 
-function fmtVal(el){
-  var d=el.value.replace(/[^0-9]/g,'');
-  el.value=d.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-}
-function vnd(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ';}
+/* ── Khối gập: mở sẵn trên máy tính, gập trên điện thoại ── */
+var mq=window.matchMedia('(max-width:767px)');
+function applyFold(){document.querySelectorAll('.ev-fold').forEach(function(d){
+  var s=d.querySelector('summary');
+  if(mq.matches){d.open=false;s.removeAttribute('tabindex');}else{d.open=true;s.setAttribute('tabindex','-1');}});}
+applyFold();
+if(mq.addEventListener)mq.addEventListener('change',applyFold);else if(mq.addListener)mq.addListener(applyFold);
+document.querySelectorAll('.ev-fold>summary').forEach(function(s){s.addEventListener('click',function(e){if(!mq.matches)e.preventDefault();});});
 
-(function initYears(){
-  var sel=document.getElementById('c-year'),now=new Date().getFullYear();
-  for(var y=now;y>=now-15;y--){
-    var o=document.createElement('option');o.value=y;o.textContent=y;
-    if(y===now-2)o.selected=true;
-    sel.appendChild(o);
-  }
-})();
+/* ── Theo dõi mở điều khoản / câu hỏi ── */
+document.querySelectorAll('.ev details').forEach(function(d){d.addEventListener('toggle',function(){
+  if(!d.open)return;
+  if(d.closest('#ev-faq-list')&&d.classList.contains('ev-acc'))track('view_faq',{question:(d.querySelector('summary').textContent||'').trim().slice(0,80)});
+  var c=d.getAttribute('data-code')||(d.closest('[data-code]')&&d.closest('[data-code]').getAttribute('data-code'));
+  if(c&&d.classList.contains('ev-acc')||c&&d.classList.contains('ev-det'))track('view_benefit',{code:c});
+});});
 
-function ageGroup(){
-  var y=parseInt(document.getElementById('c-year').value,10);
-  var now=new Date();
-  var months=(now.getFullYear()-y)*12+now.getMonth();
-  if(months<36)return 0; if(months<72)return 1; if(months<120)return 2; if(months<180)return 3;
-  return -1;
-}
+/* ── Tab bảng phí (điện thoại) ── */
+var tabs=document.querySelectorAll('.ev-tabs [role=tab]');
+tabs.forEach(function(t,i){t.addEventListener('click',function(){
+  tabs.forEach(function(x,j){var on=i===j;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;el(x.getAttribute('aria-controls')).classList.toggle('off',!on);});});
+  t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.click();n.focus();}});});
 
-function calcFee(){
-  var cat=TARIFF[document.getElementById('c-cat').value];
-  var V=parseInt(document.getElementById('c-value').value.replace(/[^0-9]/g,''),10)||0;
-  var g=ageGroup();
-  var feeEl=document.getElementById('c-fee'),brk=document.getElementById('c-brk');
-  var chip02=document.getElementById('chip02'),cb02=document.getElementById('c-bs02');
-  if(g<0){
-    feeEl.textContent='Liên hệ tư vấn';
-    brk.innerHTML='Xe từ 15 năm sử dụng thuộc diện phê duyệt riêng — gọi <b>0869 656 561</b> để được báo giá.';
-    lastCalc='Xe >=15 năm - cần phê duyệt riêng';return;
-  }
-  var band=cat.bands.find(function(b){return V<b.max;});
-  var r02=band.bs02[g];
-  if(r02===null){cb02.checked=false;cb02.disabled=true;chip02.classList.add('dis');}
-  else{cb02.disabled=false;chip02.classList.remove('dis');}
-  if(V<50e6){feeEl.textContent='—';brk.innerHTML='Nhập giá trị xe để tính phí.';return;}
+/* ── Tính phí ── */
+var ZALO='https://zalo.me/1283738895804393564';
+var VMIN=200,VMAX=3000;
+var AGES=['dưới 3 năm','3 – dưới 6 năm','6 – dưới 10 năm','10 – dưới 15 năm'];
+var CALC={cat:'nkd',value:700,age:0};
+var LAST_CALC='',LAST_OBJ=null,calcUsed=false;
+function vnd(n){return Math.round(n).toLocaleString('vi-VN')+'đ';}
+function pct(r){return r.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:3})+'%';}
 
-  var s01=document.getElementById('c-bs01').checked, s02=cb02.checked&&r02!==null, s06=document.getElementById('c-bs06').checked;
+/* V: đồng; g: nhóm tuổi 0–3; s01/s02/s06: có chọn BS hay không */
+function tinhPhi(cat,V,g,s01,s02,s06){
+  var band=cat.bands.find(function(b){return V<b.max;}),r02=band.bs02[g];
+  if(r02===null)s02=false;
   var rate=band.base[g]+(s01?cat.bs01[g]:0)+(s02?r02:0)+(s06?cat.bs06[g]:0);
-  var hn=false; /* ưu đãi Hà Nội không công bố trên web (QD-261209-13) */
-  var rateDisc=hn?rate*0.9:rate;
-  var applied=Math.max(rateDisc,(band.thuan||cat.thuan)[g]);
-  var floored=applied>rateDisc;
-  var fee=V*applied/100;
+  rate=Math.max(rate,(band.thuan||cat.thuan)[g]);
+  /* Phí tối thiểu 6tr gồm 3 ĐKBS — giảm tương ứng ĐKBS không tham gia thuộc phân cấp */
+  var min=MIN_FEE-(s01?0:V*cat.bs01[g]/100)-(r02===null||s02?0:V*r02/100)-(s06?0:V*cat.bs06[g]/100);
+  var fee=V*rate/100;
+  return {rate:rate,fee:Math.max(fee,min),atMin:fee<min};
+}
+function calculate(){
+  var cat=TARIFF[CALC.cat],v=CALC.value,g=CALC.age,V=v*1e6,why='';
+  if(!(v>=50))why='Giá trị xe cần từ 50 triệu đồng trở lên.';
+  else if(v>10000)why='Số tiền bảo hiểm trên 10 tỷ đồng cần DBV xem xét riêng.';
+  else if(CALC.cat==='kd'&&g===3)why='Xe kinh doanh từ 10 năm sử dụng cần DBV xem xét riêng.';
+  var cb02=el('k-bs02'),khoa=!why&&cat.bands.find(function(b){return V<b.max;}).bs02[g]===null;
+  cb02.disabled=khoa;cb02.closest('label').classList.toggle('dis',khoa);
+  el('k-result').hidden=!!why;el('k-consult').hidden=!why;el('k-alt').hidden=!!why;
+  var xe=cat.name+' | '+v+'tr | '+AGES[g];
+  if(why){el('k-consult-why').textContent=why+' Chuyên viên DBV247 báo giá trong giờ làm việc.';
+    LAST_OBJ={v:v,age:AGES[g],consult:true};LAST_CALC=xe+' | cần báo giá riêng';return;}
+  var s01=el('k-bs01').checked,s02=cb02.checked&&!khoa,s06=el('k-bs06').checked;
+  var k=tinhPhi(cat,V,g,s01,s02,s06),bs=[s01&&'BS01',s02&&'BS02',s06&&'BS06'].filter(Boolean);
+  el('k-out').textContent=vnd(k.fee);
+  el('k-rate').textContent=k.atMin?'áp dụng mức phí tối thiểu':'tỷ lệ '+pct(k.rate)+' giá trị xe';
+  el('k-codes').innerHTML=bs.map(function(b){return '<li>'+b+'</li>';}).join('');
+  el('k-note').textContent=khoa?'Với xe này, BS02 (sửa tại hãng) cần DBV duyệt riêng nên chưa tính vào phí.':'';
+  LAST_OBJ={v:v,age:AGES[g],p:k.fee,bs:bs};
+  LAST_CALC=xe+' | ĐKBS: '+(bs.join(' ')||'không')+' | '+vnd(k.fee)+'/năm';
+}
+function setSeg(id,v){el(id).querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-v')===v;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1;});}
+function used(){if(!calcUsed){calcUsed=true;track('use_calculator',{});}}
+[['k-cat',function(v){CALC.cat=v;}],['k-age',function(v){CALC.age=+v;}]].forEach(function(s){
+  var box=el(s[0]),bs=[].slice.call(box.querySelectorAll('button'));
+  setSeg(s[0],bs[0].getAttribute('data-v'));
+  box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s[1](b.getAttribute('data-v'));setSeg(s[0],b.getAttribute('data-v'));calculate();used();});
+  box.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();
+    var n=bs[(bs.indexOf(document.activeElement)+d+bs.length)%bs.length];n.focus();n.click();});
+});
+['k-bs01','k-bs02','k-bs06'].forEach(function(id){el(id).addEventListener('change',function(){calculate();used();});});
+(function(){var rg=el('k-value'),num=el('k-value-num');
+  function fill(){rg.style.setProperty('--fill',((rg.value-rg.min)/(rg.max-rg.min)*100)+'%');}
+  rg.addEventListener('input',function(){CALC.value=+rg.value;num.value=rg.value;fill();calculate();used();});
+  num.addEventListener('input',function(){var x=parseFloat(num.value);if(isNaN(x))return;CALC.value=x;rg.value=Math.min(VMAX,Math.max(VMIN,x));fill();calculate();used();});
+  num.addEventListener('blur',function(){if(isNaN(parseFloat(num.value)))num.value=CALC.value;});
+  fill();})();
+calculate();
 
-  /* Phí tối thiểu 6tr (gồm 3 ĐKBS) — giảm tương ứng ĐKBS không tham gia thuộc phân cấp */
-  var minFee=MIN_FEE;
-  if(!s01)minFee-=V*cat.bs01[g]/100;
-  if(r02!==null&&!s02)minFee-=V*r02/100;
-  if(!s06)minFee-=V*cat.bs06[g]/100;
-  var minApplied=false;
-  if(fee<minFee){fee=minFee;minApplied=true;}
+/* Gửi mức phí đã tính sang form cuối trang */
+function sendQuote(e){
+  e.preventDefault();
+  var o=LAST_OBJ,q=el('c-quote');
+  if(e.currentTarget.id==='k-alt'){q.textContent='Xe từ 15 năm hoặc loại xe khác — cần báo giá riêng.';LAST_CALC='Xe từ 15 năm hoặc loại khác | cần báo giá riêng';calcUsed=true;}
+  else{calcUsed=true;calculate();o=LAST_OBJ;
+    q.textContent='Xe '+o.v.toLocaleString('vi-VN')+' triệu, '+o.age+(o.consult?' — cần báo giá riêng.':(o.bs.length?', '+o.bs.join(', '):'')+' — phí tham khảo '+vnd(o.p)+'/năm (đã gồm VAT).');}
+  el('c-quote-box').open=true;
+  el('dang-ky').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){el('c-phone').focus({preventScroll:true});},650);
+}
+['k-send','k-send2','k-alt'].forEach(function(id){el(id).addEventListener('click',sendQuote);});
 
-  feeEl.textContent=vnd(fee)+'/năm';
-  var lines='Tỷ lệ áp dụng: <b>'+applied.toFixed(3).replace('.',',').replace(/,?0+$/,'').replace(/^(\d+)$/,'$1,0')+'%</b>';
-  if(hn){
-    var eff=(1-applied/rate)*100;
-    lines+=' — đã gồm ưu đãi Hà Nội <b>−'+(eff>0?eff.toFixed(1).replace('.',','):'0')+'%</b>';
-    if(floored)lines+=' (chạm sàn phí thuần '+(band.thuan||cat.thuan)[g].toFixed(2).replace('.',',')+'%)';
-  }
-  if(minApplied)lines+='<br/>Áp dụng phí bảo hiểm tối thiểu theo quy định.';
-  brk.innerHTML=lines;
-  lastCalc=cat.name+' | Giá trị xe: '+vnd(V)+' | Năm ĐK: '+document.getElementById('c-year').value
-    
-    +' | ĐKBS: '+(s01?'BS01 ':'')+(s02?'BS02 ':'')+(s06?'BS06':'')
-    +' | Phí tham khảo: '+vnd(fee)+'/năm (tỷ lệ '+applied.toFixed(3)+'%)';
-}
-
-/* ===== FORMS (Web3Forms) ===== */
-function validPhone(p){return /^(0|\+84)\d{9,10}$/.test(p.replace(/[\s.]/g,''));}
-function post(subject,data){
-  var d={'form-name':/float/i.test(subject)?'dbv-float':'dbv-tuvan',
-         'san-pham':'Bảo Hiểm Vật Chất Ô Tô','nguon':String(subject).replace(/^.*?[-–]\s*/,''),
-         'trang':location.href};
-  for(var k in data)d[k]=data[k];
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()}).catch(function(e){console.warn('lead error',e);});
-}
-function submitHeroForm(){
-  var p=document.getElementById('f-phone').value.trim();
-  if(!validPhone(p)){alert('Vui lòng nhập số điện thoại hợp lệ.');return;}
-  post('[DBV] BH Vật chất xe ô tô - Hero',{'ho-ten':document.getElementById('f-name').value.trim(),'dien-thoai':p,'xe':document.getElementById('f-car').value.trim(),'nhu-cau':document.getElementById('f-need').value,'nguon':'Hero Form'});
-  _show('f-succ');
-}
-function submitCalcLead(){
-  var p=document.getElementById('cl-phone').value.trim();
-  if(!validPhone(p)){alert('Vui lòng nhập số điện thoại hợp lệ.');return;}
-  post('[DBV] BH Vật chất xe ô tô - Calculator',{'ho-ten':document.getElementById('cl-name').value.trim(),'dien-thoai':p,'ket-qua-tinh-phi':lastCalc,'nguon':'Calculator Lead'});
-  _show('cl-succ');
-}
-function submitCtaForm(){
-  var p=document.getElementById('cta-phone').value.trim();
-  if(!validPhone(p)){alert('Vui lòng nhập số điện thoại hợp lệ.');return;}
-  post('[DBV] BH Vật chất xe ô tô - CTA',{'ho-ten':document.getElementById('cta-name').value.trim(),'dien-thoai':p,'xe':document.getElementById('cta-car').value.trim(),'nhu-cau':document.getElementById('cta-need').value,'ket-qua-tinh-phi':lastCalc,'nguon':'CTA Form'});
-  _show('cta-succ');
-}
-function submitFloat(){
-  var p=document.getElementById('float-phone').value.trim();
-  if(!validPhone(p)){alert('Vui lòng nhập số điện thoại hợp lệ.');return;}
-  post('[DBV] BH Vật chất xe ô tô - Float',{'dien-thoai':p,'nhu-cau':document.getElementById('float-need').value,'nguon':'Float Form'});
-  _show('float-succ');
-}
-function toggleFloatForm(){
-  var w=document.getElementById('floatFormWrap');
-  w.style.display=(w.style.display==='block')?'none':'block';
-}
-function toggleHl(btn){
-  var box=btn.parentElement;
-  var open=box.classList.toggle('open');
-  btn.setAttribute('aria-expanded',open?'true':'false');
-}
-function toggleAcc(btn){
-  var item=btn.parentElement,list=item.parentElement;
-  var wasOpen=item.classList.contains('open');
-  list.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
-  if(!wasOpen)item.classList.add('open');
-}
-function toggleMobSec(btn){
-  var sec=btn.parentElement;
-  if(!sec||sec.tagName!=='SECTION')sec=btn.closest('section');
-  if(!sec)return;
-  var inner=sec.querySelector('.sec-inner');
-  var isOpen=sec.classList.toggle('open');
-  if(inner){inner.style.maxHeight=isOpen?(inner.scrollHeight+200)+'px':'0';}
-}
-calcFee();
+/* ── Form cuối: gửi lead qua Netlify Forms (dbv-tuvan). dbv-tracking.js tự gắn nguồn, mã CTV, bằng chứng đồng ý ── */
+(function(){var s=el('c-year'),y=new Date().getFullYear();for(var i=y+1;i>=y-12;i--){var o=document.createElement('option');o.value=o.textContent=i;s.appendChild(o);}})();
+var PHONE_RE=/^(0|\+?84)(3|5|7|8|9)\d{8}$/,SENDING=false;
+function mark(id,bad){var e=el(id);e.classList.toggle('invalid',bad);e.setAttribute('aria-invalid',bad?'true':'false');var f=e.closest('.ev-field');if(f)f.classList.toggle('has-err',bad);}
+['c-phone'].forEach(function(id){el(id).addEventListener('input',function(){if(this.classList.contains('invalid'))mark(id,false);});});
+el('c-consent').addEventListener('change',function(){el('c-consent-l').classList.remove('has-err');});
+var started=false;el('ev-form').addEventListener('focusin',function(){if(!started){started=true;track('start_form',{form:'vcx_final'});}});
+el('ev-form').addEventListener('submit',function(e){
+  e.preventDefault();if(SENDING)return;
+  var msg=el('c-msg'),btn=el('c-btn');
+  if(el('c-hp').value){msg.className='ev-msg ok';msg.textContent='Cảm ơn bạn!';return;}
+  var phone=el('c-phone').value.replace(/[\s.\-]/g,''),model=el('c-model').value.trim(),errs=[];
+  var bp=!PHONE_RE.test(phone);mark('c-phone',bp);if(bp)errs.push('c-phone');
+  var bc=!el('c-consent').checked;el('c-consent-l').classList.toggle('has-err',bc);if(bc)errs.push('c-consent');
+  if(errs.length){el(errs[0]).focus();msg.className='ev-msg fail';msg.textContent=bc&&errs.length===1?'Vui lòng tích ô đồng ý để chuyên viên được liên hệ với bạn.':'Vui lòng kiểm tra lại các ô được đánh dấu.';track('form_error',{form:'vcx_final',fields:errs.join(',')});return;}
+  var needs=[];document.querySelectorAll('#c-need input:checked').forEach(function(c){needs.push(c.value);});
+  var yr=el('c-year').value;
+  var params={'form-name':'dbv-tuvan','san-pham':'Bảo Hiểm Vật Chất Ô Tô','dien-thoai':phone,'ho-ten':el('c-name').value.trim(),
+    'xe':[model,yr].filter(Boolean).join(' · '),'nhu-cau':needs.join(', '),'ket-qua-tinh-phi':calcUsed?LAST_CALC:'','nguon':'Form cuối trang vật chất ô tô','trang':location.href};
+  SENDING=true;btn.disabled=true;var lbl=btn.innerHTML;btn.textContent='Đang gửi...';msg.className='ev-msg';msg.textContent='';
+  var ctl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort();},12000);
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString(),signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.ok;},function(){return false;})
+    .then(function(ok){clearTimeout(timer);SENDING=false;btn.disabled=false;btn.innerHTML=lbl;
+      if(ok){msg.className='ev-msg ok';msg.innerHTML='<strong>Cảm ơn bạn!</strong> Thông tin đã được ghi nhận. Chuyên viên DBV247 sẽ gọi lại trong 15 phút (giờ làm việc).';btn.style.display='none';track('submit_form_success',{form:'vcx_final'});}
+      else{msg.className='ev-msg fail';msg.innerHTML='<strong>Chưa gửi được thông tin.</strong> Vui lòng bấm thử lại, hoặc liên hệ ngay: <a href="tel:0869656561">0869 656 561</a> · <a href="'+ZALO+'" target="_blank" rel="noopener">Zalo</a>';track('submit_form_fail',{form:'vcx_final'});}
+    });
+});
+})();
 </script>
 <script>
 (function(){

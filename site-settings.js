@@ -7,9 +7,9 @@
     .then(function (s) {
       if (!s) return;
 
-      // Số điện thoại: cập nhật mọi link tel: + text số hiển thị bên trong
+      // Số điện thoại: cập nhật mọi link tel: + text số hiển thị bên trong (trừ tổng đài bồi thường 1900)
       if (s.phone) {
-        document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+        document.querySelectorAll('a[href^="tel:"]:not([href^="tel:1900"])').forEach(function (a) {
           a.setAttribute("href", "tel:" + s.phone);
           if (s.phone_display) {
             a.innerHTML = a.innerHTML.replace(/0869\s?656\s?561/g, s.phone_display);

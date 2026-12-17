@@ -96,6 +96,17 @@ for (const [ten, kq] of [["bao-hiem-vat-chat-oto.html", xang], ["tinh-phi-vat-ch
   else { console.log("LỆCH"); console.log(d); loi++; }
 }
 
+/* Bảng phí viết sẵn trên trang (xe gia đình, đủ BS01+BS02+BS06) phải khớp TARIFF. */
+const bang = [...fs.readFileSync(path.join(GOC, "bao-hiem-vat-chat-oto.html"), "utf8").matchAll(/<table data-tuoi="(\d)">([\s\S]*?)<\/table>/g)];
+const nkd = modun.TARIFF.nkd;
+const bangKhop = bang.length === 2 && bang.every(([, g, t]) => {
+  const web = [...t.matchAll(/<td>([\d,]+)%<\/td>/g)].map((m) => m[1]).join(" ");
+  const dung = nkd.bands.map((b) => (b.base[g] + nkd.bs01[g] + b.bs02[g] + nkd.bs06[g]).toFixed(2).replace(".", ",")).join(" ");
+  return web === dung;
+});
+console.log("  bảng phí trên bao-hiem-vat-chat-oto.html".padEnd(44) + (bangKhop ? "KHỚP" : "LỆCH"));
+if (!bangKhop) loi++;
+
 /* Mâu thuẫn đã biết giữa hai trang sản phẩm: mốc hết phân cấp của nhóm kd. */
 console.log("");
 console.log("Kiểm tra mốc hết phân cấp nhóm KDVT:");

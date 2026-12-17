@@ -239,6 +239,7 @@ async function goiApi(systemPrompt, contents, coCongCu, o) {
   /* Google hay báo 503 "high demand"/429 lúc đông → thử ngay model dự phòng
      (không chờ, vì chatbot web chỉ có 10 giây). */
   const cacModel = [MODEL(), process.env.GEMINI_MODEL_DU_PHONG || "gemini-3.5-flash-lite"].filter((m, i, a) => m && a.indexOf(m) === i);
+  if (o.duPhong) cacModel.reverse();   // model chính vừa hỏng/chậm trong chính câu hỏi này → gọi model dự phòng trước
   let url = "https://generativelanguage.googleapis.com/v1beta/models/" +
     encodeURIComponent(cacModel[0]) + ":generateContent";
   const headers = { "Content-Type": "application/json", "x-goog-api-key": o.key || process.env.GEMINI_API_KEY };
@@ -274,6 +275,7 @@ async function goiApi(systemPrompt, contents, coCongCu, o) {
     // chỉ chuyển model khi chậm VÀ còn đủ thời gian cho model dự phòng
     if (e.name !== "TimeoutError" || !o.choChinh || !cacModel[1] || o.hetHan - Date.now() < 4000) throw e;
     console.warn("chat.js: " + cacModel[0] + " cham qua " + o.choChinh + "ms -> thu model du phong");
+    o.duPhong = true;
     res = { ok: false, status: 504 };
   }
   if (!res.ok && [429, 500, 502, 503, 504].includes(res.status) && cacModel[1]) {
@@ -294,7 +296,10 @@ function chuTraLoi(cand) {
   return parts ? parts.filter((p) => !p.thought && p.text).map((p) => p.text).join("").trim() : "";
 }
 
+const CHU_HAN = /[\u4e00-\u9fff]/;   // Gemini đôi khi chen chữ Hán vào câu tiếng Việt ("luật师", gặp 16/12/2026)
+
 /* Hỏi Gemini, cho phép gọi công cụ tính phí tối đa 3 vòng.
+   Google báo lỗi, trả lời rỗng hoặc lẫn chữ Hán → thử lại đúng 1 lần nếu còn giờ, khách không gặp câu xin lỗi oan.
    Trả về { text, congCu: [tên công cụ đã gọi] }. */
 async function hoiGemini(systemPrompt, history, question, o) {
   o = o || {};
@@ -307,15 +312,35 @@ async function hoiGemini(systemPrompt, history, question, o) {
   contents.push({ role: "user", parts: [{ text: question }] });
 
   const congCu = [];
-  let cand = null;
+  let cand = null, conThuLai = true, banTam = null;
   for (let vong = 0; vong < 4; vong++) {
     // sắp hết giờ thì bắt model trả lời luôn, không gọi thêm công cụ
     const choGoi = o.congCu !== false && vong < 3 && (!o.hetHan || o.hetHan - Date.now() > 12000);
-    const data = await goiApi(systemPrompt, contents, choGoi, o);
-    cand = data.candidates && data.candidates[0];
+    const thuLaiDuoc = conThuLai && (!o.hetHan || o.hetHan - Date.now() > 5000);
+    let data = null, hong = "";
+    try {
+      data = await goiApi(systemPrompt, contents, choGoi, o);
+    } catch (e) {
+      if (banTam) { cand = banTam; break; }
+      if (!thuLaiDuoc) throw e;
+      hong = e.message;
+    }
+    cand = data && data.candidates && data.candidates[0];
     const parts = (cand && cand.content && cand.content.parts) || [];
     const lenh = parts.filter((p) => p.functionCall);
-    if (!lenh.length) break;
+    if (!lenh.length && !hong) {
+      const chu = chuTraLoi(cand);
+      if (!chu) hong = "khong co noi dung (" + (cand ? cand.finishReason : "khong ro") + ")";
+      else if (CHU_HAN.test(chu) && !CHU_HAN.test(question)) { hong = "lan chu Han"; banTam = cand; }
+    }
+    if (hong && thuLaiDuoc) {
+      console.warn("chat.js: thu lai vi: " + hong);
+      conThuLai = false;
+      o = Object.assign({}, o, { duPhong: true });
+      vong--;
+      continue;
+    }
+    if (!lenh.length) { if (banTam && !chuTraLoi(cand)) cand = banTam; break; }
     // Trả lại nguyên phần trả lời của model (giữ thoughtSignature — Gemini 3 bắt buộc)
     contents.push({ role: "model", parts: parts });
     const ketQua = await Promise.all(lenh.map(async (p) => {
