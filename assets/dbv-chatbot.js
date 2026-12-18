@@ -102,8 +102,7 @@
   var TEN_SP = SAN_PHAM[location.pathname.toLowerCase().replace(/^\/+|\/+$/g, "").replace(/\.html$/, "")] || "";
   var GREETING = TEN_SP
     ? "Anh/chị cần em tư vấn gì thêm về sản phẩm " + TEN_SP + " ạ?"
-    : "Chào anh/chị! Anh/chị cần bảo hiểm cho gì ạ — xe, nhà/tài sản, hàng hóa hay sức khỏe? " +
-      "Cho em biết sơ qua (vd \"VinFast VF6 2025\"), em báo phí tham khảo ngay.";
+    : "Xin chào anh/chị!\nAnh/chị đang cần tư vấn/báo giá cho bảo hiểm gì ạ?";
 
   var SUGGESTS = [
     "Bảo hiểm vật chất ô tô gồm những gì?",
@@ -355,18 +354,14 @@
   var helloOff = false;
   try { helloOff = sessionStorage.getItem("dbvchat-hello-off") === "1"; } catch (e) {}
 
-  if (hello && !helloOff) {
+  if (hello && !helloOff && !document.body.classList.contains("hp-home")) {
     // Chờ một nhịp cho trang tải xong, bong bóng trượt ra mới thấy chuyển động
     setTimeout(function () {
       if (panel.classList.contains("show")) return;
       hello.classList.add("show");
 
-      /* Trên điện thoại bong bóng chiếm gần nửa bề ngang màn hình. Mời chào thì
-         cần, nhưng chiếm chỗ mãi thì phiền — nên tự thu lại sau 8 giây, nút chat
-         tròn vẫn còn đó. Desktop thừa chỗ nên để nguyên. */
-      if (window.matchMedia("(max-width:640px)").matches) {
-        setTimeout(hideHello, 8000);
-      }
+      /* Tự thu lại sau 8 giây cho đỡ che nội dung; nút chat tròn vẫn còn. Tin nhắn mới của tư vấn viên thì giữ. */
+      setTimeout(function () { if (hello.childNodes[0].textContent === "Xin chào!") hideHello(); }, 8000);
     }, 1200);
   }
 
@@ -813,7 +808,7 @@
   }
   napNho();
   if (lanCuoi) henTruc(true);      // vừa sang trang khác giữa cuộc chat → nhận tiếp tin tư vấn viên
-  window.dbvChat = { open: function () { toggle(true); }, ask: hoiTuNgoai, close: function () { toggle(false); } };
+  window.dbvChat = { open: function (o) { if (o && o.ganVao) ganVao(o.ganVao, o.khiDong); toggle(true); }, ask: hoiTuNgoai, close: function () { toggle(false); } };
   // Câu khách bấm trên banner trước khi tệp này kịp tải
   if (window.__dbvChatCho && window.__dbvChatCho.length) {
     var cho = window.__dbvChatCho.pop();
