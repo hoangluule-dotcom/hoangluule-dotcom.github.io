@@ -960,6 +960,31 @@ section.mob-sec .sec-hdr-block{display:none!important}
 @media(min-width:641px) and (max-width:1180px){.hdr .hdr-logo{margin-right:16px}.hdr .hdr-inner .hdr-logo img{max-height:32px}.hdr .hdr-nav{gap:0}.hdr .hdr-nav-top{font-size:15px}.hdr .btn-login{min-width:0}}
 @media(max-width:640px){.hdr .hdr-logo{flex-direction:column;align-items:flex-start;gap:3px}.hdr .hdr-logo img{height:26px;width:auto}.hdr .hdr-logo{text-decoration:none}.hdr .hdr-cn{font-size:11px;line-height:1.2;font-weight:600;color:var(--c-brand,#00854A);white-space:nowrap}}
 </style>
+<style id="tinh-phi-sang">
+/* Khung tính phí theo ngôn ngữ thiết kế trang Bảo hiểm vật chất ô tô: nền sáng, thẻ trắng, nhấn xanh DBV (18/12/2026) */
+#tinh-phi.calc-sec{background:var(--c-bg-muted,#F8FAFB)}
+#tinh-phi .calc-head .sec-tag{background:var(--c-mint,#EFF8F2);color:var(--c-brand,#00854A)}
+#tinh-phi .calc-head .sec-h2{color:var(--c-heading,#111)}
+#tinh-phi .calc-head .sec-sub{color:var(--c-text-muted,#4A5568)}
+#tinh-phi .calc-card{background:#fff;border:1px solid var(--c-border,#E2E8F0);box-shadow:var(--shadow-card,0 2px 10px rgba(0,0,0,.05))}
+#tinh-phi .lookup-box{background:var(--c-mint,#EFF8F2)!important;border:1px dashed rgba(0,133,74,.35)!important}
+#tinh-phi .lookup-box>label,#tinh-phi .calc-card label[style]{color:var(--c-brand,#00854A)!important}
+#tinh-phi .calc-form2 .fg label{color:var(--c-text,#1C1C1C)}
+#tinh-phi .fg input,#tinh-phi .fg select{background-color:#fff;border-color:var(--c-border,#E2E8F0);color:var(--c-text,#1C1C1C)}
+#tinh-phi .fg input::placeholder{color:#8a96a3}
+#tinh-phi .fg select option{background:#fff;color:var(--c-text,#1C1C1C)}
+#tinh-phi .fg select:disabled{background-color:#f1f4f6;color:#8a96a3}
+#tinh-phi #lk-status{color:var(--c-text,#1C1C1C)!important}
+#tinh-phi #lk-status b{color:var(--c-brand,#00854A)}
+#tinh-phi .lookup-box>div[style],#tinh-phi .calc-card>div>div[style]{color:var(--c-text-muted,#4A5568)!important}
+#tinh-phi .bs-chip{background:#fff;border:1px solid var(--c-border,#E2E8F0)}
+#tinh-phi .bs-chip:has(input:checked){border-color:var(--c-brand,#00854A);background:var(--c-mint,#EFF8F2)}
+#tinh-phi .bs-chip input{accent-color:var(--c-brand,#00854A)}
+#tinh-phi .bs-chip b{color:var(--c-heading,#111)}
+#tinh-phi .bs-chip span{color:var(--c-text-muted,#4A5568)}
+#tinh-phi .calc-result{border:1px solid var(--c-border,#E2E8F0)}
+#tinh-phi .calc-fee{color:var(--c-heading,#111)}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1250,24 +1275,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="calc-head">
       <span class="sec-tag">Minh bạch trước khi quyết định</span>
       <h2 class="sec-h2">Biết Ngay Mức Phí Cho Chính Chiếc Xe Của Bạn</h2>
-      <p class="sec-sub">Bước 1: để công cụ tự tra giá xe qua Google (hoặc tự nhập nếu đã biết). Bước 2: chọn mục đích sử dụng, khu vực, quyền lợi bổ sung — biết phí tham khảo ngay.</p>
+      <p class="sec-sub">Bước 1: chọn hãng, dòng xe, năm sản xuất và phiên bản để có giá xe tham khảo (hoặc tự nhập nếu đã biết). Bước 2: chọn mục đích sử dụng, khu vực, quyền lợi bổ sung — biết phí tham khảo ngay.</p>
     </div>
     <div class="calc-card">
       <div>
         <div class="lookup-box" style="background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.28);border-radius:var(--radius-control);padding:14px 16px 16px;margin-bottom:16px">
-          <label style="font-size:11px;font-weight:700;letter-spacing:.6px;color:rgba(255,255,255,.75);display:block;margin-bottom:10px">BƯỚC 1 — TRA GIÁ XE TỰ ĐỘNG QUA GOOGLE (không bắt buộc)</label>
+          <label style="font-size:11px;font-weight:700;letter-spacing:.6px;color:rgba(255,255,255,.75);display:block;margin-bottom:10px">BƯỚC 1 — CHỌN XE ĐỂ TRA GIÁ THAM KHẢO (không bắt buộc)</label>
           <datalist id="lk-hang-list">
             <option value="Toyota"><option value="Honda"><option value="Hyundai"><option value="Kia">
             <option value="Mazda"><option value="Ford"><option value="Mitsubishi"><option value="VinFast">
             <option value="Nissan"><option value="Suzuki"><option value="Mercedes-Benz"><option value="BMW">
           </datalist>
+          <datalist id="lk-dong-list"></datalist>
           <div class="calc-form2" style="margin-bottom:0">
             <div class="fg"><label>HÃNG XE</label><input type="text" id="lk-hang" list="lk-hang-list" placeholder="VD: Toyota, Honda, VinFast..."/></div>
-            <div class="fg"><label>DÒNG XE</label><input type="text" id="lk-dong" placeholder="VD: Vios, CR-V, VF8..."/></div>
+            <div class="fg"><label>DÒNG XE</label><input type="text" id="lk-dong" list="lk-dong-list" placeholder="VD: Vios, CR-V, VF8..."/></div>
+            <div class="fg"><label for="lk-nam">NĂM SẢN XUẤT</label><select id="lk-nam" disabled><option value="">Chọn hãng và dòng xe trước</option></select></div>
+            <div class="fg"><label for="lk-ban">PHIÊN BẢN</label><select id="lk-ban" disabled><option value="">Chọn năm sản xuất</option></select></div>
           </div>
-          <button type="button" class="calc-cta" id="lk-btn" style="width:100%;margin-top:10px" onclick="traGiaXe()">🔍 Tra giá xe qua Google (thời gian thực)</button>
+          <button type="button" class="calc-cta" id="lk-btn" style="width:100%;margin-top:10px" onclick="traGiaXe()">🔍 Không thấy xe trong danh sách? Tra giá qua Google</button>
           <div id="lk-status" style="font-size:12px;color:rgba(255,255,255,.8);margin-top:10px;line-height:1.65"></div>
-          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:8px">Chọn "Năm đăng ký lần đầu" ở khung bên dưới trước khi tra giá. Kết quả chỉ tham khảo — bạn luôn có thể tự sửa ô "Giá trị xe hiện tại".</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:8px">Chọn đủ hãng, dòng xe, năm sản xuất và phiên bản, giá tham khảo sẽ tự điền vào ô "Giá trị xe hiện tại". Tra qua Google thì chọn "Năm đăng ký lần đầu" ở khung bên dưới trước. Kết quả chỉ tham khảo, bạn luôn có thể tự sửa giá trị xe.</div>
         </div>
         <div class="calc-form2">
           <div class="fg">
@@ -1750,7 +1778,7 @@ function traGiaXe(){
   fetch('/.netlify/functions/gia-xe-cong-khai?hang='+encodeURIComponent(hang)+'&dong='+encodeURIComponent(dong)+'&nam='+encodeURIComponent(nam))
     .then(function(r){return r.json();})
     .then(function(j){
-      btn.disabled=false;btn.textContent='🔍 Tra giá xe qua Google (thời gian thực)';
+      btn.disabled=false;btn.textContent='🔍 Không thấy xe trong danh sách? Tra giá qua Google';
       if(j.ok){
         var v=document.getElementById('c-value');
         v.value=j.trung_vi.toLocaleString('vi-VN');
@@ -1769,7 +1797,7 @@ function traGiaXe(){
       }
     })
     .catch(function(){
-      btn.disabled=false;btn.textContent='🔍 Tra giá xe qua Google (thời gian thực)';
+      btn.disabled=false;btn.textContent='🔍 Không thấy xe trong danh sách? Tra giá qua Google';
       st.innerHTML='Không kết nối được. Vui lòng tự nhập giá trị xe bên dưới.';
     });
 }
@@ -1830,6 +1858,37 @@ function toggleMobSec(btn){
   var isOpen=sec.classList.toggle('open');
   if(inner){inner.style.maxHeight=isOpen?(inner.scrollHeight+200)+'px':'0';}
 }
+/* ===== CHỌN XE CÓ SẴN GIÁ — assets/gia-xe-tham-khao.js: DBV_GIA_XE = {HÃNG:{DÒNG:[[năm SX, phiên bản, giá, cờ]]}}
+   Cờ 1 = giá niêm yết 12/2026; cờ 2 = giá ước tính 12/2026 (xe đã qua sử dụng). Không thấy xe thì dùng tra Google ở trên. ===== */
+(function(){
+  var D={},$=function(i){return document.getElementById(i);};
+  var hang=$('lk-hang'),dong=$('lk-dong'),nam=$('lk-nam'),ban=$('lk-ban'),st=$('lk-status');
+  function nk(x){return String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+  function key(o,v){var k=nk(v);return k?Object.keys(o||{}).filter(function(x){return nk(x)===k;})[0]||'':'';}
+  function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
+  function fillList(id,arr){var l=$(id);l.innerHTML='';arr.forEach(function(x){var o=document.createElement('option');o.value=x;l.appendChild(o);});}
+  function opts(sel,label,arr){sel.innerHTML='';var o=document.createElement('option');o.value='';o.textContent=label;sel.appendChild(o);
+    arr.forEach(function(x){var o=document.createElement('option');o.value=o.textContent=x;sel.appendChild(o);});sel.disabled=!arr.length;}
+  function rows(){var h=key(D,hang.value);return h?(D[h][key(D[h],dong.value)]||[]):[];}
+  function onHang(){var h=key(D,hang.value);fillList('lk-dong-list',Object.keys(D[h]||{}).sort());onDong();}
+  function onDong(){var r=rows();
+    opts(nam,r.length?'Chọn năm':'Chọn hãng và dòng xe trước',uniq(r.map(function(x){return x[0];})).sort().reverse());opts(ban,'Chọn năm sản xuất',[]);
+    if(hang.value.trim()&&dong.value.trim()&&!r.length)st.innerHTML='Chưa có '+(key(D,hang.value)?'dòng xe':'hãng xe')+' này trong danh sách. Bấm nút tra giá qua Google, hoặc tự nhập giá trị xe ở ô bên dưới.';
+    else if(r.length)st.innerHTML='';}
+  function onNam(){var v=uniq(rows().filter(function(x){return x[0]==nam.value;}).map(function(x){return x[1];}));
+    opts(ban,'Chọn phiên bản',v);if(v.length===1){ban.selectedIndex=1;pick();}}
+  function pick(){var r=rows().filter(function(x){return x[0]==nam.value&&x[1]===ban.value;})[0];if(!r)return;
+    $('c-value').value=r[2].toLocaleString('vi-VN');
+    var y=$('c-year');if(y.querySelector('option[value="'+r[0]+'"]'))y.value=r[0];
+    calcFee();
+    st.innerHTML='✓ '+(r[3]===1?'Giá niêm yết tháng 12/2026':'Giá ước tính tháng 12/2026 (xe đã qua sử dụng)')+': <b>'+vnd(r[2])+'</b>. Đã điền vào ô "Giá trị xe hiện tại" và đặt "Năm đăng ký lần đầu" theo năm sản xuất. Bạn sửa lại nếu giá hoặc năm đăng ký thực tế khác.';}
+  function init(){D=window.DBV_GIA_XE;if(!D)return;
+    fillList('lk-hang-list',Object.keys(D).sort());
+    ['input','change'].forEach(function(ev){hang.addEventListener(ev,onHang);dong.addEventListener(ev,onDong);});
+    nam.addEventListener('change',onNam);ban.addEventListener('change',pick);
+    console.assert(key(D,'toyota')==='TOYOTA'&&key(D.TOYOTA,'vios')==='VIOS','tra hang/dong');}
+  if(window.DBV_GIA_XE)init();else window.addEventListener('load',init);
+})();
 calcFee();
 </script>
 <script>
@@ -2092,6 +2151,7 @@ calcFee();
   }
 })();
 </script>
+<script src="/assets/gia-xe-tham-khao.js" defer></script>
 <script id="dbv-chatbot" src="/assets/dbv-chatbot.js" defer></script>
 </body>
 </html>

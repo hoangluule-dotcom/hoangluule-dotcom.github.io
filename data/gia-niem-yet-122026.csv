@@ -1,0 +1,375 @@
+brand,model,version,list_price_vnd
+Toyota,Wigo,G 1.2 D-CVT,405000000
+Toyota,Vios,1.5E MT,458000000
+Toyota,Vios,1.5E CVT,488000000
+Toyota,Vios,1.5G CVT,545000000
+Toyota,Raize,1.0 Turbo (1 tông),510000000
+Toyota,Raize,1.0 Turbo (2 tông),522000000
+Toyota,Avanza Premio,MT,558000000
+Toyota,Avanza Premio,CVT,598000000
+Toyota,Hilux,Standard 2.8 4x2 MT,632000000
+Toyota,Hilux,Pro 2.8 4x2 AT,706000000
+Toyota,Hilux,Trailhunter 2.8 4x4 AT,903000000
+Toyota,Veloz Cross,CVT,638000000
+Toyota,Veloz Cross,CVT Top,660000000
+Toyota,Yaris Cross,V (xăng),650000000
+Toyota,Yaris Cross,HEV,728000000
+Toyota,Innova Cross,2.0G,730000000
+Toyota,Innova Cross,2.0V,825000000
+Toyota,Innova Cross,HEV,960000000
+Toyota,Corolla Cross,1.8V,820000000
+Toyota,Corolla Cross,1.8HEV,865000000
+Toyota,Fortuner,2.7AT 4x2,1155000000
+Toyota,Legender,2.7AT 4x2,1290000000
+Toyota,Legender,2.7AT 4x4,1395000000
+Toyota,Land Cruiser FJ,2.7 4WD,1198000000
+Toyota,Camry,2.5 HEV Premium,1320000000
+Toyota,Camry,2.5 HEV Luxury,1460000000
+Toyota,Land Cruiser Prado,2.4 Turbo,3480000000
+Toyota,Alphard,HEV,4415000000
+Toyota,Land Cruiser,xăng,4580000000
+Toyota,Land Cruiser,HEV,4710000000
+Hyundai,Grand i10,Hatchback 1.2 MT Tiêu chuẩn,360000000
+Hyundai,Grand i10,Hatchback 1.2 AT Tiêu chuẩn,405000000
+Hyundai,Grand i10,Hatchback 1.2 AT,435000000
+Hyundai,Grand i10,Sedan 1.2 MT Tiêu chuẩn,380000000
+Hyundai,Grand i10,Sedan 1.2 AT Tiêu chuẩn,425000000
+Hyundai,Grand i10,Sedan 1.2 AT,455000000
+Hyundai,Accent,1.5 MT,439000000
+Hyundai,Accent,1.5 AT,489000000
+Hyundai,Accent,1.5 AT Đặc biệt,529000000
+Hyundai,Accent,1.5 AT Cao cấp,569000000
+Hyundai,Stargazer,Tiêu chuẩn,489000000
+Hyundai,Stargazer,Đặc biệt,569000000
+Hyundai,Stargazer,Cao cấp,615000000
+Hyundai,Venue,1.0T-GDi Tiêu chuẩn,499000000
+Hyundai,Venue,1.0T-GDi Đặc biệt,539000000
+Hyundai,Elantra,1.6 AT Tiêu chuẩn,579000000
+Hyundai,Elantra,1.6 AT,639000000
+Hyundai,Elantra,2.0 AT,699000000
+Hyundai,Elantra,N Line,769000000
+Hyundai,Creta,1.5 Tiêu chuẩn,599000000
+Hyundai,Creta,1.5 Đặc biệt,659000000
+Hyundai,Creta,1.5 Cao cấp,705000000
+Hyundai,Creta,1.5 N Line,715000000
+Hyundai,Tucson,2.0 xăng Tiêu chuẩn,769000000
+Hyundai,Tucson,2.0 xăng Đặc biệt,859000000
+Hyundai,Tucson,1.6 Turbo,979000000
+Hyundai,Tucson,1.6 Turbo N Line,989000000
+Hyundai,Tucson,2.0 dầu Đặc biệt,989000000
+Hyundai,Tucson,1.6 Turbo Hybrid,1089000000
+Hyundai,Custin,1.5T-GDi Tiêu chuẩn,820000000
+Hyundai,Custin,1.5T-GDi Đặc biệt,915000000
+Hyundai,Custin,2.0T-GDi Cao cấp,974000000
+Hyundai,Santa Fe,2.5 Exclusive,1069000000
+Hyundai,Santa Fe,2.5 Prestige,1265000000
+Hyundai,Santa Fe,Calligraphy 2.5,1315000000
+Hyundai,Santa Fe,Calligraphy 2.5 Turbo,1365000000
+Hyundai,Santa Fe,1.6 Turbo Hybrid,1369000000
+Hyundai,Ioniq 5,Exclusive,1300000000
+Hyundai,Ioniq 5,Prestige,1450000000
+Hyundai,Palisade,Hybrid Prestige 8 chỗ,1499000000
+Hyundai,Palisade,Calligraphy 8 chỗ,1689000000
+Hyundai,Palisade,Calligraphy 7 chỗ,1699000000
+Kia,Morning,AT,439000000
+Kia,Morning,GT-Line,469000000
+Kia,Soluto,MT,345000000
+Kia,Soluto,MT Deluxe,375000000
+Kia,Sonet,1.5L AT,450000000
+Kia,Sonet,Deluxe,489000000
+Kia,Sonet,Luxury,529000000
+Kia,Sonet,Premium,584000000
+Kia,Seltos,1.5L AT,549000000
+Kia,Seltos,Deluxe,569000000
+Kia,Seltos,Luxury,609000000
+Kia,Seltos,1.5 Turbo Deluxe,619000000
+Kia,Seltos,1.5 Turbo Luxury,665000000
+Kia,Seltos,1.5L Premium,689000000
+Kia,Carens,1.5G Deluxe,559000000
+Kia,Carens,1.5G IVT,569000000
+Kia,Carens,1.5G Luxury,609000000
+Kia,Carens Clavis,1.5G Deluxe,639000000
+Kia,Carens Clavis,1.5G Luxury,679000000
+Kia,K3,1.6 Luxury,584000000
+Kia,K5,2.0 Luxury,769000000
+Kia,K5,2.5 GT-Line,935000000
+Kia,Sportage,2.0G Deluxe,769000000
+Kia,Sportage,2.0G Luxury,839000000
+Kia,Sportage,1.6 Turbo Hybrid Premium,999000000
+Kia,Sportage,Signature,1049000000
+Kia,Sportage,Signature AWD,1099000000
+Kia,Sorento,2.5G Signature FWD,1199000000
+Kia,Sorento,2.5G Signature AWD,1279000000
+Kia,Sorento,2.2D Signature FWD,1339000000
+Kia,Sorento,2.2D Signature AWD,1419000000
+Kia,Sorento,1.6 Turbo Hybrid Signature FWD,1349000000
+Kia,Sorento,1.6 Turbo Hybrid Signature AWD,1399000000
+Kia,Carnival,2.2D Luxury 8 chỗ,1299000000
+Kia,Carnival,2.2D Premium 8 chỗ,1459000000
+Kia,Carnival,2.2D Premium 7 chỗ,1499000000
+Kia,Carnival,2.2D Signature 7 chỗ,1569000000
+Kia,Carnival,1.6 Turbo Hybrid Luxury 8 chỗ,1399000000
+Kia,Carnival,Hybrid Premium 7 chỗ,1539000000
+Kia,Carnival,Hybrid Signature 7 chỗ,1719000000
+Mazda,Mazda2,1.5 AT,418000000
+Mazda,Mazda2,Deluxe,459000000
+Mazda,Mazda2,Luxury,494000000
+Mazda,Mazda2,Premium,508000000
+Mazda,Mazda2,Sport 1.5 Luxury,537000000
+Mazda,Mazda2,Sport 1.5 Premium,544000000
+Mazda,Mazda3,1.5 Deluxe,569000000
+Mazda,Mazda3,1.5 Deluxe tùy chọn,599000000
+Mazda,Mazda3,1.5 Luxury,644000000
+Mazda,Mazda3,1.5 Premium,719000000
+Mazda,Mazda3,Sport 1.5 Luxury,659000000
+Mazda,Mazda3,Sport 1.5 Premium,719000000
+Mazda,CX-3,1.5 AT,519000000
+Mazda,CX-3,Deluxe,549000000
+Mazda,CX-3,Luxury,596000000
+Mazda,CX-3,Premium,654000000
+Mazda,CX-30,2.0 Luxury,699000000
+Mazda,CX-30,2.0 Premium,749000000
+Mazda,CX-5,Thế hệ mới 2.5 Deluxe,939000000
+Mazda,CX-5,Thế hệ mới 2.5 Luxury,989000000
+Mazda,CX-5,Thế hệ mới 2.5 Premium,1049000000
+Mazda,CX-5,Thế hệ mới 2.5 Signature AWD,1109000000
+Mazda,CX-5,Thế hệ mới 2.5 HEV Premium,1189000000
+Mazda,CX-5,Thế hệ mới 2.5 HEV Signature AWD,1269000000
+Mazda,CX-5,2.0 Deluxe,699000000
+Mazda,CX-5,2.0 Deluxe tùy chọn,749000000
+Mazda,CX-5,2.0 Luxury,789000000
+Mazda,CX-5,2.0 Premium,829000000
+Mazda,CX-5,2.0 Premium Sport,849000000
+Mazda,CX-5,2.0 Premium Exclusive,869000000
+Mazda,CX-8,2.5 Luxury,899000000
+Mazda,CX-8,2.5 Luxury tùy chọn,949000000
+Mazda,CX-8,2.5 Premium,1019000000
+Mazda,CX-8,2.5 Signature AWD,1149000000
+Mazda,CX-60,3.3 Turbo HEV AWD,1699000000
+Mazda,CX-90,3.3 Turbo HEV 7 chỗ,1899000000
+Mazda,CX-90,3.3 Turbo HEV 6 chỗ,1949000000
+Mazda,CX-90,2.5 PHEV 7 chỗ,2299000000
+Mazda,MX-5,Mui mềm,1339000000
+Mazda,MX-5,RF mui cứng,1439000000
+Mitsubishi,Attrage,MT,380000000
+Mitsubishi,Attrage,CVT,465000000
+Mitsubishi,Attrage,CVT Premium,490000000
+Mitsubishi,Xforce,GLX,605000000
+Mitsubishi,Xforce,Luxury,665000000
+Mitsubishi,Xforce,Ultimate,720000000
+Mitsubishi,Xpander,MT,568000000
+Mitsubishi,Xpander,AT,598000000
+Mitsubishi,Xpander,AT Premium,662000000
+Mitsubishi,Xpander,Cross,702000000
+Mitsubishi,Destinator,Premium,780000000
+Mitsubishi,Destinator,Ultimate,855000000
+Mitsubishi,Outlander,Luxury,1106000000
+Mitsubishi,Outlander,Ultimate,1259000000
+Mitsubishi,Triton,2WD AT GLX,655000000
+Mitsubishi,Triton,2WD AT Premium,782000000
+Mitsubishi,Triton,4WD AT Premium,782000000
+Mitsubishi,Triton,4WD AT Athlete,924000000
+Mitsubishi,Pajero Sport,Xăng 4x4 AT STD,1230000000
+Mitsubishi,Pajero Sport,Xăng 4x4 AT Premium,1310000000
+Ford,Territory,Trend,739000000
+Ford,Territory,Titanium,819000000
+Ford,Territory,Titanium X,875000000
+Ford,Territory,Platinum,916000000
+Ford,Everest,Active 2.0 4x2,1129000000
+Ford,Everest,Sport 2.0 4x2,1209000000
+Ford,Everest,Platinum 2.0 4x2,1335000000
+Ford,Everest,Platinum 2.0 4x4,1440000000
+Ford,Everest,Platinum+ 2.3 4x4,1629000000
+Ford,Ranger,XLS 2.0 4x2 AT,726000000
+Ford,Ranger,XLS 2.0 4x4 AT,795000000
+Ford,Ranger,Wildtrak 2.0 4x4 AT,973000000
+Ford,Ranger,Wildtrak 3.0 V6 4x4 AT,1093000000
+Ford,Ranger,Raptor 3.0 V6 4x4 AT,1448000000
+Ford,Transit,Trend 16 chỗ,905000000
+Ford,Transit,Premium 16 chỗ,999000000
+Ford,Transit,Premium+ 18 chỗ,1087000000
+Ford,Transit,Limousine 10 chỗ,1379000000
+Ford,Transit,Limousine+ 12 chỗ,1499000000
+Ford,Mustang Mach-E,Premium AWD,1699000000
+Honda,City,1.5 L,539000000
+Honda,City,1.5 RS,569000000
+Honda,Civic,G,789000000
+Honda,Civic,RS,889000000
+Honda,Civic,e:HEV RS,999000000
+Honda,HR-V,G,669000000
+Honda,HR-V,L,750000000
+Honda,HR-V,e:HEV RS,835000000
+Honda,BR-V,G,629000000
+Honda,BR-V,L,705000000
+Honda,CR-V,G,1039000000
+Honda,CR-V,L,1099000000
+Honda,CR-V,e:HEV L,1170000000
+Honda,CR-V,L AWD,1250000000
+Honda,CR-V,e:HEV RS,1250000000
+VinFast,VF 2,Standard,188000000
+VinFast,VF 3,Eco,285000000
+VinFast,VF 3,Plus,296000000
+VinFast,VF 5,Green,460000000
+VinFast,VF 5,Premium,540000000
+VinFast,VF 5,Premium màu nâng cao,548000000
+VinFast,VF 6,Comfort,646000000
+VinFast,VF 6,Premium,715000000
+VinFast,VF 7,Eco,740000000
+VinFast,VF 7,Plus trần thép,830000000
+VinFast,VF 7,Plus trần kính,850000000
+VinFast,VF MPV 7,Standard,750000000
+VinFast,VF 8,Thế hệ mới,899000000
+VinFast,VF 9,Eco,1348000000
+VinFast,VF 9,Plus,1529000000
+VinFast,VF Wild,Đen/đỏ/trắng,860000000
+VinFast,VF Wild,Bạc,872000000
+VinFast,Minio Green,Standard,188000000
+VinFast,Herio Green,Standard,450000000
+VinFast,Nerio Green,Standard,628000000
+VinFast,Limo Green,Standard,699000000
+Suzuki,Swift,GLX CVT,559900000
+Suzuki,Ertiga,Hybrid MT,538000000
+Suzuki,Ertiga,Hybrid AT,608000000
+Suzuki,XL7,GLX AT,599900000
+Suzuki,XL7,GLX AT ghế da,609900000
+Suzuki,XL7,Hybrid,599900000
+Suzuki,Jimny,1 tông màu,789000000
+Suzuki,Jimny,2 tông màu,799000000
+Nissan,Almera,EL,489000000
+Nissan,Almera,V,529000000
+Nissan,Almera,VL,569000000
+Nissan,Kicks,e-POWER E,789000000
+Nissan,Kicks,e-POWER V,858000000
+Nissan,Navara,EL 2WD,685000000
+Nissan,Navara,VL 4WD,936000000
+Nissan,Navara,PRO-4X,960000000
+MG,Urban,Go,566000000
+MG,Urban,Style,599000000
+MG,GT,1.5 Luxury,512000000
+MG,GT,1.5T Premium,586000000
+MG,ZS,Hybrid,668000000
+MG,MG5,1.5L STD,488000000
+MG,MG5,1.5L LUX,528000000
+MG,G50,1.5MT COM,559000000
+MG,G50,1.5T AT DEL,698000000
+MG,G50,1.5T AT LUX,749000000
+MG,HS,1.5T DEL,699000000
+MG,HS,1.5T LUX,749000000
+MG,MG7,1.5T Luxury,738000000
+MG,MG7,2.0T Luxury,898000000
+MG,MG7,2.0T Premium,1018000000
+BYD,Dolphin,GLX,569000000
+BYD,Atto 2,Standard,669000000
+BYD,Atto 3,Dynamic,766000000
+BYD,Atto 3,Premium,886000000
+BYD,Seal 5,DM-i Premium,696000000
+BYD,Sealion 5,Essential,739000000
+BYD,Sealion 5,Premium,789000000
+BYD,Sealion 6,Dynamic,839000000
+BYD,Sealion 6,Premium,936000000
+BYD,M6,Standard,756000000
+BYD,Seal,Advanced,1119000000
+BYD,Seal,Performance AWD,1359000000
+BYD,Han,Performance,1489000000
+BYD,Sealion 8,AWD,1569000000
+BYD,M9,Advanced,1999000000
+BYD,M9,Premium,2388000000
+Peugeot,408,Allure,1019000000
+Peugeot,408,Premium,1119000000
+Peugeot,408,GT,1269000000
+Peugeot,2008,Premium,829000000
+Peugeot,2008,GT,899000000
+Peugeot,3008,Allure,949000000
+Peugeot,3008,Premium,1039000000
+Peugeot,3008,GT,1129000000
+Peugeot,5008,Premium,1129000000
+Peugeot,5008,GT,1229000000
+Peugeot,Traveller,Premium 7 chỗ,1589000000
+Subaru,Forester,2.5 i-L EyeSight,1299000000
+Subaru,Forester,2.5 i-S EyeSight,1399000000
+Subaru,Forester,e-Boxer Hybrid,1599000000
+Subaru,Crosstrek,2.0 i-S EyeSight,1098000000
+Subaru,Crosstrek,2.0 i-S EyeSight e-Boxer Hybrid,1268000000
+Subaru,Outback,2.5i-T EyeSight,1769000000
+Subaru,WRX,2.4 MT tS EyeSight,1799000000
+Subaru,WRX,2.4 CVT tS EyeSight,1869000000
+Subaru,BRZ,2.4 MT EyeSight,1569000000
+Subaru,BRZ,2.4 AT EyeSight,1659000000
+Isuzu,D-Max,UTZ800 1.9L 4x4 MT,656000000
+Isuzu,D-Max,Prestige 4x2 MT,650000000
+Isuzu,D-Max,Prestige 4x2 AT,670000000
+Isuzu,D-Max,Type Z 4x4 AT,880000000
+Isuzu,D-Max,Hi-Lander 4x2 AT,783000000
+Isuzu,mu-X,B7 4x2 MT,928000000
+Isuzu,mu-X,B7 Plus 4x2 AT,1016000000
+Isuzu,mu-X,Prestige 4x2 AT,1169000000
+Isuzu,mu-X,Sport 4x4 AT,1145000000
+Isuzu,mu-X,Premium 4x4 AT,1269000000
+Omoda,C5,Luxury,539000000
+Omoda,C5,Premium,589000000
+Omoda,C5,Flagship,669000000
+Jaecoo,J7,Flagship,739000000
+Jaecoo,J7,AWD Individual,849000000
+Jaecoo,J7,PHEV Flagship,879000000
+Wuling,Hongguang Mini EV,Tiêu chuẩn 120 km,239000000
+Wuling,Hongguang Mini EV,Tiêu chuẩn 170 km,265000000
+Wuling,Hongguang Mini EV,Nâng cao 120 km,255000000
+Wuling,Hongguang Mini EV,Nâng cao 170 km,279000000
+Wuling,Bingo,EV 203 km,349000000
+Wuling,Bingo,EV 333 km,399000000
+Wuling,Bingo,EV 410 km,469000000
+Wuling,Bingo,EV 510 km,569000000
+Lynk & Co,01,Standard,999000000
+Lynk & Co,06,Standard,729000000
+Lynk & Co,05,Standard,1599000000
+Lynk & Co,09,Standard,2199000000
+GAC,GS3 Emzoom,1.5T Premium,639000000
+MINI,Aceman,Standard,2419000000
+Mercedes-Benz,C-Class,C 200 Avantgarde,1599000000
+Mercedes-Benz,C-Class,C 200 Avantgarde Plus,1799000000
+Mercedes-Benz,C-Class,C 300 AMG,2099000000
+Mercedes-Benz,E-Class,E 200 Avantgarde,2189000000
+Mercedes-Benz,E-Class,E 200 Exclusive,2589000000
+Mercedes-Benz,E-Class,E 300 AMG,3259000000
+Mercedes-Benz,S-Class,S 450 4MATIC Luxury,5399000000
+Mercedes-Benz,GLC,GLC 200 4MATIC,2319000000
+Mercedes-Benz,GLC,GLC 300 4MATIC,2839000000
+Mercedes-Benz,GLE,GLE 450 4MATIC,4669000000
+Mercedes-Benz,GLE,GLE 400 e 4MATIC,4669000000
+Mercedes-Benz,GLS,GLS 450 4MATIC,5689000000
+Mercedes-Benz,V-Class,V 300 Avantgarde,2799000000
+Mercedes-Benz,V-Class,V 300 AMG,3999000000
+Mercedes-Benz,EQS SUV,EQS 500 4MATIC,5099000000
+Mercedes-Benz,G-Class,G 580 EQ,7999000000
+Mercedes-Benz,G-Class,AMG G 63,12160000000
+BMW,3 Series,320i bản khởi điểm,1699000000
+BMW,5 Series,Bản khởi điểm,2589000000
+BMW,7 Series,Bản khởi điểm,5099000000
+BMW,X3,Bản khởi điểm,2299000000
+BMW,X4,Bản khởi điểm,2999000000
+BMW,X5,Bản khởi điểm,4160000000
+BMW,X6,Bản khởi điểm,4459000000
+BMW,X7,Bản khởi điểm,6199000000
+BMW,i4,Bản khởi điểm,3799000000
+BMW,i7,xDrive60 Pure Excellence,7199000000
+BMW,iX3,M Sport,3539000000
+BMW,Z4,sDrive20i M-Sport,3139000000
+Lexus,IS,IS300 Standard,2130000000
+Lexus,IS,IS300 Luxury,2490000000
+Lexus,IS,IS300 F Sport,2560000000
+Lexus,IS,IS300h,2820000000
+Lexus,ES,ES250,2620000000
+Lexus,ES,ES250 F-Sport,2710000000
+Lexus,ES,ES300h,3140000000
+Lexus,NX,NX350 F-Sport,3130000000
+Lexus,NX,NX350h,3420000000
+Lexus,RX,RX350 Premium,3430000000
+Lexus,RX,RX350 Luxury,4330000000
+Lexus,RX,RX350 F-Sport,4720000000
+Lexus,RX,RX500h,4940000000
+Lexus,GX,GX550,6200000000
+Lexus,LX,LX600 Urban,8500000000
+Lexus,LX,LX600 F-Sport,8750000000
+Lexus,LX,LX600 VIP,9610000000
+Lexus,LM,LM500h 6 chỗ,7290000000
+Lexus,LM,LM500h 4 chỗ,8710000000
