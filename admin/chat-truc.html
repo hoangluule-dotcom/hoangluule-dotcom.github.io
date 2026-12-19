@@ -79,6 +79,7 @@ main{flex:1;display:flex;min-height:0}
 <header>
   <h1>Chat trực tuyến</h1>
   <span class="nhan" id="dem">…</span>
+  <span class="nhan" id="bot-luot" title="Số lượt bot (Gemini) đã trả lời hôm nay / trần mỗi ngày. Hết lượt thì khách được mời gọi hotline — cán bộ nên vào chat thay bot."></span>
   <label style="font-size:13.5px;color:var(--tm)">Ngày <input type="date" id="ngay" style="font:inherit;border:1.5px solid var(--bd);border-radius:8px;padding:4px 8px"></label>
   <button type="button" id="tai" title="Tải toàn bộ cuộc chat của ngày đang xem thành file — làm tài liệu huấn luyện bot">⬇ Tải lịch sử ngày này</button>
   <span class="ai">Đang trực: <b id="ai-ten">chưa chọn</b> · <button type="button" id="doi-nguoi">Đổi</button></span>
@@ -157,6 +158,14 @@ hienNguoi(); if(!NGUOI) moChon();
 function taiDs(){
   return goi('ds').then(function(j){
     DS = j.ds; HOM_NAY = j.homNay;
+    var bl = $('bot-luot'), b = j.bot;
+    bl.classList.toggle('an', !b || xemLichSu());
+    if(b){
+      var tl = b.so / Math.max(1, b.tran);
+      bl.textContent = 'Bot hôm nay: '+b.so+'/'+b.tran+' lượt · đặt lại lúc '+gio(b.datLai);
+      bl.className = 'nhan'+(tl>=1 ? ' do' : tl>=0.8 ? ' cam' : ' xanh')+(xemLichSu() ? ' an' : '');
+      if(tl>=1) bl.textContent += ' — đã hết lượt, cán bộ vào chat thay bot';
+    }
     if(!$('ngay').value){ $('ngay').value = j.ngay; } $('ngay').max = j.homNay;
     $('dem').textContent = DS.length+' cuộc chat '+(xemLichSu() ? 'ngày '+j.ngay.split('-').reverse().join('/') : 'hôm nay');
     $('ds').innerHTML = DS.length ? DS.map(function(p){

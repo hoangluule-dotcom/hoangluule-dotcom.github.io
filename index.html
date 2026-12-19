@@ -1523,7 +1523,7 @@ html[data-nhom="cn"] .hp-fld-row{grid-template-columns:1fr}
 }
 </style>
 <link rel="stylesheet" href="/assets/trang-chu-banner.css?v=20261216">
-<link rel="stylesheet" href="/assets/trang-chu-gon.css?v=20261218f">
+<link rel="stylesheet" href="/assets/trang-chu-gon.css?v=20261218h">
 </head>
 <body class="hp-home">
 <!-- VP-ENTRY: màn chào chọn trải nghiệm (website / văn phòng 3D), hiện một lần mỗi phiên. ?web=1 vào thẳng trang chủ. -->
@@ -2174,9 +2174,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <div class="hg-tp hg-tp-xang" id="hg-tp-xang" role="tabpanel" aria-labelledby="hg-tp-t2" hidden>
       <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc)</p>
       <label class="hg-tp-o">Hãng xe<select id="tp-x-hang" disabled><option value="">Đang tải danh sách…</option></select></label>
-      <label class="hg-tp-o">Dòng xe<select id="tp-x-dong" disabled><option value="">Chọn hãng xe</option></select></label>
-      <label class="hg-tp-o">Năm sản xuất<select id="tp-x-namsx" disabled><option value="">Chọn dòng xe</option></select></label>
-      <label class="hg-tp-o">Phiên bản<select id="tp-x-ban" disabled><option value="">Chọn năm sản xuất</option></select></label>
+      <label class="hg-tp-o">Dòng xe<select id="tp-x-dong" disabled><option value="">Chọn dòng xe</option></select></label>
+      <label class="hg-tp-o">Năm sản xuất<select id="tp-x-namsx" disabled><option value="">Chọn năm</option></select></label>
+      <label class="hg-tp-o">Phiên bản<select id="tp-x-ban" disabled><option value="">Chọn phiên bản</option></select></label>
       <small class="hg-tp-tt" id="tp-x-tt" aria-live="polite"></small>
       <label class="hg-tp-o hg-tp-2">Mục đích sử dụng<select id="tp-x-nhom"><option value="nkd">Xe gia đình đến 9 chỗ</option><option value="kd">Xe kinh doanh đến 9 chỗ, taxi công nghệ</option><option value="pv">Xe bán tải, xe van</option></select></label>
       <label class="hg-tp-o">Giá trị xe (đồng)<input id="tp-x-gt" type="text" inputmode="numeric" value="700.000.000"></label>
@@ -2186,9 +2186,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <div class="hg-tp hg-tp-xang" id="hg-tp-dien" role="tabpanel" aria-labelledby="hg-tp-t3" hidden>
       <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc)</p>
       <label class="hg-tp-o">Hãng xe<select id="tp-d-hang" disabled><option value="">Đang tải danh sách…</option></select></label>
-      <label class="hg-tp-o">Dòng xe<select id="tp-d-dong" disabled><option value="">Chọn hãng xe</option></select></label>
-      <label class="hg-tp-o">Năm sản xuất<select id="tp-d-namsx" disabled><option value="">Chọn dòng xe</option></select></label>
-      <label class="hg-tp-o">Phiên bản<select id="tp-d-ban" disabled><option value="">Chọn năm sản xuất</option></select></label>
+      <label class="hg-tp-o">Dòng xe<select id="tp-d-dong" disabled><option value="">Chọn dòng xe</option></select></label>
+      <label class="hg-tp-o">Năm sản xuất<select id="tp-d-namsx" disabled><option value="">Chọn năm</option></select></label>
+      <label class="hg-tp-o">Phiên bản<select id="tp-d-ban" disabled><option value="">Chọn phiên bản</option></select></label>
       <small class="hg-tp-tt" id="tp-d-tt" aria-live="polite"></small>
       <label class="hg-tp-o hg-tp-2">Giá trị xe (đồng)<input id="tp-d-gt" type="text" inputmode="numeric" value="700.000.000"></label>
       <label class="hg-tp-o hg-tp-2">Năm đăng ký lần đầu<select id="tp-d-nam"></select></label>
@@ -2756,12 +2756,47 @@ function hmAbout(force){
   var DS={};
   function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
   function chonDs(sel,nhan,arr){sel.innerHTML='';sel.add(new Option(nhan,''));arr.forEach(function(x){sel.add(new Option(x,x));});sel.disabled=!arr.length;}
+  /* Ô gõ để tìm đặt trước <select>; <select> ẩn vẫn giữ giá trị đã chọn nên phần còn lại không phải đổi */
+  function goTim(sel,ten,goiY){
+    var o=document.createElement('input'), ul=document.createElement('ul'), hop=document.createElement('span'), dau=-1;
+    var gon=function(t){return t.toUpperCase().replace(/[^A-Z0-9]/g,'');};
+    o.type='text'; o.autocomplete='off'; o.spellcheck=false; o.placeholder=goiY; ul.id=sel.id+'-ds'; ul.hidden=true; hop.className='hg-tp-tim';
+    [['role','combobox'],['aria-label',ten],['aria-autocomplete','list'],['aria-expanded','false'],['aria-controls',ul.id]].forEach(function(a){o.setAttribute(a[0],a[1]);});
+    ul.setAttribute('role','listbox'); ul.setAttribute('aria-label',ten);
+    sel.hidden=true; hop.appendChild(o); hop.appendChild(ul); sel.parentNode.insertBefore(hop,sel);
+    function dongBo(){ o.value=sel.value; o.disabled=sel.disabled; }
+    function dongDs(){ ul.hidden=true; dau=-1; o.setAttribute('aria-expanded','false'); o.removeAttribute('aria-activedescendant'); }
+    function dat(v){ dongDs(); if(v!==sel.value){ sel.value=v; sel.dispatchEvent(new Event('change')); } dongBo(); }
+    function to(i){ var li=ul.querySelectorAll('[role=option]'); if(!li.length) return; dau=(i+li.length)%li.length;
+      li.forEach(function(x,k){x.setAttribute('aria-selected',k===dau);}); o.setAttribute('aria-activedescendant',li[dau].id); li[dau].scrollIntoView({block:'nearest'}); }
+    function mo(q){
+      var k=gon(q), ds=[].slice.call(sel.options,1).map(function(x){return x.value;}).filter(function(v){return gon(v).indexOf(k)>=0;});
+      if(k) ds.sort(function(a,b){return (gon(a).indexOf(k)>0)-(gon(b).indexOf(k)>0);});
+      ul.innerHTML='';
+      ds.forEach(function(v,i){ var li=document.createElement('li'); li.id=ul.id+i; li.setAttribute('role','option'); li.textContent=v; ul.appendChild(li); });
+      if(!ds.length){ var li=document.createElement('li'); li.className='trong'; li.textContent='Không có trong danh sách. Anh/chị tự nhập giá trị xe ở ô bên dưới.'; ul.appendChild(li); }
+      ul.hidden=false; dau=-1; o.setAttribute('aria-expanded','true'); if(k) to(0);
+    }
+    o.addEventListener('focus',function(){ o.select(); mo(''); });
+    o.addEventListener('click',function(){ if(ul.hidden) mo(''); });
+    o.addEventListener('input',function(){ mo(o.value); });
+    o.addEventListener('blur',function(){ dongDs(); if(!o.value.trim()) dat(''); else dongBo(); });
+    o.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(ul.hidden) mo(''); to(e.key==='ArrowDown'?dau+1:dau<0?-1:dau-1); }
+      else if(e.key==='Enter'&&!ul.hidden){ e.preventDefault(); if(dau>=0) dat(ul.children[dau].textContent); }
+      else if(e.key==='Escape') dongDs();
+    });
+    ul.addEventListener('mousedown',function(e){ e.preventDefault(); });
+    ul.addEventListener('click',function(e){ e.preventDefault(); if(e.target.getAttribute('role')==='option') dat(e.target.textContent); });
+    sel.addEventListener('change',dongBo); dongBo();
+  }
   function traXe(x){
     var D=DS[x], q=function(k){return $('tp-'+x+'-'+k);}, hang=q('hang'), dong=q('dong'), nsx=q('namsx'), ban=q('ban'), tt=q('tt');
     function rows(){return (D[hang.value]||{})[dong.value]||[];}
     chonDs(hang,'Chọn hãng xe',Object.keys(D).sort());
-    hang.addEventListener('change',function(){chonDs(dong,hang.value?'Chọn dòng xe':'Chọn hãng xe',Object.keys(D[hang.value]||{}).sort());dong.dispatchEvent(new Event('change'));});
-    dong.addEventListener('change',function(){chonDs(nsx,dong.value?'Chọn năm':'Chọn dòng xe',uniq(rows().map(function(r){return r[0];})).sort().reverse());chonDs(ban,'Chọn năm sản xuất',[]);tt.textContent='';});
+    goTim(hang,'Hãng xe','Chọn hãng xe'); goTim(dong,'Dòng xe','Chọn dòng xe');
+    hang.addEventListener('change',function(){chonDs(dong,'Chọn dòng xe',Object.keys(D[hang.value]||{}).sort());dong.dispatchEvent(new Event('change'));});
+    dong.addEventListener('change',function(){chonDs(nsx,'Chọn năm',uniq(rows().map(function(r){return r[0];})).sort().reverse());chonDs(ban,'Chọn phiên bản',[]);tt.textContent='';});
     nsx.addEventListener('change',function(){var v=uniq(rows().filter(function(r){return r[0]==nsx.value;}).map(function(r){return r[1];}));chonDs(ban,'Chọn phiên bản',v);if(v.length===1){ban.selectedIndex=1;ban.dispatchEvent(new Event('change'));}});
     ban.addEventListener('change',function(){
       var r=rows().filter(function(r){return r[0]==nsx.value&&r[1]===ban.value;})[0]; if(!r) return;

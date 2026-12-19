@@ -67,6 +67,13 @@ const g = async (viec, q, body) => { const r = await T({ httpMethod: body ? 'POS
   r = await T({ httpMethod: 'GET', headers: H, queryStringParameters: { viec: 'xuat', ngay: ngHn } });
   assert.strictEqual(r.statusCode, 200); assert.match(r.body, /\*\*Khách\*\*/); assert.match(r.body, /\*\*Bot \(Gemini\)\*\*/); assert.match(r.body, /\*\*Tư vấn viên Chị Lan\*\*/);
   r = await T({ httpMethod: 'GET', headers: H, queryStringParameters: { viec: 'xuat', ngay: 'sai' } }); assert.strictEqual(r.statusCode, 400);
+  // ── Đếm lượt bot hôm nay (cùng bộ đếm chặn lượt của chat.js) ──
+  const ngLA = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  await gia.getStore('dbv247-chat').setJSON('rate-limit', { __global: { day: ngLA, count: 12 } });
+  [c, j] = await g('ds'); assert.strictEqual(j.bot.so, 12); assert.strictEqual(j.bot.tran, 150);
+  assert.ok(j.bot.datLai > Date.now() && j.bot.datLai <= Date.now() + 864e5);
+  await gia.getStore('dbv247-chat').setJSON('rate-limit', { __global: { day: '2020-01-01', count: 99 } });
+  [c, j] = await g('ds'); assert.strictEqual(j.bot.so, 0);                                                      // ngày cũ → về 0
   assert.strictEqual(await NK.donCu(90), 0);
   // ── Khách quay lại ngày khác → nối tiếp cuộc cũ, dời sang hôm nay ──
   const kho = gia.getStore('dbv247-chat-log'), NGAY = 864e5, lui = (n) => NK.ngayVN(Date.now() - n * NGAY);

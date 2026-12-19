@@ -62,6 +62,23 @@ function gopHoiThoai(p, tr) {
   return m.sort((a, b) => a.t - b.t);
 }
 
+/* Bot hôm nay đã trả lời bao nhiêu lượt so với trần ngày (cùng bộ đếm chat.js dùng để chặn:
+   kho "dbv247-chat", khoá "rate-limit", mục __global; ngày tính theo giờ Los Angeles như hạn mức Google) */
+async function luotBot() {
+  const { getStore } = require('@netlify/blobs');
+  let k;
+  try { k = getStore({ name: 'dbv247-chat', consistency: 'strong' }); }
+  catch (e) {
+    if (!process.env.NETLIFY_ACCESS_TOKEN) return null;
+    k = getStore({ name: 'dbv247-chat', siteID: process.env.SITE_ID || 'df7ffacd-8e52-4769-b95b-23c978b36e29', token: process.env.NETLIFY_ACCESS_TOKEN, consistency: 'strong' });
+  }
+  const la = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+  const ngayLA = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const g = (((await k.get('rate-limit', { type: 'json' })) || {}).__global) || {};
+  const conMs = 864e5 - (la.getHours() * 3600e3 + la.getMinutes() * 60e3 + la.getSeconds() * 1e3);
+  return { so: g.day === ngayLA ? g.count || 0 : 0, tran: parseInt(process.env.CHAT_MAX_PER_DAY || '150', 10), datLai: Date.now() + conMs };
+}
+
 async function tenCanBo() {
   return (await A.dsNv()).filter((n) => !n.biKhoa).map((n) => String(n.hoTen || n.ten)).sort();
 }
@@ -150,7 +167,8 @@ exports.handler = async function (event) {
       const ng = NK.ngayHopLe(q.ngay) ? q.ngay : NK.ngayVN();
       const [ph, tr] = await Promise.all([docHet(k, 'phien/' + ng + '/'), docHet(k, 'truc/' + ng + '/')]);
       const ds = Object.values(ph).map((p) => tomTat(p, tr[p.sid])).sort((a, b) => b.tCuoi - a.tCuoi);
-      return json(200, { ds, ngay: ng, homNay: NK.ngayVN(), het: NK.HET_PHUT, bay: Date.now() });
+      const bot = await luotBot().catch(() => null);   // lỗi kho thì chỉ thiếu dòng đếm, danh sách vẫn hiện
+      return json(200, { ds, ngay: ng, homNay: NK.ngayVN(), het: NK.HET_PHUT, bay: Date.now(), bot });
     }
 
     if (q.viec === 'xuat') {
