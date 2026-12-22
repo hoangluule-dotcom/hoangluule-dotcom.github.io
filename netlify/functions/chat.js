@@ -250,7 +250,7 @@ async function goiApi(systemPrompt, contents, coCongCu, o) {
   function body(withThinking) {
     /* Gemini 3 mặc định BẬT suy nghĩ, token suy nghĩ tính chung vào
        maxOutputTokens → hạ mức "low" và nới ngân sách, kẻo câu trả lời bị cắt. */
-    const gen = { temperature: o.temperature != null ? o.temperature : 0.3, maxOutputTokens: 2400, topP: 0.9 };
+    const gen = { temperature: o.temperature != null ? o.temperature : 0.3, maxOutputTokens: o.maxOut || 2400, topP: 0.9 };  // o.maxOut: Bot Zalo chế độ đào tạo
     if (withThinking) gen.thinkingConfig = { thinkingLevel: o.nghi || "low" };
     const b = {
       system_instruction: { parts: [{ text: systemPrompt }] },

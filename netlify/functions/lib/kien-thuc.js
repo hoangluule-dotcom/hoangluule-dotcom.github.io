@@ -30,13 +30,15 @@ function tachTu(s) {
   return don.concat(cap);
 }
 
-/* Lập chỉ mục một lần mỗi lần hàm khởi động */
+/* Lập chỉ mục một lần mỗi lần hàm khởi động.
+   lapChiMuc(chunks) dùng lại cho Bot Zalo: kho chung + kho nội bộ (lib/kho-noi-bo.js). */
+const TIEU_DE = {};
+KB.pages.forEach((p) => { TIEU_DE[p.url] = p.title; });
 let IDX = null;
-function chiMuc() {
-  if (IDX) return IDX;
-  const tieuDe = {};
-  KB.pages.forEach((p) => { tieuDe[p.url] = p.title; });
-  const docs = KB.chunks.map((c) => {
+const chiMuc = () => IDX || (IDX = lapChiMuc(KB.chunks));
+function lapChiMuc(chunks) {
+  const tieuDe = TIEU_DE;
+  const docs = chunks.map((c) => {
     const t = tachTu((tieuDe[c.u] || '') + ' ' + c.h + ' ' + c.h + ' ' + c.x);
     const tf = new Map();
     t.forEach((x) => tf.set(x, (tf.get(x) || 0) + 1));
@@ -45,8 +47,7 @@ function chiMuc() {
   const df = new Map();
   docs.forEach((d) => d.tf.forEach((_, k) => df.set(k, (df.get(k) || 0) + 1)));
   const avg = docs.reduce((s, d) => s + d.len, 0) / Math.max(1, docs.length);
-  IDX = { docs, df, avg, N: docs.length, tieuDe };
-  return IDX;
+  return { docs, df, avg, N: docs.length, tieuDe };
 }
 
 /**
@@ -55,8 +56,11 @@ function chiMuc() {
  * @returns [{u, h, x, title, hd}]
  */
 function timDoan(cau, o) {
+  return timTrong(chiMuc(), cau, o);
+}
+
+function timTrong(I, cau, o) {
   o = o || {};
-  const I = chiMuc();
   const q = Array.from(new Set(tachTu(cau)));
   if (!q.length) return [];
   const k1 = 1.4, b = 0.7;
@@ -73,6 +77,7 @@ function timDoan(cau, o) {
     }
     if (s <= 0) continue;
     if (d.c.ac) s *= (d.c.kx || []).some((w) => qn.includes(' ' + w + ' ')) ? 0.3 : 2.0;  // Kho ACADEMY đã duyệt: nguồn tập trung; khách hỏi sản phẩm khác thì hạ điểm
+    else if (d.c.nb) s *= 1.6 * (o.uuTien && o.uuTien.test(d.c.t || '') ? 1.6 : 1);   // kho nội bộ (chỉ Bot Zalo); o.uuTien: tài liệu ưu tiên, vd Fact Sheet khi đào tạo
     else if (d.c.hd) s *= 1.5;
     if (o.page && d.c.u === o.page) s *= 1.25;
     kq.push({ d, s });
@@ -83,12 +88,13 @@ function timDoan(cau, o) {
   const moiTrang = {};
   for (const { d, s } of kq) {
     if (out.length >= k) break;
-    if (out.length && s < kq[0].s * 0.25) break;          // quá kém so với đoạn tốt nhất
-    if ((moiTrang[d.c.u] = (moiTrang[d.c.u] || 0) + 1) > 3) continue; // đa dạng nguồn
+    if (out.length && s < kq[0].s * (o.nguong || 0.25)) break;          // quá kém so với đoạn tốt nhất
+    if ((moiTrang[d.c.u] = (moiTrang[d.c.u] || 0) + 1) > (o.moiNguon || 3)) continue; // đa dạng nguồn
     if (tong + d.c.x.length > gioiHan && out.length) continue;
     tong += d.c.x.length;
-    out.push({ u: d.c.ac ? (d.c.l || d.c.u) : d.c.u, h: d.c.h, x: d.c.x, hd: !!d.c.hd, ac: !!d.c.ac,
-      title: d.c.ac ? 'Kho DBV247 ACADEMY (đã duyệt)' : d.c.hd ? 'Hỏi–đáp DBV247' : (I.tieuDe[d.c.u] || d.c.u) });
+    out.push({ u: d.c.ac ? (d.c.l || d.c.u) : d.c.u, h: d.c.h, x: d.c.x, hd: !!d.c.hd, ac: !!d.c.ac, nb: !!d.c.nb,
+      title: d.c.nb ? 'Kho nội bộ ACADEMY — ' + d.c.t + (d.c.g ? ' (' + d.c.g + ')' : '')
+        : d.c.ac ? 'Kho DBV247 ACADEMY (đã duyệt)' : d.c.hd ? 'Hỏi–đáp DBV247' : (I.tieuDe[d.c.u] || d.c.u) });
   }
   return out;
 }
@@ -119,4 +125,4 @@ function danhMucSanPham() {
   return KB.pages.filter((p) => p.sp).map((p) => '- ' + p.title + ' → ' + p.url).join('\n');
 }
 
-module.exports = { KB, timDoan, tuLieu, pickPages, danhMucSanPham, boDau };
+module.exports = { KB, timDoan, timTrong, lapChiMuc, tuLieu, pickPages, danhMucSanPham, boDau };

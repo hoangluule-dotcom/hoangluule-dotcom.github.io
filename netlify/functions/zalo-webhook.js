@@ -27,6 +27,7 @@
 
 const { guiDen, dsNhan } = require('./lib/zalo');
 const DAY = require('./lib/day-bot');  // "học: … | …" — quản trị dạy bot ngay trong Zalo
+const QUYEN = require('./lib/quyen-bot');  // "cấp quyền: …" / "thu quyền: …" — 22/12/2026
 
 /* Bỏ phần "@Bot DBV247" khỏi câu hỏi */
 function boTag(text) {
@@ -117,6 +118,16 @@ exports.handler = async function (event) {
     return { statusCode: 200, body: 'ok' };
   }
 
+  /* 0b. Cấp / thu quyền hỏi bot (chỉ ZALO_ADMIN_ID) */
+  try {
+    const tl = await QUYEN.xuLyLenhQuyen(cau, { laAdmin: laQuanTri('ZALO_ADMIN_ID', msg.from && msg.from.id), tenAdmin: nguoi, guiDen });
+    if (tl) { await guiDen(chat.id, tl); return { statusCode: 200, body: 'ok' }; }
+  } catch (e) {
+    console.error('quyen-bot:', e.message);
+    await guiDen(chat.id, 'Chưa lưu được quyền (lỗi kho lưu). Anh/chị thử lại sau ít phút.');
+    return { statusCode: 200, body: 'ok' };
+  }
+
   /* 1. Lệnh lấy ID */
   if (/^id\s*$/i.test(cau)) {
     const loai = chat.chat_type === 'GROUP' ? 'NHÓM' : 'CHAT RIÊNG';
@@ -125,8 +136,10 @@ exports.handler = async function (event) {
   }
 
   /* 2. Tra phí / hỏi đáp — chỉ nơi được phép, tránh người lạ đốt hạn mức AI */
-  if (!duocHoiDap(chat.id) && !laQuanTri('ZALO_ADMIN_ID', msg.from && msg.from.id)) {
-    await guiDen(chat.id, 'Bot DBV247 chỉ trả lời trong nhóm vận hành DBV247.');
+  if (!duocHoiDap(chat.id) && !laQuanTri('ZALO_ADMIN_ID', msg.from && msg.from.id) && !(await QUYEN.coQuyen(chat.id))) {
+    await guiDen(chat.id, chat.chat_type === 'GROUP'
+      ? 'Bot DBV247 chỉ trả lời trong nhóm vận hành DBV247.'
+      : 'Bot DBV247 chỉ trả lời nhân viên được cấp quyền.\nMã của anh/chị: ' + chat.id + '\nGửi mã này cho quản trị để được cấp quyền.');
     return { statusCode: 200, body: 'not allowed' };
   }
 
@@ -145,7 +158,7 @@ exports.handler = async function (event) {
     const r = await fetch(goc + '/.netlify/functions/zalo-hoidap-background', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-noi-bo': secret },
-      body: JSON.stringify({ chatId: chat.id, cau: cau, nguoi: nguoi })
+      body: JSON.stringify({ chatId: chat.id, cau: cau, nguoi: nguoi, idNguoi: (msg.from && msg.from.id) || '' })
     });
     if (r.status >= 300) throw new Error('hàm nền trả ' + r.status);
   } catch (e) {
@@ -154,7 +167,7 @@ exports.handler = async function (event) {
     console.error('Không chuyển được sang hàm nền, chạy trực tiếp:', e.message);
     await require('./zalo-hoidap-background.js').handler({
       headers: { 'x-noi-bo': secret },
-      body: JSON.stringify({ chatId: chat.id, cau: cau, nguoi: nguoi })
+      body: JSON.stringify({ chatId: chat.id, cau: cau, nguoi: nguoi, idNguoi: (msg.from && msg.from.id) || '' })
     });
   }
   return { statusCode: 200, body: 'ok' };
