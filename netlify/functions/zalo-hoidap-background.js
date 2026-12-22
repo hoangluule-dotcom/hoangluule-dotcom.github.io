@@ -104,8 +104,16 @@ exports.handler = async function (event) {
       timNoiBo(cauTim + ' ' + cauTim + ' ' + gan, daoTao ? { k: 14, gioiHan: 24000, nguong: 0.12, moiNguon: 8, uuTien: /Fact Sheet|FS-/i } : { k: 8, gioiHan: 10000 })]);
     // Bật công cụ tính phí (như chatbot web) để phí vật chất, cháy nổ, hàng hóa... khớp với web
     const daDay = DAY.khoiPrompt(await DAY.timDaDay('nghiep-vu', cau, 8));   // điều quản trị đã dạy
-    const traLoi = (await hoiGemini(promptNoiBo(bangPhi, tim.doan, daoTao) + daDay, nho, cau,
-      { congCu: true, maxOut: daoTao ? 8000 : 3000 })).text;
+    let traLoi;
+    try {
+      traLoi = (await hoiGemini(promptNoiBo(bangPhi, tim.doan, daoTao) + daDay, nho, cau,
+        { congCu: true, maxOut: daoTao ? 8000 : 3000 })).text;
+    } catch (e1) {
+      // lần 1 hỏng → thử lại gọn như chatbot web: 6 đoạn, không trí nhớ
+      console.error('zalo-hoidap lan 1:', e1.message);
+      traLoi = (await hoiGemini(promptNoiBo(bangPhi, tim.doan.slice(0, 6), false) + daDay, [], cau,
+        { congCu: true, maxOut: 2400 })).text;
+    }
     console.log('zalo-hoidap:', daoTao ? 'dao-tao' : 'tra-cuu', '| kho noi bo', tim.soDoan, 'doan (' + (tim.built || 'chua co') + ') | dung',
       tim.doan.filter((x) => x.nb).length + '/' + tim.doan.length, 'doan noi bo');
     const dau = d.nguoi ? d.nguoi + ' ơi, ' : '';
@@ -113,7 +121,9 @@ exports.handler = async function (event) {
     await ghiNho(chatId, d.idNguoi, nho.concat({ role: 'user', text: cau }, { role: 'bot', text: traLoi.slice(0, 1500) }));
   } catch (e) {
     console.error('zalo-hoidap:', e.message);
-    await guiDen(chatId, 'Bot chưa trả lời được câu này (lỗi AI). Anh/chị thử lại sau ít phút hoặc tra trực tiếp trên dbv247.com.vn nhé.');
+    // bot nội bộ: kèm mã lỗi ngắn (không chứa khoá) để quản trị biết nguyên nhân — Netlify không giữ log hàm nền
+    const ma = String(e.message || '').replace(/key=\S+|AIza[\w-]+/g, '').slice(0, 120);
+    await guiDen(chatId, 'Bot chưa trả lời được câu này (lỗi AI). Anh/chị thử lại sau ít phút hoặc tra trực tiếp trên dbv247.com.vn nhé.\n(mã lỗi: ' + ma + ')');
   }
   return { statusCode: 200 };
 };
