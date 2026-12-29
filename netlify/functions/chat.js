@@ -27,6 +27,7 @@ const { nhanDien } = require("./lib/kich-ban-khai-thac.js");
 const { KHAI_BAO, goiHam } = require("./lib/tinh-phi.js");
 const { ghiLuot, docTruc, dangTruc, che } = require("./lib/nhat-ky.js");
 const { guiTin } = require("./lib/bao-lead.js");
+const { nhomTuChu, dongPhuTrach } = require("./lib/phu-trach.js");
 const DAY = require("./lib/day-bot.js");  // hỏi–đáp dạy qua Zalo
 const { getStore } = require("@netlify/blobs");
 
@@ -125,11 +126,10 @@ function buildSystemPrompt(doan, nhom, daCoSo, daMoi) {
    Chạy song song với Gemini, tối đa 4 giây, lỗi thì bỏ qua — không bao giờ làm chậm hay hỏng câu trả lời cho khách.
    Thông tin đăng nhập KHÔNG viết trong code: muốn kèm thì đặt biến môi trường CHAT_TRUC_GHI_CHU trên Netlify. */
 function baoKhachMoi(page, cau, quayLai) {
-  const web = process.env.URL || "https://dbv247.com.vn";
   const text = (quayLai ? "💬 Khách cũ quay lại chat trên website\n" : "💬 Khách mới đang chat trên website\n") +
     "Trang: " + (page || "/") + "\n" +
     (quayLai ? "Vừa hỏi: " : "Câu đầu: ") + che(cau, 200).replace(/[*_`]/g, "").replace(/\[/g, "(").replace(/\]/g, ")") + "\n" +
-    "Theo dõi / vào chat: " + web + "/quan-tri#chat-truc" +
+    dongPhuTrach(nhomTuChu(cau, page), "chat-truc") +
     (process.env.CHAT_TRUC_GHI_CHU ? "\n" + process.env.CHAT_TRUC_GHI_CHU : "");
   return Promise.race([guiTin(text), new Promise((ok) => setTimeout(ok, 4000))])
     .catch((e) => console.warn("chat.js: khong bao duoc khach moi:", e.message));

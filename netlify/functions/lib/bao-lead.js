@@ -3,6 +3,7 @@
    lead-du-phong.js dùng chung đúng một mẫu tin. */
 
 const { guiZalo } = require('./zalo');
+const { nhomTuChu, dongPhuTrach } = require('./phu-trach');
 
 const FORM_LABELS = {
   "dbv-tuvan":    "Form tư vấn (trang sản phẩm)",
@@ -98,6 +99,10 @@ function soanTin(formName, data, tieuDe) {
   const utm = UTM.filter((k) => data[k]).map((k) => k.replace("utm_", "") + "=" + esc(data[k]));
   if (utm.length) lines.push("", "Quảng cáo: " + utm.join(" · "));
   if (data["trang"]) lines.push("Trang: " + esc(data["trang"]));
+  /* Người phụ trách theo sản phẩm + link vào cổng quản trị xác nhận khách (29/12/2026) */
+  const chuSp = [FORM_LABELS[formName], data["san-pham"], data["need"], data["nhu-cau"], data["loai-hinh"],
+    data["loai-hinh-kd"], data["loai-xe"], data["muc-quan-tam"]].filter(Boolean).join(" ");
+  lines.push("", dongPhuTrach(nhomTuChu(chuSp, data["trang"]), "khach-hang"));
   return lines.join("\n");
 }
 

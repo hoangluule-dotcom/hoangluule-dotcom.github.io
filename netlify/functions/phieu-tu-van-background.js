@@ -22,6 +22,7 @@
 const { guiZalo, chuThuong } = require('./lib/zalo');
 const { bangPhiTnds } = require('./lib/bieu-phi-tnds');
 const { nhanDien } = require('./lib/kich-ban-khai-thac');
+const { nhomTuChu, dongPhuTrach } = require('./lib/phu-trach');
 const { pickPages, askGemini, KB } = require('./chat.js')._noiBo;
 
 function khoaNoiBo() {
@@ -165,7 +166,8 @@ exports.handler = async function (event) {
   if (!d.phone) return { statusCode: 400 };
 
   const phieu = await dungPhieu(d);
-  await guiMoiNoi(phieu.text);
+  const loiKhach = String(d.transcript || '').split('\n').filter((l) => l.startsWith('Khách:')).join(' ');
+  await guiMoiNoi(phieu.text + '\n\n' + dongPhuTrach(nhomTuChu(loiKhach, d.page), 'khach-hang'));
   return { statusCode: 200 };
 };
 

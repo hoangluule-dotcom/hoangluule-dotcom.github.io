@@ -13,7 +13,8 @@
 /* Chỉ xử lý đúng form cấp đơn TNDS. Các form khác của site (dbv-tuvan,
    chatbot-lead, dbv-float...) đã có telegram-notify.js lo qua webhook — nếu
    hàm này cũng gửi thì mỗi lead bị báo hai lần. */
-const { guiZalo } = require('./lib/zalo');  // gửi song song vào nhóm Zalo vận hành
+const { guiZalo } = require('./lib/zalo');
+const { dongPhuTrach } = require('./lib/phu-trach');  // gửi song song vào nhóm Zalo vận hành
 
 const FORM_CAP_DON = 'dbv-capdon-tnds';
 const TRANG_THAI_DA_CK = 'Khách báo đã chuyển khoản';   // đơn cũ trước QD-261210-02
@@ -143,6 +144,7 @@ exports.handler = async function (event) {
     msg += `📌 Khách đã khai thông tin nhưng <b>chưa bấm gửi đăng ký</b>. Gọi lại hỗ trợ trước khi đơn nguội.`;
   }
   if (sdt) msg += `\n📞 Gọi khách: <a href="tel:${esc(sdt)}">${esc(sdt)}</a>`;
+  msg += '\n\n' + dongPhuTrach('tnds', 'don-web');   // đơn TNDS = bảo hiểm xe
 
   if (TOKEN && CHAT) try {
     const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
