@@ -119,6 +119,11 @@ function pickVeh(v){
   $('cdf-group').value=''; $('cdf-moto').value=''; $('cdf-sub').innerHTML='<option value="">— Chọn —</option>';
   $('cdwrap-seats').style.display='none';
   $('cdcov-ts').textContent = (v==='moto') ? '50 triệu đ' : '100 triệu đ';
+  /* Xe máy không hỏi số khung, số máy, năm sản xuất (anh Hoàng 30/12/2026); ô tô vẫn hỏi */
+  var an = document.querySelectorAll('#cap-don .chi-oto');
+  for(var i=0;i<an.length;i++) an[i].style.display = v==='moto' ? 'none' : '';
+  if(v==='moto'){ $('cdf-vin').value=''; $('cdf-eng').value=''; $('cdf-year').value=''; }
+  $('cdf-brand').placeholder = v==='moto' ? 'VD: Honda Vision / Vinfast Evo' : 'VD: Toyota Vios / Mazda CX-5';
   if(!$('cdf-start').value) setDefaultDate();
   calc();
 }
@@ -292,6 +297,7 @@ function mark(id, ok){
   return ok;
 }
 function validVeh(){
+  if(S.veh === 'moto') return true;
   var ok = true;
   /* Chỉ thu 8 ký tự cuối của số khung / số máy. Cho phép 6–8 để không chặn
      nhầm những xe có dãy số ngắn hơn 8 ký tự. */

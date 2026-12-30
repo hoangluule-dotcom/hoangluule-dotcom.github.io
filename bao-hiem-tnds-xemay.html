@@ -80,7 +80,7 @@
       "name": "Đăng ký cần chuẩn bị gì?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bạn cần Giấy đăng ký xe để lấy biển số, 8 ký tự cuối của số khung và số máy, cùng họ tên chủ xe, số điện thoại và email."
+        "text": "Bạn cần biển số xe, hãng và dòng xe, họ tên chủ xe, số điện thoại và email. Xe mới chưa có biển số vẫn đăng ký được."
       }
     },
     {
@@ -958,8 +958,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="acts"><button class="btn btn-p" id="cdb1" onclick="CD.go(2)" disabled>Tiếp tục — Nhập thông tin xe →</button></div>
         <div class="consult-row">
-          <a class="cr-zalo" href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener">💬 Liên hệ tư vấn viên trước khi mua</a>
-          <a class="cr-tel" href="tel:0869656561">📞 0869 656 561</a>
+          <a class="cr-zalo" href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener">Liên hệ tư vấn viên trước khi mua</a>
+          <a class="cr-tel" href="tel:0869656561">0869 656 561</a>
         </div>
       </div>
 
@@ -975,7 +975,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="msg">Vui lòng nhập biển kiểm soát.</div>
         </div>
 
-        <div class="row2">
+        <div class="row2 chi-oto">
           <div class="fld">
             <label>Số khung — 8 ký tự cuối <i>*</i></label>
             <input type="text" id="cdf-vin" placeholder="VD: XLY922654 → nhập Y922654" maxlength="8" autocomplete="off">
@@ -995,13 +995,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label>Hãng &amp; dòng xe</label>
             <input type="text" id="cdf-brand" placeholder="VD: Toyota Vios / Honda Vision">
           </div>
-          <div class="fld">
+          <div class="fld chi-oto">
             <label>Năm sản xuất</label>
             <input type="number" id="cdf-year" min="1980" max="2027" placeholder="VD: 2021">
           </div>
         </div>
 
-        <div class="note">🔎 <b>Mẹo:</b> Số khung và số máy nằm ở mặt sau (hoặc mặt trước) Giấy đăng ký xe, ngay dưới dòng biển số. <b>Chỉ cần 8 ký tự cuối</b> của mỗi dãy — đủ để định danh xe, bạn không phải gõ hết 17 ký tự.</div>
+        <div class="note chi-oto">🔎 <b>Mẹo:</b> Số khung và số máy nằm ở mặt sau (hoặc mặt trước) Giấy đăng ký xe, ngay dưới dòng biển số. <b>Chỉ cần 8 ký tự cuối</b> của mỗi dãy — đủ để định danh xe, bạn không phải gõ hết 17 ký tự.</div>
 
         <div class="acts">
           <button class="btn btn-s" onclick="CD.go(1)">← Quay lại</button>
@@ -1150,8 +1150,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="acts">
-            <a class="btn btn-z" id="cdok-zalo" href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener">💬 Nhắn Zalo tư vấn viên</a>
-            <a class="btn btn-s" href="tel:0869656561" style="flex:1">📞 0869 656 561</a>
+            <a class="btn btn-z" id="cdok-zalo" href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener">Nhắn Zalo tư vấn viên</a>
+            <a class="btn btn-s" href="tel:0869656561" style="flex:1">0869 656 561</a>
           </div>
           <div class="acts" style="margin-top:10px">
             <button class="btn btn-s" style="flex:1" onclick="location.reload()">Cấp đơn cho xe khác</button>
@@ -1183,11 +1183,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div><!-- /cd-wrap -->
 </section>
 
-<!-- ĐỂ LẠI SỐ: khách chưa có giấy đăng ký xe trong tay -->
+<!-- ĐỂ LẠI SỐ: khách không muốn tự điền biểu mẫu -->
 <section class="sec sec-mint" id="goi-lai">
   <div class="sec-inner xm-goi">
     <div>
-      <h2 class="sec-h2">Chưa có giấy đăng ký xe trong tay?</h2>
+      <h2 class="sec-h2">Muốn tư vấn viên điền giúp?</h2>
       <p class="xm-doan">Để lại số điện thoại, tư vấn viên sẽ gọi lại và nhập thông tin giúp bạn.</p>
     </div>
     <form class="xm-form" id="xm-form" novalidate>
@@ -1246,7 +1246,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <details class="faq-item"><summary>Phí bảo hiểm TNDS xe máy là bao nhiêu?</summary><p>Mô tô từ 50cc trở lên, kể cả xe phân khối lớn: 66.000đ/năm. Xe máy điện và mô tô, xe gắn máy 2 bánh dưới 50cc: 60.500đ/năm. Các mức này đã gồm thuế GTGT 10%, theo Phụ lục I Nghị định 67/2023/NĐ-CP.</p></details>
       <details class="faq-item"><summary>Mua 2 năm, 3 năm có rẻ hơn không?</summary><p>Không. Phí nhiều năm bằng phí một năm nhân với số năm. Lợi ích là bạn không phải nhớ tái tục hằng năm.</p></details>
       <details class="faq-item"><summary>Có mua ngắn hạn vài tháng được không?</summary><p>Thời hạn tối thiểu là 1 năm và tối đa là 3 năm. Nghị định 67/2023/NĐ-CP chỉ cho phép dưới 1 năm trong một số trường hợp riêng, ví dụ xe đăng ký tạm thời.</p></details>
-      <details class="faq-item"><summary>Đăng ký cần chuẩn bị gì?</summary><p>Bạn cần Giấy đăng ký xe để lấy biển số, 8 ký tự cuối của số khung và số máy, cùng họ tên chủ xe, số điện thoại và email.</p></details>
+      <details class="faq-item"><summary>Đăng ký cần chuẩn bị gì?</summary><p>Bạn cần biển số xe, hãng và dòng xe, họ tên chủ xe, số điện thoại và email. Xe mới chưa có biển số vẫn đăng ký được.</p></details>
       <details class="faq-item"><summary>Tôi thanh toán ở đâu?</summary><p>Website không nhận thanh toán. Sau khi bạn gửi đăng ký, tư vấn viên DBV247 liên hệ xác nhận thông tin và hướng dẫn bước tiếp theo.</p></details>
       <details class="faq-item"><summary>Bảo hiểm này có chi trả cho chính tôi không?</summary><p>Không. Bảo hiểm TNDS bắt buộc chi trả cho người khác bị thiệt hại do xe của bạn gây ra, không chi trả cho người lái. Muốn có thêm phần này, bạn hỏi tư vấn viên về bảo hiểm tai nạn.</p></details>
       <details class="faq-item"><summary>Khi xảy ra tai nạn thì gọi ai?</summary><p>Gọi tổng đài bồi thường 1900 96 96 90 (24/7) để được hướng dẫn khai báo. Nếu có thể, hãy chụp ảnh hiện trường và lưu thông tin liên hệ của các bên. Gửi thông báo tai nạn bằng văn bản hoặc hình thức điện tử trong 5 ngày làm việc.</p></details>
@@ -1654,6 +1654,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 })();
 </script>
 <script id="dbv-chatbot" src="/assets/dbv-chatbot.js" defer></script>
-<script src="/assets/cap-don-tnds.js?v=4" defer></script>
+<script src="/assets/cap-don-tnds.js?v=5" defer></script>
 </body>
 </html>
