@@ -243,32 +243,19 @@ img{max-width:100%}
 .ev-card{background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 
 /* ══ TÍNH PHÍ ══ */
-.ev-calc{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--space-5);align-items:stretch}
-.ev-calc-in{padding:var(--space-5)}
 .ev-field{margin-bottom:var(--space-4)}
 .ev-field>label,.ev-lbl{display:block;font-size:14px;font-weight:600;color:var(--c-text);margin-bottom:8px}
 .ev-row{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px}
 .ev-row .ev-lbl{margin:0}
-.ev-range{display:flex;align-items:flex-start;gap:16px}
-.ev-range-track{flex:1;padding-top:8px}
-.ev-range-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--c-text-muted);margin-top:2px}
-.ev-num{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--c-text-muted)}
 .ev input[type=number],.ev input[type=text],.ev input[type=tel],.ev input[type=date],.ev select{font-family:inherit;font-size:16px;color:var(--c-text);background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-control);min-height:46px;padding:10px 12px;width:100%;outline:none}
 .ev input:focus,.ev select:focus{border-color:var(--c-brand);box-shadow:0 0 0 3px rgba(0,133,74,.12)}
 .ev input.invalid{border-color:#c2410c;box-shadow:0 0 0 3px rgba(194,65,12,.12)}
-.ev-num input{width:96px;text-align:right;font-weight:700}
 .ev input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;accent-color:var(--c-brand)}
 .ev input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c-brand) var(--fill,50%),var(--c-border) var(--fill,50%))}
 .ev input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--c-brand);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
 .ev input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--c-border)}
 .ev input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--c-brand)}
 .ev input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--c-brand)}
-.ev-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ev-seg.ev-seg-2{grid-template-columns:repeat(2,1fr)}
-.ev-seg button{position:relative;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--c-border);background:#fff;border-radius:var(--radius-control);font-family:inherit;font-size:14px;font-weight:600;color:var(--c-text-muted);cursor:pointer;text-align:left;line-height:1.3}
-.ev-seg button::before{content:"";flex-shrink:0;width:16px;height:16px;border-radius:50%;border:1.5px solid #A0AEC0;background:#fff}
-.ev-seg button[aria-checked=true]{border-color:var(--c-brand);background:var(--c-mint);color:var(--c-heading)}
-.ev-seg button[aria-checked=true]::before{border:5px solid var(--c-brand)}
 .ev-more{border:1px solid var(--c-border);border-radius:var(--radius-control);background:var(--c-bg-muted);margin-bottom:var(--space-3)}
 .ev-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--c-heading);cursor:pointer;list-style:none}
 .ev-more summary::-webkit-details-marker{display:none}
@@ -283,25 +270,8 @@ img{max-width:100%}
 .ev-hint b{color:var(--c-heading)}
 .ev-cond{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--c-text-muted)}
 .ev-cond svg.i{width:16px;height:16px;color:var(--c-brand);margin-top:2px}
-.ev-calc-res{padding:var(--space-5);display:flex;flex-direction:column}
-.ev-calc-res>div{display:flex;flex-direction:column;flex:1}
-.ev-calc-res [hidden]{display:none!important}
-.ev-res-lbl{font-size:14px;color:var(--c-text-muted);font-weight:600}
-.ev-res-big{font-size:40px;font-weight:800;color:var(--c-heading);line-height:1.15;margin:6px 0 2px;letter-spacing:-.5px}
-.ev-res-big.sm{font-size:24px}
-.ev-res-vat{font-size:13px;color:var(--c-text-muted)}
 .ev-codes{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .ev-codes li,.ev-code{display:inline-block;font-size:12px;font-weight:700;color:var(--c-brand);background:var(--c-green-soft);border:1px solid rgba(0,133,74,.18);border-radius:var(--radius-sm);padding:3px 8px;line-height:1.4}
-.ev-res-save{font-size:13px;font-weight:700;color:#8a5200}
-.ev-res-save:empty,.ev-res-note:empty{display:none}
-.ev-res-note{font-size:13px;color:var(--c-text-muted);margin:4px 0 0}
-.ev-calc-res .ev-btn{margin-top:auto}
-.ev-calc-res #k-result .ev-btn{margin-top:16px}
-.ev-res-disc{font-size:12px;color:var(--c-text-muted);margin-top:8px}
-.ev-res-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.ev-res-alt{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;background:var(--c-mint);border-radius:var(--radius-control);text-decoration:none;font-size:13px;color:var(--c-text-muted);line-height:1.4}
-.ev-res-alt .ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c-brand);flex-shrink:0}
-.ev-res-alt b{display:block;color:var(--c-brand);font-size:14px}
 
 /* ══ RỦI RO ĐẶC THÙ ══ */
 .ev-risk{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5)}
@@ -477,7 +447,6 @@ img{max-width:100%}
   .ev-brand-items .ev-tile{flex-direction:row}
 }
 @media(max-width:900px){
-  .ev-calc{grid-template-columns:1fr}
   .ev-adv,.ev-brand{grid-template-columns:1fr}
   .ev-adv-img{display:none}
   .ev-final-box{grid-template-columns:1fr;padding:var(--space-5)}
@@ -499,11 +468,7 @@ img{max-width:100%}
   .ev-hero-chips li{flex-direction:column;text-align:center;gap:4px;padding:8px 4px;font-size:12px}
   .ev-subnav .ev-wrap{gap:0;justify-content:space-between}
   .ev-subnav a{flex-direction:column;gap:2px;padding:8px 4px;font-size:12px;flex:1;justify-content:center}
-  .ev-calc-in,.ev-calc-res{padding:var(--space-4)}
   .ev-row{grid-template-columns:1fr;gap:8px}
-  .ev-seg button{padding:8px;font-size:13px;gap:6px}
-  .ev-seg button::before{width:14px;height:14px}
-  .ev-res-big{font-size:34px}
   .ev-risk{gap:12px}
   .ev-risk-body{padding:10px 12px 12px}
   .ev-risk-body h3{font-size:15px}
@@ -549,8 +514,6 @@ img{max-width:100%}
   .ev-form-act{flex-direction:column}
   .ev-fold-sec,.ev-fold-sec.ev-sec-alt{background:transparent}
   .ev-fold>summary{margin-bottom:0}
-  .ev-seg button{justify-content:center;text-align:center}
-  .ev-seg button::before{display:none}
   .ev-feat-body .ev-code{align-self:flex-start}
 }
 @media(max-width:380px){
@@ -577,6 +540,7 @@ img{max-width:100%}
 <meta name="twitter:image" content="https://dbv247.com.vn/assets/img/bh-oto-dien-v2.webp">
 <script src="/assets/dbv-tracking.js" defer></script>
 <link rel="stylesheet" href="/assets/dbv-header.css?v=20261216">
+<link rel="stylesheet" href="/assets/tinh-phi-oto.css?v=20261230">
 <script src="/assets/dbv-menu-search.js" defer></script>
 <style id="dbv-layout">
 .hdr,.ftr,.float-cta,.mob-bar,.mob-sheet,.cat-dropdown{--c-brand:#00854A;--c-brand-hover:#006B3C;--c-heading:#111111;--c-mint:#EFF8F2;--c-mint-2:#E1F1E7;--c-green-soft:#E8F5E9;--c-accent:#00854A;--c-accent-hover:#006B3C;--c-accent-soft:#FEF8EF;--c-bg:#FFFFFF;--c-bg-muted:#F8FAFB;--c-text:#1C1C1C;--c-text-muted:#4A5568;--c-border:#E2E8F0;--c-petrol:#036A82;--c-deco:#FAA41B;--grad-dbv:linear-gradient(90deg,#00854A,#036A82);--grad-mint:linear-gradient(135deg,#EFF8F2,#E1F1E7);--font:"Bai Jamjuree",sans-serif;--radius-sm:8px;--radius-control:8px;--radius-card:20px;--radius-panel:20px;--radius-circle:50%;--radius-pill:999px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--shadow-card:0 3px 14px rgba(8,76,56,.06);--shadow-card-hover:0 8px 24px rgba(8,76,56,.10);--container-page:1240px;--gutter:24px;--g:#00854A;--gd:#006B3C;--gp:#006B3C;--gl:#E8F5E9;--g10:rgba(0,133,74,.10);--gold:#00854A;--goldd:#006B3C;--gold-bg:#FEF8EF;--tx:#1C1C1C;--tm:#4A5568;--bd:#E2E8F0;--bg:#F8FAFB;--white:#FFFFFF;--r8:var(--radius-sm,8px);--r12:var(--radius-control,8px);--r16:var(--radius-card,20px);--r24:var(--radius-panel,20px);--zalo:#0068ff;--container:1400px;--gap-section:48px;--dk:#0f2515;--ts:#718096;--navy:#036A82;--navyd:#02566A;--hp-g:var(--g,#00854A);--hp-dk:#111111;--hp-or:var(--gold,#00854A);--hp-or-d:var(--goldd,#006B3C);--hp-mint:#EFF8F2;--hp-bd:#E1EBE4;--hp-tx:#1C2B24;--hp-tm:#4F5F57;--hp-r:var(--radius-card,20px);--hp-r-sm:var(--radius-sm,8px);--hp-sh:0 4px 18px rgba(8,76,56,.07);--hp-sh-h:0 10px 28px rgba(8,76,56,.13);--hp-gap:60px;--hp-head:22px;--hp-cgap:20px;--hp-pad:18px;font-family:"Bai Jamjuree",sans-serif;font-size:14px;line-height:1.6;color:var(--tx,#1C1C1C)}@media(max-width:767px){.hdr,.ftr,.float-cta,.mob-bar,.mob-sheet,.cat-dropdown{--radius-panel:20px;--gutter:16px}}@media(min-width:768px){.hdr,.ftr,.float-cta,.mob-bar,.mob-sheet,.cat-dropdown{--gap-section:64px}}@media(max-width:767px){.hdr,.ftr,.float-cta,.mob-bar,.mob-sheet,.cat-dropdown{--hp-gap:38px;--hp-head:15px;--hp-cgap:12px;--hp-pad:12px}}
@@ -1097,54 +1061,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ══ TÍNH PHÍ ══ -->
 <section class="ev-sec" id="tinh-phi">
   <div class="ev-wrap">
-    <div class="ev-head"><h2>Tính phí nhanh cho xe của bạn</h2><p>Chỉ cần vài thông tin để nhận mức phí tham khảo và quyền lợi phù hợp.</p></div>
-    <div class="ev-calc">
-      <div class="ev-card ev-calc-in">
-        <div class="ev-field"><label for="k-value-num">Giá trị xe (triệu đồng)</label>
-          <div class="ev-range">
-            <div class="ev-range-track"><input type="range" id="k-value" min="200" max="3000" step="10" value="700" aria-label="Kéo chọn giá trị xe"/><div class="ev-range-lbl"><span>200</span><span>3.000</span></div></div>
-            <div class="ev-num"><input type="number" id="k-value-num" inputmode="numeric" min="50" max="10000" step="10" value="700"/><span>triệu</span></div>
-          </div>
-        </div>
-        <div class="ev-field ev-row"><span class="ev-lbl" id="k-age-l">Tuổi xe</span>
-          <div class="ev-seg" role="radiogroup" aria-labelledby="k-age-l" id="k-age"><button type="button" role="radio" data-v="0" aria-checked="true">Dưới 3 năm</button><button type="button" role="radio" data-v="1" aria-checked="false">3 – dưới 6 năm</button><button type="button" role="radio" data-v="2" aria-checked="false">6 – dưới 10 năm</button></div></div>
-        <div class="ev-field ev-row"><span class="ev-lbl" id="k-st-l">Tình trạng xe</span>
-          <div class="ev-seg ev-seg-2" role="radiogroup" aria-labelledby="k-st-l" id="k-st"><button type="button" role="radio" data-v="new" aria-checked="true">Xe mới</button><button type="button" role="radio" data-v="used" aria-checked="false">Đã sử dụng</button></div></div>
-        <details class="ev-more" id="k-more">
-          <summary><span>Thông tin bổ sung <small>(áp dụng cho xe đã sử dụng)</small></span><svg class="i"><use href="#i-chev"/></svg></summary>
-          <div class="ev-more-in">
-            <div class="ev-more-grid">
-              <div class="ev-field"><label for="k-odo">Số km trên ODO</label><input type="text" id="k-odo" inputmode="numeric" placeholder="Nhập số km" autocomplete="off"/></div>
-              <div class="ev-field"><label for="k-reg">Ngày đăng ký lần đầu</label><input type="date" id="k-reg"/></div>
-            </div>
-            <p class="ev-hint" id="k-odo-out">ODO là tổng số km xe đã chạy, xem trên màn hình táp-lô. Km/tháng = số km ODO ÷ số tháng từ khi đăng ký xe.</p>
-          </div>
-        </details>
-        <p class="ev-cond"><svg class="i"><use href="#i-check"/></svg><span>Xe cá nhân đến 9 chỗ, dưới 10 năm. Phí ưu đãi: xe 400 đến dưới 800 triệu, xe mới hoặc ≤ 3.600 km/tháng.</span></p>
-      </div>
-
-      <div class="ev-card ev-calc-res" aria-live="polite">
-        <div id="k-result">
-          <p class="ev-res-lbl" id="k-lbl">Phí ưu đãi tham khảo / năm</p>
-          <p class="ev-res-big" id="k-out">—</p>
-          <p class="ev-res-vat">Đã gồm VAT · <span id="k-rate"></span></p>
-          <ul class="ev-codes" aria-label="Điều khoản trong gói"><li>EV01</li><li>EV02</li><li>EV06</li><li>EV21</li><li>EV24</li></ul>
-          <p class="ev-res-save" id="k-list"></p>
-          <p class="ev-res-note" id="k-note"></p>
-          <a href="#dang-ky" class="ev-btn ev-btn-or ev-btn-block" id="k-send" data-cta="calc_send">Gửi mức phí này cho tôi <svg class="i"><use href="#i-arrow"/></svg></a>
-          <p class="ev-res-disc">Phí chính thức sau khi kiểm tra hồ sơ xe. Giả định số tiền bảo hiểm bằng giá trị xe.</p>
-        </div>
-        <div id="k-consult" hidden>
-          <p class="ev-res-lbl">Kết quả</p>
-          <p class="ev-res-big sm">Xe của bạn cần báo giá riêng</p>
-          <p class="ev-res-note" id="k-consult-why"></p>
-          <div class="ev-res-btns">
-            <a href="https://zalo.me/1283738895804393564" target="_blank" rel="noopener" class="ev-btn ev-btn-ol" data-cta="calc_consult_zalo"><img src="/icon-zalo.webp" alt="" width="22" height="22"/>Chat Zalo</a>
-            <a href="#dang-ky" class="ev-btn ev-btn-or" id="k-send2" data-cta="calc_consult_form">Nhận báo giá</a>
-          </div>
-        </div>
-        <a href="#dang-ky" class="ev-res-alt" id="k-alt" data-cta="calc_other"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><span>Xe ngoài điều kiện?<b>Nhận báo giá riêng →</b></span></a>
-      </div>
+    <div class="ev-head"><h2>Tính phí nhanh cho xe của bạn</h2><p>Chọn xe để tự điền giá trị, xem phí tham khảo theo Biểu phí QĐ 598/2026/QĐ-DBV.</p></div>
+    <div class="hg-cc-phai">
+     <div class="hg-cc-bang" id="hg-cc-oto">
+     <div class="hg-tp-chon" role="tablist" aria-label="Chọn sản phẩm ô tô"><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="hg-tp-xang" id="hg-tp-t2">Vật chất xe xăng, dầu</button><button type="button" role="tab" aria-selected="true" aria-controls="hg-tp-dien" id="hg-tp-t3">Ô tô điện, hybrid</button></div>
+     <div class="hg-tp hg-tp-xang" id="hg-tp-xang" role="tabpanel" aria-labelledby="hg-tp-t2" hidden>
+      <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc). Danh sách có xe từ đời 2017, xe đời trước anh/chị tự nhập giá trị. Xe hybrid, kể cả hybrid nhẹ: mời anh/chị chọn tab Ô tô điện, hybrid.</p>
+      <label class="hg-tp-o">Hãng xe<select id="tp-x-hang" disabled><option value="">Đang tải danh sách…</option></select></label>
+      <label class="hg-tp-o">Dòng xe<select id="tp-x-dong" disabled><option value="">Chọn dòng xe</option></select></label>
+      <label class="hg-tp-o">Năm sản xuất<select id="tp-x-namsx" disabled><option value="">Chọn năm</option></select></label>
+      <label class="hg-tp-o">Phiên bản<select id="tp-x-ban" disabled><option value="">Chọn phiên bản</option></select></label>
+      <small class="hg-tp-tt" id="tp-x-tt" aria-live="polite"></small>
+      <label class="hg-tp-o hg-tp-2">Mục đích sử dụng<select id="tp-x-nhom"><option value="nkd">Xe gia đình đến 9 chỗ</option><option value="kd">Xe kinh doanh đến 9 chỗ, taxi công nghệ</option><option value="pv">Xe bán tải, xe van</option></select></label>
+      <label class="hg-tp-o">Giá trị xe (đồng)<input id="tp-x-gt" type="text" inputmode="numeric" value="700.000.000"></label>
+      <label class="hg-tp-o">Năm đăng ký lần đầu<select id="tp-x-nam"></select></label>
+      <div class="hg-tp-bs" role="group" aria-label="Quyền lợi bổ sung"><label><input type="checkbox" id="tp-x-bs01" checked>BS01 Thay mới</label><label><input type="checkbox" id="tp-x-bs02" checked>BS02 Sửa tại hãng</label><label><input type="checkbox" id="tp-x-bs06" checked>BS06 Thủy kích</label></div>
+      <p class="hg-tp-dk">Công cụ ước tính tuổi xe theo năm đăng ký; phí chính thức tính từ tháng đăng ký lần đầu tại Việt Nam. Xe từ 15 năm: DBV xem xét riêng.</p>
+     </div>
+     <div class="hg-tp hg-tp-xang" id="hg-tp-dien" role="tabpanel" aria-labelledby="hg-tp-t3">
+      <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc)</p>
+      <label class="hg-tp-o">Hãng xe<select id="tp-d-hang" disabled><option value="">Đang tải danh sách…</option></select></label>
+      <label class="hg-tp-o">Dòng xe<select id="tp-d-dong" disabled><option value="">Chọn dòng xe</option></select></label>
+      <label class="hg-tp-o">Năm sản xuất<select id="tp-d-namsx" disabled><option value="">Chọn năm</option></select></label>
+      <label class="hg-tp-o">Phiên bản<select id="tp-d-ban" disabled><option value="">Chọn phiên bản</option></select></label>
+      <small class="hg-tp-tt" id="tp-d-tt" aria-live="polite"></small>
+      <label class="hg-tp-o hg-tp-2">Giá trị xe (đồng)<input id="tp-d-gt" type="text" inputmode="numeric" value="700.000.000"></label>
+      <label class="hg-tp-o hg-tp-2">Năm đăng ký lần đầu<select id="tp-d-nam"></select></label>
+      <p class="hg-tp-dk">Xe điện, hybrid cá nhân đến 9 chỗ, dưới 10 năm sử dụng. Xe giá trị 400 – dưới 800 triệu: phí tính cho xe mới 100% hoặc xe chạy trung bình không quá 3.600 km/tháng, có ảnh chụp ODO khi cấp đơn. Xe chạy nhiều hơn: phí cao hơn, chuyên viên báo giá riêng. Phí đã gồm thay mới không khấu hao (EV01), garage chính hãng (EV02), thủy kích (EV06), thay mới bộ phận pin bị hỏng (EV21) và cháy nổ khi sạc (EV24); từng điều khoản có mức khấu trừ và loại trừ riêng. Công cụ ước tính tuổi xe theo năm đăng ký; phí chính thức tính từ tháng đăng ký lần đầu tại Việt Nam. Xe từ 10 năm: DBV xem xét riêng.</p>
+     </div>
+     <div class="hg-tp-kq" aria-live="polite"><span id="tp-nhan">Phí tham khảo/năm, đã gồm VAT</span><b id="tp-phi">—</b><small id="tp-ghi"></small></div>
+     <p class="hg-cc-chan"><a href="#dang-ky" id="tp-bao-gia" data-cta="calc_send">Nhận báo giá chính thức →</a></p>
+     </div>
     </div>
   </div>
 </section>
@@ -1549,17 +1496,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 
-<script src="/assets/bieu-phi-dbv.js"></script>
 <script>
 /* ══ Trang Bảo hiểm vật chất xe ô tô điện (06/10/2026) ══
-   Biểu phí theo LP-V2.14 — nguồn: QĐ 598/2026/QĐ-DBV, Phụ lục 02, mục 1 (tỷ lệ phí thuần, phụ phí EV21/EV24)
-   và mục 4.5 (biểu phí chương trình ODO, đã gồm VAT). Phí = phí chuẩn ODO (mục 4.5) + phụ phí EV21/EV24 (gói DBV247); ưu đãi cộng dồn đã bỏ 09/12/2026 (QD-261209-18),
-   không thấp hơn tỷ lệ phí thuần, cho xe 400 – dưới 800 triệu, xe mới hoặc ≤ 3.600 km/tháng.
-   Xe giá trị khác: biểu phí chuẩn PL02 trong assets/bieu-phi-dbv.js. */
+   Phí tính bằng công cụ chung assets/tinh-phi-oto.js, biểu phí QĐ 598/2026 PL02 trong assets/bieu-phi-dbv.js. */
 (function(){
 'use strict';
-var PROG_END='';            /* 'YYYY-MM-DD' — hết hạn ưu đãi thêm thì chỉ còn phí chuẩn ODO */
-var ZALO='https://zalo.me/1283738895804393564';
 function el(i){return document.getElementById(i);}
 window.dataLayer=window.dataLayer||[];
 function track(ev,p){try{var o={event:ev};p=p||{};for(var k in p){o[k]=p[k];}window.dataLayer.push(o);}catch(e){}}
@@ -1588,105 +1529,18 @@ tabs.forEach(function(t,i){t.addEventListener('click',function(){
   tabs.forEach(function(x,j){var on=i===j;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;el(x.getAttribute('aria-controls')).classList.toggle('off',!on);});});
   t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.click();n.focus();}});});
 
-/* ── Tính phí ── */
-var BANDS=[{min:400,max:800,split:600}];
-var ODO={a:[130,120,140],b:[115,105,130]},NET=[96,101,115];
-var EV01=[0,10,10],EV02=[20,30,40],EV06=[10,10,10],EV21=[0,10,20],EV24=[0,10,20];
-var MIN_PREMIUM=6000000,KM_MAX=3600;
-var PROG_ON=false;  /* QD-261209-18: chỉ hiện phí theo biểu phí PL02 mục 4.5 */
-if(!PROG_ON)document.documentElement.classList.add('prog-off');
-var VMIN=200,VMAX=3000;
-var AGES=['dưới 3 năm','3 – dưới 6 năm','6 – dưới 10 năm'];
-var CALC={value:700,age:0,st:'new',km:null,old:false};
-var LAST_CALC='',LAST_OBJ=null,calcUsed=false;
-function vnd(n){return n.toLocaleString('vi-VN')+'đ';}
-function pct(bp){return (bp/100).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:3})+'%';}
-function minPremium(v,pack){return MIN_PREMIUM+Math.round(v*1e6*pack/10000);}
-function premiumOf(v,rate,pack){return Math.max(Math.round(v*1e6*rate/10000),minPremium(v,pack));}  /* làm tròn đến đồng (QD-261209-01) */
-
-function readOdo(){
-  var km=parseInt((el('k-odo').value||'').replace(/\D/g,''),10),reg=el('k-reg').value,out=el('k-odo-out');
-  CALC.km=null;CALC.old=false;
-  if(!reg){out.innerHTML='ODO là tổng số km xe đã chạy, xem trên màn hình táp-lô. Km/tháng = số km ODO ÷ số tháng từ khi đăng ký xe.';return;}
-  var d=new Date(reg+'T00:00:00'),now=new Date();
-  var months=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth())+(now.getDate()>=d.getDate()?0:-1);
-  months=Math.max(1,months);
-  var yrs=months/12;
-  if(yrs>=10){CALC.old=true;}else{var a=yrs<3?0:(yrs<6?1:2);if(a!==CALC.age){CALC.age=a;setSeg('k-age',String(a));}}
-  if(!isNaN(km)){CALC.km=Math.round(km/months);
-    out.innerHTML='Trung bình <b>'+CALC.km.toLocaleString('vi-VN')+' km/tháng</b> ('+km.toLocaleString('vi-VN')+' km ÷ '+months+' tháng) — '+(CALC.km<=KM_MAX?'đạt điều kiện ưu đãi ODO.':'vượt 3.600 km/tháng.');}
-  else{out.innerHTML='Xe đăng ký được '+months+' tháng. Nhập số km trên ODO để kiểm tra điều kiện ≤ 3.600 km/tháng.';}
-}
-function calculate(){
-  var v=CALC.value,a=CALC.age;
-  var inBand=!isNaN(v)&&v>=400&&v<800;
-  var why='';
-  if(!(v>=50))why='Giá trị xe cần từ 50 triệu đồng trở lên.';
-  else if(v>10000)why='Số tiền bảo hiểm trên 10 tỷ đồng cần DBV xem xét riêng.';
-  else if(CALC.st==='used'&&CALC.old)why='Xe đăng ký từ 10 năm trở lên nằm ngoài biểu phí.';
-  else if(inBand&&CALC.st==='used'&&CALC.km!==null&&CALC.km>KM_MAX)why='Xe chạy trung bình trên 3.600 km/tháng không thuộc chương trình ODO.';
-  el('k-result').hidden=!!why;el('k-consult').hidden=!why;el('k-alt').hidden=!!why;
-  if(why){el('k-consult-why').textContent=why+' Chuyên viên DBV247 báo giá riêng trong giờ làm việc.';
-    LAST_OBJ={v:v,age:AGES[a],consult:true};LAST_CALC=v+'tr | '+AGES[a]+' | '+CALC.st+' | cần báo giá riêng';return;}
-  el('k-lbl').textContent=inBand?'Phí ưu đãi tham khảo / năm':'Phí tham khảo / năm';
-  if(!inBand){
-    var B=window.BieuPhiDBV;if(!B){el('k-out').textContent='—';el('k-rate').textContent='đang tải biểu phí';return;}
-    var k=B.tinhPhi({nhom_xe:'nkd',xe_dien:true,gia_tri_xe:v*1e6,nam_dang_ky:new Date().getFullYear()-[0,4,8][a],bs01:true,bs02:true,bs06:true,ev21:true,ev24:true});
-    el('k-out').textContent=vnd(k.phi);el('k-rate').textContent='tỷ lệ '+pct(k.ty_le_ap_dung*100)+' giá trị xe';el('k-list').textContent='';
-    el('k-note').textContent='Theo biểu phí chuẩn, không cần xác nhận số km.'+(k.ap_phi_toi_thieu?' Đã áp phí tối thiểu.':'');
-    LAST_OBJ={v:v,age:AGES[a],p:k.phi,st:CALC.st};
-    LAST_CALC=v+'tr | '+AGES[a]+' | '+(CALC.st==='new'?'xe mới':'đã sử dụng')+' | biểu phí chuẩn | '+vnd(k.phi);return;}
-  var odo=(v<600?ODO.a:ODO.b)[a];
-  var add=EV01[a]+EV02[a]+EV06[a],pack=EV21[a]+EV24[a];
-  var std=Math.max(odo+add,NET[a])+pack;
-  var rate=std;
-  var p=premiumOf(v,rate,pack),ps=premiumOf(v,std,pack);
-  var atMin=Math.round(v*1e6*rate/10000)<minPremium(v,pack);
-  el('k-out').textContent=vnd(p);
-  el('k-rate').textContent='tỷ lệ '+pct(rate)+' giá trị xe';
-  el('k-list').textContent=ps>p?'Tiết kiệm '+(ps-p).toLocaleString('vi-VN')+'đ so với phí chuẩn ODO':'';
-  el('k-note').textContent=(CALC.st==='used'?(CALC.km!==null?'Áp dụng khi ảnh chụp ODO xác nhận số km như trên.':'Áp dụng khi ảnh chụp ODO xác nhận trung bình không quá 3.600 km/tháng.'):'Xe mới 100%: không cần xác định số km.')+(atMin?' Đã áp phí tối thiểu.':'');
-  LAST_OBJ={v:v,age:AGES[a],p:p,st:CALC.st};
-  LAST_CALC=v+'tr | '+AGES[a]+' | '+(CALC.st==='new'?'xe mới':'đã sử dụng'+(CALC.km!==null?' '+CALC.km+'km/tháng':''))+' | '+(PROG_ON?'ODO+ưu đãi':'ODO')+' | '+p.toLocaleString('vi-VN')+'đ';
-}
-function setSeg(id,v){el(id).querySelectorAll('button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-v')===v?'true':'false');});}
+/* ── Tính phí: công cụ dùng chung assets/tinh-phi-oto.js, kết quả nằm ở window.DBV_TINH_PHI ── */
+var ZALO='https://zalo.me/1283738895804393564',calcUsed=false;
 function used(){if(!calcUsed){calcUsed=true;track('use_calculator',{});}}
-el('k-age').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  CALC.age=parseInt(b.getAttribute('data-v'),10);setSeg('k-age',String(CALC.age));
-  if(CALC.age!==0&&CALC.st==='new'){CALC.st='used';setSeg('k-st','used');el('k-more').open=true;}
-  calculate();used();});
-el('k-st').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  CALC.st=b.getAttribute('data-v');setSeg('k-st',CALC.st);
-  if(CALC.st==='new'){CALC.age=0;setSeg('k-age','0');CALC.km=null;CALC.old=false;el('k-more').open=false;}
-  else{el('k-more').open=true;readOdo();}
-  calculate();used();});
-['k-age','k-st'].forEach(function(id){el(id).addEventListener('keydown',function(e){
-  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key)<0)return;e.preventDefault();
-  var bs=[].slice.call(el(id).querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
-  var n=bs[(i+((e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1)+bs.length)%bs.length];n.focus();n.click();});});
-function onOdo(){if(CALC.st!=='used'){CALC.st='used';setSeg('k-st','used');}readOdo();calculate();used();}
-el('k-odo').addEventListener('input',function(){var d=this.value.replace(/\D/g,'');this.value=d?parseInt(d,10).toLocaleString('vi-VN'):'';onOdo();});
-el('k-reg').addEventListener('change',onOdo);
-(function(){var rg=el('k-value'),num=el('k-value-num');
-  function fill(){rg.style.setProperty('--fill',((rg.value-rg.min)/(rg.max-rg.min)*100)+'%');}
-  rg.addEventListener('input',function(){CALC.value=parseInt(rg.value,10);num.value=rg.value;fill();calculate();used();});
-  num.addEventListener('input',function(){var x=parseInt(num.value,10);if(isNaN(x))return;CALC.value=x;if(x>=VMIN&&x<=VMAX){rg.value=x;fill();}calculate();used();});
-  num.addEventListener('blur',function(){if(num.value===''||isNaN(parseInt(num.value,10))){num.value=rg.value=CALC.value=700;fill();calculate();}});
-  fill();})();
-calculate();
-
+['input','change'].forEach(function(ev){el('hg-cc-oto').addEventListener(ev,used,true);});
 /* Gửi mức phí đã tính sang form cuối trang */
-function sendQuote(e){
-  if(e)e.preventDefault();
-  var o=LAST_OBJ,q=el('c-quote');
-  if(o&&calcUsed){q.textContent=o.consult?('Xe '+o.v+' triệu, '+o.age+' — cần báo giá riêng.'):('Xe '+o.v+' triệu, '+o.age+', '+(o.st==='new'?'xe mới':'đã sử dụng')+' — phí tham khảo '+o.p.toLocaleString('vi-VN')+'đ/năm (đã gồm VAT).');}
-  else if(e&&e.currentTarget&&e.currentTarget.id==='k-alt'){q.textContent='Xe ngoài điều kiện bảng phí — cần báo giá riêng.';}
+el('tp-bao-gia').addEventListener('click',function(e){
+  e.preventDefault();calcUsed=true;
+  el('c-quote').textContent=window.DBV_TINH_PHI||'Bạn chưa tính phí.';
   el('c-quote-box').open=true;
-  var bg=document.querySelector('#c-need input[value="Báo giá"]');if(bg)bg.checked=true;
   el('dang-ky').scrollIntoView({behavior:'smooth',block:'start'});
-  setTimeout(function(){var ph=el('c-phone');if(ph)ph.focus({preventScroll:true});},650);
-}
-['k-send','k-send2','k-alt'].forEach(function(id){var a=el(id);if(a)a.addEventListener('click',function(e){if(id!=='k-alt')calcUsed=true;sendQuote(e);});});
+  setTimeout(function(){el('c-phone').focus({preventScroll:true});},650);
+});
 
 /* ── Form cuối: gửi lead qua Netlify Forms (dbv-tuvan). dbv-tracking.js tự gắn nguồn, mã CTV, bằng chứng đồng ý ── */
 (function(){var s=el('c-year'),y=new Date().getFullYear();for(var i=y+1;i>=y-12;i--){var o=document.createElement('option');o.value=o.textContent=i;s.appendChild(o);}})();
@@ -1707,7 +1561,7 @@ el('ev-form').addEventListener('submit',function(e){
   var needs=[];document.querySelectorAll('#c-need input:checked').forEach(function(c){needs.push(c.value);});
   var yr=el('c-year').value;
   var params={'form-name':'dbv-tuvan','san-pham':'Bảo hiểm vật chất xe ô tô điện','dien-thoai':phone,'ho-ten':el('c-name').value.trim(),
-    'xe':model+(yr?' · '+yr:''),'nhu-cau':needs.join(', '),'ket-qua-tinh-phi':calcUsed?LAST_CALC:'','nguon':'Form cuối trang xe điện','trang':location.pathname};
+    'xe':model+(yr?' · '+yr:''),'nhu-cau':needs.join(', '),'ket-qua-tinh-phi':calcUsed?window.DBV_TINH_PHI||'':'','nguon':'Form cuối trang xe điện','trang':location.pathname};
   SENDING=true;btn.disabled=true;var lbl=btn.innerHTML;btn.textContent='Đang gửi...';msg.className='ev-msg';msg.textContent='';
   var ctl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort();},12000);
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString(),signal:ctl?ctl.signal:undefined})
@@ -1989,6 +1843,8 @@ el('ev-form').addEventListener('submit',function(e){
   }
 })();
 </script>
+<script src="/assets/bieu-phi-dbv.js" defer></script>
+<script src="/assets/tinh-phi-oto.js?v=20261230" defer></script>
 <script id="dbv-chatbot" src="/assets/dbv-chatbot.js" defer></script>
 </body>
 </html>

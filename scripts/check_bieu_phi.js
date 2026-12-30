@@ -1,15 +1,10 @@
 #!/usr/bin/env node
-/* Canh lệch biểu phí giữa ba bản đang tồn tại trong site
+/* Canh lệch biểu phí giữa các bản đang tồn tại trong site
    ---------------------------------------------------------------------------
-   Biểu phí QĐ 598/2026 hiện nằm ở ba nơi:
-     1. assets/bieu-phi-dbv.js       — trang tính phí nội bộ
-     2. bao-hiem-vat-chat-oto.html   — công cụ cho khách (xăng/dầu)
-     3. tinh-phi-vat-chat-oto.html   — công cụ tính phí cho khách (xăng/dầu)
-     (bao-hiem-oto-dien.html đã chuyển sang QĐ 598 Phụ lục 02, logic riêng)
-
-   Không gộp về một chỗ được vì hai trang sản phẩm không được phép sửa. Vậy
-   nên phải có cái canh: sửa một chỗ mà quên hai chỗ kia thì nhân viên báo
-   khách một giá, web hiện một giá khác.
+   Biểu phí QĐ 598/2026 hiện nằm ở hai nơi:
+     1. assets/bieu-phi-dbv.js       — nguồn chung: tính phí nội bộ, chatbot, và công cụ
+        assets/tinh-phi-oto.js trên trang chủ + hai trang Vật chất ô tô, Ô tô điện
+     2. tinh-phi-vat-chat-oto.html   — công cụ tính phí cho khách (xăng/dầu), chép riêng
 
    Chạy:  node scripts/check_bieu_phi.js
    Trả mã thoát 1 khi phát hiện lệch — cắm được vào bước kiểm tra trước deploy.
@@ -80,17 +75,15 @@ function soSanh(a, b, nhanA, nhanB) {
 
 /* ── Chạy ─────────────────────────────────────────────────────────────── */
 const modun = require(path.join(GOC, "assets", "bieu-phi-dbv.js"));
-const xang = docTariffTuTrang("bao-hiem-vat-chat-oto.html");
-const dien = docTariffTuTrang("bao-hiem-oto-dien.html");
-const trangTinhPhi = docTariffTuTrang("tinh-phi-vat-chat-oto.html");  // bản thứ tư, thêm 09/12/2026
+const trangTinhPhi = docTariffTuTrang("tinh-phi-vat-chat-oto.html");
 
 let loi = 0;
 console.log("Canh lệch biểu phí — nguồn:", modun.nguon);
 console.log("");
 
-for (const [ten, kq] of [["bao-hiem-vat-chat-oto.html", xang], ["tinh-phi-vat-chat-oto.html", trangTinhPhi], ["bao-hiem-oto-dien.html", dien]]) {
+for (const [ten, kq] of [["tinh-phi-vat-chat-oto.html", trangTinhPhi]]) {
   process.stdout.write(("  " + ten).padEnd(44));
-  if (kq.loi) { console.log("BỎ QUA — " + kq.loi); continue; }
+  if (kq.loi) { console.log("LỖI — " + kq.loi); loi++; continue; }
   const d = soSanh(modun.TARIFF, kq.ok, "module", "trang");
   if (!d) { console.log("KHỚP"); }
   else { console.log("LỆCH"); console.log(d); loi++; }
@@ -107,23 +100,14 @@ const bangKhop = bang.length === 2 && bang.every(([, g, t]) => {
 console.log("  bảng phí trên bao-hiem-vat-chat-oto.html".padEnd(44) + (bangKhop ? "KHỚP" : "LỆCH"));
 if (!bangKhop) loi++;
 
-/* Mâu thuẫn đã biết giữa hai trang sản phẩm: mốc hết phân cấp của nhóm kd. */
-console.log("");
-console.log("Kiểm tra mốc hết phân cấp nhóm KDVT:");
-const sXang = fs.readFileSync(path.join(GOC, "bao-hiem-vat-chat-oto.html"), "utf8");
-const sDien = fs.readFileSync(path.join(GOC, "bao-hiem-oto-dien.html"), "utf8");
-const xangCo10 = /escalateMonths/.test(sXang);
-const dienCo10 = /escalateMonths/.test(sDien);
-console.log("  bao-hiem-vat-chat-oto.html".padEnd(44) + (xangCo10 ? "có luật 10 năm cho KDVT" : "mọi nhóm xe đều 15 năm"));
-console.log("  bao-hiem-oto-dien.html".padEnd(44) + (dienCo10 ? "có luật 10 năm cho KDVT (PL05)" : "mọi nhóm xe đều 15 năm"));
-if (xangCo10 !== dienCo10) {
-  console.log("");
-  console.log("  ⚠ HAI TRANG ĐANG MÂU THUẪN. Xe KDVT 12 năm tuổi sẽ ra kết quả khác nhau");
-  console.log("    tuỳ khách vào trang nào. Cần hỏi phòng nghiệp vụ xem PL05 áp cho");
-  console.log("    cả xe xăng/dầu hay chỉ xe điện, rồi sửa cho thống nhất.");
-  loi++;
+/* Ba trang dùng công cụ chung phải tải đủ biểu phí + công cụ, và không giữ biểu phí riêng. */
+for (const ten of ["index.html", "bao-hiem-vat-chat-oto.html", "bao-hiem-oto-dien.html"]) {
+  const t = fs.readFileSync(path.join(GOC, ten), "utf8");
+  const dung = /src="\/assets\/bieu-phi-dbv\.js"/.test(t) && /src="\/assets\/tinh-phi-oto\.js/.test(t) && t.includes('id="hg-cc-oto"') && !t.includes("var TARIFF=");
+  console.log(("  " + ten).padEnd(44) + (dung ? "DÙNG CÔNG CỤ CHUNG" : "THIẾU CÔNG CỤ CHUNG"));
+  if (!dung) loi++;
 }
 
 console.log("");
-console.log(loi ? `KẾT LUẬN: có ${loi} vấn đề cần xử lý.` : "KẾT LUẬN: ba bản biểu phí đang khớp nhau.");
+console.log(loi ? `KẾT LUẬN: có ${loi} vấn đề cần xử lý.` : "KẾT LUẬN: các bản biểu phí đang khớp nhau.");
 process.exit(loi ? 1 : 0);
