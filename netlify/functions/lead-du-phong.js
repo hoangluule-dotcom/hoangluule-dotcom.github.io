@@ -13,6 +13,7 @@ const K = require("./lib/kho-lead");
 const { soanTin, guiTin } = require("./lib/bao-lead");
 
 const TOI_DA_SDT = 5;
+const TOI_DA_SDT_DON = 15;   // đơn TNDS gửi tới 3 lượt mỗi xe; bằng trần của gas-don.js
 const TOI_DA_IP = 30;
 const HOTLINE = "0869 656 561";
 
@@ -49,7 +50,7 @@ exports.handler = async function (event) {
   if (!sdt) return json(400, { error: "Số điện thoại chưa đúng." });
 
   const khoGh = K.moKho("dbv247-gioi-han");
-  if (await K.vuotGioiHan(khoGh, "lead-sdt", sdt, TOI_DA_SDT) ||
+  if (await K.vuotGioiHan(khoGh, data["ma-don"] ? "don-tnds-sdt" : "lead-sdt", sdt, data["ma-don"] ? TOI_DA_SDT_DON : TOI_DA_SDT) ||
       await K.vuotGioiHan(khoGh, "lead-ip", K.ipCua(event), TOI_DA_IP)) {
     return json(429, { error: "Anh/chị gửi nhiều lần quá. Gọi giúp " + HOTLINE + " nhé." });
   }

@@ -29,11 +29,11 @@ var ZALO    = 'https://zalo.me/1283738895804393564';
 /* ══════════ BIỂU PHÍ — Phụ lục I, Nghị định 67/2023/NĐ-CP ══════════
    Đơn vị: đồng/năm, CHƯA gồm VAT. Không sửa nếu chưa có nghị định mới. */
 var MOTO = {
-  m2_50 :{t:'Mô tô 2 bánh dưới 50 cc',            f:55000},
+  m2_50 :{t:'Mô tô, xe gắn máy 2 bánh dưới 50 cc',            f:55000},
   m2_50p:{t:'Mô tô 2 bánh từ 50 cc trở lên',      f:60000},
   mdien :{t:'Xe máy điện',                        f:55000},
   m3b   :{t:'Mô tô 3 bánh',                       f:290000},
-  mkhac :{t:'Xe gắn máy & xe cơ giới tương tự',   f:290000}
+  mkhac :{t:'Xe cơ giới tương tự khác',   f:290000}
 };
 
 /* IV — ô tô KHÔNG kinh doanh vận tải */

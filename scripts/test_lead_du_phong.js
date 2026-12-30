@@ -88,5 +88,21 @@ const banSao = () => [...(kho['dbv247-leads'] || new Map()).entries()].filter(([
   assert.strictEqual(ds[0].data['loai-hinh'], 'Kho hàng'); assert.strictEqual(ds[0].data['ket-qua-tinh-phi'], '900.000đ');
   assert.ok(/dự phòng/.test(ds[1].data['nguon-luu']));
 
-  console.log('OK — test_lead_du_phong: 7 nhóm kiểm tra đều đạt');
+  // 8. Đơn TNDS: 3 lượt cùng mã đơn → 1 dòng CRM, giữ trạng thái mới nhất và địa chỉ giao
+  const don = (ma, tt, them) => H(ev(Object.assign({ 'form-name': 'dbv-capdon-tnds', 'ma-don': ma, sdt: '0908888888', 'so-khung': 'Y922654', 'trang-thai': tt, 'ket-qua-forms': 'ok' }, them), '4.4.4.4'));
+  await don('TNDS261230ABCD', 'Chờ xác nhận');
+  await don('TNDS261230ABCD', 'Khách gửi đăng ký');
+  await don('TNDS261230ABCD', 'Chờ xác nhận');          // tới muộn, không được kéo lùi
+  await don('TNDS261230ABCD', 'Đăng ký nhận bản giấy', { 'dia-chi-giao': 'Hà Nội', 'so-khung': '' });
+  const donLuu = banSao().filter(([, v]) => /TNDS261230ABCD/.test(v)).map(([, v]) => JSON.parse(v));
+  assert.strictEqual(donLuu.length, 1);
+  assert.strictEqual(donLuu[0].data['trang-thai'], 'Đăng ký nhận bản giấy');
+  assert.strictEqual(donLuu[0].data['dia-chi-giao'], 'Hà Nội'); assert.strictEqual(donLuu[0].data['so-khung'], 'Y922654');
+  // khách đăng ký tiếp 3 xe nữa bằng cùng số điện thoại: không bị chặn
+  for (const ma of ['TNDS261230AAAA', 'TNDS261230BBBB', 'TNDS261230CCCC'])
+    for (const tt of ['Chờ xác nhận', 'Khách gửi đăng ký']) assert.strictEqual((await don(ma, tt)).statusCode, 200);
+  const crm = []; ghep(crm, donLuu);
+  assert.strictEqual(crm.length, 1); assert.ok(/Đăng ký TNDS trên website/.test(crm[0].data['nguon-luu']));
+
+  console.log('OK — test_lead_du_phong: 8 nhóm kiểm tra đều đạt');
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

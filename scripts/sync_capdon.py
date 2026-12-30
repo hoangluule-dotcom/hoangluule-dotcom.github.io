@@ -42,7 +42,7 @@ SOURCE_FILE = 'cap-don-tnds.html'
 
 CSS_TAG = '<link rel="stylesheet" href="/assets/cap-don-tnds.css">'
 # đổi số ?v= mỗi khi sửa cap-don-tnds.js để trình duyệt khách tải bản mới (10/12/2026: v=3, bỏ thanh toán QR)
-JS_TAG = '<script src="/assets/cap-don-tnds.js?v=3" defer></script>'
+JS_TAG = '<script src="/assets/cap-don-tnds.js?v=4" defer></script>'
 MOC = '<!-- CAP-DON-TNDS -->'
 
 FORM_NAME = 'dbv-capdon-tnds'

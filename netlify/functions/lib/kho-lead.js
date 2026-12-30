@@ -58,7 +58,20 @@ function ipCua(event) {
 }
 
 async function luuDuPhong(kho, formName, data, ketQuaForms) {
-  const id = "dp-" + Date.now().toString(36) + "-" + crypto.randomBytes(3).toString("hex");
+  /* Đơn TNDS gửi 2–3 lượt cùng một mã đơn (xem lại → gửi đăng ký → nhận bản
+     giấy). Khoá theo mã đơn để CRM chỉ có MỘT dòng, lượt sau bù vào lượt trước.
+     shortcut: hai lượt ghi đúng cùng lúc thì lượt sau thắng — mỗi lượt đều chứa
+     đủ thông tin khách nên không mất lead. */
+  const maDon = /^TNDS[A-Z0-9]{6,20}$/.test(data["ma-don"] || "") ? data["ma-don"] : "";
+  const id = "dp-" + (maDon || Date.now().toString(36) + "-" + crypto.randomBytes(3).toString("hex"));
+  const cu = maDon ? await kho.get("du-phong/" + id, { type: "json" }) : null;
+  if (cu) {
+    const moi = Object.assign({}, data);
+    if (moi["trang-thai"] === "Chờ xác nhận") delete moi["trang-thai"];   // lượt đầu tới muộn không kéo lùi trạng thái
+    Object.keys(moi).forEach((k) => { if (String(moi[k]).trim() !== "") cu.data[k] = moi[k]; });
+    await kho.setJSON("du-phong/" + id, cu);
+    return cu;
+  }
   const lead = {
     id, form_name: formName || "khong-ro", created_at: new Date().toISOString(),
     du_phong: true, ket_qua_forms: String(ketQuaForms || "").slice(0, 80), data,

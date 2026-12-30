@@ -87,7 +87,9 @@ function ghepDuPhong(ds, banSao) {
       return;
     }
     ds.push(Object.assign({}, b, {
-      data: Object.assign({}, b.data, { "nguon-luu": "Đường dự phòng — Netlify Forms: " + (b.ket_qua_forms || "không rõ") }),
+      data: Object.assign({}, b.data, { "nguon-luu": b.form_name === "dbv-capdon-tnds" && b.ket_qua_forms === "ok"
+        ? "Đăng ký TNDS trên website (đã ghi sổ đơn)"   // đơn TNDS vốn không đi qua Netlify Forms
+        : "Đường dự phòng — Netlify Forms: " + (b.ket_qua_forms || "không rõ") }),
     }));
   });
 }
