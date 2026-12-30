@@ -2172,7 +2172,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <label class="hg-tp-o hg-tp-rong">Loại xe<select id="tp-tnds"><optgroup label="Không kinh doanh vận tải (thường là biển trắng)"><option value="480700">Dưới 6 chỗ</option><option value="873400">6 – 11 chỗ</option><option value="1397000">12 – 24 chỗ</option><option value="2007500">Trên 24 chỗ</option><option value="480700">Bán tải, minivan</option></optgroup><optgroup label="Kinh doanh vận tải (thường là biển vàng)"><option value="831600">Dưới 6 chỗ</option><option value="1188000">7 chỗ</option><option value="1544400">9 chỗ</option><option value="3359400">16 chỗ</option><option value="5426300">29 chỗ</option><option value="5954300">45 chỗ</option><option value="1026300">Bán tải, minivan</option></optgroup><optgroup label="Xe tải & xe đặc thù"><option value="938300">Xe tải dưới 3 tấn</option><option value="1826000">Xe tải 3 – 8 tấn</option><option value="3020600">Xe tải trên 8 – 15 tấn</option><option value="3520000">Xe tải trên 15 tấn</option><option value="5280000">Đầu kéo rơ-moóc</option><option value="1125960">Xe chuyên dùng không có trọng tải</option></optgroup></select></label>
      </div>
      <div class="hg-tp hg-tp-xang" id="hg-tp-xang" role="tabpanel" aria-labelledby="hg-tp-t2" hidden>
-      <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc). Xe hybrid, kể cả hybrid nhẹ: mời anh/chị chọn tab Ô tô điện, hybrid.</p>
+      <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc). Danh sách có xe từ đời 2017, xe đời trước anh/chị tự nhập giá trị. Xe hybrid, kể cả hybrid nhẹ: mời anh/chị chọn tab Ô tô điện, hybrid.</p>
       <label class="hg-tp-o">Hãng xe<select id="tp-x-hang" disabled><option value="">Đang tải danh sách…</option></select></label>
       <label class="hg-tp-o">Dòng xe<select id="tp-x-dong" disabled><option value="">Chọn dòng xe</option></select></label>
       <label class="hg-tp-o">Năm sản xuất<select id="tp-x-namsx" disabled><option value="">Chọn năm</option></select></label>
@@ -2192,7 +2192,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <small class="hg-tp-tt" id="tp-d-tt" aria-live="polite"></small>
       <label class="hg-tp-o hg-tp-2">Giá trị xe (đồng)<input id="tp-d-gt" type="text" inputmode="numeric" value="700.000.000"></label>
       <label class="hg-tp-o hg-tp-2">Năm đăng ký lần đầu<select id="tp-d-nam"></select></label>
-      <p class="hg-tp-dk">Xe điện, hybrid cá nhân đến 9 chỗ, giá trị 400 – dưới 800 triệu. Xe đã sử dụng: trung bình không quá 3.600 km/tháng. Phí đã gồm điều khoản thay mới bộ phận pin bị hỏng (EV21) và cháy nổ khi sạc (EV24).</p>
+      <p class="hg-tp-dk">Xe điện, hybrid cá nhân đến 9 chỗ, dưới 10 năm sử dụng. Xe giá trị 400 – dưới 800 triệu: phí tính cho xe mới hoặc chạy trung bình không quá 3.600 km/tháng. Phí đã gồm thay mới không khấu hao (EV01), garage chính hãng (EV02), thủy kích (EV06), thay mới bộ phận pin bị hỏng (EV21) và cháy nổ khi sạc (EV24); từng điều khoản có mức khấu trừ và loại trừ riêng.</p>
      </div>
      <div class="hg-tp-kq" aria-live="polite"><span id="tp-nhan">Phí/năm, đã gồm VAT</span><b id="tp-phi">—</b><small id="tp-ghi"></small></div>
      <p class="hg-cc-chan"><a href="#tu-van" id="tp-bao-gia">Nhận báo giá chính thức →</a><a href="/bao-hiem-tnds-oto" id="tp-chi-tiet" class="hg-tp-phu">Xem chi tiết sản phẩm</a></p>
@@ -2739,8 +2739,7 @@ function hmAbout(force){
     var xd=dang==='dien', V=so($(xd?'tp-d-gt':'tp-x-gt').value), y=+$(xd?'tp-d-nam':'tp-x-nam').value, nhom=xd?'nkd':$('tp-x-nhom').value;
     var g=B.nhomTuoi(y,nhom,xd), rieng='';
     if(!(V>=50e6)) rieng='Giá trị xe cần từ 50 triệu đồng trở lên.';
-    else if(xd&&(V<400e6||V>=800e6)) rieng='Xe ngoài dải 400 – dưới 800 triệu cần báo giá riêng.';
-    else if(!xd&&V>10e9) rieng='Số tiền bảo hiểm trên 10 tỷ đồng cần DBV xem xét riêng.';
+    else if(V>10e9) rieng='Số tiền bảo hiểm trên 10 tỷ đồng cần DBV xem xét riêng.';
     else if(!xd&&g<0) rieng='Xe từ 15 năm sử dụng cần DBV xem xét riêng.';
     else if(!xd&&nhom==='kd'&&g===3) rieng='Xe kinh doanh từ 10 năm sử dụng cần DBV xem xét riêng.';
     if(rieng){ ra('Cần báo giá riêng',rieng+RIENG); return; }
@@ -2810,7 +2809,7 @@ function hmAbout(force){
   }
   function taiGiaXe(){
     if(taiGiaXe.dang) return; taiGiaXe.dang=1;
-    var sc=document.createElement('script'); sc.src='/assets/gia-xe-tham-khao.js?v=20261230'; sc.async=true;
+    var sc=document.createElement('script'); sc.src='/assets/gia-xe-tham-khao.js?v=202612301457'; sc.async=true;
     sc.onload=function(){ var G=window.DBV_GIA_XE; if(!G) return;
       DS={x:{},d:{}};
       Object.keys(G).forEach(function(h){ Object.keys(G[h]).forEach(function(m){ G[h][m].forEach(function(r){

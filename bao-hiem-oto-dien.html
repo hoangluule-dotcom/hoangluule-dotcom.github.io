@@ -119,7 +119,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Phí bảo hiểm được tính như thế nào?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Phí = giá trị xe × tỷ lệ phí áp dụng (đã gồm VAT). Xe cá nhân đến 9 chỗ, giá trị 400 – dưới 800 triệu, là xe mới 100% hoặc chạy trung bình không quá 3.600 km/tháng (theo số ODO — tổng số km xe đã chạy) được áp dụng mức phí ưu đãi trong bảng phí trên trang; không thấp hơn tỷ lệ phí thuần của DBV. Phí tối thiểu 6.000.000đ/xe. Xe ngoài điều kiện trên được chuyên viên DBV247 tư vấn và báo giá riêng. Phí chính thức theo báo giá."
+        "text": "Phí = giá trị xe × tỷ lệ phí áp dụng (đã gồm VAT). Xe cá nhân đến 9 chỗ, giá trị 400 – dưới 800 triệu, là xe mới 100% hoặc chạy trung bình không quá 3.600 km/tháng (theo số ODO — tổng số km xe đã chạy) được áp dụng mức phí ưu đãi trong bảng phí trên trang; không thấp hơn tỷ lệ phí thuần của DBV. Phí tối thiểu 6.000.000đ/xe. Xe có giá trị khác tính theo biểu phí chuẩn, xem công cụ tính phí trên trang. Xe 400 – dưới 800 triệu chạy nhiều hơn 3.600 km/tháng, xe từ 10 năm sử dụng hoặc giá trị trên 10 tỷ đồng được chuyên viên DBV247 báo giá riêng. Phí chính thức theo báo giá."
       }
     },
     {
@@ -1102,8 +1102,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="ev-card ev-calc-in">
         <div class="ev-field"><label for="k-value-num">Giá trị xe (triệu đồng)</label>
           <div class="ev-range">
-            <div class="ev-range-track"><input type="range" id="k-value" min="400" max="790" step="10" value="700" aria-label="Kéo chọn giá trị xe"/><div class="ev-range-lbl"><span>400</span><span>dưới 800</span></div></div>
-            <div class="ev-num"><input type="number" id="k-value-num" inputmode="numeric" min="400" max="790" step="10" value="700"/><span>triệu</span></div>
+            <div class="ev-range-track"><input type="range" id="k-value" min="200" max="3000" step="10" value="700" aria-label="Kéo chọn giá trị xe"/><div class="ev-range-lbl"><span>200</span><span>3.000</span></div></div>
+            <div class="ev-num"><input type="number" id="k-value-num" inputmode="numeric" min="50" max="10000" step="10" value="700"/><span>triệu</span></div>
           </div>
         </div>
         <div class="ev-field ev-row"><span class="ev-lbl" id="k-age-l">Tuổi xe</span>
@@ -1120,12 +1120,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="ev-hint" id="k-odo-out">ODO là tổng số km xe đã chạy, xem trên màn hình táp-lô. Km/tháng = số km ODO ÷ số tháng từ khi đăng ký xe.</p>
           </div>
         </details>
-        <p class="ev-cond"><svg class="i"><use href="#i-check"/></svg><span>Xe cá nhân đến 9 chỗ · 400 đến dưới 800 triệu · Xe mới hoặc ≤ 3.600 km/tháng.</span></p>
+        <p class="ev-cond"><svg class="i"><use href="#i-check"/></svg><span>Xe cá nhân đến 9 chỗ, dưới 10 năm. Phí ưu đãi: xe 400 đến dưới 800 triệu, xe mới hoặc ≤ 3.600 km/tháng.</span></p>
       </div>
 
       <div class="ev-card ev-calc-res" aria-live="polite">
         <div id="k-result">
-          <p class="ev-res-lbl">Phí ưu đãi tham khảo / năm</p>
+          <p class="ev-res-lbl" id="k-lbl">Phí ưu đãi tham khảo / năm</p>
           <p class="ev-res-big" id="k-out">—</p>
           <p class="ev-res-vat">Đã gồm VAT · <span id="k-rate"></span></p>
           <ul class="ev-codes" aria-label="Điều khoản trong gói"><li>EV01</li><li>EV02</li><li>EV06</li><li>EV21</li><li>EV24</li></ul>
@@ -1276,7 +1276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <summary><span>Xem điều kiện ưu đãi, ODO &amp; phụ phí</span><svg class="i"><use href="#i-chev"/></svg></summary>
         <div class="ev-more-in">
           <div class="ev-odo"><span>Xe cá nhân đến 9 chỗ, giá trị 400 – dưới 800 triệu</span><span>Xe mới 100% hoặc trung bình ≤ 3.600 km/tháng</span><span>Có ảnh chụp ODO khi cấp đơn</span></div>
-          <p>Áp dụng cho xe ô tô sử dụng năng lượng xanh, không kinh doanh vận tải, đến 9 chỗ, giá trị từ 400 đến dưới 800 triệu đồng. Xe mới 100%: không cần xác định số km. Xe đã qua sử dụng: số km bình quân = số km trên ODO (tổng số km xe đã chạy, hiển thị trên táp-lô) ÷ số tháng kể từ khi đăng ký xe lần đầu, không quá 3.600 km/tháng, có ảnh chụp ODO rõ số km khi cấp đơn. Phí sau ưu đãi không thấp hơn tỷ lệ phí thuần của DBV; phí tối thiểu 6.000.000đ/xe (đã gồm VAT và 3 ĐKBS cơ bản), cộng phụ phí EV21, EV24 với xe từ 3 năm. Chương trình có thể thay đổi. Xe ngoài điều kiện trên: chuyên viên DBV247 tư vấn và báo giá riêng.</p>
+          <p>Áp dụng cho xe ô tô sử dụng năng lượng xanh, không kinh doanh vận tải, đến 9 chỗ, giá trị từ 400 đến dưới 800 triệu đồng. Xe mới 100%: không cần xác định số km. Xe đã qua sử dụng: số km bình quân = số km trên ODO (tổng số km xe đã chạy, hiển thị trên táp-lô) ÷ số tháng kể từ khi đăng ký xe lần đầu, không quá 3.600 km/tháng, có ảnh chụp ODO rõ số km khi cấp đơn. Phí sau ưu đãi không thấp hơn tỷ lệ phí thuần của DBV; phí tối thiểu 6.000.000đ/xe (đã gồm VAT và 3 ĐKBS cơ bản), cộng phụ phí EV21, EV24 với xe từ 3 năm. Chương trình có thể thay đổi. Xe có giá trị khác tính theo biểu phí chuẩn, xem công cụ tính phí trên trang.</p>
         </div>
       </details>
       <p class="ev-fee-min"><svg class="i"><use href="#i-alert"/></svg><span>Phí tối thiểu <b>6.000.000đ/xe</b> · phụ phí EV21, EV24 với xe từ 3 năm.</span></p>
@@ -1400,7 +1400,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <details class="ev-fold" open>
       <summary><h2>Câu hỏi thường gặp</h2><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="ev-fold-body ev-faq" id="ev-faq-list">
-        <details class="ev-acc"><summary><span class="t"><b>Phí bảo hiểm được tính như thế nào?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Phí = giá trị xe × tỷ lệ phí áp dụng (đã gồm VAT). Xe cá nhân đến 9 chỗ, giá trị 400 – dưới 800 triệu, là xe mới 100% hoặc chạy trung bình không quá 3.600 km/tháng (theo số ODO — tổng số km xe đã chạy) được áp dụng mức phí ưu đãi trong bảng phí trên trang; không thấp hơn tỷ lệ phí thuần của DBV. Phí tối thiểu 6.000.000đ/xe. Xe ngoài điều kiện trên được chuyên viên DBV247 tư vấn và báo giá riêng. Phí chính thức theo báo giá.</p></div></details>
+        <details class="ev-acc"><summary><span class="t"><b>Phí bảo hiểm được tính như thế nào?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Phí = giá trị xe × tỷ lệ phí áp dụng (đã gồm VAT). Xe cá nhân đến 9 chỗ, giá trị 400 – dưới 800 triệu, là xe mới 100% hoặc chạy trung bình không quá 3.600 km/tháng (theo số ODO — tổng số km xe đã chạy) được áp dụng mức phí ưu đãi trong bảng phí trên trang; không thấp hơn tỷ lệ phí thuần của DBV. Phí tối thiểu 6.000.000đ/xe. Xe có giá trị khác tính theo biểu phí chuẩn, xem công cụ tính phí trên trang. Xe 400 – dưới 800 triệu chạy nhiều hơn 3.600 km/tháng, xe từ 10 năm sử dụng hoặc giá trị trên 10 tỷ đồng được chuyên viên DBV247 báo giá riêng. Phí chính thức theo báo giá.</p></div></details>
         <details class="ev-acc"><summary><span class="t"><b>PIN xe điện có được bảo hiểm không?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Có, khi PIN hư hại do rủi ro thuộc phạm vi bảo hiểm (đâm va, cháy nổ, thiên tai...). Quy tắc chính trừ khấu hao PIN theo tuổi xe; với EV21 (mặc định trong gói DBV247), bộ phận PIN hỏng cần thay được thay mới 100% chính hãng, không trừ khấu hao. Không bảo hiểm suy giảm tự nhiên, lỗi PIN, tổn thất do PIN không chính hãng gây ra.</p></div></details>
         <details class="ev-acc"><summary><span class="t"><b>Xe bị ngập nước được xử lý thế nào?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Thiệt hại hệ thống điện, điện tử, PIN, động cơ khi xe hoạt động trong vùng ngập được bảo hiểm khi có EV06 (trong gói cơ bản), khấu trừ 20% số tiền bồi thường, tối thiểu 1.000.000đ/vụ. Khi gặp ngập, đưa xe tới nơi an toàn nếu có thể và báo ngay hotline.</p></div></details>
         <details class="ev-acc"><summary><span class="t"><b>Có bảo hiểm cháy nổ khi đang sạc không?</b></span><svg class="i"><use href="#i-chev"/></svg></summary><div class="ev-acc-in"><p>Có, qua EV24 — mặc định trong gói DBV247, không thu phụ phí với xe dưới 3 năm. Áp dụng cả khi sạc tại nhà hay tại trạm, kể cả cháy do chập điện; không áp dụng khi dùng trạm sạc, dây sạc không đúng tiêu chuẩn kỹ thuật của nhà sản xuất hoặc tự ý cải tạo, đấu nối sai tiêu chuẩn.</p></div></details>
@@ -1549,11 +1549,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 
+<script src="/assets/bieu-phi-dbv.js"></script>
 <script>
 /* ══ Trang Bảo hiểm vật chất xe ô tô điện (06/10/2026) ══
    Biểu phí theo LP-V2.14 — nguồn: QĐ 598/2026/QĐ-DBV, Phụ lục 02, mục 1 (tỷ lệ phí thuần, phụ phí EV21/EV24)
    và mục 4.5 (biểu phí chương trình ODO, đã gồm VAT). Phí = phí chuẩn ODO (mục 4.5) + phụ phí EV21/EV24 (gói DBV247); ưu đãi cộng dồn đã bỏ 09/12/2026 (QD-261209-18),
-   không thấp hơn tỷ lệ phí thuần. Chỉ tính cho xe 400 – dưới 800 triệu, xe mới hoặc ≤ 3.600 km/tháng. */
+   không thấp hơn tỷ lệ phí thuần, cho xe 400 – dưới 800 triệu, xe mới hoặc ≤ 3.600 km/tháng.
+   Xe giá trị khác: biểu phí chuẩn PL02 trong assets/bieu-phi-dbv.js. */
 (function(){
 'use strict';
 var PROG_END='';            /* 'YYYY-MM-DD' — hết hạn ưu đãi thêm thì chỉ còn phí chuẩn ODO */
@@ -1593,7 +1595,7 @@ var EV01=[0,10,10],EV02=[20,30,40],EV06=[10,10,10],EV21=[0,10,20],EV24=[0,10,20]
 var MIN_PREMIUM=6000000,KM_MAX=3600;
 var PROG_ON=false;  /* QD-261209-18: chỉ hiện phí theo biểu phí PL02 mục 4.5 */
 if(!PROG_ON)document.documentElement.classList.add('prog-off');
-var VMIN=400,VMAX=790;
+var VMIN=200,VMAX=3000;
 var AGES=['dưới 3 năm','3 – dưới 6 năm','6 – dưới 10 năm'];
 var CALC={value:700,age:0,st:'new',km:null,old:false};
 var LAST_CALC='',LAST_OBJ=null,calcUsed=false;
@@ -1619,12 +1621,21 @@ function calculate(){
   var v=CALC.value,a=CALC.age;
   var inBand=!isNaN(v)&&v>=400&&v<800;
   var why='';
-  if(!inBand)why='Xe giá trị '+(isNaN(v)?'—':v+' triệu')+' nằm ngoài dải 400 – dưới 800 triệu của bảng phí ưu đãi.';
-  else if(CALC.st==='used'&&CALC.old)why='Xe đăng ký từ 10 năm trở lên nằm ngoài bảng phí ưu đãi.';
-  else if(CALC.st==='used'&&CALC.km!==null&&CALC.km>KM_MAX)why='Xe chạy trung bình trên 3.600 km/tháng không thuộc chương trình ODO.';
+  if(!(v>=50))why='Giá trị xe cần từ 50 triệu đồng trở lên.';
+  else if(v>10000)why='Số tiền bảo hiểm trên 10 tỷ đồng cần DBV xem xét riêng.';
+  else if(CALC.st==='used'&&CALC.old)why='Xe đăng ký từ 10 năm trở lên nằm ngoài biểu phí.';
+  else if(inBand&&CALC.st==='used'&&CALC.km!==null&&CALC.km>KM_MAX)why='Xe chạy trung bình trên 3.600 km/tháng không thuộc chương trình ODO.';
   el('k-result').hidden=!!why;el('k-consult').hidden=!why;el('k-alt').hidden=!!why;
   if(why){el('k-consult-why').textContent=why+' Chuyên viên DBV247 báo giá riêng trong giờ làm việc.';
     LAST_OBJ={v:v,age:AGES[a],consult:true};LAST_CALC=v+'tr | '+AGES[a]+' | '+CALC.st+' | cần báo giá riêng';return;}
+  el('k-lbl').textContent=inBand?'Phí ưu đãi tham khảo / năm':'Phí tham khảo / năm';
+  if(!inBand){
+    var B=window.BieuPhiDBV;if(!B){el('k-out').textContent='—';el('k-rate').textContent='đang tải biểu phí';return;}
+    var k=B.tinhPhi({nhom_xe:'nkd',xe_dien:true,gia_tri_xe:v*1e6,nam_dang_ky:new Date().getFullYear()-[0,4,8][a],bs01:true,bs02:true,bs06:true,ev21:true,ev24:true});
+    el('k-out').textContent=vnd(k.phi);el('k-rate').textContent='tỷ lệ '+pct(k.ty_le_ap_dung*100)+' giá trị xe';el('k-list').textContent='';
+    el('k-note').textContent='Theo biểu phí chuẩn, không cần xác nhận số km.'+(k.ap_phi_toi_thieu?' Đã áp phí tối thiểu.':'');
+    LAST_OBJ={v:v,age:AGES[a],p:k.phi,st:CALC.st};
+    LAST_CALC=v+'tr | '+AGES[a]+' | '+(CALC.st==='new'?'xe mới':'đã sử dụng')+' | biểu phí chuẩn | '+vnd(k.phi);return;}
   var odo=(v<600?ODO.a:ODO.b)[a];
   var add=EV01[a]+EV02[a]+EV06[a],pack=EV21[a]+EV24[a];
   var std=Math.max(odo+add,NET[a])+pack;

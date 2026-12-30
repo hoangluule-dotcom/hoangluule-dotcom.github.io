@@ -6,7 +6,7 @@
 
    Từ 30/12/2026: xe có trong assets/gia-xe-tham-khao.js (ô chọn xe của website,
    anh Hoàng duyệt hằng tháng) thì dùng thẳng giá đó, KHÔNG tra Google. Các bước
-   dưới đây chỉ còn cho xe website chưa có (đời trước 2011, vài dòng xe) và nút tra Google.
+   dưới đây chỉ còn cho xe website chưa có (đời trước 2017, vài dòng xe) và nút tra Google.
 
    Thứ tự lấy giá cho một cặp (hãng, dòng, năm):
      1. Kết quả tra Google (Gemini + Google Search) còn hạn 48 giờ trong
@@ -69,8 +69,8 @@ async function taiTep(duong) {
   if (!r.ok) throw new Error('Không tải được ' + duong + ': ' + r.status);
   return r.text();
 }
-const NAM_WEB = 2011;   // file giá của website chỉ có xe từ đời 2011
-/* Đè giá website lên CSDL: dòng xe có trên website thì từ đời 2011 chỉ dùng giá website
+const NAM_WEB = 2017;   // file giá của website chỉ có xe từ đời 2017 (NAM_DAU trong thu_thap_gia.py)
+/* Đè giá website lên CSDL: dòng xe có trên website thì từ đời 2017 chỉ dùng giá website
    (mẫu website đã ẩn cũng không lấy lại giá cũ). Cột 10 của dòng = 'web'. */
 function ghepGiaWeb(db, js) {
   const web = JSON.parse(js.match(/window\.DBV_GIA_XE=(\{[\s\S]*\});/)[1]);

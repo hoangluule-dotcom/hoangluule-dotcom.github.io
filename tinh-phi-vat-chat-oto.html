@@ -1325,7 +1325,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="calc-result">
         <div class="calc-fee-lbl">Phí tham khảo (đã gồm VAT)</div>
-        <div style="font-size:12px;line-height:1.6;opacity:.85;margin:6px 0">Mức phí này áp dụng cho xe chỉ dùng xăng, dầu. Xe điện, hybrid (kể cả hybrid nhẹ) có biểu phí riêng, mời bạn xem trang <a href="/bao-hiem-oto-dien" style="color:inherit;text-decoration:underline">Bảo hiểm ô tô điện</a>.</div>
+        <div style="font-size:12px;line-height:1.6;opacity:.85;margin:6px 0">Xe điện, hybrid (kể cả hybrid nhẹ) có biểu phí riêng: chọn đúng dòng xe trong danh sách ở trên để tính theo biểu phí đó, hoặc xem <a href="/bao-hiem-oto-dien" style="color:inherit;font-weight:700;text-decoration:underline">Bảo hiểm ô tô điện</a>.</div>
         <div class="calc-fee" id="c-fee">—</div>
         <div class="calc-brk" id="c-brk">Nhập giá trị xe để tính phí.</div>
         <div class="calc-lead" style="margin-top: 0px;">
@@ -1647,6 +1647,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 
+<script src="/assets/bieu-phi-dbv.js"></script>
 <script>
 function _show(id){var e=document.getElementById(id);if(e)e.style.display='block';}
 function _hide(sel){var e=document.querySelector(sel);if(e)e.style.display='none';}
@@ -1693,7 +1694,7 @@ var TARIFF={
   ]}
 };
 var MIN_FEE=6000000;
-var lastCalc='',xeXanh=false; /* xeXanh: đang chọn xe điện hoặc hybrid, không tính theo biểu phí xe xăng của trang này */
+var lastCalc='',xeXanh=false; /* xeXanh: đang chọn xe điện hoặc hybrid, tính theo biểu phí xe điện (PL02) */
 
 function fmtVal(el){
   var d=el.value.replace(/[^0-9]/g,'');
@@ -1731,12 +1732,17 @@ function calcFee(){
   }
   var band=cat.bands.find(function(b){return V<b.max;});
   var r02=band.bs02[g];
-  if(r02===null){cb02.checked=false;cb02.disabled=true;chip02.classList.add('dis');}
+  if(r02===null&&!xeXanh){cb02.checked=false;cb02.disabled=true;chip02.classList.add('dis');}
   else{cb02.disabled=false;chip02.classList.remove('dis');}
-  if(xeXanh){
-    feeEl.textContent='Biểu phí riêng';
-    brk.innerHTML='Xe điện, hybrid áp dụng biểu phí riêng. Mời bạn xem tại trang <a href="/bao-hiem-oto-dien" style="color:inherit;font-weight:700;text-decoration:underline">Bảo hiểm ô tô điện</a>.';
-    lastCalc='Xe điện/hybrid - cần báo phí theo biểu phí xe điện | '+['lk-hang','lk-dong','lk-nam','lk-ban'].map(function(i){return document.getElementById(i).value;}).join(' ')+' | Giá trị xe: '+vnd(V);return;
+  if(xeXanh&&V>=50e6){ /* điện, hybrid: QĐ 598 Phụ lục 02 trong assets/bieu-phi-dbv.js */
+    var k=BieuPhiDBV.tinhPhi({nhom_xe:document.getElementById('c-cat').value,xe_dien:true,gia_tri_xe:V,nam_dang_ky:document.getElementById('c-year').value,
+      bs01:document.getElementById('c-bs01').checked,bs02:cb02.checked,bs06:document.getElementById('c-bs06').checked});
+    var xeTen=['lk-hang','lk-dong','lk-nam','lk-ban'].map(function(i){return document.getElementById(i).value;}).join(' ');
+    feeEl.textContent=k.ok?vnd(k.phi)+'/năm':'Liên hệ tư vấn';
+    brk.innerHTML=k.ok?'Xe điện, hybrid, tỷ lệ áp dụng: <b>'+BieuPhiDBV.dinhDangTyLe(k.ty_le_ap_dung)+'</b>'+(k.ap_phi_toi_thieu?'<br/>Áp dụng phí bảo hiểm tối thiểu theo quy định.':'')
+        +'<br/>Chưa gồm điều khoản riêng cho pin và sạc'+(document.getElementById('c-cat').value==='nkd'&&V>=400e6&&V<800e6?', xe mới hoặc chạy không quá 3.600 km/tháng có mức phí ưu đãi':'')+'. Xem trang <a href="/bao-hiem-oto-dien" style="color:inherit;font-weight:700;text-decoration:underline">Bảo hiểm ô tô điện</a>.'
+      :'Xe điện, hybrid từ 10 năm sử dụng hoặc giá trị trên 10 tỷ đồng thuộc diện phê duyệt riêng — gọi <b>0869 656 561</b> để được báo giá.';
+    lastCalc='Xe điện/hybrid '+xeTen+' | Giá trị xe: '+vnd(V)+' | '+(k.ok?'Phí tham khảo: '+vnd(k.phi)+'/năm (tỷ lệ '+k.ty_le_ap_dung+'%)':'cần phê duyệt riêng');return;
   }
   if(V<50e6){feeEl.textContent='—';brk.innerHTML='Nhập giá trị xe để tính phí.';return;}
 
@@ -2159,7 +2165,7 @@ calcFee();
   }
 })();
 </script>
-<script src="/assets/gia-xe-tham-khao.js?v=20261230" defer></script>
+<script src="/assets/gia-xe-tham-khao.js?v=202612301457" defer></script>
 <script id="dbv-chatbot" src="/assets/dbv-chatbot.js" defer></script>
 </body>
 </html>

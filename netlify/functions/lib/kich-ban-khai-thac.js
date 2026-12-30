@@ -69,7 +69,7 @@ const NHOM = [
     baoPhi: { can: "Dòng xe + năm sản xuất — hỏi chung MỘT câu: \"Xe anh/chị là xe gì, đời năm nào ạ?\". Khách đã nói giá trị xe thì dùng luôn.", giaDinh: "Xe gia đình; nhiều phiên bản thì nêu khoảng phí thấp–cao, KHÔNG hỏi phiên bản. Khách chỉ nói dòng xe mà chưa nói năm → vẫn gọi công cụ ngay (bỏ trống năm), báo phí theo các đời mới nhất và nói rõ giả định.", congCu: "phi_vat_chat_oto (truyền hang, dong, nam nếu chưa có giá trị xe)" },
     ten: 'Bảo hiểm vật chất (thân vỏ) ô tô',
     url: ['/bao-hiem-vat-chat-oto', '/bao-hiem-oto-dien', '/bao-hiem-doi-xe', '/tin-tuc/bao-hiem-vat-chat', '/tin-tuc/bao-hiem-o-to-dien', '/tin-tuc/kinh-nghiem-su-dung-bao-hiem-xe', '/dinh-gia-xe', '/gia-xe'],
-    tuKhoa: ['vat chat', 'than vo', 'than xe', 'thuy kich', 'ngap nuoc', 'tray xuoc', 'gara', 'chinh hang', 'khau tru', 'o to dien', 'vinfast', 'pin', 'doi xe', 'hai chieu'],
+    tuKhoa: ['gia tri xe', 'gia xe', 'xe tri gia', 'vat chat', 'than vo', 'than xe', 'thuy kich', 'ngap nuoc', 'tray xuoc', 'gara', 'chinh hang', 'khau tru', 'o to dien', 'vinfast', 'pin', 'doi xe', 'hai chieu'],
     hoi: [
       'Hãng, dòng xe, phiên bản (vd Toyota Vios G, VinFast VF 5)',
       'Năm sản xuất và giá trị xe hiện tại hoặc giá mua',

@@ -15,11 +15,15 @@ const GX = require(path.join(GOC, 'netlify/functions/lib/gia-xe-chung.js'));
   const db = await GX.dbXe();
   let n = 0;
   for (const h in web) for (const d in web[h]) {
-    const bot = db.data[h][d].filter((r) => r[0] >= 2011);
+    const bot = db.data[h][d].filter((r) => r[0] >= 2017);
     assert.deepStrictEqual(bot.map((r) => [r[0], r[1], r[2]]), web[h][d].map((r) => [r[0], r[1], r[2]]), h + ' ' + d);
     n += bot.length;
   }
-  const g = await T.goiHam('tra_gia_xe', { hang: 'Kia', dong: 'Morning', nam: 2014 });
+  assert(Object.values(web).every((ds) => Object.values(ds).every((rs) => rs.length && rs.every((r) => r[0] >= 2017))), 'file giá website chỉ có xe từ đời 2017, không có dòng xe rỗng');
+  const cu = await T.goiHam('tra_gia_xe', { hang: 'Kia', dong: 'Morning', nam: 2014 });   // đời trước 2017 vẫn trả lời được từ CSDL
+  assert(cu.ok && cu.phien_ban.every((p) => p.nam === 2014), 'xe đời 2014 lấy từ CSDL');
+  traGoogle = 0;
+  const g = await T.goiHam('tra_gia_xe', { hang: 'Kia', dong: 'Morning', nam: 2019 });
   assert(g.ok && /website DBV247/.test(g.nguon) && traGoogle === 0, 'xe có trên web thì không tra Google');
   const moi = await T.goiHam('tra_gia_xe', { hang: 'Toyota', dong: 'Vios', nam: 2099 });
   assert(!moi.ok, 'xe đời mới chưa có giá thì hỏi khách, không lấy đời cũ');
@@ -29,5 +33,10 @@ const GX = require(path.join(GOC, 'netlify/functions/lib/gia-xe-chung.js'));
   assert.notStrictEqual(await phi(gia, true), await phi(gia, false), 'giá thử phải có phí khác nhau ở hai biểu');
   assert(jo.phi_goi_day_du.includes((await phi(gia, true)).replace('/năm', '')), 'hybrid tính theo biểu xe điện: ' + jo.phi_goi_day_du);
   assert(/giám định xe/.test(jo.luu_y), 'câu trả lời phí phải kèm lưu ý giá trị bảo hiểm');
+  /* Nhóm TNDS bị tắt công cụ tra giá (chat.js) → câu hỏi giá trị xe phải vào nhóm vật chất, câu hỏi TNDS giữ nguyên */
+  const { nhanDien } = require(path.join(GOC, 'netlify/functions/lib/kich-ban-khai-thac.js'));
+  [['Giá trị xe Kia Morning 2014 khoảng bao nhiêu?', 'vat-chat-oto'], ['Giá xe Vios 2020 bao nhiêu', 'vat-chat-oto'], ['Phí bảo hiểm vật chất Fortuner 2020', 'vat-chat-oto'],
+    ['Bảo hiểm bắt buộc xe 5 chỗ bao nhiêu', 'tnds'], ['Báo giá xe máy', 'tnds'], ['Bảng giá xe tải 5 tấn TNDS', 'tnds'], ['Báo giá xe ô tô 7 chỗ', 'tnds'], ['Bảo hiểm ô tô bao nhiêu tiền', 'tnds']]
+    .forEach(([q, ma]) => assert.strictEqual(nhanDien(q, '').ma, ma, q));
   console.log('ĐẠT:', n, 'dòng giá của bot trùng website');
 })().catch((e) => { console.error('LỖI', e); process.exit(1); });
