@@ -168,7 +168,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Hạn mức trách nhiệm, phí và thời hạn bảo hiểm được xác định thế nào? ▼",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hạn mức trách nhiệm là số tiền bồi thường tối đa DBV chi trả, được hai bên thỏa thuận căn cứ lĩnh vực và quy mô hành nghề. Phí bảo hiểm xác định theo lĩnh vực hành nghề, số lượng người hành nghề, lịch sử khiếu nại, hạn mức trách nhiệm và mức miễn thường. Riêng bảo hiểm trách nhiệm nghề nghiệp của công chứng viên, theo quy định hướng dẫn Luật Công chứng 2024, thời hạn bảo hiểm tối thiểu là 05 năm — chuyên viên DBV sẽ tư vấn cụ thể."
+        "text": "Hạn mức trách nhiệm là số tiền bồi thường tối đa DBV chi trả, được hai bên thỏa thuận căn cứ lĩnh vực và quy mô hành nghề. Phí bảo hiểm xác định theo lĩnh vực hành nghề, số lượng người hành nghề, lịch sử khiếu nại, hạn mức trách nhiệm và mức miễn thường. Phí tham khảo: luật sư từ 1.100.000đ/luật sư/năm (gồm VAT) cho số tiền bảo hiểm 200 triệu đồng; công chứng từ 3.000.000đ/công chứng viên/năm (chưa gồm VAT) cho mức trách nhiệm 400 triệu đồng. Riêng bảo hiểm trách nhiệm nghề nghiệp của công chứng viên, theo quy định hướng dẫn Luật Công chứng 2024, thời hạn bảo hiểm tối thiểu là 05 năm, trừ trường hợp được thỏa thuận ngắn hơn theo Nghị định 413/2026/NĐ-CP (từ 01/01/2027) — chuyên viên DBV sẽ tư vấn cụ thể."
       }
     },
     {
@@ -275,6 +275,11 @@ body{font-family:'Bai Jamjuree',sans-serif;color:var(--tx);background:var(--whit
 /* INTRO / SOLUTION */
 .lead-note{font-size:14.5px;color:var(--tm);line-height:1.85;margin-top:24px}
 .lead-note + .lead-note{margin-top:12px}
+.phi-tbl{width:100%;border-collapse:collapse;font-size:15px;color:var(--c-heading)}
+.phi-tbl th,.phi-tbl td{padding:12px 8px;border-bottom:1px solid var(--bd);text-align:right}
+.phi-tbl th{font-size:13px;color:var(--tm)}
+.phi-tbl th:first-child,.phi-tbl td:first-child{text-align:left}
+.phi-tbl td:last-child{font-weight:700;color:var(--g)}
 
 /* NOTE BOX */
 .note-box{display:flex;gap:14px;background:#FFF8E8;border:1.5px solid #F0D89A;border-left:4px solid var(--gold);border-radius:var(--radius-card);padding:18px 20px;margin-top:28px}
@@ -1042,6 +1047,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- BIỂU PHÍ -->
+<section class="sec bg-soft" id="bieu-phi">
+  <div class="sec-inner">
+    <span class="sec-tag">Phí bảo hiểm</span>
+    <h2 class="sec-h2">Phí bảo hiểm trách nhiệm nghề nghiệp luật sư, công chứng</h2>
+    <div class="qben-grid">
+      <div class="qben-card">
+        <h3>Luật sư</h3>
+        <table class="phi-tbl">
+          <thead><tr><th scope="col">Số tiền bảo hiểm</th><th scope="col">Phí mỗi luật sư/năm (gồm VAT)</th></tr></thead>
+          <tbody>
+            <tr><td>200.000.000đ</td><td>1.100.000đ</td></tr>
+            <tr><td>300.000.000đ</td><td>1.650.000đ</td></tr>
+            <tr><td>500.000.000đ</td><td>2.750.000đ</td></tr>
+            <tr><td>1.000.000.000đ</td><td>5.500.000đ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="qben-card">
+        <h3>Công chứng</h3>
+        <table class="phi-tbl">
+          <thead><tr><th scope="col">Mức trách nhiệm</th><th scope="col">Phí mỗi công chứng viên/năm (chưa gồm VAT)</th></tr></thead>
+          <tbody>
+            <tr><td>400.000.000đ</td><td>Từ 3.000.000đ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="lead-note">Phí tham khảo. Phí chính thức, thuế VAT và số người được bảo hiểm ghi trong bản chào phí của DBV. Với công chứng viên, thời hạn bảo hiểm tối thiểu là 05 năm (Nghị định 104/2025/NĐ-CP, Điều 29), trừ trường hợp được thỏa thuận ngắn hơn theo Nghị định 413/2026/NĐ-CP (từ 01/01/2027).</p>
+  </div>
+</section>
+
 <!-- 2. CUSTOMER PAIN POINTS -->
 <section class="sec" id="rui-ro">
   <div class="sec-inner">
@@ -1440,7 +1477,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Hạn mức trách nhiệm, phí và thời hạn bảo hiểm được xác định thế nào?<span class="arr">▼</span></button>
-        <div class="faq-a">Hạn mức trách nhiệm là số tiền bồi thường tối đa DBV chi trả, được hai bên thỏa thuận căn cứ lĩnh vực và quy mô hành nghề. Phí bảo hiểm xác định theo lĩnh vực hành nghề, số lượng người hành nghề, lịch sử khiếu nại, hạn mức trách nhiệm và mức miễn thường. Riêng bảo hiểm trách nhiệm nghề nghiệp của công chứng viên, theo quy định hướng dẫn Luật Công chứng 2024, thời hạn bảo hiểm tối thiểu là 05 năm — chuyên viên DBV sẽ tư vấn cụ thể.</div>
+        <div class="faq-a">Hạn mức trách nhiệm là số tiền bồi thường tối đa DBV chi trả, được hai bên thỏa thuận căn cứ lĩnh vực và quy mô hành nghề. Phí bảo hiểm xác định theo lĩnh vực hành nghề, số lượng người hành nghề, lịch sử khiếu nại, hạn mức trách nhiệm và mức miễn thường. Phí tham khảo: luật sư từ 1.100.000đ/luật sư/năm (gồm VAT) cho số tiền bảo hiểm 200 triệu đồng; công chứng từ 3.000.000đ/công chứng viên/năm (chưa gồm VAT) cho mức trách nhiệm 400 triệu đồng. Riêng bảo hiểm trách nhiệm nghề nghiệp của công chứng viên, theo quy định hướng dẫn Luật Công chứng 2024, thời hạn bảo hiểm tối thiểu là 05 năm, trừ trường hợp được thỏa thuận ngắn hơn theo Nghị định 413/2026/NĐ-CP (từ 01/01/2027) — chuyên viên DBV sẽ tư vấn cụ thể.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Khi bị khách hàng khiếu nại, người hành nghề cần làm gì?<span class="arr">▼</span></button>
