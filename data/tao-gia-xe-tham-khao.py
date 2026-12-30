@@ -1,3 +1,4 @@
+# KHÔNG chạy lại từ 29/12/2026: sẽ ghi đè giá mới. Giá hằng tháng do dua_gia_len_web.py (thư mục dinh-gia-xe trong Academy) cập nhật.
 # Tạo assets/gia-xe-tham-khao.js cho ô chọn xe trên trang Tính phí vật chất ô tô (DBV247).
 # Chạy trong thư mục netlify_upload: python3 data/tao-gia-xe-tham-khao.py
 # Nguồn 1: data/gia-xe-db.json (giá trị xe tham khảo 05/2026, bỏ dòng ước tính, chỉ năm SX từ 2011).

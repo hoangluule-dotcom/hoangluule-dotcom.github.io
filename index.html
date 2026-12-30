@@ -2172,7 +2172,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <label class="hg-tp-o hg-tp-rong">Loại xe<select id="tp-tnds"><optgroup label="Không kinh doanh vận tải (thường là biển trắng)"><option value="480700">Dưới 6 chỗ</option><option value="873400">6 – 11 chỗ</option><option value="1397000">12 – 24 chỗ</option><option value="2007500">Trên 24 chỗ</option><option value="480700">Bán tải, minivan</option></optgroup><optgroup label="Kinh doanh vận tải (thường là biển vàng)"><option value="831600">Dưới 6 chỗ</option><option value="1188000">7 chỗ</option><option value="1544400">9 chỗ</option><option value="3359400">16 chỗ</option><option value="5426300">29 chỗ</option><option value="5954300">45 chỗ</option><option value="1026300">Bán tải, minivan</option></optgroup><optgroup label="Xe tải & xe đặc thù"><option value="938300">Xe tải dưới 3 tấn</option><option value="1826000">Xe tải 3 – 8 tấn</option><option value="3020600">Xe tải trên 8 – 15 tấn</option><option value="3520000">Xe tải trên 15 tấn</option><option value="5280000">Đầu kéo rơ-moóc</option><option value="1125960">Xe chuyên dùng không có trọng tải</option></optgroup></select></label>
      </div>
      <div class="hg-tp hg-tp-xang" id="hg-tp-xang" role="tabpanel" aria-labelledby="hg-tp-t2" hidden>
-      <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc)</p>
+      <p class="hg-tp-nho">Chọn xe để tự điền giá trị (không bắt buộc). Xe hybrid, kể cả hybrid nhẹ: mời anh/chị chọn tab Ô tô điện, hybrid.</p>
       <label class="hg-tp-o">Hãng xe<select id="tp-x-hang" disabled><option value="">Đang tải danh sách…</option></select></label>
       <label class="hg-tp-o">Dòng xe<select id="tp-x-dong" disabled><option value="">Chọn dòng xe</option></select></label>
       <label class="hg-tp-o">Năm sản xuất<select id="tp-x-namsx" disabled><option value="">Chọn năm</option></select></label>
@@ -2803,14 +2803,14 @@ function hmAbout(force){
       var r=rows().filter(function(r){return r[0]==nsx.value&&r[1]===ban.value;})[0]; if(!r) return;
       q('gt').value=r[2].toLocaleString('vi-VN');
       var y=q('nam'), coNam=!!y.querySelector('option[value="'+r[0]+'"]'); if(coNam) y.value=r[0];
-      tt.textContent='✓ Giá tham khảo tháng 12/2026 ('+(r[3]===1?'theo giá niêm yết công bố':'xe đã qua sử dụng, ước tính')+'): '+vnd(r[2])+'. '
+      tt.textContent='✓ Giá tham khảo tháng '+DBV_GIA_XE_KY+' ('+(r[3]===1?'xe mới, tổng hợp từ nguồn công khai':r[0]>=+DBV_GIA_XE_KY.slice(3)?'ước tính':'xe đã qua sử dụng, ước tính')+'): '+vnd(r[2])+'. '
         +(coNam?'Đã điền giá trị xe và năm đăng ký theo năm sản xuất':'Đã điền giá trị xe; xe từ '+(x==='d'?'10':'15')+' năm sử dụng cần DBV xem xét riêng')+', anh/chị sửa lại nếu khác. Giá trị bảo hiểm chính thức do DBV thẩm định.';
       tinh();
     });
   }
   function taiGiaXe(){
     if(taiGiaXe.dang) return; taiGiaXe.dang=1;
-    var sc=document.createElement('script'); sc.src='/assets/gia-xe-tham-khao.js?v=20261218'; sc.async=true;
+    var sc=document.createElement('script'); sc.src='/assets/gia-xe-tham-khao.js?v=20261230'; sc.async=true;
     sc.onload=function(){ var G=window.DBV_GIA_XE; if(!G) return;
       DS={x:{},d:{}};
       Object.keys(G).forEach(function(h){ Object.keys(G[h]).forEach(function(m){ G[h][m].forEach(function(r){

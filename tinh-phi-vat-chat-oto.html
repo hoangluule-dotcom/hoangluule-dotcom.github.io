@@ -1196,7 +1196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Công cụ tính phí tự động · Tra giá xe qua Google thời gian thực
       </div>
       <h1 class="hero-h1">Công Cụ Tính Phí Bảo Hiểm Vật Chất Ô Tô — <em>tra giá xe tự động, biết phí ngay trong 30 giây</em></h1>
-      <p class="hero-sub">Nhập <strong>hãng xe, dòng xe, năm sản xuất</strong> — công cụ tự động tra giá thị trường qua Google và tính phí bảo hiểm vật chất ô tô theo đúng <strong>Biểu phí QĐ 598/2026/QĐ-DBV</strong>. Không cần đăng ký, không cần biết trước giá trị xe.</p>
+      <p class="hero-sub">Nhập <strong>hãng xe, dòng xe, năm sản xuất</strong> — chọn xe để có giá tham khảo và tính phí bảo hiểm vật chất ô tô theo đúng <strong>Biểu phí QĐ 598/2026/QĐ-DBV</strong>. Không cần đăng ký, không cần biết trước giá trị xe.</p>
       <div class="hero-stats">
         <div class="hero-stat">
           <div class="hero-stat-num">từ 1,1%/năm*</div>
@@ -1295,7 +1295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <button type="button" class="calc-cta" id="lk-btn" style="width:100%;margin-top:10px" onclick="traGiaXe()">🔍 Không thấy xe trong danh sách? Tra giá qua Google</button>
           <div id="lk-status" style="font-size:12px;color:rgba(255,255,255,.8);margin-top:10px;line-height:1.65"></div>
-          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:8px">Chọn đủ hãng, dòng xe, năm sản xuất và phiên bản, giá tham khảo sẽ tự điền vào ô "Giá trị xe hiện tại". Tra qua Google thì chọn "Năm đăng ký lần đầu" ở khung bên dưới trước. Kết quả chỉ tham khảo, bạn luôn có thể tự sửa giá trị xe.</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:8px">Chọn đủ hãng, dòng xe, năm sản xuất và phiên bản, giá tham khảo sẽ tự điền vào ô "Giá trị xe hiện tại". Tra qua Google thì chọn "Năm đăng ký lần đầu" ở khung bên dưới trước. Kết quả chỉ để tham khảo, bạn luôn có thể tự sửa giá trị xe. Giá trị bảo hiểm chính thức do DBV thẩm định.</div>
         </div>
         <div class="calc-form2">
           <div class="fg">
@@ -1325,6 +1325,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="calc-result">
         <div class="calc-fee-lbl">Phí tham khảo (đã gồm VAT)</div>
+        <div style="font-size:12px;line-height:1.6;opacity:.85;margin:6px 0">Mức phí này áp dụng cho xe chỉ dùng xăng, dầu. Xe điện, hybrid (kể cả hybrid nhẹ) có biểu phí riêng, mời bạn xem trang <a href="/bao-hiem-oto-dien" style="color:inherit;text-decoration:underline">Bảo hiểm ô tô điện</a>.</div>
         <div class="calc-fee" id="c-fee">—</div>
         <div class="calc-brk" id="c-brk">Nhập giá trị xe để tính phí.</div>
         <div class="calc-lead" style="margin-top: 0px;">
@@ -1692,7 +1693,7 @@ var TARIFF={
   ]}
 };
 var MIN_FEE=6000000;
-var lastCalc='';
+var lastCalc='',xeXanh=false; /* xeXanh: đang chọn xe điện hoặc hybrid, không tính theo biểu phí xe xăng của trang này */
 
 function fmtVal(el){
   var d=el.value.replace(/[^0-9]/g,'');
@@ -1732,6 +1733,11 @@ function calcFee(){
   var r02=band.bs02[g];
   if(r02===null){cb02.checked=false;cb02.disabled=true;chip02.classList.add('dis');}
   else{cb02.disabled=false;chip02.classList.remove('dis');}
+  if(xeXanh){
+    feeEl.textContent='Biểu phí riêng';
+    brk.innerHTML='Xe điện, hybrid áp dụng biểu phí riêng. Mời bạn xem tại trang <a href="/bao-hiem-oto-dien" style="color:inherit;font-weight:700;text-decoration:underline">Bảo hiểm ô tô điện</a>.';
+    lastCalc='Xe điện/hybrid - cần báo phí theo biểu phí xe điện | '+['lk-hang','lk-dong','lk-nam','lk-ban'].map(function(i){return document.getElementById(i).value;}).join(' ')+' | Giá trị xe: '+vnd(V);return;
+  }
   if(V<50e6){feeEl.textContent='—';brk.innerHTML='Nhập giá trị xe để tính phí.';return;}
 
   var s01=document.getElementById('c-bs01').checked, s02=cb02.checked&&r02!==null, s06=document.getElementById('c-bs06').checked;
@@ -1786,7 +1792,7 @@ function traGiaXe(){
         calcFee();
         st.innerHTML='✓ Giá tham khảo: <b>'+vnd(j.trung_vi)+'</b> (khoảng '+vnd(j.thap_nhat)+' – '+vnd(j.cao_nhat)+') · '
           +(j.tu_cache?'dữ liệu tra trong 48 giờ qua':'vừa tìm kiếm thời gian thực')+' · '
-          +(j.so_tin||j.so_nguon_tim_kiem||0)+' tin tham khảo. Đã tự điền vào ô "Giá trị xe hiện tại" — sửa tay nếu bạn biết chính xác hơn.';
+          +(j.so_tin||j.so_nguon_tim_kiem||0)+' tin tham khảo. Đã tự điền vào ô "Giá trị xe hiện tại" — sửa tay nếu bạn biết chính xác hơn. Giá trị bảo hiểm chính thức do DBV thẩm định.';
       } else if(j.ly_do==='qua_nhieu_luot'||j.ly_do==='het_han_muc_ngay'){
         st.innerHTML='⚠ '+(j.thong_bao||'Đã hết lượt tra trong khoảng thời gian này. Vui lòng tự nhập giá trị xe bên dưới.');
       } else if(j.ly_do==='khong_tim_thay'||j.ly_do==='so_vo_ly'){
@@ -1860,7 +1866,7 @@ function toggleMobSec(btn){
   if(inner){inner.style.maxHeight=isOpen?(inner.scrollHeight+200)+'px':'0';}
 }
 /* ===== CHỌN XE CÓ SẴN GIÁ — assets/gia-xe-tham-khao.js: DBV_GIA_XE = {HÃNG:{DÒNG:[[năm SX, phiên bản, giá, cờ]]}}
-   Cờ 1 = giá niêm yết 12/2026; cờ 2 = giá ước tính 12/2026 (xe đã qua sử dụng). Không thấy xe thì dùng tra Google ở trên. ===== */
+   Cờ 1 = xe mới, giá tổng hợp; cờ 2 = giá ước tính. Cột 5 khác 0 = điện, hybrid. Không thấy xe thì dùng tra Google ở trên. ===== */
 (function(){
   var D={},$=function(i){return document.getElementById(i);};
   var hang=$('lk-hang'),dong=$('lk-dong'),nam=$('lk-nam'),ban=$('lk-ban'),st=$('lk-status');
@@ -1872,17 +1878,18 @@ function toggleMobSec(btn){
     arr.forEach(function(x){var o=document.createElement('option');o.value=o.textContent=x;sel.appendChild(o);});sel.disabled=!arr.length;}
   function rows(){var h=key(D,hang.value);return h?(D[h][key(D[h],dong.value)]||[]):[];}
   function onHang(){var h=key(D,hang.value);fillList('lk-dong-list',Object.keys(D[h]||{}).sort());onDong();}
-  function onDong(){var r=rows();
+  function xanh(r){xeXanh=r.length?r.every(function(x){return x[4];}):/tesla|\b(ev|hev|phev|hybrid|electric)\b/i.test(hang.value+' '+dong.value);calcFee();}
+  function onDong(){var r=rows();xanh(r);
     opts(nam,r.length?'Chọn năm':'Chọn hãng và dòng xe trước',uniq(r.map(function(x){return x[0];})).sort().reverse());opts(ban,'Chọn năm sản xuất',[]);
     if(hang.value.trim()&&dong.value.trim()&&!r.length)st.innerHTML='Chưa có '+(key(D,hang.value)?'dòng xe':'hãng xe')+' này trong danh sách. Bấm nút tra giá qua Google, hoặc tự nhập giá trị xe ở ô bên dưới.';
     else if(r.length)st.innerHTML='';}
-  function onNam(){var v=uniq(rows().filter(function(x){return x[0]==nam.value;}).map(function(x){return x[1];}));
+  function onNam(){xanh(rows().filter(function(x){return x[0]==nam.value;}));var v=uniq(rows().filter(function(x){return x[0]==nam.value;}).map(function(x){return x[1];}));
     opts(ban,'Chọn phiên bản',v);if(v.length===1){ban.selectedIndex=1;pick();}}
   function pick(){var r=rows().filter(function(x){return x[0]==nam.value&&x[1]===ban.value;})[0];if(!r)return;
     $('c-value').value=r[2].toLocaleString('vi-VN');
     var y=$('c-year');if(y.querySelector('option[value="'+r[0]+'"]'))y.value=r[0];
-    calcFee();
-    st.innerHTML='✓ '+(r[3]===1?'Giá niêm yết tháng 12/2026':'Giá ước tính tháng 12/2026 (xe đã qua sử dụng)')+': <b>'+vnd(r[2])+'</b>. Đã điền vào ô "Giá trị xe hiện tại" và đặt "Năm đăng ký lần đầu" theo năm sản xuất. Bạn sửa lại nếu giá hoặc năm đăng ký thực tế khác.';}
+    xanh([r]);
+    st.innerHTML='✓ Giá tham khảo tháng '+DBV_GIA_XE_KY+' ('+(r[3]===1?'xe mới, tổng hợp từ nguồn công khai':r[0]>=+DBV_GIA_XE_KY.slice(3)?'ước tính':'xe đã qua sử dụng, ước tính')+'): <b>'+vnd(r[2])+'</b>. Đã điền vào ô "Giá trị xe hiện tại" và đặt "Năm đăng ký lần đầu" theo năm sản xuất. Bạn sửa lại nếu giá hoặc năm đăng ký thực tế khác. Giá trị bảo hiểm chính thức do DBV thẩm định.';}
   function init(){D=window.DBV_GIA_XE;if(!D)return;
     fillList('lk-hang-list',Object.keys(D).sort());
     ['input','change'].forEach(function(ev){hang.addEventListener(ev,onHang);dong.addEventListener(ev,onDong);});
@@ -2152,7 +2159,7 @@ calcFee();
   }
 })();
 </script>
-<script src="/assets/gia-xe-tham-khao.js" defer></script>
+<script src="/assets/gia-xe-tham-khao.js?v=20261230" defer></script>
 <script id="dbv-chatbot" src="/assets/dbv-chatbot.js" defer></script>
 </body>
 </html>
