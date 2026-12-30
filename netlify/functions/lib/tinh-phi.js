@@ -97,6 +97,10 @@ async function tra_gia_xe(a) {
   const { hang, dong } = x;
   const nam = parseInt(a.nam, 10) || 0;
   let rows = x.rows;
+  const moiNhat = Math.max.apply(null, rows.map((r) => r[0]));
+  if (nam > moiNhat && rows.some((r) => r[9] === 'web')) {   // không lấy giá đời cũ hơn thay cho xe mới: sẽ thấp hơn thực tế
+    return { ok: false, thong_diep: 'Chưa có giá tham khảo cho ' + hang + ' ' + dong + ' đời ' + nam + '. Hỏi khách giá mua hoặc giá trị xe ước tính.' };
+  }
   if (nam) {
     const gan = rows.reduce((m, r) => Math.min(m, Math.abs(r[0] - nam)), 99);
     rows = rows.filter((r) => Math.abs(r[0] - nam) === gan);
@@ -109,6 +113,7 @@ async function tra_gia_xe(a) {
   const cacNam = Array.from(new Set(rows.map((r) => r[0])));
   const thiTruong = {};
   await Promise.all(cacNam.map(async (y) => {
+    if (rows.some((r) => r[0] === y && r[9] === 'web')) return;   // đã có giá website
     try {
       const g = await GX.giaThiTruong(hang, dong, y, CHE_DO_GIA);
       if (!g) return;
@@ -122,14 +127,14 @@ async function tra_gia_xe(a) {
     const t = thiTruong[r[0]];
     const v = t ? tron100k(r[2] * t.ty_le) : r[2];
     const lo = t ? tron100k(r[3] * t.ty_le) : r[3], hi = t ? tron100k(r[4] * t.ty_le) : r[4];
-    return { nam: r[0], phien_ban: r[1], gia_tri_tham_khao: VND(v), gia_tri_so: v, khoang: VND(lo) + ' – ' + VND(hi),
-      nhien_lieu: r[5], so_ghe: r[6], nguon_gia: t ? 'thi_truong' : 'csdl' };
+    return { nam: r[0], phien_ban: r[1], gia_tri_tham_khao: VND(v), gia_tri_so: v, khoang: lo === hi ? undefined : VND(lo) + ' – ' + VND(hi),
+      nhien_lieu: r[5], so_ghe: r[6], nguon_gia: t ? 'thi_truong' : r[9] || 'csdl' };
   });
   const coTT = Object.keys(thiTruong).length;
   const ngayTT = coTT ? Object.values(thiTruong).map((t) => t.ngay).sort().pop() : '';
   return {
     ok: true, hang, dong,
-    nguon: coTT
+    nguon: rows.every((r) => r[9] === 'web') ? x.meta.nguon_web : coTT
       ? 'Giá thị trường xe cũ tra qua Google ngày ' + ngayTT + ', phân bổ theo phiên bản từ CSDL giá xe DBV247' +
         (coTT < cacNam.length ? ' (một số năm chưa có giá thị trường, dùng CSDL)' : '')
       : (x.meta && x.meta.nguon) || 'CSDL giá xe DBV247',
@@ -160,7 +165,7 @@ async function phi_vat_chat_oto(a) {
     const kq = [];
     for (const pb of g.phien_ban.slice(0, 8)) {
       const r = await phi_vat_chat_oto(Object.assign({}, a, { gia_tri_xe: pb.gia_tri_so, nam_dang_ky: pb.nam, dong: null,
-        xe_dien: a.xe_dien || /đi[eệ]n/i.test(pb.nhien_lieu || '') }));
+        xe_dien: a.xe_dien || /đi[eệ]n|hybrid/i.test(pb.nhien_lieu || '') }));   // hybrid, cả hybrid nhẹ, theo biểu xe điện (Quy tắc 597 Đ1 k1.7–1.8)
       if (r.ok) kq.push({ phien_ban: pb.nam + ' ' + pb.phien_ban, gia_tri_xe: pb.gia_tri_tham_khao, phi: r.phi_goi_day_du, so: r._phi, toi_thieu: r.ap_phi_toi_thieu });
       else return r;
     }
@@ -174,7 +179,8 @@ async function phi_vat_chat_oto(a) {
       ap_phi_toi_thieu: kq.some((x) => x.toi_thieu),
       gia_dinh: (a.muc_dich === 'kinh_doanh' ? 'Xe kinh doanh' : 'Xe gia đình') + ', gói đầy đủ điều khoản bổ sung, giá trị xe theo giá thị trường tham khảo.',
       nguon_gia_xe: g.nguon,   // nêu nguồn giá cho người hỏi
-      luu_y: 'Phí tham khảo (đã gồm VAT). Nêu khoảng phí, KHÔNG hỏi khách phiên bản. Phí chính thức sau khi tư vấn viên xem đăng ký/đăng kiểm.',
+      luu_y: g.luu_y + (g.phien_ban.some((x) => /đi[eệ]n|hybrid/i.test(x.nhien_lieu || '')) ? '' : ' Nếu đăng ký xe ghi hybrid (kể cả hybrid nhẹ) thì áp dụng biểu phí riêng.') +
+        ' Phí tham khảo (đã gồm VAT). Nêu khoảng phí, KHÔNG hỏi khách phiên bản. Phí chính thức sau khi tư vấn viên xem đăng ký/đăng kiểm.',
     };
   }
   const B = await bieuVc();
@@ -196,7 +202,7 @@ async function phi_vat_chat_oto(a) {
     ap_phi_toi_thieu: day.ap_phi_toi_thieu,
     _phi: day.phi,
     luu_y: (day.ap_phi_toi_thieu ? 'Đang áp phí tối thiểu 6.000.000đ cho gói đầy đủ. ' : '') +
-      (p.xe_dien && nhom === 'nkd' && day.gia_tri_xe >= 400e6 && day.gia_tri_xe < 800e6 ? 'Xe điện gia đình 400 – dưới 800 triệu là xe mới 100% hoặc đi không quá 3.600 km/tháng (có ảnh ODO rõ số) có thể được áp mức phí ưu đãi theo km: ' + VND(B.tinhPhi(Object.assign({}, p, { bs01: true, bs02: true, bs06: true, giam_km: true })).phi) + '/năm. ' : '') +
+      (p.xe_dien && nhom === 'nkd' && day.gia_tri_xe >= 400e6 && day.gia_tri_xe < 800e6 ? 'Xe điện, hybrid gia đình 400 – dưới 800 triệu là xe mới 100% hoặc đi không quá 3.600 km/tháng (có ảnh ODO rõ số) có thể được áp mức phí ưu đãi theo km: ' + VND(B.tinhPhi(Object.assign({}, p, { bs01: true, bs02: true, bs06: true, giam_km: true })).phi) + '/năm. ' : '') +
       'Phí tham khảo (đã gồm VAT) theo biểu phí DBV; phí chính thức sau khi tư vấn viên xem đăng ký/đăng kiểm và có thể giám định xe.',
   };
 }
@@ -368,7 +374,7 @@ const KHAI_BAO = [
     parameters: { type: 'OBJECT', properties: {
       hang: S('Hãng xe, vd VinFast, Toyota'), dong: S('Dòng xe, vd VF6, Vios — dùng khi khách chưa nói giá trị xe'),
       gia_tri_xe: N('Giá trị xe, số VNĐ đầy đủ (vd 450000000) — chỉ khi khách nói'), nam_dang_ky: N('Năm sản xuất / đăng ký lần đầu'),
-      muc_dich: S('Mục đích sử dụng', ['gia_dinh', 'kinh_doanh', 'pickup_van']), xe_dien: BL('Xe điện') } } },
+      muc_dich: S('Mục đích sử dụng', ['gia_dinh', 'kinh_doanh', 'pickup_van']), xe_dien: BL('Xe điện hoặc hybrid (kể cả hybrid nhẹ)') } } },
   { name: 'phi_chay_no', description: 'Ước tính phí bảo hiểm cháy nổ bắt buộc theo loại cơ sở và giá trị (NĐ 105/2025). Cũng cho biết ngưỡng thuộc diện bắt buộc.',
     parameters: { type: 'OBJECT', properties: {
       loai_co_so: S('Loại cơ sở, vd "nhà xưởng may mặc", "kho hàng", "căn hộ chung cư", "cửa hàng tạp hóa"'),

@@ -4,6 +4,10 @@
    "Tra giá xe qua Google" trên trang tinh-phi-vat-chat-oto.html
    (gia-xe-cong-khai.js). Cùng xe, cùng năm → cùng con số ở mọi nơi.
 
+   Từ 30/12/2026: xe có trong assets/gia-xe-tham-khao.js (ô chọn xe của website,
+   anh Hoàng duyệt hằng tháng) thì dùng thẳng giá đó, KHÔNG tra Google. Các bước
+   dưới đây chỉ còn cho xe website chưa có (đời trước 2011, vài dòng xe) và nút tra Google.
+
    Thứ tự lấy giá cho một cặp (hãng, dòng, năm):
      1. Kết quả tra Google (Gemini + Google Search) còn hạn 48 giờ trong
         Blobs "dbv247-gia-xe-cong-khai" — dùng chung bộ nhớ với trang web.
@@ -59,17 +63,34 @@ function khoaNoiBo() {
 
 /* ── CSDL giá xe tĩnh ────────────────────────────────────────────────────── */
 let DB = null, DB_LUC = 0;
+async function taiTep(duong) {
+  if (process.env.TINH_PHI_ROOT) return require('fs').readFileSync(require('path').join(process.env.TINH_PHI_ROOT, duong), 'utf8');
+  const r = await fetch(goc() + duong, { headers: { 'Cache-Control': 'no-cache' } });
+  if (!r.ok) throw new Error('Không tải được ' + duong + ': ' + r.status);
+  return r.text();
+}
+const NAM_WEB = 2011;   // file giá của website chỉ có xe từ đời 2011
+/* Đè giá website lên CSDL: dòng xe có trên website thì từ đời 2011 chỉ dùng giá website
+   (mẫu website đã ẩn cũng không lấy lại giá cũ). Cột 10 của dòng = 'web'. */
+function ghepGiaWeb(db, js) {
+  const web = JSON.parse(js.match(/window\.DBV_GIA_XE=(\{[\s\S]*\});/)[1]);
+  const ky = js.match(/window\.DBV_GIA_XE_KY="([^"]+)"/)[1];
+  db.meta.nguon_web = 'Giá xe tham khảo tháng ' + ky + ' trên website DBV247';
+  for (const h in web) for (const d in web[h]) {
+    const cu = (db.data[h] = db.data[h] || {})[d] || [];
+    const ghe = (cu[0] || [])[6] || '';
+    db.data[h][d] = web[h][d].map((r) => [r[0], r[1], r[2], r[2], r[2], ['Xăng/dầu', 'Điện', 'Hybrid'][r[4]], ghe, r[3] === 1 ? r[2] : 0, 0, 'web'])
+      .concat(cu.filter((r) => r[0] < NAM_WEB));
+  }
+  return db;
+}
 async function dbXe() {
   if (DB && Date.now() - DB_LUC < 30 * 60e3) return DB;
-  let s;
-  if (process.env.TINH_PHI_ROOT) {
-    s = require('fs').readFileSync(require('path').join(process.env.TINH_PHI_ROOT, 'data/gia-xe-db.json'), 'utf8');
-  } else {
-    const r = await fetch(goc() + '/data/gia-xe-db.json', { headers: { 'Cache-Control': 'no-cache' } });
-    if (!r.ok) throw new Error('Không tải được gia-xe-db.json: ' + r.status);
-    s = await r.text();
-  }
-  DB = JSON.parse(s); DB_LUC = Date.now();
+  const [s, js] = await Promise.all([taiTep('/data/gia-xe-db.json'),
+    taiTep('/assets/gia-xe-tham-khao.js').catch((e) => { console.error('gia-xe-chung: không có giá website', e.message); return ''; })]);
+  let db = JSON.parse(s);
+  if (js) try { db = ghepGiaWeb(db, js); } catch (e) { console.error('gia-xe-chung: file giá website lỗi', e.message); db = JSON.parse(s); }
+  DB = db; DB_LUC = Date.now();
   return DB;
 }
 function boDau(s) {
