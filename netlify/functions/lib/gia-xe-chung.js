@@ -6,7 +6,8 @@
 
    Từ 30/12/2026: xe có trong assets/gia-xe-tham-khao.js (ô chọn xe của website,
    anh Hoàng duyệt hằng tháng) thì dùng thẳng giá đó, KHÔNG tra Google. Các bước
-   dưới đây chỉ còn cho xe website chưa có (đời trước 2017, vài dòng xe) và nút tra Google.
+   dưới đây chỉ còn cho vài dòng xe website chưa có và nút tra Google. Xe trước đời 2017:
+   bot không báo giá, hỏi khách giá trị xe (tra_gia_xe trong tinh-phi.js).
 
    Thứ tự lấy giá cho một cặp (hãng, dòng, năm):
      1. Kết quả tra Google (Gemini + Google Search) còn hạn 48 giờ trong
@@ -291,5 +292,5 @@ async function giaThiTruong(hang, dong, nam, cheDo) {
   return null;
 }
 
-module.exports = { dbXe, timDongXe, trungVi, kiemDich, giaThiTruong, traMoiVaLuu, timGiaBangGoogleSearch,
+module.exports = { NAM_WEB, dbXe, timDongXe, trungVi, kiemDich, giaThiTruong, traMoiVaLuu, timGiaBangGoogleSearch,
   conLuotNoiBo, khoaNoiBo, khoaCache, conHan, openStore, CACHE_GIO, STORE_NAME };

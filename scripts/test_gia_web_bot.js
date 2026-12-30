@@ -20,9 +20,11 @@ const GX = require(path.join(GOC, 'netlify/functions/lib/gia-xe-chung.js'));
     n += bot.length;
   }
   assert(Object.values(web).every((ds) => Object.values(ds).every((rs) => rs.length && rs.every((r) => r[0] >= 2017))), 'file giá website chỉ có xe từ đời 2017, không có dòng xe rỗng');
-  const cu = await T.goiHam('tra_gia_xe', { hang: 'Kia', dong: 'Morning', nam: 2014 });   // đời trước 2017 vẫn trả lời được từ CSDL
-  assert(cu.ok && cu.phien_ban.every((p) => p.nam === 2014), 'xe đời 2014 lấy từ CSDL');
-  traGoogle = 0;
+  const cu = await T.goiHam('tra_gia_xe', { hang: 'Kia', dong: 'Morning', nam: 2014 });   // đời trước 2017: hỏi khách, không báo giá
+  assert(!cu.ok && /Hỏi khách giá trị/.test(cu.thong_diep) && traGoogle === 0, 'xe đời 2014 phải hỏi khách giá trị');
+  assert(!(await T.goiHam('phi_vat_chat_oto', { hang: 'Kia', dong: 'Morning', nam_dang_ky: 2014 })).ok, 'phí xe đời 2014 chưa có giá trị thì hỏi khách');
+  assert((await T.goiHam('phi_vat_chat_oto', { hang: 'Kia', dong: 'Morning', gia_tri_xe: 200e6, nam_dang_ky: 2014 })).phi_goi_day_du, 'khách cho giá trị thì tính được phí xe đời 2014');
+  assert(!(await T.goiHam('tra_gia_xe', { hang: 'Daewoo', dong: 'Gentra' })).ok, 'dòng xe chỉ có đời cũ thì hỏi khách');
   const g = await T.goiHam('tra_gia_xe', { hang: 'Kia', dong: 'Morning', nam: 2019 });
   assert(g.ok && /website DBV247/.test(g.nguon) && traGoogle === 0, 'xe có trên web thì không tra Google');
   const moi = await T.goiHam('tra_gia_xe', { hang: 'Toyota', dong: 'Vios', nam: 2099 });

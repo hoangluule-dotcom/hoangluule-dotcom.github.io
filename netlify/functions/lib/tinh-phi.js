@@ -96,7 +96,10 @@ async function tra_gia_xe(a) {
   if (!x) return { ok: false, thong_diep: 'Không tìm thấy dòng xe này trong cơ sở dữ liệu giá xe. Hỏi khách giá trị xe ước tính hoặc giá mua.' };
   const { hang, dong } = x;
   const nam = parseInt(a.nam, 10) || 0;
-  let rows = x.rows;
+  let rows = x.rows.filter((r) => r[0] >= GX.NAM_WEB);
+  if ((nam && nam < GX.NAM_WEB) || !rows.length) {   // giá xe đời cũ không còn cập nhật (anh Hoàng 30/12/2026)
+    return { ok: false, thong_diep: 'Không có giá tham khảo cho ' + hang + ' ' + dong + ' trước đời ' + GX.NAM_WEB + '. KHÔNG tự ước lượng. Hỏi khách giá trị xe hiện tại (hoặc giá mua gần đây), có giá trị rồi thì tính phí theo năm đăng ký.' };
+  }
   const moiNhat = Math.max.apply(null, rows.map((r) => r[0]));
   if (nam > moiNhat && rows.some((r) => r[9] === 'web')) {   // không lấy giá đời cũ hơn thay cho xe mới: sẽ thấp hơn thực tế
     return { ok: false, thong_diep: 'Chưa có giá tham khảo cho ' + hang + ' ' + dong + ' đời ' + nam + '. Hỏi khách giá mua hoặc giá trị xe ước tính.' };
